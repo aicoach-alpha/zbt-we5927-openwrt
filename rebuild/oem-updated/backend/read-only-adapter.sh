@@ -1066,6 +1066,8 @@ case "$1" in
         native="$(native_read veci.v2.wifi info)" || error "Wi-Fi capabilities unavailable"
         country="$(get wireless.radio0.country || true)"
         channel="$(get wireless.radio0.channel || true)"
+        case "$country" in ''|[A-Z][A-Z]) ;; *) error "invalid configured country";; esac
+        case "$channel" in ''|auto|[1-9]|1[0-4]) ;; *) error "invalid configured channel";; esac
         (json_load "$native" && json_get_type typ channels && [ "$typ" = array ]) || error "live regulatory channels unavailable"
         success "get regulatory channels success"
         json_add_string country "$country"; json_add_string channel "$channel"
@@ -1381,7 +1383,11 @@ case "$1" in
         json_close_object
         ;;
     get_web_msg)
-        version="$(ubus call system board | jsonfilter -e '@.release.version')" || error "version unavailable"
+        board_snapshot="$(ubus -t 3 call system board '{}')" || error "board unavailable"
+        actual="$(printf '%s' "$board_snapshot" | jsonfilter -e '@.board_name')" || error "board unavailable"
+        [ "$actual" = zbtlink,zbt-we5927 ] || error "unsupported board"
+        version="$(printf '%s' "$board_snapshot" | jsonfilter -e '@.release.version')" || error "version unavailable"
+        [ -n "$version" ] || error "version unavailable"
         address="$(get network.lan.ipaddr)" || error "LAN unavailable"
         address="${address%/*}"
         mac="$(cat /sys/class/net/br-lan/address | tr 'a-z' 'A-Z')" || error "LAN unavailable"
@@ -1389,7 +1395,8 @@ case "$1" in
         timezone="$(get system.@system[0].timezone || true)"
         success "get web msg success"
         json_add_object data
-        json_add_string board "WE2825-2SIM"
+        json_add_string board "WE5927-2SIM"
+        json_add_string board_name "$actual"
         json_add_string sysversion "$version"
         json_add_string ipaddr "$address"
         json_add_string macaddr "$mac"
