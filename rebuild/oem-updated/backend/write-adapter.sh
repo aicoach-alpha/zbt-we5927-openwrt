@@ -195,7 +195,10 @@ case "$op" in
         json_init; json_add_string service "$service"; json_add_string revision "$revision"
         json_add_string confirmation "$confirmation"
         rpc veci.v2.addon disableSmbStartup "$(json_dump)"
-        [ "$(native_field '@.state')" = disabled ] || fail "startup disable unconfirmed"
+        [ "$(native_field '@.state')" = disabled ] &&
+        [ "$(native_field '@.service')" = "$service" ] &&
+        [ "$(native_field '@.activation_supported')" = false ] &&
+        [ "$(native_field '@.share_verified')" = false ] || fail "startup disable unconfirmed"
         json_init; json_add_string code 1; json_add_string reason "SMB startup disabled; current process unchanged"
         json_dump; exit 0
         ;;
