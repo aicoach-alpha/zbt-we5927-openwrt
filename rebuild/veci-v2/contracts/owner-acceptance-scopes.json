@@ -468,7 +468,8 @@
     "test_ids": [
       "test_inbox_sent_and_draft_rpc_contract",
       "test_html_dom_and_package_includes_all_sms_modules",
-      "test_sms_v2_package_does_not_depend_on_v1_ui"
+      "test_sms_v2_package_does_not_depend_on_v1_ui",
+      "test_actions_follow_mode_failure_and_logout"
     ],
     "test_source_files": [
       "scripts/tests/test_veci_v2_sms_ui.py",
@@ -515,7 +516,8 @@
       "test_sms_requires_user_action_and_never_retries_unknown_outcome",
       "test_sms_private_data_cleared_on_logout",
       "test_port_change_before_delete",
-      "test_port_change_before_submit"
+      "test_port_change_before_submit",
+      "test_actions_follow_mode_failure_and_logout"
     ],
     "test_source_files": [
       "scripts/tests/test_veci_v2_sms_ui.py",
@@ -574,7 +576,8 @@
     "test_ids": [
       "test_inbox_sent_and_draft_rpc_contract",
       "test_sms_private_data_cleared_on_logout",
-      "test_sms_v2_package_does_not_depend_on_v1_ui"
+      "test_sms_v2_package_does_not_depend_on_v1_ui",
+      "test_actions_follow_mode_failure_and_logout"
     ],
     "test_source_files": [
       "scripts/tests/test_veci_v2_sms_ui.py",

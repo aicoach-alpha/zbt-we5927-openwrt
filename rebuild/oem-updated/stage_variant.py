@@ -373,17 +373,9 @@ def stage(image, out):
         tools.mkdir()
         for name in ("sms-codec.js", "sms-center.js", "backup.js", "dns-settings.js", "guest-check.js", "uplink.js"):
             shutil.copyfile(shared / "veci2" / name, tools / name)
-        # Existing client module has three comma-expression loops; use arrays.
-        sms = tools / "sms-center.js"
-        sms_code = sms.read_text()
-        old = "of ('sms-inbox-open','sms-sent-open','sms-drafts-open','sms-compose-open')"
-        if sms_code.count(old) != 2:
-            raise ValueError("SMS frontend loop anchor changed")
-        short = "of ('sms-sent-open','sms-drafts-open','sms-compose-open')"
-        if sms_code.count(short) != 1:
-            raise ValueError("SMS frontend actions anchor changed")
-        sms.write_text(sms_code.replace(old, "of ['sms-inbox-open','sms-sent-open','sms-drafts-open','sms-compose-open']")
-                                .replace(short, "of ['sms-sent-open','sms-drafts-open','sms-compose-open']"))
+        # SMS UI is now canonical; do not fork or rewrite the shared module.
+        if (tools / "sms-center.js").read_bytes() != (shared / "veci2/sms-center.js").read_bytes():
+            raise ValueError("SMS frontend source divergence")
         for name in ("tools.js", "tools.css"):
             shutil.copyfile(HERE / "frontend" / name, tools / name)
         # Extract only the reviewed panels and keep the OEM root landing intact.
