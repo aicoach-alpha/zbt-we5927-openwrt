@@ -96,7 +96,7 @@ el('firmware-form').onsubmit=async e=>{
       body:new Blob([token,digest,file],{type:'application/octet-stream'})});
     const result=await response.json();
     if(sid!==token)return;
-    if(!response.ok || result.verified!==true || result.sha256!==digest)throw Error(result.error || 'Firmware not verified');
+    if(!response.ok || result.verified!==true || result.install_allowed!==false || result.sha256!==digest || Object.prototype.hasOwnProperty.call(result,'ticket'))throw Error(result.error || 'Firmware not verified');
     el('firmware-result').textContent='Signature and compatibility checks passed. Installation remains disabled on this OEM development interface.';
   } catch(err) { if(sid===token)el('firmware-result').textContent=err.message; }
   finally {button.disabled=false;}
