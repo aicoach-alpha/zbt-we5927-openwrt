@@ -1417,7 +1417,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/ui_four_group_navigation.txt",
-        "log_sha256": "76ee66f4d5606f64f4d9be46fab10edaf005ed3f86f60758d34ec2bedb480576"
+        "log_sha256": "5734f10bd037dfdb123bb857e7b6bff5eea67c04dc688460d4794acac68b9e4d"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1426,7 +1426,7 @@
         "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
         "scripts/tests/test_veci_v2_contract.py": "dee31211d7e7409206ed4f70b96a8ccf03db1dd65171cf284804900ff8f80021",
         "scripts/tests/test_veci_ui_sessions.py": "a5d9bc884e4837b9501df77ea2903380ea99f471f10606471090d4ff00152b10",
-        "scripts/tests/test_owner_controls_native_integration.py": "ac5c01f983a5a621feaff7fb21bb6411bab443fb1751281105908c6bac8d9821"
+        "scripts/tests/test_owner_controls_native_integration.py": "b7268da15d2e66e939918435b893c36f22baecdeaae1bb7a65e33d6ed134c775"
       },
       "status": "pass",
       "test_ids": [

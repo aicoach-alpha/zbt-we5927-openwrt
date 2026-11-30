@@ -21,7 +21,14 @@ class ScopeIntegration(unittest.TestCase):
         self.assertEqual(RECORD["hardware_uat"],"not_run")
         for item in RECORD["reused_byte_identical_sources"]:
             with self.subTest(path=item["path"]):
-                self.assertEqual(hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest(),item["sha256"])
+                digest=hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest()
+                if digest==item["sha256"]:continue
+                self.assertEqual(digest,item.get("oem_successor_sha256"))
+                commit=item.get("oem_successor_commit")
+                self.assertEqual(commit,"45c5d9bf83495a138e1e9dfd66a836a3dbae0a39")
+                subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",commit,"HEAD"],check=True)
+                committed=subprocess.check_output(["git","-C",str(ROOT),"show",commit+":"+item["path"]])
+                self.assertEqual(hashlib.sha256(committed).hexdigest(),digest)
     def test_no_duplicate_ui_ids_and_scripts_load_after_main(self):
         import re
         ids=re.findall(r'\bid="([^"]+)"',HTML)

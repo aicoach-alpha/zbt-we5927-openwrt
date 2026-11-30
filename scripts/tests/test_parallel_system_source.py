@@ -27,7 +27,11 @@ class ScopeIntegration(unittest.TestCase):
                 digest=hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest()
                 if digest == item["sha256"]:
                     continue
-                if digest == item.get("reviewed_successor_sha256"):
+                if digest == item.get("oem_successor_sha256"):
+                    commit=item.get("oem_successor_commit")
+                    self.assertIn(commit,{"89f75fd74efb2379f83871919a8b3612d4110981","2f1747961725836e9875cc3a2b4534acf56aba9f","7d1ce7353cdc15ea45eba2fd526a35ddead7ed0d"})
+                    subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",commit,"HEAD"],check=True)
+                elif digest == item.get("reviewed_successor_sha256"):
                     commit=item.get("reviewed_successor_commit")
                     self.assertEqual(commit,"04e8058")
                 else:

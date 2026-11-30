@@ -35,3 +35,8 @@ This produces static assets and an operation inventory, not a bootable image. Do
 ## Owner policy: optional guest Wi-Fi (2026-11-26)
 
 Guest Wi-Fi is optional, absent/disabled on clean firmware, never automatically provisioned or enabled. Reuse native VeCI addon profile controls, require explicit user enable/disable and a separately chosen manual reboot; no global live reload. Existing compatible provisioned profile can be toggled; safe first-time provisioning and physical isolation remain separate acceptance requirements. Do not market an untested guest activation as complete. The base router must work without the addon.
+
+### 30 November 2026: resolved target and full-regression repair
+
+- Config-only GitHub run 46356309756 completed successfully on 39d2ed2ad6fad1faaaf3b1743226231e47b40d63. Independently downloaded artifact 15347559623 and checked resolved.config with check_build_config.py (PASS); config SHA256 d30e6b35e836766aa1dd8a29fab3e87a993256727e474f9602414d67ba217727, OpenWrt pin 64900e756efa667774214f9c6b17c113222e01f7. This is dependency/target resolution evidence for that exact source snapshot, not firmware compilation, functional integration, or release approval. Candidate-specific gates remain unchanged.
+- Full regression run 46341743372 had ten failures in three test groups. Updated exact ACL expectations to match existing scoped OEM providers; replaced obsolete owner firewall pattern assertion with current owner-rule guard; preserved historical Wi-Fi/cron digests and pinned explicit committed successor bytes. Local three-group regression 15/15 PASS, renewed affected UI scope 4/4 PASS. Full CI must rerun. No hardware touched.

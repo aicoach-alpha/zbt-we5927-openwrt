@@ -7,7 +7,9 @@
       "sha256": "bd2e9f00c06d5f4d70fb5f1046d5d5a722b4191b689b6027a04cdf55f7435659",
       "reviewed_successor_sha256": "d1706d00734f6da8c8e4027714534959eb84a3d5767fcbe939b4a3ac61457f75",
       "reviewed_successor_commit": "04e8058",
-      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim."
+      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim.",
+      "oem_successor_commit": "89f75fd74efb2379f83871919a8b3612d4110981",
+      "oem_successor_sha256": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac"
     },
     {
       "commit": "a66f7ec",
@@ -15,7 +17,9 @@
       "sha256": "aa76e84bb22b1d9e4077cb18670a67e1ff6a096380826ac74bc1b4005aa1aecc",
       "reviewed_successor_sha256": "d4e060792c436f88a3c87a6d489fcf710c41eb7b3118e3af6993a8edc7aebbfc",
       "reviewed_successor_commit": "04e8058",
-      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim."
+      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim.",
+      "oem_successor_commit": "2f1747961725836e9875cc3a2b4534acf56aba9f",
+      "oem_successor_sha256": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31"
     },
     {
       "commit": "a66f7ec",
@@ -23,7 +27,9 @@
       "sha256": "1ceae7f2f0ef4d4dfeba243bc7a291400a7649a39114676a33da81f41fc04159",
       "reviewed_successor_sha256": "be4c2710980e11d33dff11a166a8ee7d45a37a712dc746badcc8166a6991b595",
       "reviewed_successor_commit": "04e8058",
-      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim."
+      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim.",
+      "oem_successor_commit": "2f1747961725836e9875cc3a2b4534acf56aba9f",
+      "oem_successor_sha256": "3014e3bbbe1de66f01c29e2792049d4931f36a4463c5bbe51108b18620aafeff"
     },
     {
       "commit": "a66f7ec",
@@ -39,7 +45,9 @@
       "sha256": "a6e0c7298d5ea6010c62ba3400bfa1b8c9add372dc8423ad5594ec3e046fb356",
       "reviewed_successor_sha256": "70de1a8fbba7feba835bea4fd346800a75a50bfdb1d68d108d2abc51fcf7db55",
       "reviewed_successor_commit": "04e8058",
-      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim."
+      "reviewed_successor_evidence": "Owner cron source acceptance: test_owner_cron_acceptance.py, 2 tests PASS on 2026-11-24. No hardware UAT claim.",
+      "oem_successor_commit": "7d1ce7353cdc15ea45eba2fd526a35ddead7ed0d",
+      "oem_successor_sha256": "6477f6d21c16a86a302025e910e10784ab3308d30a2e787a7b92572f885295a3"
     },
     {
       "commit": "f438b7d",

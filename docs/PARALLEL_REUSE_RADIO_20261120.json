@@ -4,7 +4,9 @@
     {
       "commit": "2a7ba25",
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls",
-      "sha256": "0fe50a2af635734887cf285e8ebdb00d0d2f43bf586237e8455fc8fae375ebaa"
+      "sha256": "0fe50a2af635734887cf285e8ebdb00d0d2f43bf586237e8455fc8fae375ebaa",
+      "oem_successor_commit": "45c5d9bf83495a138e1e9dfd66a836a3dbae0a39",
+      "oem_successor_sha256": "f01a33f6e9c9465e560738047e1c7aa6ad489acd9a34b543093684de34916af2"
     },
     {
       "commit": "2a7ba25",
@@ -14,7 +16,9 @@
     {
       "commit": "2a7ba25",
       "path": "scripts/uat/test-wifi-controls-host.py",
-      "sha256": "d0afd2db2a52a0576fbca1ec9560ea66262bb920c539237d9381b5bbc6284023"
+      "sha256": "d0afd2db2a52a0576fbca1ec9560ea66262bb920c539237d9381b5bbc6284023",
+      "oem_successor_commit": "45c5d9bf83495a138e1e9dfd66a836a3dbae0a39",
+      "oem_successor_sha256": "1c419bbd6760bfb202d76944430dea1479d4c8ae6ac9af89934cbdd605ed5783"
     }
   ],
   "hardware_uat": "not_run",
