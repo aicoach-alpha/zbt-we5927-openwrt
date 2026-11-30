@@ -24,7 +24,7 @@
         "scripts/tests/test_veci_sms_cmgs_result.py",
         "scripts/tests/test_veci_v2_sms_ui.py"
       ],
-      "limitations": "Native UCI enable/disable rollback and shared inbox/operation lock, PTY transport and codec regression. Actual modem, live SMS delivery and browser UAT pending."
+      "limitations": "Native UCI enable/disable rollback and shared inbox/operation lock, PTY transport and codec regression. Actual modem, live SMS delivery and browser UAT pending. Canonical DOM controls tested for full/receive-only/disabled/unavailable/logout; same source copied without OEM patch."
     },
     "dns": {
       "provider": "veci.v2.dns",
@@ -128,7 +128,8 @@
       "state": "ORIGINAL_MENU_STAGED_NATIVE_SPOOL_FIXTURE_PASS_NOT_UAT",
       "evidence": [
         "scripts/uat/test-cron-host.py",
-        "scripts/tests/test_owner_cron_acceptance.py"
+        "scripts/tests/test_owner_cron_acceptance.py",
+        "scripts/tests/test_oem_schedule_view.py"
       ],
       "limitations": "Native numeric weekday and revision integration; mock cron readiness, disposable spool only. No actual scheduled reboot or browser UAT."
     },
