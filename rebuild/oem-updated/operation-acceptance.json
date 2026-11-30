@@ -884,11 +884,11 @@
       "limitations": "Installation locked. Shared manual/OTA receipt and pending-reboot interlock fixtures passed with mock installer. Actual signed apply and release acceptance remain UNIMPLEMENTED."
     },
     "sysupgrade_upload_file": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "Existing VeCI native authenticated CGI",
       "replacement_route": "POST /cgi-bin/oem-verify",
-      "evidence": "rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/frontend/tools.js; scripts/tests/test_verify_veci_image.py; scripts/tests/test_oem_verify_boundary.py",
-      "limitations": "Replacement route staged, verify-only; original vendor upload route is not exposed. Signature/board checks and physical verification pending. Negative verifier checks passed; positive signed upload acceptance not established."
+      "evidence": "scripts/tests/test_oem_signed_upload.py#OemUpload.test_positive_verify_only_and_denials; scripts/tests/test_oem_verify_boundary.py; rebuild/oem-updated/backend/verify-only.sh",
+      "limitations": "Native shared CGI and actual signed candidate 1c874bc with real offline fwtool/ucert verified on host with board/MTD/session/sysupgrade -T fixtures. Tampered image, unauthorized session, pending reboot and nonempty query denied. No install ticket even under manual policy. Original vendor browser upload form and physical sysupgrade -T/UAT pending; no installation authorization."
     },
     "test_nslookup": {
       "state": "FIXTURE_PASS",

@@ -79,12 +79,13 @@
     "source/we5927-lte/files/usr/sbin/we5927-lte": "bcca58415d00777d3f15a5ecf18426777d126e3ec7e891b447e890f7d7c611b4",
     "source/we5927-lte/src/veci-sms-cmgs.c": "8c07b048602904291d15d77c4089c977b9c976c8edb982278ce4cf1cf3ffda1d",
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469",
-    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "be05901801526bfad32d439bd748343ab7d589f03c5c8c8f93499644257adab7",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de"
   },
   "file_upstream_commits": {
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b51025ac83a77c13ee6075071cdd4f8d023297a3"
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b51025ac83a77c13ee6075071cdd4f8d023297a3",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "94362a24689a2161a6bd940944e57688bb696343"
   }
 }
