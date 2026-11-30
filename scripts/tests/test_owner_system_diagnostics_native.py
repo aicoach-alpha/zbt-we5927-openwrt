@@ -21,6 +21,10 @@ class ReadonlyNativeDiagnostics(unittest.TestCase):
 printf 'service hello\\npassword=SECRET123 token=TOKEN321 IMEI=ABC987\\nnormal=ok\\n'
 """)
         self.logs.chmod(0o755)
+        stub=t/"ubus"
+        stub.write_text('#!/bin/sh\nprintf "unexpected ubus call\\n" >> "$TEST_MUTATION_LOG"\nexit 99\n')
+        stub.chmod(0o755)
+        self.mutation_log=t/"mutation.log"
         self.ip=t/"ip"
         self.ip.write_text("""#!/bin/sh
 case "$*" in
@@ -40,7 +44,7 @@ esac
         code=code.replace("/tmp/resolv.conf.d/resolv.conf.auto",str(self.resolv))
         code=code.replace("/sys/class/leds/",str(self.leds)+"/")
         self.provider=t/"provider";self.provider.write_text(code)
-        self.env={**os.environ,
+        self.env={**os.environ,"TEST_MUTATION_LOG":str(self.mutation_log),
             "PATH":str(t)+":"+str(PREFIX/"bin")+":"+os.environ.get("PATH",""),
             "LD_LIBRARY_PATH":str(PREFIX/"lib")+":"+os.environ.get("LD_LIBRARY_PATH",""),
         }
@@ -49,6 +53,7 @@ esac
         proc=subprocess.run(["bash",str(self.provider),"call",method],
                             env=self.env,text=True,capture_output=True,timeout=9)
         self.assertEqual(proc.returncode,0,proc.stderr+"\n"+proc.stdout)
+        self.assertFalse(self.mutation_log.exists(),"read-only diagnostic invoked ubus")
         return json.loads(proc.stdout)
 
     def test_redacts_sensitive_logs_and_keeps_bounded_readonly(self):
@@ -88,7 +93,8 @@ esac
     def test_authenticated_rpc_coverage_and_no_mutating_operations(self):
         acl=json.loads(ACL.read_text())["veci-v2-system"]
         self.assertIn("diagnostics",acl["read"]["ubus"]["veci.v2.system"])
-        self.assertEqual(acl["write"]["ubus"]["veci.v2.system"],["setNtp"])
+        self.assertEqual(set(acl["write"]["ubus"]["veci.v2.system"]),{"setNtp","rebootNow"})
+        self.assertNotIn("rebootNow",acl["read"]["ubus"]["veci.v2.system"])
         js=(UI/"owner-controls.js").read_text()
         self.assertIn("call('veci.v2.system','diagnostics')",js)
         self.assertIn("observasi",js)
