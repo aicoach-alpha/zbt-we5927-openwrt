@@ -465,6 +465,7 @@ case "$1" in
     get_4g_log)
         native="$(native_read veci.v2.system logs)" || error "native log service unavailable"
         logs="$(field '@.logs')" || error "native logs unavailable"
+        logs="$(printf '%s\n' "$logs" | awk 'tolower($0) !~ /(password|passwd|passphrase|imei|iccid|imsi|api[-_ ]?key|token|authorization|secret|private[-_ ]?key)/ && $0 !~ /[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {print substr($0,1,512)}' | tail -n 50)"
         content="$(printf '%s\n' "$logs" | grep -Ei 'we5927-lte|veci2-lte|usb0|rndis_host' | tail -n 30 || true)"
         success "get 4g log success"
         json_add_string content "$content"
@@ -575,6 +576,7 @@ case "$1" in
     get_log_list)
         native="$(native_read veci.v2.system logs)" || error "native logs unavailable"
         logs="$(field '@.logs')" || error "native logs unavailable"
+        logs="$(printf '%s\n' "$logs" | awk 'tolower($0) !~ /(password|passwd|passphrase|imei|iccid|imsi|api[-_ ]?key|token|authorization|secret|private[-_ ]?key)/ && $0 !~ /[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {print substr($0,1,512)}' | tail -n 50)"
         success "get log list success"
         # OEM browser expects date, type and quoted text per line.
         # Escape quote delimiters in the already redacted native log text.
@@ -879,11 +881,23 @@ case "$1" in
         revision="$(field '@.revision')" || error "firewall revision unavailable"
         (json_load "$native" && json_get_type typ blocked_macs && [ "$typ" = array ]) || error "MAC block inventory unavailable"
         blocked="$(field '@.blocked_macs[*]' || true)"
+        for entry in $blocked; do
+            printf '%s\n' "$entry" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid MAC block inventory"
+            [ "$entry" != 00:00:00:00:00:00 ] || error "invalid MAC block inventory"
+        done
         success "get wifi client success"
+        json_add_string policy_scope owned_mac_blacklist_only
         json_add_string revision "$revision"
         json_add_string device_table 1
         json_add_array list
+        seen=" "; count=0
         for mac in $clients; do
+            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid client MAC"
+            mac="$(printf '%s' "$mac" | tr A-F a-f)"
+            [ "$mac" != 00:00:00:00:00:00 ] || error "invalid client MAC"
+            case "$seen" in *" $mac "*) continue;; esac
+            seen="$seen$mac "; count=$((count+1))
+            [ "$count" -le 128 ] || error "client inventory oversized"
             ip="$(awk -v mac="$mac" 'tolower($4)==tolower(mac)&&$3=="0x2"&&$6=="br-lan"{print $1;exit}' /proc/net/arp)"
             json_add_object ""
             json_add_string macaddr "$mac"; json_add_string ipaddr "$ip"
@@ -895,6 +909,7 @@ case "$1" in
             done
             json_add_string operation "$operation"
             json_add_string operation_scope lan_to_wan
+            json_add_string runtime_verified false
             json_add_string revision "$revision"
             json_close_object
         done
