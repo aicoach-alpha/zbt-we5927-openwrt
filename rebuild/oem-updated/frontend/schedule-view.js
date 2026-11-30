@@ -4,14 +4,16 @@
  methods:{
   refresh(){
    if(this.busy)return;
-   this.busy=true;this.loaded=false;
+   this.busy=true;this.loaded=false;this.revision='';
    return this.$req.get('/webapi?op=getAutoreboot').then(x=>{
     if(!x||x.code!=='1'||!['0','1'].includes(x.enabled)||!/^(?:[0-9a-f]{64})?$/.test(x.revision)||!/^([0-6],)*[0-6]$/.test(x.weekdays)||!/^([0-9]|1[0-9]|2[0-3])$/.test(x.hour)||!/^([0-9]|[1-5][0-9])$/.test(x.minute))throw Error('Invalid schedule');
-    this.enabled=x.enabled==='1';this.hour=x.hour;this.minute=x.minute;this.days=x.weekdays.split(',').map(Number);this.revision=x.revision;this.loaded=true;this.status='Schedule read.';
+    const days=x.weekdays.split(',').map(Number);
+    if(new Set(days).size!==days.length || (x.enabled==='1'&&!x.revision))throw Error('Invalid schedule');
+    this.enabled=x.enabled==='1';this.hour=x.hour;this.minute=x.minute;this.days=days;this.revision=x.revision;this.loaded=true;this.status='Schedule read.';
    }).catch(()=>{this.status='Schedule unavailable.';}).finally(()=>{this.busy=false;});
   },
   save(){
-   if(!this.loaded||this.busy||!this.days.length||!/^([0-9]|1[0-9]|2[0-3])$/.test(this.hour)||!/^([0-9]|[1-5][0-9])$/.test(this.minute))return;
+   if(!this.loaded||this.busy||!this.days.length||new Set(this.days).size!==this.days.length||this.days.some(d=>!Number.isInteger(d)||d<0||d>6)||!/^([0-9]|1[0-9]|2[0-3])$/.test(this.hour)||!/^([0-9]|[1-5][0-9])$/.test(this.minute))return;
    if(!window.confirm(this.enabled?'Enable recurring router reboot at the specified local router time?':'Disable scheduled reboot?'))return;
    this.busy=true;this.loaded=false;
    const body={enabled:this.enabled?'1':'0',hour:this.hour,minute:this.minute,weekdays:this.days.slice().sort((a,b)=>a-b).join(','),revision:this.revision,confirmation:this.enabled?'ENABLE_SCHEDULED_REBOOT':'DISABLE_SCHEDULED_REBOOT'};
