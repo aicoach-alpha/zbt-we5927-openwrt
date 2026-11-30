@@ -69,7 +69,9 @@ diagnostics_status() {
   json_add_string state "observation_only"
   json_dump; echo
 }
-leds_status() {
+leds_status() (
+  # Expand only this fixed sysfs inventory glob; retain noglob elsewhere.
+  set +f
   json_init; json_add_boolean ok 1; json_add_array leds
   for path in /sys/class/leds/*; do
     [ -d "$path" ] || continue
@@ -79,7 +81,7 @@ leds_status() {
     json_close_object
   done
   json_close_array; json_dump; echo
-}
+)
 obs_status() {
   json_init; json_add_boolean ok 1
   json_add_string uptime_seconds "$(cut -d. -f1 /proc/uptime 2>/dev/null || :)"
