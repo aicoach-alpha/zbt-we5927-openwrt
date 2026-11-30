@@ -34,7 +34,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe": "de0c50024bf99f9bf3723f460075c8ccd3c1ea78bec566288fb2f3c5e01796e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json": "6ac441515a7b90f8887d3b8e5c5b0340d3bf47134c779d37b41823514671de33",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc": "3160e026e1b262e122207f2a9a141d1b3ed057ffe4bc3bc953817a1c326bd812",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "3027dfb2ed673e91614d05678c2071e53afebf9319e87515eb1f7453d841894f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "e47273983ae8bb1a6764632c606afd1197b3120a659322c3ae26deeb50941a25",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes": "cffcc7b124b806c0182a5770e1ee1f836e274eb7265571136607b566c2687c23",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json": "f4ceaff61b58e31ac7c93484055d88bce670da1799fdd1aa81ea0b38257efa18",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-services": "147f548b37c3fd33b40abc22c9ca5d3c297a4df69ef0348f0d7c1f7a6f47ab28",
@@ -82,5 +82,7 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "be05901801526bfad32d439bd748343ab7d589f03c5c8c8f93499644257adab7",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32"
   },
-  "file_upstream_commits": {}
+  "file_upstream_commits": {
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1"
+  }
 }
