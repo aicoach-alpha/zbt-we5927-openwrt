@@ -529,15 +529,19 @@ case "$1" in
     get_redirect_dnat)
         native="$(native_read veci.v2.firewall status)" || error "firewall provider unavailable"
         (json_load "$native" && json_get_type typ forwards && [ "$typ" = array ]) || error "forward inventory invalid"
+        revision="$(field '@.revision')" || error "firewall revision unavailable"
         success "firewall redirect get success"
+        json_add_string revision "$revision"
         json_add_array data
-        idx=0
-        while [ "$idx" -lt 256 ]; do
+        idx=0; seen=" "
+        while [ "$idx" -lt 128 ]; do
             name="$(field "@.forwards[$idx].name" || true)"
             index="$(field "@.forwards[$idx].index" || true)"
             [ -n "$name$index" ] || break
             if [ -n "$index" ]; then
-                case "$index" in *[!0-9]*) error "invalid firewall index";; esac
+                case "$index" in 0|[1-9]|[1-9][0-9]|1[01][0-9]|12[0-7]) ;; *) error "invalid firewall index";; esac
+                case "$seen" in *" $index "*) error "duplicate firewall index";; esac
+                seen="$seen$index "
                 section="@redirect[$index]"
             else
                 case "$name" in veci_port_tcp_*|veci_port_udp_*) section="$name";; *) error "unknown named forward";; esac
@@ -552,7 +556,10 @@ case "$1" in
             json_add_string dest_ip "$(field "@.forwards[$idx].destination" || true)"
             json_add_string dest_port "$(field "@.forwards[$idx].destination_port" || true)"
             enabled="$(get "firewall.$section.enabled" || true)"
+            case "$enabled" in ''|0|1) ;; *) error "invalid forwarding state";; esac
             json_add_string enabled "${enabled:-1}"
+            editable="$(field "@.forwards[$idx].editable" || true)"
+            case "$editable" in true) json_add_string editable 1;; false) json_add_string editable 0;; *) error "invalid forwarding ownership";; esac
             json_close_object
             idx=$((idx+1))
         done
@@ -562,6 +569,8 @@ case "$1" in
             case "$zone" in lan|wan|veci_guest) json_add_string "" "$zone";; esac
         done
         json_close_array
+        current="$(native_read veci.v2.firewall status)" || error "firewall state unavailable"
+        [ "$(printf '%s' "$current" | jsonfilter -e '@.revision')" = "$revision" ] || error "firewall changed during read"
         ;;
     get_log_list)
         native="$(native_read veci.v2.system logs)" || error "native logs unavailable"
@@ -900,7 +909,7 @@ case "$1" in
         json_add_string revision "$revision"
         json_add_object data
         for option in drop_invalid disable_ipv6 syn_flood accept_redirects; do
-            case "$option" in syn_flood) value="$(get firewall.@defaults[0].synflood_protect || true)";; *) value="$(get "firewall.@defaults[0].$option" || true)";; esac
+            case "$option" in syn_flood) value="$(field '@.synflood_protect' || true)";; drop_invalid) value="$(field '@.drop_invalid' || true)";; *) value="";; esac
             case "$value" in 0|1|'') ;; *) error "invalid firewall option";; esac
             json_add_string "$option" "$value"
         done
@@ -1300,10 +1309,19 @@ case "$1" in
         for neighbour in $(lan_neighbours); do json_add_string "" "$neighbour"; done
         json_close_array
         json_add_array mac_blacklist
-        for mac in $(field '@.blocked_macs[*]' || true); do
-            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f]{2}(:[0-9a-f]{2}){5}$' || error "invalid MAC rule"
+        idx=0; seen=" "
+        while [ "$idx" -lt 16 ]; do
+            mac="$(field "@.blocked_macs[$idx]" || true)"
+            [ -n "$mac" ] || break
+            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid MAC rule"
+            mac="$(printf '%s' "$mac" | tr A-F a-f)"
+            [ "$mac" != 00:00:00:00:00:00 ] || error "invalid MAC rule"
+            case "$seen" in *" $mac "*) error "duplicate MAC rule";; esac
+            seen="$seen$mac "
             json_add_string "" "$mac"
+            idx=$((idx+1))
         done
+        [ -z "$(field '@.blocked_macs[16]' || true)" ] || error "MAC inventory oversized"
         json_close_array
         ;;
     get_netwatchdog)
