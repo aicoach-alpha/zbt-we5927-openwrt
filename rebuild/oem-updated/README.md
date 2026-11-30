@@ -27,6 +27,7 @@ This produces static assets and an operation inventory, not a bootable image. Do
 ## Full-build discipline (owner requirement)
 - Do not launch full firmware compilation on individual source changes or on a timer. Run lightweight source and integration tests as often as required.
 - First complete the required OEM operation inventory, native backend, security, hardware policy parity, and all feasible offline regressions. Record evidence against the exact candidate commit. Unknown, unimplemented or untested required functionality blocks a full build; do not treat syntax checks as functional acceptance.
+- The manual workflow defaults to `config-only`: resolves Kconfig and saves resolved config plus source/feed commit evidence, without compiling or exporting firmware. `lab-build` is explicit and still requires the original candidate gate to pass before compilation.
 - Dispatch the full-image workflow only after the pre-build acceptance review passes. Require actual downloadable BIN, manifest, SHA256, round-trip verification and post-build checks. This lab workflow remains explicitly not flash-approved.
 - If post-build inspection fails, aggregate findings, fix all known defects, rerun affected offline tests, then dispatch one new full build. Do not rerun unchanged failing builds.
 - Physical boot, modem, actual Wi-Fi and 72-hour stability remain separate hardware gates; never claim these passed based on a source test.
