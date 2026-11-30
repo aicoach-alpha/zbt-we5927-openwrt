@@ -490,13 +490,15 @@
       "limitations": "Two concurrent fixed readers, safe missing-source fallback; actual target latency and original UI bindings pending. Isolated fixture acceptance only."
     },
     "language_get": {
-      "state": "PROTOTYPE"
+      "state": "FIXTURE_PASS",
+      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Replacement browser local preference read, invalid stored locale ignored; original language initialization and actual browser UAT pending. Isolated JavaScript fixture only."
     },
     "language_set": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "Browser local preference",
-      "evidence": "rebuild/oem-updated/stage_variant.py",
-      "limitations": "Replacement for legacy server-wide language mutation; uses original OEM language selector and local storage, no router write. Browser acceptance pending."
+      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Replacement browser local preference mutation, allowlisted locale and reload, invalid selection ignored; no router configuration write; actual browser UAT pending. Isolated JavaScript fixture only."
     },
     "login": {
       "state": "PROTOTYPE"

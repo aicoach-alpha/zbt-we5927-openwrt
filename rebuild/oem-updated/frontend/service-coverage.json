@@ -70,7 +70,7 @@
       "evidence": [
         "scripts/tests/test_oem_traffic_view.py"
       ],
-      "limitations": "Observed partial 24-hour counters only. Missing values preserved; no persistent history or operator quota."
+      "limitations": "Observed partial 24-hour counters only. Missing values preserved; no persistent history or operator quota. Observed interval duration displayed separately for LTE and LAN."
     },
     "guest_wifi": {
       "provider": "veci.v2.guest / veci.v2.addon",
@@ -134,7 +134,11 @@
     },
     "language": {
       "provider": "browser local storage",
-      "state": "SOURCE_INTEGRATED_NOT_UAT"
+      "state": "LOCAL_PREFERENCE_FIXTURE_PASS_NOT_UAT",
+      "evidence": [
+        "scripts/tests/test_oem_language_view.py"
+      ],
+      "limitations": "Mocked browser local storage and locale selection, actual browser pending. No server-wide preference mutation."
     },
     "native_acl_inventory": {
       "provider": "OpenWrt firewall UCI + native status",
