@@ -140,6 +140,13 @@ def stage(image, out):
             if code.count(old)!=1:
                 raise ValueError("OEM language preference anchor changed")
             code=code.replace(old,new)
+        # Original maintenance menu must link to the reviewed controls, not
+        # obsolete state-changing GET calls or misleading success animations.
+        start = code.index("handle_system:function")
+        end = code.index(",handle_user:function", start)
+        if sha(code[start:end].encode()) != "90a7169ce39a6cd13eb3b2664f3fd9fdee0f22e60957e38c0bd9b90a57e0b5f6":
+            raise ValueError("OEM maintenance menu anchor changed")
+        code = code[:start] + 'handle_system:function(e,t){t.show=!1;if(e===0||e==="0")window.location.assign("/oem-tools/#reboot-check");else if(e===1||e==="1")window.location.assign("/oem-tools/#reset-check");else this.$router.push("/system/settings")}' + code[end:]
         app.write_text(code)
         # Fix the vendor dashboard's random suppression of high CPU usage,
         # disable overlapping polls, and preserve unknown samples as gaps.

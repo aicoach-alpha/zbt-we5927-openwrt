@@ -7,7 +7,7 @@ GROUPS = (
     ("Cellular & SMS", (("SMS", "sms-status"), ("Traffic & LTE", "traffic-refresh"))),
     ("Network & Wi-Fi", (("DNS", "dns-form"), ("DHCP", "dhcp-form"), ("Guest Wi-Fi", "guest-status-read"), ("Wi-Fi uplink", "uplink-refresh"), ("Wi-Fi power", "power-refresh"), ("PPPoE", "pppoe-refresh"))),
     ("Firewall & optional services", (("Firewall/NAT", "fw-refresh"), ("MAC control", "mac-refresh"), ("ACL", "acl-refresh"), ("Parental schedule", "parent-refresh"), ("TTL", "ttl-refresh"), ("DDNS/SQM", "optional-refresh"), ("OpenVPN", "vpn-refresh"))),
-    ("Maintenance", (("Schedule", "schedule-refresh"), ("Backup/restore", "backup-export"), ("Firmware verification", "firmware-image"), ("Reset readiness", "reset-check"))),
+    ("Maintenance", (("Schedule", "schedule-refresh"), ("Backup/restore", "backup-export"), ("Firmware verification", "firmware-image"), ("Manual reboot", "reboot-check"), ("Reset readiness", "reset-check"))),
 )
 class IDs(HTMLParser):
     def __init__(self):
