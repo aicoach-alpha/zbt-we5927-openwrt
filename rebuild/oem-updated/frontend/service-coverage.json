@@ -271,7 +271,7 @@
       ],
       "scope": "Explicit owner confirmation, current boot identity, verification and restore interlocks, no retry",
       "state": "SOURCE_INTEGRATED_NOT_UAT",
-      "limitations": "Mocked native request only; actual reboot and recovery unverified"
+      "limitations": "Mocked native request only; actual reboot and recovery unverified Original menu now redirects to reviewed maintenance status page; live browser UAT pending."
     },
     "legacy_vpn_retirement": {
       "provider": "veci.v2.addon",
@@ -304,7 +304,7 @@
     },
     "service_navigation": {
       "state": "SOURCE_FIXTURE_PASS_NOT_UAT",
-      "scope": "Four groups of local links; unique target validation; no automatic service activation",
+      "scope": "Four groups, 20 validated local targets; no automatic activation",
       "evidence": [
         "scripts/tests/test_oem_service_navigation.py"
       ]
