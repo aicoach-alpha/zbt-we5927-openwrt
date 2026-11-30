@@ -8,11 +8,15 @@ on:
       - 'rebuild/veci-v2/**'
       - 'scripts/tests/test_veci_v2_*.py'
       - '.github/workflows/veci-v2-rebuild-source.yml'
+      - 'scripts/ci/provision-native-uci-tests.sh'
+      - 'scripts/ci/renew-source-acceptance.py'
   pull_request:
     paths:
       - 'rebuild/veci-v2/**'
       - 'scripts/tests/test_veci_v2_*.py'
       - '.github/workflows/veci-v2-rebuild-source.yml'
+      - 'scripts/ci/provision-native-uci-tests.sh'
+      - 'scripts/ci/renew-source-acceptance.py'
   workflow_dispatch:
 
 permissions:
@@ -21,7 +25,7 @@ permissions:
 jobs:
   v2-contract:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +37,12 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq build-essential cmake pkg-config libjson-c-dev
           bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/veci-host-test-tools"
+      - name: Propose exact scoped source receipts (no firmware build or release)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/ci/renew-source-acceptance.py --output "$RUNNER_TEMP/veci-source-proof"
       - name: Validate source and regressions
         shell: bash
         run: |
@@ -72,6 +82,15 @@ jobs:
           assert x['hardware_accepted'] == 0
           print('FLASH_PERMISSION=DENIED_AS_DESIGNED')
           PY
+
+      - name: Retain scoped source evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veci-v2-source-and-defect-evidence
+          path: ${{ runner.temp }}/veci-source-proof/
+          if-no-files-found: warn
+          retention-days: 30
 
   v2-exact-source:
     needs: v2-contract
