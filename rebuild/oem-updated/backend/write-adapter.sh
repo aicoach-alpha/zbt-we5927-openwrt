@@ -80,8 +80,10 @@ case "$op" in
         json_init; json_add_string confirmation "$confirmation"; json_add_string boot_id "$boot_id"
         rpc veci.v2.system rebootNow "$(json_dump)"
         [ "$(native_field '@.requested')" = true ] || fail "reboot request unconfirmed"
+        [ "$(native_field '@.reboot_verified')" = false ] &&
+        [ "$(native_field '@.previous_boot_id')" = "$boot_id" ] || fail "reboot receipt inconsistent"
         json_init; json_add_string code 1; json_add_string reason "Reboot requested; completion not verified"
-        json_add_string reboot_verified false; json_dump; exit 0
+        json_add_boolean reboot_verified 0; json_add_boolean requested 1; json_add_string previous_boot_id "$boot_id"; json_dump; exit 0
         ;;
     ddns_detection)
         [ "$(read_field '@.confirmation')" = CHECK_DDNS_LOOKUP ] || fail "confirmation required"

@@ -35,6 +35,7 @@ elif a[:3]==["-t","20","call"]:
  with open(os.environ["CALLS"],"a") as f:f.write(json.dumps([method,q])+chr(10))
  if method=="setNtp":r={"ok":True,"enabled":"1","servers":["wrong" if bad else q["first"]]+([q["second"]] if q["second"] else [])}
  elif method=="setReboot":r=dict(q,ok=True,hour="99" if bad else q["hour"])
+ elif method=="rebootNow":r=dict(ok=True,requested=True,reboot_verified=os.getenv("FALSE_PROOF")=="1",previous_boot_id="wrong" if bad else q["boot_id"])
  else:sys.exit(99)
  print(json.dumps(r))
 else:sys.exit(99)
@@ -58,3 +59,19 @@ else:sys.exit(99)
         self.assertEqual(self.call("set_ntp",ntp|{"timezone":"other"})["code"],"-4")
         self.assertEqual(self.call("setAutoreboot",cron|{"confirmation":"wrong"})["code"],"-4")
         self.assertEqual(len((self.d/"calls").read_text().splitlines()),4)
+
+
+    def test_manual_reboot_receipt_and_exact_permission(self):
+        boot="12345678-1234-1234-1234-123456789abc"
+        req=dict(boot_id=boot,confirmation="REBOOT_WE5927_NOW")
+        result=self.call("reboot",req)
+        self.assertEqual(result["code"],"1")
+        self.assertIs(result["requested"],True)
+        self.assertIs(result["reboot_verified"],False)
+        self.assertEqual(result["previous_boot_id"],boot)
+        for env in (dict(MISMATCH="1"),dict(FALSE_PROOF="1"),dict(DENY="1")):
+            self.assertEqual(self.call("reboot",req,**env)["code"],"-4")
+        for patch in (dict(confirmation="wrong"),dict(boot_id="wrong")):
+            self.assertEqual(self.call("reboot",req|patch)["code"],"-4")
+        calls=[json.loads(x) for x in (self.d/"calls").read_text().splitlines()]
+        self.assertEqual(calls,[["rebootNow",req]]*3)

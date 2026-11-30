@@ -554,10 +554,10 @@
       "limitations": "Ethernet-only down/up pending request, native UCI and mocked netifd; actual reconnect pending. Isolated fixture acceptance only."
     },
     "reboot": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.system:rebootStatus/rebootNow",
-      "evidence": "rebuild/oem-updated/backend/write-adapter.sh; rebuild/oem-updated/frontend/tools.js; scripts/tests/test_oem_manual_reboot.py",
-      "limitations": "Native mocked request, stale/duplicate/locked cases and pending-reboot verify/restore interlocks passed. Actual reboot, post-reboot recovery and original OEM form pending."
+      "evidence": "scripts/tests/test_oem_manual_reboot.py; scripts/tests/test_oem_system_writes.py#SystemWrites.test_manual_reboot_receipt_and_exact_permission; scripts/tests/test_oem_reboot_ui.py; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Isolated native provider and OEM adapter fixtures validate explicit confirmation, permission, stale/duplicate boot identity, maintenance locks, uncertain outcome and receipt bound to prior boot. JavaScript fixture validates confirmation, duplicate suppression, session boundary and truthful receipt; original menu redirects to supplementary control at staging source level. Actual browser and post-reboot physical recovery remain unverified."
     },
     "refresh_days_traffic": {
       "state": "FIXTURE_PASS",

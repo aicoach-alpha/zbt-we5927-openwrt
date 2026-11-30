@@ -66,7 +66,7 @@ el('login').addEventListener('submit', async e => {
     el('login').reset(); el('login').hidden=true; el('tools').hidden=false;
     el('login-result').textContent='';
     const target = location.hash.slice(1);
-    if (['backup-export', 'backup-restore-file', 'reset-check', 'firmware-image'].includes(target)) {
+    if (['backup-export', 'backup-restore-file', 'reset-check', 'firmware-image', 'reboot-check'].includes(target)) {
       el(target).focus();
     }
     globalThis.VeciSmsCenter.activate();
@@ -607,7 +607,7 @@ el('reboot-check').onclick=async()=>{
   b.disabled=true;resetManualReboot();
   try{
     const x=await rpc('veci.v2.system','rebootStatus',{},token);
-    if(!x.ok||!/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(x.boot_id||''))throw Error('Boot identity unavailable');
+    if(x.ok!==true||typeof x.eligible!=='boolean'||x.reboot_verified!==false||!/^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/.test(x.boot_id||''))throw Error('Boot identity unavailable');
     if(sid!==token)return;
     if(x.eligible===true){currentBoot=x.boot_id;el('reboot-now').disabled=false;}
     el('reboot-result').textContent=x.eligible?'Maintenance locks available.':'Maintenance busy or unavailable.';
@@ -619,7 +619,8 @@ el('reboot-now').onclick=async()=>{
   if(!window.confirm('Reboot this WE5927 router now? All connected clients will lose service temporarily.'))return;
   resetManualReboot();
   try{
-    await oem('reboot',{boot_id:boot,confirmation:'REBOOT_WE5927_NOW'},token);
+    const receipt=await oem('reboot',{boot_id:boot,confirmation:'REBOOT_WE5927_NOW'},token);
+    if(receipt.requested!==true||receipt.reboot_verified!==false||receipt.previous_boot_id!==boot)throw Error('Inconsistent reboot receipt');
     if(sid===token)el('reboot-result').textContent='Request accepted; actual reboot not yet verified.';
   }catch(e){if(sid===token)el('reboot-result').textContent='Request outcome unknown. Do not retry until you confirm router status.';}
 };
