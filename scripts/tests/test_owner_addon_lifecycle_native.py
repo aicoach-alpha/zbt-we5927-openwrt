@@ -28,9 +28,10 @@ class OriginalAddonLifecycle(unittest.TestCase):
         self.run_script("test-addon-profiles-host.py",HOST_UCI,str(PREFIX))
     def test_acl_ui_and_no_duplicate_modem_control(self):
         acl=json.loads((R/"veci2-addon-acl.json").read_text())["veci-v2-addon-admin"]
-        self.assertEqual(acl["read"]["ubus"]["veci.v2.addon"],["status"])
+        self.assertEqual(set(acl["read"]["ubus"]["veci.v2.addon"]),
+                         {"status","ddnsStatus","sqmStatus","ddnsLookup","openvpnStatus","legacyTunnelStatus","smbStatus"})
         self.assertEqual(set(acl["write"]["ubus"]["veci.v2.addon"]),
-                         {"setVpnStartup","setPortalStartup"})
+                         {"setVpnStartup","setPortalStartup","setOptionalStartup","saveSqm","setOpenvpnStartup","disableLegacyTunnel","disableSmbStartup"})
         addon=(R/"veci2-addon").read_text()
         helper=(R/"veci2-addon-profiles").read_text()
         sv=(R/"veci2-services").read_text()

@@ -16,21 +16,20 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/addon_enable_disable.txt",
-        "log_sha256": "7e591ec1d232878772f6df1bf454486711ee4060a5091f9a74c4106b53c411e8"
+        "log_sha256": "9716e355c8b3b0241d666db389f332c4d3d8c60de71faa70294ec2ca62366e64"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-package-manager/veci2-apk": "240e4043e57e7c5853b767dc26e01ccfcd88fc116eefde3892846c6c947aa2fc",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "6f344dea1186dbffcd756affc0247dae16ce3df4865a7940f34a5ba21da7e3e0",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "103231537cd3a66f384cf1dbae3ec84883bbfb0e8ca32d8652ec3348b5a687e3",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "2bcb448626fd559c303a3f5a9cfe00941c749d70848fe316d7bc02c537cafc3f",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-services": "147f548b37c3fd33b40abc22c9ca5d3c297a4df69ef0348f0d7c1f7a6f47ab28",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-services-acl.json": "f7152b5a56e12ba5fa6f2ac6cde0c2a3484d5fdf1edb20b3cd1a96cf848af42b",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/addon-profiles.js": "599c616aef052040778e648f1005e8904ca28b34ac0d3cd638b170f63bd1803b",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/services.js": "55c2351d49679db1ac110752042b02e1007929cc414ae662c25028e50f989b03",
-        "scripts/tests/test_owner_addon_lifecycle_native.py": "acb1810f08c94a4b061dbbc50b38ef1cf8da004fdaaa60e133cd601b3225d7d3",
-        "scripts/tests/test_owner_addon_profiles_source.py": "5150bf8faad75986adeafa6d9a5690bd9c670fc4b35a4114bcf1f850ffc5040a",
-        "scripts/tests/test_veci_v2_services_addon_dom_20261126.py": "63bb655b6b4e8550a9a407808e2d3d1fab845c6fcb813d73a2e1ef374fee38ca",
+        "scripts/tests/test_owner_addon_lifecycle_native.py": "554b6a23acdcc0feabc655a056599130e2c6778d8f60dbf88d04684e0b8e9f87",
+        "scripts/tests/test_owner_addon_profiles_source.py": "13ef0f4a3fe9c75cf36243f536bd237fa81072fb2265a84994bb80673126589b",
         "scripts/uat/test-addon-profiles-host.py": "a0b6348c2459da13dc6e937479796c04875ba06862ddc35e18977e285162a46d",
         "scripts/uat/test-owner-addon-services-host.py": "6681d72b81152b1ff778fcf524f9fc00410ddf25c206461ab88cd7c8fee5b461"
       },
@@ -40,15 +39,13 @@
         "test_existing_wireguard_guest_voucher_native_uci_switches",
         "test_acl_ui_and_no_duplicate_modem_control",
         "test_existing_daemon_reused",
-        "test_read_and_write_acl_exact_and_guarded",
-        "test_both_existing_menus_have_single_live_handler_path"
+        "test_read_and_write_acl_exact_and_guarded"
       ],
       "test_source_files": [
         "scripts/tests/test_owner_addon_lifecycle_native.py",
         "scripts/tests/test_owner_addon_profiles_source.py",
         "scripts/uat/test-owner-addon-services-host.py",
-        "scripts/uat/test-addon-profiles-host.py",
-        "scripts/tests/test_veci_v2_services_addon_dom_20261126.py"
+        "scripts/uat/test-addon-profiles-host.py"
       ]
     },
     "addon_signed_package_manager": {
