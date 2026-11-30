@@ -1,29 +1,14 @@
 {
   "scope": "current_source_only_not_image_or_hardware_acceptance",
-  "native_commit": "43c8e38a0eae497622121ee69f33bca621f606b5",
-  "shared_commit": "dfcc5300ae9124ce2eb89d301c9923aec0542083",
+  "native_commit": "b4178c6832c9fa9c43d1d1d8c588087c071865f2",
+  "shared_commit": "95d933a459b33523f719709e45e397ea9143a0a9",
   "shared_files": 78,
-  "native_identical": 63,
+  "native_identical": 66,
   "native_differences": [
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
       "native_sha256": "4d12859a80959bddc6fa9451142125f4bad7ccc1c30a9f4c7ce522f9cc6a8639",
       "shared_sha256": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon",
-      "native_sha256": "6f344dea1186dbffcd756affc0247dae16ce3df4865a7940f34a5ba21da7e3e0",
-      "shared_sha256": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json",
-      "native_sha256": "103231537cd3a66f384cf1dbae3ec84883bbfb0e8ca32d8652ec3348b5a687e3",
-      "shared_sha256": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles",
-      "native_sha256": "2bcb448626fd559c303a3f5a9cfe00941c749d70848fe316d7bc02c537cafc3f",
-      "shared_sha256": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff"
     },
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall",
@@ -82,11 +67,21 @@
     }
   ],
   "native_source_gate": "39/39 PASS",
-  "shared_stale_receipts": 18,
+  "shared_stale_receipts": 12,
   "oem_stage_commit": "f96924abf0b3b4119c79f04a4ad25f30f8a07840",
   "oem_staged_navigation_targets": 20,
   "firmware_built": false,
   "flash_allowed": false,
   "oem_latest_reboot_regression": "3 tests PASS",
-  "oem_staged_adapter_and_frontend_byte_match": true
+  "oem_staged_adapter_and_frontend_byte_match": true,
+  "firewall_local_candidate": {
+    "commit": "957dc56",
+    "functional_fixture": "PASS",
+    "remaining_native_receipt_blockers": 11,
+    "merged": false
+  },
+  "wifi_reconciliation": {
+    "status": "pending",
+    "reason": "Preserve native hostapd and iw independent client observations and live guest AP status; do not replace with less complete shared implementations."
+  }
 }
