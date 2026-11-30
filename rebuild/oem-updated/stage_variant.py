@@ -331,6 +331,16 @@ def stage(image, out):
             raise ValueError("OEM traffic component changed")
         view = (HERE / "frontend/traffic-view.js").read_text().strip()
         edit_chunk(traffic_name, [(old, "var p=" + view + ',n=p.render,e=[],c=a("2877")')])
+        # Use native revision and numeric weekday contract for schedule edits.
+        cron_name = "chunk-2d228ff9.2e04f036.js"
+        cron = (files / "www/assets/js" / cron_name).read_text()
+        start = cron.index("var i=function(){")
+        end = cron.index(",l=Object(c[", start)
+        old = cron[start:end]
+        if sha(old.encode()) != "fa013efcc06de2a31116df06adf3f84e047593e2f8b65a54b26b8f8dc85025c5":
+            raise ValueError("OEM schedule component changed")
+        view = (HERE / "frontend/schedule-view.js").read_text().strip()
+        edit_chunk(cron_name, [(old, "var s=" + view + ',i=s.render,n=[],c=a("2877")')])
         routed = route_oem_cgi(files / "www")
         if routed < 100:
             raise ValueError("incomplete OEM CGI route inventory")
