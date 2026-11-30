@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "upstream_commit": "04c8d1507eed6efa871587e22bb440060a6f54e0",
+  "upstream_commit": "d6e57e6836fe6089ae7fb60ef925fdba14da4ee1",
   "upstream_branch": "feat/shared-dhcp-pool-traffic-20261126",
   "status": "source_synced_not_runtime_accepted",
   "files": {
