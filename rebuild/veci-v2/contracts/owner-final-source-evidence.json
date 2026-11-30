@@ -213,16 +213,16 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/firewall_zones_nat.txt",
-        "log_sha256": "779bcb4190d992553790c24210dd0fcb3f14eff044bb2f6003997356f12b2007"
+        "log_sha256": "02cec2143d7d4ff785e4efd0d2b031e450975291735a17a6ae60e8823da7de17"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "4d12859a80959bddc6fa9451142125f4bad7ccc1c30a9f4c7ce522f9cc6a8639",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "17b444fc4539969fc4ca2fc55eb554333602f6f4655d6950dd02669d8ca7433c",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "edbf20bd8fde4a42706e7b3a83760eae133e601426523bdbe308c1ea4af4dd4a",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
+        "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "48d1b9fddbf23a76a35a0c35418f539b660f52f659e5059fdd077f811aa4c051",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js": "c5572c2fb4b7175ecdb29f49dda59a28f4282532a7856ffe2639b7795456e465",
-        "scripts/tests/test_owner_firewall_native_acceptance.py": "bbd395e6e6a3dd2686640ec06d7d4bd0ae081823fc7a6de543d010e9de65a06f",
+        "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1",
         "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
       },
       "status": "pass",
@@ -629,16 +629,16 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/port_forward_dmz.txt",
-        "log_sha256": "da596dfd131bd1cbd3bd49c40b56b3e5850a98924824bfc3e616e2dc1f914178"
+        "log_sha256": "02cec2143d7d4ff785e4efd0d2b031e450975291735a17a6ae60e8823da7de17"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "4d12859a80959bddc6fa9451142125f4bad7ccc1c30a9f4c7ce522f9cc6a8639",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "17b444fc4539969fc4ca2fc55eb554333602f6f4655d6950dd02669d8ca7433c",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "edbf20bd8fde4a42706e7b3a83760eae133e601426523bdbe308c1ea4af4dd4a",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
+        "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "48d1b9fddbf23a76a35a0c35418f539b660f52f659e5059fdd077f811aa4c051",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js": "c5572c2fb4b7175ecdb29f49dda59a28f4282532a7856ffe2639b7795456e465",
-        "scripts/tests/test_owner_firewall_native_acceptance.py": "bbd395e6e6a3dd2686640ec06d7d4bd0ae081823fc7a6de543d010e9de65a06f",
+        "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1",
         "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
       },
       "status": "pass",
