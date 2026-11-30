@@ -1,12 +1,13 @@
 
 test_failclosed_other_board_symlink_and_no_router_controls (test_owner_24x7_observability_native.Native24x7Observability.test_failclosed_other_board_symlink_and_no_router_controls) ... ok
 test_native_healthy_degraded_three_samples_unknown_and_no_internet_claim (test_owner_24x7_observability_native.Native24x7Observability.test_native_healthy_degraded_three_samples_unknown_and_no_internet_claim) ... ok
+test_native_view_keeps_unknown_traffic_and_health_separate (test_owner_24x7_observability_native.Native24x7Observability.test_native_view_keeps_unknown_traffic_and_health_separate) ... ok
 test_privacy_bounded_tmpfs_and_root_only_permissions (test_owner_24x7_observability_native.Native24x7Observability.test_privacy_bounded_tmpfs_and_root_only_permissions) ... ok
 test_procd_startup_bounded_rpc_acl_and_installed_files (test_owner_24x7_observability_native.Native24x7Observability.test_procd_startup_bounded_rpc_acl_and_installed_files) ... ok
 test_traffic_history_gap_and_counter_reset (test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 1.058s
+Ran 6 tests in 1.223s
 
 OK
 

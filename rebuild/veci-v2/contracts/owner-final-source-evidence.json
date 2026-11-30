@@ -265,7 +265,7 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/firmware_24x7_observability.txt",
-        "log_sha256": "8620edc43b6047a7c00c23e266018da6f7a372a7f336669acba55e1790645987"
+        "log_sha256": "12f8a7a483267e0f2e44dd7a3f162e110eb757e180dc395a6191812422f25a01"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -276,8 +276,8 @@
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc": "3160e026e1b262e122207f2a9a141d1b3ed057ffe4bc3bc953817a1c326bd812",
         "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "290a63b381f1c4614fe628e0de6559ec7469d8913ea4ac1604578f33a2f04358",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/observability.js": "61785ed1185a90d5784d896aaf437547c50b8eb8fa6e79c20b1e4b67e2d0ba6e",
-        "scripts/tests/test_owner_24x7_observability_native.py": "856d07bc56147ab3e45e09d309759301127b6c6a9d0013768d7431d6f1db32fa",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/observability.js": "1266bb1978d61cf9e3a68971b04fc51a637f3c70183dfc6ae33fdf5ef4df64c4",
+        "scripts/tests/test_owner_24x7_observability_native.py": "2b584e4cd0eab8568b5255957d8a4971d920b3625cdfbcdad37cb56c25aeda75",
         "scripts/tests/test_veci_link_monitor.py": "2d22e825a9dc44a58c187034bfde7d59d37bd978cda0dae962f2d4b5c1910257",
         "scripts/veci-link-analyze.py": "6281c674bed086582e8bec28a4c917f3448b2be7fb84acc1a443f084bc5911af",
         "scripts/veci-link-wired-monitor.py": "64e0a06afe538d2457214f18db93d8f3e652634d5ba2c7198dd7d9f3764819f4"
@@ -291,7 +291,8 @@
         "test_bad_telemetry_cannot_inflate_72h_coverage",
         "test_no_false_root_cause_from_ping",
         "test_uat_coverage_uses_full_requested_72h_not_only_success_span",
-        "test_traffic_history_gap_and_counter_reset"
+        "test_traffic_history_gap_and_counter_reset",
+        "test_native_view_keeps_unknown_traffic_and_health_separate"
       ],
       "test_source_files": [
         "scripts/tests/test_owner_24x7_observability_native.py",
