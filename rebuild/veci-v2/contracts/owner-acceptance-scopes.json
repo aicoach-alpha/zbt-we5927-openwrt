@@ -170,7 +170,8 @@
       "test_procd_startup_bounded_rpc_acl_and_installed_files",
       "test_bad_telemetry_cannot_inflate_72h_coverage",
       "test_no_false_root_cause_from_ping",
-      "test_uat_coverage_uses_full_requested_72h_not_only_success_span"
+      "test_uat_coverage_uses_full_requested_72h_not_only_success_span",
+      "test_traffic_history_gap_and_counter_reset"
     ],
     "test_source_files": [
       "scripts/tests/test_owner_24x7_observability_native.py",
