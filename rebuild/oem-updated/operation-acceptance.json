@@ -45,10 +45,10 @@
       "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
     },
     "ddns_detection": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.addon:ddnsLookup",
-      "evidence": "rebuild/oem-updated/backend/write-adapter.sh; rebuild/oem-updated/frontend/tools.js",
-      "limitations": "Bounded lookup of configured hostname; no provider update or daemon restart; supplemental OEM control, runtime pending."
+      "evidence": "scripts/tests/test_oem_discovery_writes.py",
+      "limitations": "Bounded native lookup result with explicit no provider-update proof; actual DNS provider pending. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "delete_static_dhcp": {
       "state": "FIXTURE_PASS",
@@ -63,10 +63,10 @@
       "limitations": "Explicit rejection only, not functional support. Original UI and release review pending."
     },
     "getAutoreboot": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.cron:rebootStatus",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Managed schedule only; no entry means disabled with suggested time; unmanaged cron jobs not audited; runtime pending."
+      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py",
+      "limitations": "Native managed schedule read, absent spool defaults and current revision; disposable spool only. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "getWiFi2": {
       "state": "FIXTURE_PASS",
@@ -173,10 +173,10 @@
       "limitations": "Canonical full-port managed DMZ only; arbitrary OEM ranges unsupported."
     },
     "get_fw_setting": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.firewall:status + firewall4 UCI",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Legacy flags mapped to native configuration, browser semantics and write integration pending."
+      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
+      "limitations": "Native revision and default flags, unknown ICMP-specific filtering, unsupported options not inferred. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "get_gps": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -226,10 +226,10 @@
       "limitations": "Native redacted logs translated to OEM format; browser and redaction validation pending."
     },
     "get_mac_blacklist": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.firewall:status",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Native owned LAN-to-WAN MAC rule, LAN neighbour picker; old OEM form not yet adapted."
+      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
+      "limitations": "Owned LAN-to-WAN unicast MAC list, duplicate rejection and bounded inventory. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "get_mesh_topology": {
       "state": "FIXTURE_PASS",
@@ -356,10 +356,10 @@
       "limitations": "SQM configuration state, actual shaping unknown. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
     },
     "get_redirect_dnat": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.firewall:status",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "OEM browser and named/anonymous redirect inventory review pending."
+      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
+      "limitations": "Bounded forwarding index and ownership, before/after revision check; real concurrent UCI and UI pending. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "get_samba_info": {
       "state": "FIXTURE_PASS",
@@ -523,10 +523,10 @@
       "limitations": "Unverified OEM catalog explicitly noninstallable; no OTA URL, manual and verify_only policy both fail closed. Isolated fixture acceptance only."
     },
     "pppoe_detection": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.interfaces:pppoeDiscovery",
-      "evidence": "rebuild/oem-updated/backend/write-adapter.sh; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Bounded Ethernet-only discovery via native pppoe-discovery. Original OEM button adapted to authenticated POST. Actual device mapping and access concentrator discovery pending."
+      "evidence": "scripts/tests/test_oem_discovery_writes.py",
+      "limitations": "Ethernet eth0.2 discovery only; bounded exit code/output and no session established, actual concentrator pending. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "pppoe_disconnect": {
       "state": "FIXTURE_PASS",
@@ -561,7 +561,7 @@
       "state": "PROTOTYPE",
       "provider": "veci.v2.wifi:info",
       "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Current regulatory domain permitted channels only, no country changes; legacy POST form transport pending."
+      "limitations": "Current regulatory domain permitted channels only, no country changes; legacy POST form transport pending. Indexed channel list and duplicate rejection implemented; dedicated fixture pending."
     },
     "send_at": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -569,10 +569,10 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_privileged_modem_controls_are_disabled"
     },
     "setAutoreboot": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.cron:setReboot",
-      "evidence": "scripts/tests/test_owner_cron_acceptance.py; scripts/uat/test-cron-host.py; scripts/tests/test_oem_system_writes.py",
-      "limitations": "Disabled schedule, maintenance interlock, rollback and adapter receipt tested; enable path and actual daemon scheduling pending. No reboot executed."
+      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py; scripts/tests/test_oem_system_writes.py",
+      "limitations": "Native isolated spool enable/disable lifecycle and stale revision guard; simulated cron readiness, actual scheduled execution not tested. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "setWiFi2": {
       "state": "FIXTURE_PASS",

@@ -125,7 +125,12 @@
         "setReboot"
       ],
       "default": "disabled",
-      "state": "SOURCE_INTEGRATED_NOT_UAT"
+      "state": "ORIGINAL_MENU_STAGED_NATIVE_SPOOL_FIXTURE_PASS_NOT_UAT",
+      "evidence": [
+        "scripts/uat/test-cron-host.py",
+        "scripts/tests/test_owner_cron_acceptance.py"
+      ],
+      "limitations": "Native numeric weekday and revision integration; mock cron readiness, disposable spool only. No actual scheduled reboot or browser UAT."
     },
     "language": {
       "provider": "browser local storage",
