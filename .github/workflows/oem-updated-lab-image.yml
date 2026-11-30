@@ -96,6 +96,7 @@ jobs:
           for feed in feeds/*; do
             if [ -d "$feed/.git" ]; then printf '%s %s\n' "${feed##*/}" "$(git -C "$feed" rev-parse HEAD)"; fi
           done > "$RUNNER_TEMP/oem-config-evidence/feed-commits.txt"
+          python3 "$GITHUB_WORKSPACE/rebuild/oem-updated/check_feed_pins.py" feeds.conf.default "$RUNNER_TEMP/oem-config-evidence/feed-commits.txt"
           printf 'CONFIG_RESOLUTION_ONLY=YES\nFIRMWARE_BUILT=NO\nFLASH_ALLOWED=NO\n' > "$RUNNER_TEMP/oem-config-evidence/result.txt"
       - name: Publish resolved configuration evidence
         uses: actions/upload-artifact@v7
