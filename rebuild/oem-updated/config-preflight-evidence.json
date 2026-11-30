@@ -1,7 +1,14 @@
 {
   "scope": "resolved_config_only_not_firmware_acceptance",
-  "run_id": 46356309756,
-  "source_commit": "39d2ed2ad6fad1faaaf3b1743226231e47b40d63",
+  "run_id": 46397196525,
+  "artifact_id": 15368925739,
+  "source_commit": "f96924abf0b3b4119c79f04a4ad25f30f8a07840",
+  "reviewed_source_commit": "3c047cdaec1b96a5b0eadbdb23e0d4416d0a17d4",
+  "unchanged_build_inputs": true,
+  "metadata_only_diff": [
+    "rebuild/oem-updated/native-integration-progress.json",
+    "rebuild/oem-updated/shared-backend.json"
+  ],
   "openwrt_commit": "64900e756efa667774214f9c6b17c113222e01f7",
   "feeds": {
     "luci": "75a306df84a020c57a631ef5b4c02ace56d93387",
@@ -11,7 +18,7 @@
     "video": "094bf58da6682f895255a35a84349a79dab4bf95"
   },
   "resolved_config_sha256": "d30e6b35e836766aa1dd8a29fab3e87a993256727e474f9602414d67ba217727",
-  "artifact_name": "WE5927-OEM-CONFIG-46356309756-1",
+  "artifact_name": "WE5927-OEM-CONFIG-46397196525-1",
   "independent_check": "PASS",
   "firmware_built": false,
   "flash_allowed": false

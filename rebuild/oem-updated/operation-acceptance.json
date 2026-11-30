@@ -931,7 +931,7 @@
   "candidate_gates": {
     "required_features_implemented": false,
     "unsupported_ui_handled": false,
-    "dependencies_and_target_reviewed": false,
+    "dependencies_and_target_reviewed": true,
     "security_and_rollback_reviewed": false
   }
 }
