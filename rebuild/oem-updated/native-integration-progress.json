@@ -1,9 +1,9 @@
 {
   "scope": "current_source_only_not_image_or_hardware_acceptance",
-  "native_commit": "ad8b18bb2968fd77515b24748a22897ebd97c7e6",
-  "shared_commit": "d6e57e6836fe6089ae7fb60ef925fdba14da4ee1",
+  "native_commit": "43c8e38a0eae497622121ee69f33bca621f606b5",
+  "shared_commit": "dfcc5300ae9124ce2eb89d301c9923aec0542083",
   "shared_files": 78,
-  "native_identical": 55,
+  "native_identical": 63,
   "native_differences": [
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
@@ -26,21 +26,6 @@
       "shared_sha256": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff"
     },
     {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron",
-      "native_sha256": "d1706d00734f6da8c8e4027714534959eb84a3d5767fcbe939b4a3ac61457f75",
-      "shared_sha256": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json",
-      "native_sha256": "d4e060792c436f88a3c87a6d489fcf710c41eb7b3118e3af6993a8edc7aebbfc",
-      "shared_sha256": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron.awk",
-      "native_sha256": "be4c2710980e11d33dff11a166a8ee7d45a37a712dc746badcc8166a6991b595",
-      "shared_sha256": "3014e3bbbe1de66f01c29e2792049d4931f36a4463c5bbe51108b18620aafeff"
-    },
-    {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall",
       "native_sha256": "17b444fc4539969fc4ca2fc55eb554333602f6f4655d6950dd02669d8ca7433c",
       "shared_sha256": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3"
@@ -54,31 +39,6 @@
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check",
       "native_sha256": "7e20c0826cc7e65ae54ded29fe3486977a263a98ead4e85e7deeabd1739a84d1",
       "shared_sha256": "172fc6ed2f4d9f3f6423eff00772a00ae0364891012978a573f419d51634e980"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces",
-      "native_sha256": "7670dd1f87114c6ed7e14923571661e3ef66905d8a633120a29f34779466905e",
-      "shared_sha256": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json",
-      "native_sha256": "8fee0e3f099ff74cc8184c2033edb8cffcc4731a69eb869ce57cc5c5878ac45d",
-      "shared_sha256": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy",
-      "native_sha256": "f5f608760fae69f93327e81f08ab1216065c82dc156efb761286312d6bd8ed8b",
-      "shared_sha256": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual",
-      "native_sha256": "0f096a5806ea0d59fafe2f453f83dd39a7c31ab8cce9ceadb8fa91099d91b7a4",
-      "shared_sha256": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases",
-      "native_sha256": "5d02efb184d880db0d0d1f8a4755d38e7062daffb12e0db0c6fd989eaea92d18",
-      "shared_sha256": "8281a163f86167b27f582ba7fdc6719dae7c9a06df665d0d5391e48fbe0d360e"
     },
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
@@ -122,9 +82,11 @@
     }
   ],
   "native_source_gate": "39/39 PASS",
-  "shared_stale_receipts": 24,
-  "oem_stage_commit": "18a9209c5a86ed9eb938b6469426eb766fb28615",
+  "shared_stale_receipts": 18,
+  "oem_stage_commit": "f96924abf0b3b4119c79f04a4ad25f30f8a07840",
   "oem_staged_navigation_targets": 20,
   "firmware_built": false,
-  "flash_allowed": false
+  "flash_allowed": false,
+  "oem_latest_reboot_regression": "3 tests PASS",
+  "oem_staged_adapter_and_frontend_byte_match": true
 }
