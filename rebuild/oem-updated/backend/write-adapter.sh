@@ -88,6 +88,9 @@ case "$op" in
         rpc veci.v2.addon ddnsLookup '{}'
         output="$(native_field '@.output' || true)"
         rc="$(native_field '@.exit_code')" || fail "lookup result unavailable"
+        case "$rc" in 0|[1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5]) ;; *) fail "invalid diagnostic exit code";; esac
+        [ "$(printf '%s' "$output" | wc -c)" -le 2048 ] || fail "diagnostic output oversized"
+        [ "$(native_field '@.provider_update_verified')" = false ] || fail "unexpected provider update claim"
         json_init; json_add_string code 1; json_add_string reason "DNS lookup only; update not verified"
         json_add_string detection_ret "$output"; json_add_string exit_code "$rc"
         json_add_string provider_update_verified false; json_dump; exit 0
@@ -277,6 +280,9 @@ case "$op" in
                 rpc veci.v2.interfaces pppoeDiscovery '{}'
                 output="$(native_field '@.output' || true)"
                 rc="$(native_field '@.exit_code')" || fail "discovery result unavailable"
+                case "$rc" in 0|[1-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5]) ;; *) fail "invalid diagnostic exit code";; esac
+                [ "$(printf '%s' "$output" | wc -c)" -le 2048 ] || fail "diagnostic output oversized"
+                [ "$(native_field '@.session_established')" = false ] && [ "$(native_field '@.interface')" = eth0.2 ] || fail "unexpected discovery scope"
                 json_init; json_add_string code 1; json_add_string reason "discovery completed; inspect exit code"
                 json_add_object data
                 json_add_string pppoe_detection "$output"; json_add_string exit_code "$rc"

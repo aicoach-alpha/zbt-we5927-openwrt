@@ -1058,9 +1058,17 @@ case "$1" in
         [ -z "$country" ] || json_add_string "" "$country"
         json_close_array
         json_add_array channel_list
-        for ch in $(field '@.channels[*]'); do
-            case "$ch" in [1-9]|1[0-4]) json_add_string "" "$ch";; *) error "invalid native channel";; esac
+        idx=0; seen=" "
+        while [ "$idx" -lt 14 ]; do
+            ch="$(field "@.channels[$idx]" || true)"
+            [ -n "$ch" ] || break
+            case "$ch" in [1-9]|1[0-4]) ;; *) error "invalid native channel";; esac
+            case "$seen" in *" $ch "*) error "duplicate channel";; esac
+            seen="$seen$ch "
+            json_add_string "" "$ch"
+            idx=$((idx+1))
         done
+        [ -z "$(field '@.channels[14]' || true)" ] || error "channel inventory oversized"
         json_close_array
         ;;
     get_imei)
