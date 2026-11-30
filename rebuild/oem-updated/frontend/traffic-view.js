@@ -5,7 +5,7 @@
     refresh() {
       if (this.busy) return;
       this.busy = true;
-      this.$req.get('/webapi?op=get_days_traffic').then(x => {
+      return this.$req.get('/webapi?op=get_days_traffic').then(x => {
         if (!x || x.code !== '1' || String(x.window_seconds) !== '86400' ||
             x.persistent !== 'false' || !['unavailable','insufficient_samples','observed_partial'].includes(x.history_state))
           throw Error('Invalid traffic snapshot');
@@ -13,6 +13,13 @@
         this.status = x.history_state === 'observed_partial' ? 'Data interval yang teramati; bukan total penggunaan 24 jam penuh.' : 'Riwayat belum cukup atau tidak tersedia.';
       }).catch(() => { this.sample = null; this.status = 'Pembacaan tidak tersedia.'; })
         .finally(() => { this.busy = false; });
+    },
+    coverage() {
+      const x = this.sample;
+      if (!x || x.history_state !== 'observed_partial') return 'Durasi pengamatan belum tersedia.';
+      const seconds = key => /^\d{1,5}$/.test(x[key] || '') && Number(x[key]) <= 86400
+        ? Math.floor(Number(x[key]) / 60) + ' menit' : '—';
+      return 'Interval teramati: LTE ' + seconds('lte_observed_seconds') + ', LAN ' + seconds('lan_observed_seconds') + '.';
     },
     amount(key) {
       const x = this.sample;
@@ -26,6 +33,7 @@
       h('p','Pengukuran lokal dalam RAM, bukan kuota operator. Data hilang saat reboot.'),
       h('button',{attrs:{type:'button',disabled:this.busy},on:{click:this.refresh}},'Refresh'),
       h('p',{attrs:{role:'status'}},this.status),
+      h('p', this.coverage()),
       h('table',{staticClass:'table'},[
         h('thead',[h('tr',[h('th','Interface'),h('th','RX'),h('th','TX')])]),
         h('tbody',[
