@@ -507,6 +507,9 @@ def stage(image, out):
             '<button id="firmware-submit">Verify only</button></form><p id="firmware-result" role="status"></p></article></main>'
             '<script src="sms-codec.js"></script><script src="sms-center.js"></script>'
             '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script></body></html>')
+        from frontend.service_navigation import add_navigation
+        service_page = tools / "index.html"
+        service_page.write_text(add_navigation(service_page.read_text()))
         landing = files / "www/index.html"
         html = landing.read_text()
         if html.count("</body>") != 1:

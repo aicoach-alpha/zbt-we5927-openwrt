@@ -9,3 +9,5 @@ input,textarea,select{display:block;box-sizing:border-box;width:100%;max-width:4
 label{display:block;font-size:14px}.notice{color:#54677b;font-size:13px}.result{white-space:pre-wrap;overflow-wrap:anywhere}
 .sms-card{border:1px solid #e0e5eb;padding:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .sms-card small{display:block}[hidden]{display:none!important}
+
+.service-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.service-nav div{background:#fff;border:1px solid #d9e0e8;border-radius:6px;padding:12px}.service-nav strong{display:block;margin-bottom:8px}.service-nav a{display:inline-block;padding:5px 7px;margin:2px;color:#174d80;background:#eef4fb;border-radius:4px;text-decoration:none}.service-nav a:focus-visible{outline:2px solid #2468a5;outline-offset:2px}
