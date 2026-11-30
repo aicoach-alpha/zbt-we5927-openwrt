@@ -44,7 +44,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases": "8281a163f86167b27f582ba7fdc6719dae7c9a06df665d0d5391e48fbe0d360e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b72cb382f976fc3d80abbdd3a686f6c138043cf652dcc1d8e2e07523b594a5eb",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy": "90eb2f545a7c2377e48365bb5bfe046b1eb104476d4d49e08f53598136f1218e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image": "4c674c92aba523f35af0501315fb7e817a0039c0b0bc30305525736732bff19d",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-watchdog-acl.json": "160bd2f1bae39c1faa3a8bd818ba51bb981834a887d9227140931be213cdf9f4",
@@ -83,6 +83,7 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32"
   },
   "file_upstream_commits": {
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1"
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b51025ac83a77c13ee6075071cdd4f8d023297a3"
   }
 }
