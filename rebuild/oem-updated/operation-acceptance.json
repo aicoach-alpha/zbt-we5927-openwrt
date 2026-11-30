@@ -86,10 +86,10 @@
       "limitations": "Shared APN and configured slot/failover; no modem hardware or per-SIM APN acceptance. Isolated fixture acceptance only."
     },
     "get_4g_log": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.system:logs",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Filtered native recent logs; OEM UI integration and redaction review pending."
+      "evidence": "scripts/tests/test_oem_client_logs.py",
+      "limitations": "Bounded LTE-related filtered log lines; actual modem and browser pending. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "get_ac_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -220,10 +220,10 @@
       "limitations": "Down interface without device, stale address clearing, unknown rates; live sample fixtures and actual netifd pending. Isolated fixture acceptance only."
     },
     "get_log_list": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.system:logs",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Native redacted logs translated to OEM format; browser and redaction validation pending."
+      "evidence": "scripts/tests/test_oem_client_logs.py",
+      "limitations": "Bounded native log formatting and conservative suppression of sensitive records, not exhaustive privacy verification. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "get_mac_blacklist": {
       "state": "FIXTURE_PASS",
@@ -439,7 +439,9 @@
       "limitations": "Exact usb0 counters only, no other WAN aggregation; live counter acceptance pending. Isolated fixture acceptance only."
     },
     "get_web_msg": {
-      "state": "PROTOTYPE"
+      "state": "FIXTURE_PASS",
+      "evidence": "scripts/tests/test_oem_board_radio_reads.py",
+      "limitations": "Native exact board identity and version, LAN metadata from simulated target. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "get_wifi_apclient_config": {
       "state": "FIXTURE_PASS",
@@ -454,10 +456,10 @@
       "limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending."
     },
     "get_wifi_client": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.wifi:info + LAN ARP",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Primary station inventory with scoped MAC block state and revision. Signal/rate remain unavailable; browser and runtime pending."
+      "evidence": "scripts/tests/test_oem_client_logs.py",
+      "limitations": "Bounded deduplicated primary AP clients, ARP and owned blacklist membership, not actual connectivity or all firewall rules. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "get_wifi_guest": {
       "state": "FIXTURE_PASS",
@@ -558,10 +560,10 @@
       "limitations": "Read-only readiness implemented; actual factory reset remains locked and UNIMPLEMENTED until defaults/recovery acceptance."
     },
     "search_ctcode_and_channals": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.wifi:info",
-      "evidence": "rebuild/oem-updated/backend/read-only-adapter.sh",
-      "limitations": "Current regulatory domain permitted channels only, no country changes; legacy POST form transport pending. Indexed channel list and duplicate rejection implemented; dedicated fixture pending."
+      "evidence": "scripts/tests/test_oem_board_radio_reads.py",
+      "limitations": "Current 2.4GHz regulatory channels, duplicate and out-of-range rejection; no country modification. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "send_at": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -766,10 +768,10 @@
       "limitations": "Legacy refusal only; native authenticated SMB share provisioning remains unavailable. Package not selected by default."
     },
     "set_samba_status": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2.addon:disableSmbStartup",
-      "evidence": "scripts/tests/test_oem_smb_startup.py; rebuild/oem-updated/backend/write-adapter.sh; rebuild/oem-updated/frontend/tools.js",
-      "limitations": "Disable startup of an installed single Samba4 or ksmbd service only. Native mocked init service status and mutation fixtures passed. No activation, share configuration or live restart; adapter write fixture and runtime pending."
+      "evidence": "scripts/tests/test_oem_smb_startup.py; scripts/tests/test_oem_smb_writes.py",
+      "limitations": "Disable-only installed single service, service identity and receipt validation, no share or runtime verification. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "set_static_dhcp": {
       "state": "FIXTURE_PASS",
@@ -874,8 +876,8 @@
       "state": "PROTOTYPE",
       "provider": "Existing VeCI native authenticated CGI",
       "replacement_route": "POST /cgi-bin/oem-verify",
-      "evidence": "rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/frontend/tools.js",
-      "limitations": "Replacement route staged, verify-only; original vendor upload route is not exposed. Signature/board checks and physical verification pending."
+      "evidence": "rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/frontend/tools.js; scripts/tests/test_verify_veci_image.py; scripts/tests/test_oem_verify_boundary.py",
+      "limitations": "Replacement route staged, verify-only; original vendor upload route is not exposed. Signature/board checks and physical verification pending. Negative verifier checks passed; positive signed upload acceptance not established."
     },
     "test_nslookup": {
       "state": "FIXTURE_PASS",
