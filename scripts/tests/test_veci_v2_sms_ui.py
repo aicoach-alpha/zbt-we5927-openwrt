@@ -15,6 +15,33 @@ PKG=(ROOT/"rebuild/veci-v2/packages/veci-v2-ui/Makefile").read_text()
 
 
 class SmsCenterV2(unittest.TestCase):
+    def test_actions_follow_mode_failure_and_logout(self):
+        script="""
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const ids=['sms-inbox-open','sms-sent-open','sms-drafts-open','sms-compose-open'];
+const nodes=new Map();
+const doc={getElementById(id){
+ if (!id.startsWith('sms-')) throw Error('unexpected DOM id '+id);
+ if(!nodes.has(id))nodes.set(id,{disabled:true,hidden:false,value:'',textContent:'',replaceChildren(){},addEventListener(){}});
+ return nodes.get(id);
+}};
+const context={document:doc,VeciSmsCodec:{}};context.globalThis=context;
+vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),context);
+const ui=context.VeciSmsCenter;let mode='full',available=true,enabled=true;
+ui.init(async(o,m)=>m==='smsProvider'?{available}:{ok:true,enabled,mode});
+const states=()=>ids.map(i=>doc.getElementById(i).disabled);
+(async()=>{
+ ui.activate();await ui.refresh();assert.deepEqual(states(),[false,false,false,false]);
+ mode='receive_only';await ui.refresh();assert.deepEqual(states(),[false,true,true,true]);
+ enabled=false;await ui.refresh();assert.deepEqual(states(),[true,true,true,true]);
+ enabled=true;mode='full';await ui.refresh();
+ available=false;await ui.refresh();assert.deepEqual(states(),[true,true,true,true]);
+ available=true;await ui.refresh();ui.logout();assert.deepEqual(states(),[true,true,true,true]);
+})().catch(e=>{console.error(e);process.exit(1);});
+"""
+        p=subprocess.run(["node","-e",script,str(UI/"sms-center.js")],capture_output=True,text=True,timeout=5)
+        self.assertEqual(p.returncode,0,p.stderr)
+
     def test_codec_exactly_tracks_reviewed_v1_parser_function_block(self):
         v1=(ROOT/"source/veci-core/veci/js/pages/cellular.js").read_text()
         first=v1.index("function buildSmsSubmit(")
