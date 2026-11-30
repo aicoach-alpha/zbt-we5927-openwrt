@@ -300,6 +300,13 @@
       "scope": "Read-only observation of utility, overlay, partition and maintenance locks",
       "state": "FIXTURE_PASS_NOT_UAT",
       "limitations": "Recovery and defaults not verified; reset execution locked"
+    },
+    "service_navigation": {
+      "state": "SOURCE_FIXTURE_PASS_NOT_UAT",
+      "scope": "Four groups of local links; unique target validation; no automatic service activation",
+      "evidence": [
+        "scripts/tests/test_oem_service_navigation.py"
+      ]
     }
   },
   "remaining": [
