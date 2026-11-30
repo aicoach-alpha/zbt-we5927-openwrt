@@ -1,25 +1,7 @@
 name: VeCI v2 WE5927-DSIM laboratory full image (NEVER FLASH)
 
 on:
-  push:
-    branches-ignore:
-      - feat/veci-v2-native-gui-refresh-20261126
-      - build/zbt-we2825-oem-veci-20261119
-    paths:
-      - '.github/workflows/veci-v2-lab-image.yml'
-      - 'rebuild/veci-v2/packages/**'
-      - 'rebuild/veci-v2/contracts/**'
-      - 'rebuild/veci-v2/ci/source-completion-gate.py'
-      - 'rebuild/veci-v2/ci/bug-regression-gate.py'
-      - 'rebuild/veci-v2/ci/stage-v2-source.sh'
-      - 'rebuild/veci-v2/trust/**'
-      - 'source/veci-cellular-we5927/**'
-      - 'source/openwrt-source-commit.txt'
-      - 'source/openwrt-we5927.config'
-      - 'source/openwrt-zbt-we5927-current.patch'
-      - 'scripts/stage-veci-reliability-rc.sh'
-      - 'source/we5927-lte/**'
-      - 'source/veci-wifi-guardian/**'
+  # Full compilation is manual after complete source review.
   workflow_dispatch:
     inputs:
       export_unsigned_candidate:
