@@ -116,7 +116,11 @@ case "$op" in
             modem_connected_public_unavailable_check_quota) reason=modem_connected_public_unavailable ;;
             *) err -4 "unexpected native diagnostic result";;
         esac
-        [ "$verified:$reason" != true:verified_public_https_and_dns ] || [ "$(field '@.https_code')" = 200 ] || err -4 "invalid native verification"
+        if [ "$verified" = true ]; then
+            [ "$(field '@.https_code')" = 200 ] &&
+            [ "$(field '@.dns_verified')" = true ] &&
+            [ "$(field '@.public_https_verified')" = true ] || err -4 "invalid native verification"
+        fi
         case "$verified:$reason" in true:verified_public_https_and_dns|false:hostname_dns_or_endpoint_unavailable|false:lte_interface_unavailable|false:public_and_modem_unavailable|false:modem_connected_public_unavailable) ;; *) err -4 "inconsistent native result";; esac
         json_init; json_add_string code 1; json_add_string reason "$reason"
         json_add_string source usb0_https

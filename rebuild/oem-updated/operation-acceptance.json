@@ -501,13 +501,22 @@
       "limitations": "Replacement browser local preference mutation, allowlisted locale and reload, invalid selection ignored; no router configuration write; actual browser UAT pending. Isolated JavaScript fixture only."
     },
     "login": {
-      "state": "PROTOTYPE"
+      "state": "FIXTURE_PASS",
+      "provider": "Native /ubus session.login via OEM JavaScript replacement",
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#LoginTransport; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Mock fetch confirms POST and nonanonymous token validation; actual vendor browser session, rpcd and target UAT pending."
     },
     "logout": {
-      "state": "PROTOTYPE"
+      "state": "FIXTURE_PASS",
+      "provider": "Native rpcd session.destroy via OEM authenticated CGI",
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi",
+      "limitations": "Native host libubox and mocked ubus verify HTTPS, ACL, POST, exact session and destroy failure. Actual router session destruction and browser UAT pending."
     },
     "long_link": {
-      "state": "PROTOTYPE"
+      "state": "FIXTURE_PASS",
+      "provider": "Native rpcd session.access via OEM authenticated CGI",
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi",
+      "limitations": "Authenticated read-only session probe verified with mocked ubus; does not claim session lifetime extension. Actual browser and rpcd UAT pending."
     },
     "mesh_botton": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -900,10 +909,10 @@
       "limitations": "Bounded IPv4/IPv6 five-hop traceroute command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
     },
     "test_wget": {
-      "state": "PROTOTYPE",
+      "state": "FIXTURE_PASS",
       "provider": "veci.v2:internetCheck",
-      "evidence": "rebuild/oem-updated/backend/webapi",
-      "limitations": "Fixed LTE HTTPS diagnostic via existing authenticated native provider; arbitrary URL download not supported. Existing supplementary internet-check UI uses the same provider. Legacy original wget form, shell execution on target, and runtime acceptance pending."
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl; rebuild/oem-updated/backend/webapi",
+      "limitations": "Host CGI fixture verifies native diagnostic ACL, fixed endpoint, positive DNS/HTTPS evidence, failure reason and contention lock. Original browser form, modem connection and target UAT pending."
     },
     "url_upgrade": {
       "state": "SOURCE_DISABLED_REVIEWED",
