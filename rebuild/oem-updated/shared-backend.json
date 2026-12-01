@@ -26,7 +26,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-gpio-watchdog": "2c90358adf9d9f932f7c9e2df0eb76236c5803012ee277a7d7054722af7813f4",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "8ce0b5f9aaffefc4aab7ee490fb92badb443f1074cf2d5c8b129d7d8d2991f56",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
@@ -86,6 +86,7 @@
   "file_upstream_commits": {
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b51025ac83a77c13ee6075071cdd4f8d023297a3",
-    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "94362a24689a2161a6bd940944e57688bb696343"
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "94362a24689a2161a6bd940944e57688bb696343",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "4fe6c6d436e68732e3c35d1199e839048e129ce9"
   }
 }
