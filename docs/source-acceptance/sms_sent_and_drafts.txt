@@ -8,7 +8,7 @@ test_sms_private_data_cleared_on_logout (test_veci_v2_sms_ui.SmsCenterV2.test_sm
 test_sms_requires_user_action_and_never_retries_unknown_outcome (test_veci_v2_sms_ui.SmsCenterV2.test_sms_requires_user_action_and_never_retries_unknown_outcome) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.579s
+Ran 7 tests in 0.783s
 
 OK
 
