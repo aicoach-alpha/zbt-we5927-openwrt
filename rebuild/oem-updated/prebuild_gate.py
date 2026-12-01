@@ -556,6 +556,45 @@ def backup_export_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+
+POWER_OPS = {'get_wifi_power': 'SOURCE_COMPLETE', 'set_wifi_power': 'SOURCE_COMPLETE'}
+POWER_SCHEMA = 'oem-power-source-review.v1'
+POWER_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/power-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_power_staged.py', 'scripts/tests/test_oem_power_view.py', 'scripts/tests/test_oem_wifi_writes.py', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
+POWER_LOGS = {'docs/oem-source-acceptance/power-20261201/staged.txt': 2, 'docs/oem-source-acceptance/power-20261201/read.txt': 1, 'docs/source-acceptance/wifi_ap_2g.txt': 4}
+def power_review_valid(op, row, reference, root=None):
+    if (op not in POWER_OPS or row.get("state") != POWER_OPS[op]
+            or row.get("candidate_review") != POWER_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/power-source-review.json").read_text())
+        if (r["schema"] != POWER_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != POWER_OPS
+                or r["scope"] != "configured_wifi_power_next_boot_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != POWER_FILES
+                or set(r["logs"]) != set(POWER_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in POWER_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
+                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
+                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and stage.get("power_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/power-view.js"]
+                and stage.get("write_adapter_sha256")==r["source_sha256"]["rebuild/oem-updated/backend/write-adapter.sh"]
+                and "EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/power-20261201/staged.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -578,7 +617,8 @@ def check_candidate(manifest, acceptance):
                              or route_read_review_valid(op, row, manifest["reference_sha256"])
                              or maintenance_review_valid(op, row, manifest["reference_sha256"])
                              or route_write_review_valid(op, row, manifest["reference_sha256"])
-                             or backup_export_review_valid(op, row, manifest["reference_sha256"])))):
+                             or backup_export_review_valid(op, row, manifest["reference_sha256"])
+                             or power_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

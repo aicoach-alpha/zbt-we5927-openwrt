@@ -535,10 +535,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_5ghz_board_policy_refuses_all_vendor_forms"
     },
     "get_wifi_power": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:power",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity",
-      "limitations": "Configured dBm/auto and reported cap only, not live RF power. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity; rebuild/oem-updated/power-source-review.json; scripts/tests/test_oem_power_staged.py",
+      "release_limitations": "Configured dBm/auto and reported cap only, not live RF power. Isolated fixture acceptance only.",
+      "source_review": "Exact staged native power editor, adapter receipts and unchanged native tests verified. Configured power and manual next activation only; browser and physical RF UAT pending.",
+      "candidate_review": "oem-power-source-review.v1"
     },
     "guide_commit": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -940,10 +942,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_5ghz_board_policy_refuses_all_vendor_forms"
     },
     "set_wifi_power": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:setPower",
-      "evidence": "scripts/tests/test_owner_wifi_acceptance.py; scripts/uat/test-wifi-name-host.py; scripts/uat/test-wifi-controls-host.py; scripts/tests/test_oem_wifi_writes.py#WifiWrites.test_wifi_mutation_response_and_acl",
-      "limitations": "dBm/auto only, conservative regulatory cap, next manual boot; actual driver transmit power not verified. Native UCI/libubox with simulated RF and ubus passed. Original OEM combined forms and physical activation pending."
+      "evidence": "scripts/tests/test_owner_wifi_acceptance.py; scripts/uat/test-wifi-name-host.py; scripts/uat/test-wifi-controls-host.py; scripts/tests/test_oem_wifi_writes.py#WifiWrites.test_wifi_mutation_response_and_acl; rebuild/oem-updated/power-source-review.json; scripts/tests/test_oem_power_staged.py",
+      "release_limitations": "dBm/auto only, conservative regulatory cap, next manual boot; actual driver transmit power not verified. Native UCI/libubox with simulated RF and ubus passed. Original OEM combined forms and physical activation pending.",
+      "source_review": "Exact staged native power editor, adapter receipts and unchanged native tests verified. Configured power and manual next activation only; browser and physical RF UAT pending.",
+      "candidate_review": "oem-power-source-review.v1"
     },
     "setbootflag": {
       "state": "SOURCE_DISABLED_REVIEWED",

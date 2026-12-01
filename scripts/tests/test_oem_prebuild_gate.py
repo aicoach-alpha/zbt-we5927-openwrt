@@ -339,3 +339,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"docs/oem-source-acceptance/backup-export-20261201/staged.txt"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))
+
+    def test_power_scope_source_only_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import POWER_OPS,POWER_FILES,POWER_LOGS,power_review_valid
+        ops=set(POWER_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for f in POWER_FILES|set(POWER_LOGS)|{"rebuild/oem-updated/power-source-review.json"}:
+                dest=root/f;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/f,dest)
+            row=self.a["operations"]["set_wifi_power"]
+            self.assertTrue(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
+            self.assertFalse(power_review_valid("set_wifi_power",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/power-view.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
