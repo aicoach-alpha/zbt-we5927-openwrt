@@ -1,0 +1,7 @@
+test_revision_and_ownership_and_refresh_failure (test_oem_route_view.RouteView.test_revision_and_ownership_and_refresh_failure) ... ok
+test_configured_power_cap_confirmation_and_stale_response (test_oem_power_view.PowerView.test_configured_power_cap_confirmation_and_stale_response) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.581s
+
+OK

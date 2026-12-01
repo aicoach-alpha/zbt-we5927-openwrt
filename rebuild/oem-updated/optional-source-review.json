@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-source-review.v1",
-  "source_base_commit": "5bdecc040f2e5da09042644bf986cf857621ccd8",
+  "source_base_commit": "92a5718af5358122cdf55f703bd5d6e9673cbc2a",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_ddns": "SOURCE_COMPLETE",
@@ -13,11 +13,11 @@
   "source_sha256": {
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/backend/write-adapter.sh": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
     "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
     "rebuild/oem-updated/frontend/tools.js": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
-    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
+    "rebuild/oem-updated/stage_variant.py": "88b0c4a12f4edb53730449b123dc4add47b3bf3c7af2ae1063131483ab4ed98c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
@@ -32,7 +32,7 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "4216b8d3969b3c7013b9349ef9df189e61debd0c968c84c54a727949f362578c",
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "cef5c01ded676e8c6f4d0b4bdf631650863c12e2b0b761d87746971002086745",
     "docs/oem-source-acceptance/optional-20261201/ddns.txt": "5002215f4c1bd24c8d2c6cf180fb089cdc726ec37d558a40458ca2a5fce7b0dd",
     "docs/oem-source-acceptance/optional-20261201/sqm.txt": "5b996cbb68a2a5a847b3584dc73497ad9673ea2af362c3e4ea4abe3733846c57",
     "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "02d1cc43d8864cb6f838c7326441d494684b2138edeadbdd7d5a84ecac9d77e2",

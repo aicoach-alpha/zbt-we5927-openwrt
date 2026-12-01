@@ -1,0 +1,7 @@
+test_conflicting_policy_and_foreign_routes_never_mutate (test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate) ... ok
+test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 19.918s
+
+OK

@@ -1,6 +1,6 @@
 {
   "schema": "oem-lte-view-source-review.v1",
-  "source_base_commit": "5bdecc040f2e5da09042644bf986cf857621ccd8",
+  "source_base_commit": "92a5718af5358122cdf55f703bd5d6e9673cbc2a",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_4g": "SOURCE_COMPLETE",
@@ -11,15 +11,15 @@
     "set_4g_sim": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "0b0fd5c40bc85356b0172112c042f68936f42c6c4eca43d90c60c2fb0629b727",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "d39041e3b6249d7e7fc3464b9dc145640f3f27e2cb1c1f3a6afef8b276c48818",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/backend/write-adapter.sh": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
-    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
+    "rebuild/oem-updated/stage_variant.py": "88b0c4a12f4edb53730449b123dc4add47b3bf3c7af2ae1063131483ab4ed98c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
@@ -47,14 +47,14 @@
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469"
   },
   "logs": {
-    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "c24b0b72c437d12e500c94e54d0ffda10ba4f4055388a39c642c4c1728789982",
+    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "b922763f2ca0cb5b39e41cfd7fa5f542f5793a5475bb59e05897341f99403935",
     "docs/oem-source-acceptance/lte-view-20261201/poll.txt": "0fbbb1edab29128d4a3496946ff13933d12dacbe2e5fda75063c8d000e52bedb",
     "docs/oem-source-acceptance/lte-view-20261201/modem.txt": "fbdbbf735083e163edb853536f4e174c8895f4b96b10a6c730e7c50e72852233",
     "docs/oem-source-acceptance/lte-view-20261201/signal.txt": "f48ae349be07206b0e7a582bc63f8c04579faab3788614e7e98884757751a72e",
     "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt": "07f08ab84f29d6a8cc37c9676475fc819cddc25bb803cfdb3ed130041c711ff0",
     "docs/oem-source-acceptance/lte-view-20261201/counter.txt": "c4186ac66822b3d811596e1f1cced857e063519388317616352026f19a91d8d6",
     "docs/oem-source-acceptance/lte-view-20261201/logs.txt": "6256adb127734405f172816d58805901bdcb61df75ea2ce76a09cc86f040ea9a",
-    "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "207054c722dc9083eedb920ed09750f2a58ade608bac2b7abc40afede0a5e20c",
+    "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "dc7425186fad57baa4893fd29a377b0d5320f8e91b692020ecee148325417292",
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "f46d4242fe71a934bc55eb5247ac7d851a868844947b546ed3d670a5b0bea8cb",
     "docs/source-acceptance/lte_apn_pin_puk.txt": "823d7317dff6bd649c838cf07bc5fcea93d907e6f359d5ea60ae4debe2f44ef2",
     "docs/source-acceptance/lte_dual_sim_manual.txt": "8049fd78609cd063a70e9b2cf2e6f0d43e701f3e343006eab28a030aef6025ee",

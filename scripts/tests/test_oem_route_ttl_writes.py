@@ -27,7 +27,11 @@ elif a[:3]==["-t","20","call"]:
  method=a[4];q=json.loads(a[5]);bad=os.getenv("MISMATCH")=="1"
  with open(os.environ["CALLS"],"a") as f:f.write(json.dumps([method,q])+chr(10))
  r={"ok":True}
- if method=="save":
+ if method=="status":
+  row={"section":"veci2_route_office","kind":"route","editable":True,"table":"254"}
+  entries=json.loads(os.getenv("ROUTE_ENTRIES",json.dumps([row])))
+  r.update(revision=os.getenv("ROUTE_REV","a"*64),entries=entries)
+ elif method=="save":
   r["entries"]=[{"section":"veci2_route_"+q["name"],"target":"192.0.2.0/32" if bad else q["prefix"],"interface":q["interface"],"gateway":q["gateway"],"table":q["table"]}]
  elif method=="remove":r["entries"]=[{"section":"veci2_route_"+q["name"]}] if bad else []
  elif method=="setTtl":r.update(enabled=q["enabled"],ttl=q["ttl"],runtime="unknown" if bad else "rule_present" if q["enabled"]=="1" else "rule_absent")
@@ -55,5 +59,20 @@ else:sys.exit(99)
             self.assertEqual(self.call("set_static_route",route|patch)["code"],"-4")
         self.assertEqual(self.call("set_static_route",route,DENY="1")["code"],"-4")
         calls=[json.loads(x) for x in (self.d/"calls").read_text().splitlines()]
-        self.assertEqual(len(calls),8)
-        self.assertEqual(calls[0][1]["prefix"],"192.0.2.0/24")
+        writes=[x for x in calls if x[0]!="status"]
+        self.assertEqual(len(writes),8)
+        self.assertEqual(writes[0][1]["prefix"],"192.0.2.0/24")
+
+    def test_conflicting_policy_and_foreign_routes_never_mutate(self):
+        route=dict(revision="a"*64,name="office",confirmation="SAVE_ROUTE",target="192.0.2.0",netmask="255.255.255.0",interface="wan",gateway="")
+        delete=dict(revision="a"*64,name="office",confirmation="DELETE_ROUTE",name_delete="1")
+        row=dict(section="veci2_route_office",kind="route",editable=True,table="254")
+        for entries in ([row|{"kind":"rule"}],[row|{"table":"100"}],[row|{"editable":False}],[row,row]):
+            for body in (route,delete):
+                with self.subTest(entries=entries,action=body["confirmation"]):
+                    self.assertEqual(self.call("set_static_route",body,ROUTE_ENTRIES=json.dumps(entries))["code"],"-4")
+        self.assertEqual(self.call("set_static_route",delete,ROUTE_ENTRIES="[]")["code"],"-4")
+        self.assertEqual(self.call("set_static_route",route,ROUTE_REV="b"*64)["code"],"-4")
+        calls=[json.loads(x) for x in (self.d/"calls").read_text().splitlines()]
+        self.assertTrue(calls)
+        self.assertEqual({x[0] for x in calls},{"status"})

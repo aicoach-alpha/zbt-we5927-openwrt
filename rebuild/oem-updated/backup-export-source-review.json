@@ -1,14 +1,14 @@
 {
   "schema": "oem-backup-export-source-review.v1",
-  "source_base_commit": "97c25883c50430abab4ed17848726f731a45769b",
+  "source_base_commit": "c7caca6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "sysupgrade_backup": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "0b0fd5c40bc85356b0172112c042f68936f42c6c4eca43d90c60c2fb0629b727",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "d39041e3b6249d7e7fc3464b9dc145640f3f27e2cb1c1f3a6afef8b276c48818",
     "rebuild/oem-updated/frontend/backup-view.js": "5e27ce6c94c4df5af7d529d7323bb14f7297caf38347b22a47247de0b5706412",
-    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
+    "rebuild/oem-updated/stage_variant.py": "88b0c4a12f4edb53730449b123dc4add47b3bf3c7af2ae1063131483ab4ed98c",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "e47273983ae8bb1a6764632c606afd1197b3120a659322c3ae26deeb50941a25",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
@@ -24,7 +24,7 @@
   "logs": {
     "docs/source-acceptance/system_backup_restore.txt": "0d55f29cb38269ee1a29441a5ba724fc78628a24e424f93b008bfd1c35c95954",
     "docs/oem-source-acceptance/backup-export-20261201/export.txt": "0745d090de2e79612589855d60fd4e3dd301046f8f3e35195c79479aa0f556f5",
-    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "64d08919d6a3e7d5255c6e75be374b856a16740c06d9b76b651b92f2209b18f1"
+    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "71c731bfd6dc1c79f5e964b0e1c4ad13b480c4ff0df8b4f7391b6ec6fe9ef848"
   },
   "scope": "authenticated_private_backup_export_source_only",
   "browser_uat": "not_run",

@@ -1,6 +1,6 @@
 test_discovery_receipts (test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 18.409s
+Ran 1 test in 5.582s
 
 OK
