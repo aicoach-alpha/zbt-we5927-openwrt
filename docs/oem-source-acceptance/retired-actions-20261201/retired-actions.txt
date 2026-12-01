@@ -1,6 +1,6 @@
 ..
 ----------------------------------------------------------------------
-Ran 2 tests in 1.647s
+Ran 2 tests in 1.241s
 
 OK
 EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN

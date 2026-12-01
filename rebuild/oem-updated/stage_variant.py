@@ -89,8 +89,8 @@ def route_oem_cgi(www):
 
 def stage(image, out):
     data = image.read_bytes()
-    digest = sha(data)
-    if (digest, len(data)) not in {(OEM_SHA, 7536644), (PUBLIC_SHA, 7471108)}:
+    image_digest = sha(data)
+    if (image_digest, len(data)) not in {(OEM_SHA, 7536644), (PUBLIC_SHA, 7471108)}:
         raise ValueError("unverified OEM reference refused")
     if data[SQ_OFFSET:SQ_OFFSET+4] != b"hsqs" or out.exists():
         raise ValueError("invalid image or output exists")
@@ -566,7 +566,7 @@ def stage(image, out):
         defaults.chmod(0o755)
         subprocess.run(["sh", "-n", str(defaults)], check=True)
         (pkg / "Makefile").write_text(MAKEFILE)
-        m.update({"reference_sha256":digest, "original_asset_digest":asset_digest,
+        m.update({"reference_sha256":image_digest, "original_asset_digest":asset_digest,
                   "transport_patch": {"path":APP, "before":sha(original.encode()),
                                       "after":sha(code.encode()), "cgi_routes_rewritten":routed},
                   "backend_ready":False, "flash_allowed":False,

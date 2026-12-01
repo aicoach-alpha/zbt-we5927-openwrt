@@ -36,18 +36,24 @@ CANDIDATE_GATES = {
     "dependencies_and_target_reviewed", "security_and_rollback_reviewed",
 }
 
-REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port"}
+REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port",
+    "config_ss_redir", "config_ss_tunnel_dns", "config_ss_tunnel_server",
+    "enable_mptcp_set", "url_upgrade"}
 RETIRED_REVIEW_SCHEMA = "oem-retired-actions-source-review.v1"
 REVIEW_SOURCE_FILES = {
     "rebuild/oem-updated/backend/webapi", "rebuild/oem-updated/stage_variant.py",
     "rebuild/oem-updated/frontend/menu_policy.py",
     "scripts/tests/test_oem_retired_actions.py", "scripts/tests/test_oem_module_status.py",
     "scripts/tests/test_oem_menu_policy.py",
+    "rebuild/oem-updated/frontend/legacy_request_audit.py",
+    "rebuild/oem-updated/frontend/smb-view.js",
+    "scripts/tests/test_oem_retired_staged_review.py",
 }
 REVIEW_LOGS = {
     "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": 2,
     "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": 16,
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": 1,
 }
 def retired_review_valid(op, row, reference, root=None):
     """Only source-level denial, never a substitute for browser or release UAT."""
@@ -74,7 +80,11 @@ def retired_review_valid(op, row, reference, root=None):
             log = (root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        return "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
+        return (
+            "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
+            and "RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in
+            (root/"docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt").read_text()
+        )
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -111,7 +121,7 @@ def local_ui_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
-FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE', 'url_upgrade': 'SOURCE_DISABLED_REVIEWED'}
+FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
 FIRMWARE_TRAFFIC_SCHEMA = "oem-firmware-traffic-source-review.v1"
 FIRMWARE_TRAFFIC_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/traffic-view.js', 'scripts/tests/test_oem_firmware_traffic_source_review.py', 'scripts/tests/test_owner_24x7_observability_native.py', 'scripts/tests/test_oem_traffic_view.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_verify_boundary.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json'])
 FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261201/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt': 1}
