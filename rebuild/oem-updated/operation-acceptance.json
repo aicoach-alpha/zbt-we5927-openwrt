@@ -19,7 +19,9 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "change_password": {
-      "state": "UNIMPLEMENTED"
+      "state": "UNIMPLEMENTED",
+      "evidence": "scripts/tests/test_oem_password_lock.py; scripts/tests/test_oem_module_status.py#ModuleStatus.test_password_change_is_explicitly_locked_without_mutation; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/backend/webapi",
+      "limitations": "Explicit UI and backend refusal tested, stock password handler removed against exact vendor asset, dialog fields cleared and logout retained. Secure native current-password reauthentication, secret-safe password update and session invalidation not implemented. Browser and physical acceptance pending."
     },
     "change_password_nocommit": {
       "state": "SOURCE_DISABLED_REVIEWED",

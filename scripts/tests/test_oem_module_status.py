@@ -222,3 +222,12 @@ esac
             self.assertNotIn("ADAPTER_CALLED",r.stdout)
         r = self.run_script("gateway", QUERY_STRING="op=get_module_signal&module_section=4gwan")
         self.assertIn("ADAPTER_CALLED:get_module_signal",r.stdout)
+
+
+    def test_password_change_is_explicitly_locked_without_mutation(self):
+        for method in ("GET","POST"):
+            args=dict(QUERY_STRING="op=change_password",REQUEST_METHOD=method)
+            r=self.run_script("gateway",**args)
+            self.assertIn("Password change locked",r.stdout)
+            self.assertNotIn("ADAPTER_CALLED",r.stdout)
+            self.assertIn("access denied",self.run_script("gateway",PERMIT="false",**args).stdout)
