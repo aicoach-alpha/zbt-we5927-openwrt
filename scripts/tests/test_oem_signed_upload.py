@@ -5,7 +5,11 @@ ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/"rebuild/oem-updated"
 R=ROOT/"rebuild/veci-v2/packages/veci-v2-runtime"
 CGI=ROOT/"rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify"
-SIGNED_SHA="1628dcd0f93c0154c7ce7e475cab5dbe2c355280c50141af2c8c7e71c38118ee"
+# Exact laboratory artifacts only; never accept a digest supplied by the caller.
+SIGNED_CANDIDATES={
+ "1628dcd0f93c0154c7ce7e475cab5dbe2c355280c50141af2c8c7e71c38118ee":"1c874bcaf2f291e51283cbc630d399abeec7bde1",
+ "e27ee4782bc4cb8dc687ebf9c8b5623181f3eccab72c8f97af32bec3fec0f598":"29f3a41979fab5bd0ebd4cebdedc00bbd591deb7",
+}
 class OemUpload(unittest.TestCase):
  def test_positive_verify_only_and_denials(self):
   with tempfile.TemporaryDirectory() as tmp:
@@ -14,7 +18,8 @@ class OemUpload(unittest.TestCase):
     p=d/name;p.write_text("#!/bin/sh\n"+body+"\n");p.chmod(0o700)
    real=os.environ.get("VECI_TEST_SIGNED_IMAGE")
    if real:
-    data=Path(real).read_bytes();self.assertEqual(hashlib.sha256(data).hexdigest(),SIGNED_SHA)
+    data=Path(real).read_bytes();digest=hashlib.sha256(data).hexdigest()
+    self.assertIn(digest,SIGNED_CANDIDATES)
     key=Path(os.environ["VECI_TEST_PUBLIC_KEY"]).read_bytes()
     self.assertEqual(hashlib.sha256(key).hexdigest(),"ac67651a0f3a55449aea44b76040329d95374e570c0690490d8ce94f2c61d220")
     (d/"keys").mkdir();(d/"keys/1d8759d36251c36c").write_bytes(key)
@@ -71,4 +76,6 @@ except (KeyError,ValueError,IndexError):sys.exit(1)
     changed=bytearray(data);changed[128]^=1
     self.assertEqual(call(bytes(changed))["error"],"signature_failed")
     self.assertTrue((d/"tested").exists())
-    print("REAL_SIGNED_UPLOAD_CRYPTO=PASS; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT",flush=True)
+    print("REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT="+SIGNED_CANDIDATES[digest]+"; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT",flush=True)
+   else:
+    print("FIXTURE_UPLOAD_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN",flush=True)
