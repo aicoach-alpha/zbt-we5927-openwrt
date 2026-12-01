@@ -1432,22 +1432,22 @@
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/veci-design.css"
       ],
       "receipt": {
+        "kind": "executed_source_tests",
         "exit_code": 0,
         "hardware_uat": "not_run",
-        "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/ui_four_group_navigation.txt",
-        "log_sha256": "d2e2bda79f1bb6293687af401553ff2344ecac5fe687778b95288410eb100ab0"
+        "log_sha256": "a65db1626229b90e23fef9f575b4dca5fcd5c6aea1d7cd76c435624938100eb1"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "290a63b381f1c4614fe628e0de6559ec7469d8913ea4ac1604578f33a2f04358",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "290a63b381f1c4614fe628e0de6559ec7469d8913ea4ac1604578f33a2f04358",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/veci-design.css": "70cd900592f4f6c4b3cc2dbba2c259bed543009b2c7e598fb7cbbfadf5da1670",
-        "scripts/tests/test_owner_controls_native_integration.py": "ac5c01f983a5a621feaff7fb21bb6411bab443fb1751281105908c6bac8d9821",
-        "scripts/tests/test_veci_ui_sessions.py": "a5d9bc884e4837b9501df77ea2903380ea99f471f10606471090d4ff00152b10",
-        "scripts/tests/test_veci_v2_all_native_scripts_bootstrap_20261126.py": "fa84b92c4cde26726489bf58ed797c4943f4037c8f459ff1607f6a594514cfd9",
         "scripts/tests/test_veci_v2_contract.py": "a59f4edb7e2de31b742b2e3bc6719c3dcfd31d1f978de8f7f6c5157923cc708c",
+        "scripts/tests/test_veci_ui_sessions.py": "a5d9bc884e4837b9501df77ea2903380ea99f471f10606471090d4ff00152b10",
+        "scripts/tests/test_owner_controls_native_integration.py": "7229fb00acd41fefc4784579e5d3989849a3318c46e5bfeeea86da3996d57355",
+        "scripts/tests/test_veci_v2_all_native_scripts_bootstrap_20261126.py": "fa84b92c4cde26726489bf58ed797c4943f4037c8f459ff1607f6a594514cfd9",
         "scripts/tests/test_veci_v2_gui_all_acl_20261126.py": "0fea745e74f9a806e02f0ed2e1dafc4eb39c3e39f4fd404804a9d45df3cbb295"
       },
       "status": "pass",

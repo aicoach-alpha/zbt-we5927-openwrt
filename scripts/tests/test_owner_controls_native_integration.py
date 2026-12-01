@@ -29,7 +29,7 @@ class NativeOwnerControlsIntegration(unittest.TestCase):
         providers={
             "veci2-static-leases":("veci.v2.dhcp","veci-v2-dhcp",["status"],["add","delete"]),
             "veci2-sim-manual":("veci.v2.sim","veci-v2-sim",["status"],["switchSim"]),
-            "veci2-firewall":("veci.v2.firewall","veci-v2-firewall",["status"],["addForward","deleteForward","setDmz"]),
+            "veci2-firewall":("veci.v2.firewall","veci-v2-firewall",["status","ttlStatus","aclStatus","parentStatus"],["addForward","deleteForward","setDmz","setDefaults","setOffload","setMacBlock","setTtl","saveAcl","saveParent"]),
             "veci2-system-admin":("veci.v2.system","veci-v2-system",["ntp","logs","leds","observability","diagnostics"],["setNtp"])
         }
         for filename,(rpc,key,reads,writes) in providers.items():
@@ -70,7 +70,8 @@ class NativeOwnerControlsIntegration(unittest.TestCase):
 
     def test_firewall_shows_owner_named_rules(self):
         fw=(RUNTIME/"veci2-firewall").read_text()
-        self.assertIn("veci_port_(tcp|udp)",fw)
+        self.assertIn("veci_port_tcp_*|veci_port_udp_*",fw)
+        self.assertIn("redirect_owned \"$name\" || fail not_owner_redirect",fw)
         self.assertIn("dmz_destination",fw)
         self.assertIn("firewall.veci_owner_dmz.dest_ip",fw)
 
