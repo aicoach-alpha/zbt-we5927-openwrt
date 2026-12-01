@@ -7,7 +7,7 @@ test_procd_startup_bounded_rpc_acl_and_installed_files (test_owner_24x7_observab
 test_traffic_history_gap_and_counter_reset (test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 1.223s
+Ran 6 tests in 1.082s
 
 OK
 

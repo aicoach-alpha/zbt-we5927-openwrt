@@ -5,7 +5,7 @@ test_led_inventory_and_unauthorized_board_fail_closed (test_owner_system_diagnos
 test_redacts_sensitive_logs_and_keeps_bounded_readonly (test_owner_system_diagnostics_native.ReadonlyNativeDiagnostics.test_redacts_sensitive_logs_and_keeps_bounded_readonly) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.377s
+Ran 4 tests in 0.371s
 
 OK
 
@@ -17,6 +17,6 @@ test_reject_unsupported (test_owner_system_admin_source.SystemSource.test_reject
 test_shell (test_owner_system_admin_source.SystemSource.test_shell) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.007s
+Ran 5 tests in 0.008s
 
 OK

@@ -18,7 +18,7 @@ test_status_contract_detects_missing_bss_and_never_infers_internet (test_veci_v2
 test_status_never_runs_mutating_network_commands (test_veci_v2_rebuild.V2BuildTests.test_status_never_runs_mutating_network_commands) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 1.519s
+Ran 17 tests in 1.568s
 
 OK
 
@@ -30,7 +30,7 @@ test_provider_exposes_independent_link_and_verification (test_cellular_link_stat
 test_successful_probe_is_reachable_and_cached (test_cellular_link_status_truth.LinkVsInternet.test_successful_probe_is_reachable_and_cached) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.015s
+Ran 5 tests in 0.017s
 
 OK
 

@@ -5,7 +5,7 @@ test_rejects_wrong_board_traversal_symlinks_and_unknown_entries (test_owner_back
 test_ui_acl_install_and_shell_syntax (test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.816s
+Ran 4 tests in 2.142s
 
 OK
 
@@ -13,6 +13,6 @@ OK
 test_export_requires_live_grant_and_intact_archive (test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.058s
+Ran 1 test in 0.055s
 
 OK

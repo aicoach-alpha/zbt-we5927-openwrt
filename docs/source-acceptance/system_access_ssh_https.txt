@@ -1,7 +1,8 @@
-test_original_uat_with_isolated_config_and_complete_crud (test_owner_access_acceptance.NativeAccessAcceptance.test_original_uat_with_isolated_config_and_complete_crud) ... ok
+
 test_access_rpc_writes_only_config_without_restarting_network (test_owner_access_acceptance.NativeAccessAcceptance.test_access_rpc_writes_only_config_without_restarting_network) ... ok
+test_original_uat_with_isolated_config_and_complete_crud (test_owner_access_acceptance.NativeAccessAcceptance.test_original_uat_with_isolated_config_and_complete_crud) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 11.557s
+Ran 2 tests in 10.465s
 
 OK

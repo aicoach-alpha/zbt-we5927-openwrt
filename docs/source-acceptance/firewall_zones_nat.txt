@@ -10,7 +10,7 @@ test_real_forward_crud_native_uci_and_owned_rule_deletion (test_owner_firewall_n
 test_ttl_state_and_rollback (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_ttl_state_and_rollback) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 20.189s
+Ran 9 tests in 20.058s
 
 OK
 
