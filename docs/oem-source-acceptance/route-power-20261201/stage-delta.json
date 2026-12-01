@@ -1,0 +1,17 @@
+{
+  "old_manifest": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "new_manifest": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "changed": {
+    "files/usr/libexec/oem-updated/write-adapter": {
+      "before": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
+      "after": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe"
+    },
+    "files/www/assets/js/chunk-2d0de517.2890033a.js": {
+      "before": "b63ebb58106c47171c7c9d419c9b7d77c2dce05362786f3fe15f872e93879276",
+      "after": "2820827d72c6014ff76e83ee6e03e698949edcdcad188ed52cb0f61c441273ab"
+    }
+  },
+  "unchanged": 107,
+  "full_restage": true,
+  "flash_allowed": false
+}

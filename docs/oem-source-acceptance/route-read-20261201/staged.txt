@@ -1,7 +1,7 @@
 test_staged_read_matches_native_inventory_contract (test_oem_route_staged_read.RouteStagedRead.test_staged_read_matches_native_inventory_contract) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.428s
+Ran 1 test in 0.269s
 
 OK
 EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN
