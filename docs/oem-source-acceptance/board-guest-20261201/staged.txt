@@ -1,6 +1,6 @@
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.007s
+Ran 1 test in 0.008s
 
 OK
 BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN
