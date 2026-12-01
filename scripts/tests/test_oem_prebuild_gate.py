@@ -321,3 +321,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"scripts/tests/test_oem_route_staged_write.py"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(route_write_review_valid(op,row,self.a["reference_sha256"],root))
+
+    def test_backup_export_receipt_does_not_accept_restore(self):
+        import tempfile, shutil
+        from prebuild_gate import BACKUP_EXPORT_FILES,BACKUP_EXPORT_LOGS,backup_export_review_valid
+        self.assertNotIn("sysupgrade_backup",check_candidate(self.m,self.a)[1])
+        self.assertTrue({"sysupgrade_backup","sysupgrade_backup_execute","sysupgrade_backup_upload"}.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in BACKUP_EXPORT_FILES|set(BACKUP_EXPORT_LOGS)|{"rebuild/oem-updated/backup-export-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["sysupgrade_backup"]
+            self.assertTrue(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"docs/oem-source-acceptance/backup-export-20261201/staged.txt"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))

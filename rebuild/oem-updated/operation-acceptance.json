@@ -957,10 +957,12 @@
       "limitations": "Native survey ACL, BSSID and 2.4GHz channel mapping. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
     },
     "sysupgrade_backup": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "shared veci2-backup native CGI",
-      "evidence": "scripts/tests/test_veci_backup_export.py",
-      "limitations": "Replacement native private export archive, HTTPS grant checks and digest, isolated fake sysupgrade; OEM gateway and target UAT pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_veci_backup_export.py; rebuild/oem-updated/backup-export-source-review.json",
+      "release_limitations": "Replacement native private export archive, HTTPS grant checks and digest, isolated fake sysupgrade; OEM gateway and target UAT pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-backup-export-source-review.v1",
+      "source_review": "Exact staged private export route and JS fixture, SHA256 and session mismatch denial, live-grant mock native receipt; no physical backup or restore acceptance."
     },
     "sysupgrade_backup_execute": {
       "state": "FIXTURE_PASS",

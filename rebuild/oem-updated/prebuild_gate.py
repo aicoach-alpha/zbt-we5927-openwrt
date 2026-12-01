@@ -520,6 +520,42 @@ def route_write_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+BACKUP_EXPORT_OPS = {'sysupgrade_backup': 'SOURCE_COMPLETE'}
+BACKUP_EXPORT_SCHEMA = 'oem-backup-export-source-review.v1'
+BACKUP_EXPORT_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/frontend/backup-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_backup_staged_export.py', 'scripts/tests/test_owner_backup_restore_native.py', 'scripts/tests/test_veci_backup_export.py'])
+BACKUP_EXPORT_LOGS = {'docs/source-acceptance/system_backup_restore.txt': 5, 'docs/oem-source-acceptance/backup-export-20261201/export.txt': 1, 'docs/oem-source-acceptance/backup-export-20261201/staged.txt': 1}
+def backup_export_review_valid(op, row, reference, root=None):
+    if (op not in BACKUP_EXPORT_OPS or row.get("state") != BACKUP_EXPORT_OPS[op]
+            or row.get("candidate_review") != BACKUP_EXPORT_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/backup-export-source-review.json").read_text())
+        if (r["schema"] != BACKUP_EXPORT_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != BACKUP_EXPORT_OPS
+                or r["scope"] != "authenticated_private_backup_export_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != BACKUP_EXPORT_FILES
+                or set(r["logs"]) != set(BACKUP_EXPORT_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in BACKUP_EXPORT_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
+                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
+                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and 'EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/backup-export-20261201/staged.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -541,7 +577,8 @@ def check_candidate(manifest, acceptance):
                              or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"])
                              or route_read_review_valid(op, row, manifest["reference_sha256"])
                              or maintenance_review_valid(op, row, manifest["reference_sha256"])
-                             or route_write_review_valid(op, row, manifest["reference_sha256"])))):
+                             or route_write_review_valid(op, row, manifest["reference_sha256"])
+                             or backup_export_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

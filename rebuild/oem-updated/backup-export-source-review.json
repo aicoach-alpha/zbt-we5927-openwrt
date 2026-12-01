@@ -1,0 +1,33 @@
+{
+  "schema": "oem-backup-export-source-review.v1",
+  "source_base_commit": "97c25883c50430abab4ed17848726f731a45769b",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "sysupgrade_backup": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "0b0fd5c40bc85356b0172112c042f68936f42c6c4eca43d90c60c2fb0629b727",
+    "rebuild/oem-updated/frontend/backup-view.js": "5e27ce6c94c4df5af7d529d7323bb14f7297caf38347b22a47247de0b5706412",
+    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "e47273983ae8bb1a6764632c606afd1197b3120a659322c3ae26deeb50941a25",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6ab4a2c37925a3071511f84c1ccf0f42105ac7be23fb63f837d8ae6af961dd11",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    "scripts/tests/test_oem_backup_staged_export.py": "9ec6a4661915530940131763224f5fbf9afe48853a87269eb3b4e5cede0569a7",
+    "scripts/tests/test_owner_backup_restore_native.py": "23ba4d7227442ac1095ddcee5a2f3fc20c88413ef3f9b1d966f17bb54f37596f",
+    "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
+  },
+  "logs": {
+    "docs/source-acceptance/system_backup_restore.txt": "0d55f29cb38269ee1a29441a5ba724fc78628a24e424f93b008bfd1c35c95954",
+    "docs/oem-source-acceptance/backup-export-20261201/export.txt": "0745d090de2e79612589855d60fd4e3dd301046f8f3e35195c79479aa0f556f5",
+    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "64d08919d6a3e7d5255c6e75be374b856a16740c06d9b76b651b92f2209b18f1"
+  },
+  "scope": "authenticated_private_backup_export_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

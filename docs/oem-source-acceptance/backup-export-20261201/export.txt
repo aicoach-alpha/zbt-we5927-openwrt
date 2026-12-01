@@ -1,0 +1,6 @@
+test_export_requires_live_grant_and_intact_archive (test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.151s
+
+OK
