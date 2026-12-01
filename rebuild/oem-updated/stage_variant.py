@@ -107,23 +107,12 @@ def stage(image, out):
         pkg = tmp / "oem-updated-ui-dev"
         files = pkg / "files"
         shutil.copytree(tmp / "preview/preview/www", files / "www")
-        # Both OEM menu profiles and the login response constrain the UI to radio0.
+        from frontend.menu_policy import apply_menu_policy
+        # Both profiles use the same board-specific capability policy.
         for profile in ("menu_conf.json", "menu_conf1.json"):
-            profile_path=files / "www" / profile
-            menu=json.loads(profile_path.read_text())
-            for key in ("srv_cloud_login","srv_cloud_control"):
-                if key not in menu["srv"]:
-                    raise ValueError("OEM cloud menu anchor missing: "+key)
-                menu["srv"][key]=0
-            # Both options are absent or off in the verified WE5927 profiles.
-            for group, key in (("config", "isGps"), ("srv", "speech")):
-                if menu[group].get(key, 0) != 0:
-                    raise ValueError("Unexpected OEM capability: " + key)
-                menu[group][key] = 0
-            profile_path.write_text(json.dumps(menu,indent=2)+"\n")
-            wifi = menu["wifi"]
-            if (wifi["wifi_2"], wifi["wifi_5"], wifi["wifi_60"]) != (1, 0, 0):
-                raise ValueError("unexpected radio capabilities in " + profile)
+            profile_path = files / "www" / profile
+            menu = apply_menu_policy(json.loads(profile_path.read_text()))
+            profile_path.write_text(json.dumps(menu, indent=2) + "\n")
         app = files / APP
         original = app.read_text()
         code = original
