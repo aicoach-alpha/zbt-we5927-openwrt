@@ -116,7 +116,9 @@ case "$1" in
         mac="$(cat /sys/class/net/usb0/address 2>/dev/null | tr 'a-z' 'A-Z')" || error "LTE MAC unavailable"
         rx="$(cat /sys/class/net/usb0/statistics/rx_bytes 2>/dev/null)" || error "LTE counters unavailable"
         tx="$(cat /sys/class/net/usb0/statistics/tx_bytes 2>/dev/null)" || error "LTE counters unavailable"
-        case "$rx:$tx" in *[!0-9:]*|:*|*:) error "LTE counters invalid";; esac
+        for counter in "$rx" "$tx"; do
+            case "$counter" in ''|*[!0-9]*) error "LTE counters invalid";; esac
+        done
         [ -n "$mac" ] || error "LTE MAC unavailable"
         ipv6="$(printf '%s' "$state" | jsonfilter -e '@["ipv6-address"][*].address' || true)"
         success "get module status success"
