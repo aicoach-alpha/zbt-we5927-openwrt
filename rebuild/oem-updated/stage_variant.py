@@ -358,6 +358,12 @@ def stage(image, out):
             ('console.log(e),this.proxy_req("post","/webapi?op=delete_static_dhcp",e,(function(t){"1"==t.code&&a.get_static_dhcp()}),!0)',
              'if(e.maclist.length!==1){a.$message.error("Select one reservation at a time.");return}if(!/^[0-9a-f]{64}$/.test(a._reservationRevision||"")){a.$message.error("Refresh reservation list.");return}window.confirm("Delete selected DHCP reservation?")&&(e.revision=a._reservationRevision,e.confirmation="DELETE_RESERVATION",a._reservationRevision="",a.$req.post("/webapi?op=delete_static_dhcp",e).then(function(r){if(!r||r.code!=="1")throw Error("Delete rejected");return a.get_static_dhcp()}).catch(function(){a.$message.error("Delete not confirmed; refresh. Select one reservation at a time.")}))'),
         ))
+        # Preserve the vendor form, replace its reservation transaction methods.
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("put_static:function()")
+        end=dhcp_source.index("get_dhcp_config:function()",start)
+        edit_chunk(dhcp_name, [(dhcp_source[start:end],
+            (HERE / "frontend/dhcp-reservation-methods.js").read_text().strip()+",")])
         # Replace the legacy seven-day chart with the actual volatile native
         # 24-hour observation contract, preserving the original navigation.
         traffic_name = "chunk-2d0dac93.ea499f5a.js"
