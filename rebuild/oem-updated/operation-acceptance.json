@@ -73,10 +73,12 @@
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "getAutoreboot": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.cron:rebootStatus",
-      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py",
-      "limitations": "Native managed schedule read, absent spool defaults and current revision; disposable spool only. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py; rebuild/oem-updated/mandatory-read-source-review.json; scripts/tests/test_oem_mandatory_read_source_review.py",
+      "release_limitations": "Native managed schedule read, absent spool defaults and current revision; disposable spool only. Isolated fixture acceptance only; original OEM browser UAT pending.",
+      "source_review": "Exact staged read UI mapping, OEM provider fixture and unchanged native source acceptance verified. Read scope only; browser and hardware UAT pending.",
+      "candidate_review": "oem-mandatory-read-source-review.v1"
     },
     "getWiFi2": {
       "state": "FIXTURE_PASS",
@@ -173,10 +175,12 @@
       "limitations": "Active leases only; physical DHCP and browser validation pending."
     },
     "get_dhcp_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native OpenWrt board/UCI/RPC",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads",
-      "limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads; rebuild/oem-updated/mandatory-read-source-review.json; scripts/tests/test_oem_mandatory_read_source_review.py",
+      "release_limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending.",
+      "source_review": "Exact staged read UI mapping, OEM provider fixture and unchanged native source acceptance verified. Read scope only; browser and hardware UAT pending.",
+      "candidate_review": "oem-mandatory-read-source-review.v1"
     },
     "get_disk": {
       "state": "FIXTURE_PASS",
@@ -226,10 +230,12 @@
       "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
     },
     "get_lan_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native OpenWrt board/UCI/RPC",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads",
-      "limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads; rebuild/oem-updated/mandatory-read-source-review.json; scripts/tests/test_oem_mandatory_read_source_review.py",
+      "release_limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending.",
+      "source_review": "Exact staged read UI mapping, OEM provider fixture and unchanged native source acceptance verified. Read scope only; browser and hardware UAT pending.",
+      "candidate_review": "oem-mandatory-read-source-review.v1"
     },
     "get_lan_status": {
       "state": "SOURCE_COMPLETE",
