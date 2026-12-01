@@ -1,56 +1,10 @@
 {
   "scope": "current_source_only_not_image_or_hardware_acceptance",
-  "native_commit": "83fe90d6988fc0ce01d0899355f842bb9548c2f6",
+  "native_commit": "ceffe8a9ed88da30a91298438b83a13801f953c3",
   "shared_commit": "96087abf0898366aa83e0b1199049660aa6d6941",
   "shared_files": 78,
-  "native_identical": 69,
-  "native_differences": [
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
-      "native_sha256": "4d12859a80959bddc6fa9451142125f4bad7ccc1c30a9f4c7ce522f9cc6a8639",
-      "shared_sha256": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
-      "native_sha256": "b495e3c89f4e458810f9b5d4932d1fe066886f43f5567abc4def48e29b1fd61b",
-      "shared_sha256": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin",
-      "native_sha256": "3ae3ea5adffcf19bd73a864daa47baf0c6a4f270db02b4711675af0e5c16e5b3",
-      "shared_sha256": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi",
-      "native_sha256": "8ec1da484b8dab5389f3819b80c399ea9476bcc8feb2d5ff6c925d420f3d5d2c",
-      "shared_sha256": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls",
-      "native_sha256": "980587245612c4c21ea721a64bd53da024e862614e0b67d211d78758525c57b0",
-      "shared_sha256": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-sms/Makefile",
-      "native_sha256": "676d8e2a2246acc56d3268595c664e2fa6ca68a019802ad76df2037f18b8e992",
-      "shared_sha256": "8c22f977a6aa85073e04796bc2847ea00bf36012fb539a31a01d2d93406442f4"
-    },
-    {
-      "path": "source/veci-cellular-we5927/files/usr/libexec/rpcd/veci.sms",
-      "native_sha256": "204148f514b0be28730960cb067302facd8700756274e84c57a39c6a39701bb5",
-      "shared_sha256": "169c11d764c0cba4542feb339b4b526a87978c3df48be20f2f2d13536e6754ea"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify",
-      "native_sha256": "dcebdf3557a76d75b2427c0cd73bb90f1d62250335a54cd72b855fae71372344",
-      "shared_sha256": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore",
-      "native_sha256": "73ddfb40efced8e6ad105ef0fe723078e3093e0f6b99e289616d71c0850e8bc2",
-      "shared_sha256": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32"
-    }
-  ],
+  "native_identical": 78,
+  "native_differences": [],
   "native_source_gate": "39/39 PASS",
   "shared_stale_receipts": 0,
   "oem_stage_commit": "f96924abf0b3b4119c79f04a4ad25f30f8a07840",
@@ -65,14 +19,20 @@
     "source_gate": "39/39 PASS"
   },
   "wifi_reconciliation": {
-    "status": "OEM_and_shared_integrated_native_pending",
+    "status": "source_integrated_all_three_branches",
     "fixture": "PASS",
-    "observations": "iw and hostapd count, interface counters, not client connectivity proof"
+    "observations": "iw and hostapd counts and interface counters; physical association and connectivity not verified"
   },
   "guest_reconciliation": {
     "status": "source_integrated",
     "live_observation_fixture": "PASS",
     "packet_isolation": "not_run",
     "startup_default": "disabled"
+  },
+  "runtime_reconciliation": {
+    "status": "source_integrated",
+    "renewed_runtime_scopes": 24,
+    "renewed_sms_scopes": 5,
+    "firmware_built": false
   }
 }
