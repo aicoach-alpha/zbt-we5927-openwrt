@@ -1,0 +1,38 @@
+{
+  "base_commit": "cccec88",
+  "target_commit": "92d886bd7e1221c058d03aa99869daf4dcd9b845",
+  "base_manifest_sha256": "85afee70742b6a4f5fc47936b0484ee36c59ab7a4cb57be7f29fbfa6d53c0812",
+  "changed_files": {
+    "files/usr/libexec/oem-updated/read-only-adapter": {
+      "before": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
+      "after": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0"
+    },
+    "files/www/assets/js/chunk-1ef12905.aa3de63a.js": {
+      "before": "6dbe66d6b5454ee022361122b3a0826ce1cf11a03d507a7e00a5c99ddd608c5f",
+      "after": "30397168eb73ac2e6165d2e9e68db0a7ee99beb51f310bcd802be4e754dd87fb"
+    },
+    "files/www/assets/js/chunk-2d20f743.9c6cf458.js": {
+      "before": "e0eb3ecb3b6588426f39226d09ea60306a9c1f31e199a609ab54f4291a51ab2c",
+      "after": "1483509e8256d526179beccb8a7b7543873e040a18f8b7f063f94b077bb7ddef"
+    },
+    "files/www/assets/js/chunk-2d224d12.c4bda38e.js": {
+      "before": "4c824020f8628d5ec9a3cdb209631430892f7b95bdf1a2c1c3aedff7832af901",
+      "after": "9b9e80d7faa86f37cf12855876b87c8daf13c74bf3ae5179cdcd7339d8bcf87f"
+    },
+    "files/www/assets/js/chunk-2d225296.9ea3b9f6.js": {
+      "before": "90add4b43446a596d60206574a4b1615a2206cf369de35c7e2dfc91638563d52",
+      "after": "9a354b8c67e5f2bfa90237ee01bf430afa23380f1036585c0d4e228f87f5c1dc"
+    },
+    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": {
+      "before": "cf94855a451b361172bceb1951f7933ebe0dfd793bf3f473343970ff02395a13",
+      "after": "79a497b144947d8d63df75105c460d1e5357720b6963164895a1181c888efe27"
+    },
+    "files/www/oem-tools/tools.js": {
+      "before": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
+      "after": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac"
+    }
+  },
+  "unchanged_count": 102,
+  "full_restage": false,
+  "flash_allowed": false
+}

@@ -1,5 +1,6 @@
-.
+test_board_and_channels (test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels) ... ok
+
 ----------------------------------------------------------------------
-Ran 1 test in 2.563s
+Ran 1 test in 7.157s
 
 OK

@@ -1,5 +1,6 @@
-.
+test_observation_never_proves_isolation_or_configuration (test_oem_guest_observation_reads.GuestObservationReads.test_observation_never_proves_isolation_or_configuration) ... ok
+
 ----------------------------------------------------------------------
-Ran 1 test in 2.262s
+Ran 1 test in 8.040s
 
 OK
