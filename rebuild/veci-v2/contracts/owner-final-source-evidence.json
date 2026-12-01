@@ -386,14 +386,14 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/guest_wifi_isolation.txt",
-        "log_sha256": "6a13b63c7e7730082abb99c74ab46686abd55a85c115d7cdd21d0aae10986563"
+        "log_sha256": "f576f2d4fae4e6fbbff49b9a9640a31d98e4346012fd7e71394704d911497114"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "8ce0b5f9aaffefc4aab7ee490fb92badb443f1074cf2d5c8b129d7d8d2991f56",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
         "scripts/tests/test_guest_isolation_readonly.py": "849a620674fa14c15be934bb49d6f9a43d89b9f491a8eb3ade5f2643b6ca0bbd",
-        "scripts/tests/test_guest_live_observation.py": "a547866cef25517ca9888f84138ef6aa5905180d5faa92606321c7437c900675",
+        "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",
         "scripts/tests/test_guest_startup_guard.py": "a541802b0a65a4103b70480f685b223a3011630077c439a869c9b11f96b2f89b",
         "scripts/tests/test_owner_guest_native_acceptance.py": "78630ec009bd5bd5ae06870263b116a1620cf095afa62368b681006a2874f93c",
         "source/veci-app-guest/Makefile": "dd96980a987d8dd27b81dd3be964c7a950ceb05238d3dfed908702357384a0fa",

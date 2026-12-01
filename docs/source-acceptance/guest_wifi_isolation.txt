@@ -3,7 +3,7 @@ test_real_guest_provisioning_is_disabled_and_no_lan_forward (test_owner_guest_na
 test_source_has_fail_closed_guest_rollback_and_packet_scope (test_owner_guest_native_acceptance.GuestNativeProvisioning.test_source_has_fail_closed_guest_rollback_and_packet_scope) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.243s
+Ran 2 tests in 0.170s
 
 OK
 
@@ -12,7 +12,7 @@ test_configuration_states_using_fake_uci (test_guest_isolation_readonly.GuestIso
 test_separate_read_and_explicit_write_methods (test_guest_isolation_readonly.GuestIsolationReadonly.test_separate_read_and_explicit_write_methods) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.116s
+Ran 2 tests in 0.090s
 
 OK
 
@@ -28,7 +28,7 @@ test_rollback_restarts_services_only_after_runtime_activation (test_guest_startu
 test_status_reports_active_only_if_radio_and_http_are_enabled (test_guest_startup_guard.GuestSafety.test_status_reports_active_only_if_radio_and_http_are_enabled) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.016s
+Ran 9 tests in 0.018s
 
 OK
 
@@ -36,6 +36,6 @@ OK
 test_guest_live_observation_is_not_isolation (test_guest_live_observation.GuestLiveObservation.test_guest_live_observation_is_not_isolation) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.071s
+Ran 1 test in 0.094s
 
 OK
