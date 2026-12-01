@@ -1,0 +1,8 @@
+{
+  "manifest_sha256": "1f0d2ac663b6caa65d47090dc2fd716b0817a446d26292a3131ed17e51405f0b",
+  "component_sha256": "b20baff8d709459dddc052440ce3db49e77d7072692b2aad46f2de980cca39bc",
+  "source_stage_sha256": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
+  "backend_exact": true,
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}

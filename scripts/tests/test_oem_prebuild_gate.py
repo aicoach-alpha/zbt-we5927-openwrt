@@ -252,3 +252,21 @@ class PrebuildGate(unittest.TestCase):
                     r["logs"][f]=hashlib.sha256((root/f).read_bytes()).hexdigest()
                     (root/receipt).write_text(json.dumps(r))
                     self.assertFalse(validate(op,row,self.a["reference_sha256"],root))
+
+    def test_dhcp_reservation_source_receipt_retains_runtime_gate(self):
+        import tempfile, shutil
+        from prebuild_gate import DHCP_RESERVATION_OPS,DHCP_RESERVATION_FILES,DHCP_RESERVATION_LOGS,dhcp_reservation_review_valid
+        ops=set(DHCP_RESERVATION_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in DHCP_RESERVATION_FILES|set(DHCP_RESERVATION_LOGS)|{"rebuild/oem-updated/dhcp-reservation-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["delete_static_dhcp"]
+            self.assertTrue(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))
+            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"scripts/tests/test_oem_dhcp_staged_transactions.py"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))

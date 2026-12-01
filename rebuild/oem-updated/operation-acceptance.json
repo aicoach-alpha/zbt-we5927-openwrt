@@ -61,10 +61,12 @@
       "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "delete_static_dhcp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.dhcp:status/delete",
-      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl",
-      "limitations": "Delete one selected reservation with revision and confirmation. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending."
+      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl; rebuild/oem-updated/dhcp-reservation-source-review.json",
+      "release_limitations": "Delete one selected reservation with revision and confirmation. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending.; Actual browser refresh failure behavior, physical DHCP and runtime acceptance remain pending.",
+      "candidate_review": "oem-dhcp-reservation-source-review.v1",
+      "source_review": "Exact staged read/delete method fixture, explicit confirmation, revision rejection, duplicate submission prevention and native source receipt. Source only; no physical service or release acceptance."
     },
     "enable_mptcp_set": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -432,10 +434,12 @@
       "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
     },
     "get_static_dhcp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.dhcp:status",
-      "evidence": "scripts/tests/test_oem_native_reuse.py",
-      "limitations": "Read-only list; per-entry lease time and write integration pending."
+      "evidence": "scripts/tests/test_oem_native_reuse.py; rebuild/oem-updated/dhcp-reservation-source-review.json",
+      "release_limitations": "Read-only list; per-entry lease time and write integration pending.; Actual browser refresh failure behavior, physical DHCP and runtime acceptance remain pending.",
+      "candidate_review": "oem-dhcp-reservation-source-review.v1",
+      "source_review": "Exact staged read/delete method fixture, explicit confirmation, revision rejection, duplicate submission prevention and native source receipt. Source only; no physical service or release acceptance."
     },
     "get_static_route": {
       "state": "FIXTURE_PASS",
