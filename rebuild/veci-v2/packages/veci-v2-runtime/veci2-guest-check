@@ -157,11 +157,12 @@ guest_runtime() (
     { printf unavailable; exit 0; }
   snapshot=$(ubus -S -t 3 call network.wireless status '{}' 2>/dev/null) ||
     { printf unavailable; exit 0; }
-  guest_if=$(printf '%s' "$snapshot" | jsonfilter -e '@.radio0.interfaces[@.section="veci_guest"].ifname' 2>/dev/null || :)
+  guest_if=$(printf '%s' "$snapshot" | jsonfilter -e '@.radio0.interfaces[@.section="veci_guest"].ifname' 2>/dev/null) || { printf unavailable; exit 0; }
   case "$guest_if" in
     '') printf not_observed; exit 0;;
     .|..|-*|*[!A-Za-z0-9_.-]*) printf unavailable; exit 0;;
   esac
+  [ "${#guest_if}" -le 15 ] || { printf unavailable; exit 0; }
   radio=$(timeout 3 iw dev "$guest_if" info 2>/dev/null) || { printf unavailable; exit 0; }
   printf '%s\n' "$radio" | grep -Eq '^[[:space:]]*type AP$' ||
     { printf not_observed; exit 0; }
