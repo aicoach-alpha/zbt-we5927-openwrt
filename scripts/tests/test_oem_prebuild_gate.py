@@ -150,3 +150,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/guest-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(board_guest_review_valid("get_wifi_guest",row,self.a["reference_sha256"],root))
+
+    def test_mandatory_read_receipts_are_source_only_and_fail_on_drift(self):
+        import tempfile, shutil
+        from prebuild_gate import MANDATORY_READ_OPS, MANDATORY_READ_FILES, MANDATORY_READ_LOGS, mandatory_read_review_valid
+        ops=set(MANDATORY_READ_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in MANDATORY_READ_FILES|set(MANDATORY_READ_LOGS)|{"rebuild/oem-updated/mandatory-read-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["get_dhcp_config"]
+            self.assertTrue(mandatory_read_review_valid("get_dhcp_config",row,self.a["reference_sha256"],root))
+            self.assertFalse(mandatory_read_review_valid("get_dhcp_config",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/backend/read-only-adapter.sh"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(mandatory_read_review_valid("get_dhcp_config",row,self.a["reference_sha256"],root))

@@ -216,6 +216,39 @@ def board_guest_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+MANDATORY_READ_OPS = {'get_lan_config': 'SOURCE_COMPLETE', 'get_dhcp_config': 'SOURCE_COMPLETE', 'getAutoreboot': 'SOURCE_COMPLETE'}
+MANDATORY_READ_SCHEMA = 'oem-mandatory-read-source-review.v1'
+MANDATORY_READ_FILES = set(['rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/schedule-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron.awk', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/cron.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js', 'scripts/tests/test_oem_dhcp_read_boundary.py', 'scripts/tests/test_oem_mandatory_read_source_review.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_schedule_read_contract.py', 'scripts/tests/test_oem_schedule_transaction_view.py', 'scripts/tests/test_oem_schedule_view.py', 'scripts/tests/test_owner_cron_acceptance.py', 'scripts/tests/test_owner_dhcp_dns_acceptance.py', 'scripts/tests/test_owner_interfaces_acceptance.py', 'scripts/uat/test-cron-host.py', 'scripts/uat/test-interfaces-host.py', 'scripts/uat/test-owner-dhcp-dns.py'])
+MANDATORY_READ_LOGS = {'docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt': 2, 'docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt': 3, 'docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt': 1, 'docs/source-acceptance/interface_wan_lan.txt': 2, 'docs/source-acceptance/dhcp_dns_static_leases.txt': 2, 'docs/source-acceptance/system_cron_scheduler.txt': 3}
+
+def mandatory_read_review_valid(op, row, reference, root=None):
+    if (op not in MANDATORY_READ_OPS or row.get("state") != MANDATORY_READ_OPS[op]
+            or row.get("candidate_review") != MANDATORY_READ_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/mandatory-read-source-review.json").read_text())
+        if (r["schema"] != MANDATORY_READ_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != MANDATORY_READ_OPS
+                or r["scope"] != "lan_dhcp_schedule_reads_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != MANDATORY_READ_FILES
+                or set(r["logs"]) != set(MANDATORY_READ_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in MANDATORY_READ_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return "EXACT_MANDATORY_READ_COMPONENTS=3/3; NATIVE_RECEIPTS_REUSED=3/3; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt").read_text()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -229,7 +262,8 @@ def check_candidate(manifest, acceptance):
                              or local_ui_review_valid(op, row, manifest["reference_sha256"])
                              or firmware_traffic_review_valid(op, row, manifest["reference_sha256"])
                              or monitor_review_valid(op, row, manifest["reference_sha256"])
-                             or board_guest_review_valid(op, row, manifest["reference_sha256"])))):
+                             or board_guest_review_valid(op, row, manifest["reference_sha256"])
+                             or mandatory_read_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:
