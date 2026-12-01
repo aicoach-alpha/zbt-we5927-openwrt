@@ -83,10 +83,18 @@ except (KeyError,IndexError,TypeError,ValueError): sys.exit(1)
             self.assertIn(s,r.stdout)
 
     def test_static_dhcp_native_translation(self):
-        r=self.invoke("get_static_dhcp",{"ok":True,"leases":[{"index":0,"mac":"aa:bb:cc:dd:ee:ff","ip":"192.168.1.2","name":"client"}]})
+        r=self.invoke("get_static_dhcp",{"ok":True,"revision":"a"*64,"leases":[{"index":0,"mac":"aa:bb:cc:dd:ee:ff","ip":"192.168.1.2","name":"client"}]})
         self.assertEqual(r.returncode,0,r.stderr)
         self.assertIn("AA:BB:CC:DD:EE:FF(192.168.1.2)",r.stdout)
         self.assertIn("name=client",r.stdout)
+        self.assertIn("revision="+"a"*64,r.stdout)
+        for revision in ("", "bad", "a"*63, "G"*64):
+            r=self.invoke("get_static_dhcp",{"ok":True,"revision":revision,"leases":[]})
+            self.assertNotEqual(r.returncode,0)
+            self.assertNotIn("code=1",r.stdout)
+        r=self.invoke("get_static_dhcp",{"ok":True,"leases":[]})
+        self.assertNotEqual(r.returncode,0)
+
         self.assertNotIn("192.168.7.1",r.stdout)
 
     def test_dmz_native_translation(self):

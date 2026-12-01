@@ -170,7 +170,10 @@ case "$1" in
         # Confirm the provider returned an array, not a partial error object.
         (json_load "$native" && json_get_type typ leases && [ "$typ" = array ]) || error "DHCP inventory invalid"
         neighbours="$(lan_neighbours)" || error "LAN neighbours unavailable"
+        revision="$(field '@.revision')" || error "DHCP revision unavailable"
+        printf '%s\n' "$revision" | grep -Eq '^[0-9a-f]{64}$' || error "DHCP revision invalid"
         success "get_static_dhcp success"
+        json_add_string revision "$revision"
         json_add_array arp_mac_list
         for neighbour in $neighbours; do json_add_string "" "$neighbour"; done
         json_close_array
