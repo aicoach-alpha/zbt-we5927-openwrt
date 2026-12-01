@@ -386,13 +386,14 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/guest_wifi_isolation.txt",
-        "log_sha256": "b3ebd4f369a0a4eaceb1a70b10c9f918acd68047f5501173e49e4695cc3439fa"
+        "log_sha256": "6a13b63c7e7730082abb99c74ab46686abd55a85c115d7cdd21d0aae10986563"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "11a3da690607e9d87b7c7c99ad9b54e1941d1308b206250fc081b1c6e103a189",
-        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "e118d4c03804513bd1998c4e8dde0323811362239075dc309c63648e342868a9",
-        "scripts/tests/test_guest_isolation_readonly.py": "37415fe7076a9c52496eec6c8660dcaa905bb5de23517835e0205e15f5034ce5",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
+        "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "8ce0b5f9aaffefc4aab7ee490fb92badb443f1074cf2d5c8b129d7d8d2991f56",
+        "scripts/tests/test_guest_isolation_readonly.py": "849a620674fa14c15be934bb49d6f9a43d89b9f491a8eb3ade5f2643b6ca0bbd",
+        "scripts/tests/test_guest_live_observation.py": "a547866cef25517ca9888f84138ef6aa5905180d5faa92606321c7437c900675",
         "scripts/tests/test_guest_startup_guard.py": "a541802b0a65a4103b70480f685b223a3011630077c439a869c9b11f96b2f89b",
         "scripts/tests/test_owner_guest_native_acceptance.py": "78630ec009bd5bd5ae06870263b116a1620cf095afa62368b681006a2874f93c",
         "source/veci-app-guest/Makefile": "dd96980a987d8dd27b81dd3be964c7a950ceb05238d3dfed908702357384a0fa",
@@ -406,12 +407,14 @@
         "test_configuration_states_using_fake_uci",
         "test_provision_does_not_restart_wifi_network",
         "test_failed_provision_rolls_back_without_wifi_reload",
-        "test_inactive_guest_cleanup_does_not_restart_network"
+        "test_inactive_guest_cleanup_does_not_restart_network",
+        "test_guest_live_observation_is_not_isolation"
       ],
       "test_source_files": [
         "scripts/tests/test_owner_guest_native_acceptance.py",
         "scripts/tests/test_guest_isolation_readonly.py",
-        "scripts/tests/test_guest_startup_guard.py"
+        "scripts/tests/test_guest_startup_guard.py",
+        "scripts/tests/test_guest_live_observation.py"
       ]
     },
     "interface_wan_lan": {
