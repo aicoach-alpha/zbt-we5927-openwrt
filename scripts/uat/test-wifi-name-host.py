@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as tmp:
         file = root / command
         file.write_text(body)
         file.chmod(0o700)
-    env = dict(os.environ, PATH=f"{root}:" + os.environ["PATH"])
+    env = dict(os.environ, PATH=f"{root}:{Path(os.environ['VECI_LIBUBOX_PREFIX']) / 'bin'}:" + os.environ["PATH"])
 
     def call(method, **params):
         # OpenWrt runs /bin/sh via BusyBox ash. libubox jshn.sh uses

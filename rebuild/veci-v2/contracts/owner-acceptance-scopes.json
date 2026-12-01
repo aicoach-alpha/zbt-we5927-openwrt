@@ -934,7 +934,8 @@
       "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js"
     ],
     "suites": [
-      "test_owner_wifi_acceptance.py"
+      "test_owner_wifi_acceptance.py",
+      "test_veci_v2_wifi_client_observation_20261126.py"
     ],
     "test_ids": [
       "test_primary_ap_native_uci",
@@ -963,7 +964,8 @@
       "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js"
     ],
     "suites": [
-      "test_owner_wifi_acceptance.py"
+      "test_owner_wifi_acceptance.py",
+      "test_veci_v2_wifi_client_observation_20261126.py"
     ],
     "test_ids": [
       "test_primary_ap_native_uci",
@@ -992,7 +994,8 @@
       "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js"
     ],
     "suites": [
-      "test_owner_wifi_acceptance.py"
+      "test_owner_wifi_acceptance.py",
+      "test_veci_v2_wifi_client_observation_20261126.py"
     ],
     "test_ids": [
       "test_primary_ap_native_uci",
