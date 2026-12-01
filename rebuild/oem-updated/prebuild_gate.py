@@ -36,18 +36,24 @@ CANDIDATE_GATES = {
     "dependencies_and_target_reviewed", "security_and_rollback_reviewed",
 }
 
-REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port"}
+REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port",
+    "config_ss_redir", "config_ss_tunnel_dns", "config_ss_tunnel_server",
+    "enable_mptcp_set", "url_upgrade"}
 RETIRED_REVIEW_SCHEMA = "oem-retired-actions-source-review.v1"
 REVIEW_SOURCE_FILES = {
     "rebuild/oem-updated/backend/webapi", "rebuild/oem-updated/stage_variant.py",
     "rebuild/oem-updated/frontend/menu_policy.py",
     "scripts/tests/test_oem_retired_actions.py", "scripts/tests/test_oem_module_status.py",
     "scripts/tests/test_oem_menu_policy.py",
+    "rebuild/oem-updated/frontend/legacy_request_audit.py",
+    "rebuild/oem-updated/frontend/smb-view.js",
+    "scripts/tests/test_oem_retired_staged_review.py",
 }
 REVIEW_LOGS = {
     "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": 2,
     "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": 16,
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": 1,
 }
 def retired_review_valid(op, row, reference, root=None):
     """Only source-level denial, never a substitute for browser or release UAT."""
@@ -74,7 +80,11 @@ def retired_review_valid(op, row, reference, root=None):
             log = (root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        return "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
+        return (
+            "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
+            and "RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in
+            (root/"docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt").read_text()
+        )
     except (OSError, ValueError, KeyError, TypeError):
         return False
 

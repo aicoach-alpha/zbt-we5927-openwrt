@@ -31,20 +31,26 @@
     "config_ss_redir": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/retired-actions-source-review.json; scripts/tests/test_oem_retired_staged_review.py",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "source_review": "Backend refusal and exact staged asset inventory verify absence of literal requests and raw operation tokens. Source-only.",
+      "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "config_ss_tunnel_dns": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/retired-actions-source-review.json; scripts/tests/test_oem_retired_staged_review.py",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "source_review": "Backend refusal and exact staged asset inventory verify absence of literal requests and raw operation tokens. Source-only.",
+      "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "config_ss_tunnel_server": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/retired-actions-source-review.json; scripts/tests/test_oem_retired_staged_review.py",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "source_review": "Backend refusal and exact staged asset inventory verify absence of literal requests and raw operation tokens. Source-only.",
+      "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "ddns_detection": {
       "state": "FIXTURE_PASS",
@@ -61,8 +67,10 @@
     "enable_mptcp_set": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Target kernel configuration does not select MPTCP; legacy anyos setting cannot establish native multipath.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/retired-actions-source-review.json; scripts/tests/test_oem_retired_staged_review.py",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "source_review": "Backend refusal and exact staged asset inventory verify absence of literal requests and raw operation tokens. Source-only.",
+      "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "getAutoreboot": {
       "state": "FIXTURE_PASS",
@@ -931,8 +939,10 @@
     "url_upgrade": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Arbitrary URL installation retired; pinned signed update path required and release-gated.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/retired-actions-source-review.json; scripts/tests/test_oem_retired_staged_review.py",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "source_review": "Backend refusal and exact staged asset inventory verify absence of literal requests and raw operation tokens. Source-only.",
+      "candidate_review": "oem-retired-actions-source-review.v1"
     }
   },
   "additional_gates": {

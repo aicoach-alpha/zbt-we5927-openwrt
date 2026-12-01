@@ -41,7 +41,9 @@ class PrebuildGate(unittest.TestCase):
 
 
     def test_retired_review_only_clears_source_gate_not_release(self):
-        ops={"mesh_botton","set_disk","set_port"}
+        from prebuild_gate import REVIEWED_RETIRED_OPS
+        ops=REVIEWED_RETIRED_OPS
+        self.assertEqual(len(ops),8)
         _,candidate,_=check_candidate(self.m,self.a)
         _,release,_=check(self.m,self.a)
         self.assertFalse(ops.intersection(candidate))
