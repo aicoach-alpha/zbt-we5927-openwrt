@@ -521,8 +521,9 @@
     "mesh_botton": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor mesh script retired; native mesh provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
-      "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py",
+      "limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained."
     },
     "online_upgrade_apply": {
       "state": "UNIMPLEMENTED",
@@ -662,8 +663,9 @@
     "set_disk": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy public web-root deletion rejected; separate safe native storage lifecycle remains unimplemented.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused",
-      "limitations": "Explicit rejection only, not functional support. Original UI and release review pending."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py",
+      "limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained."
     },
     "set_dmz": {
       "state": "FIXTURE_PASS",
@@ -745,8 +747,9 @@
     "set_port": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Target uses fixed board topology; legacy switch remapping is not compatible without board-specific verification.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused",
-      "limitations": "Explicit rejection only, not functional support. Original UI and release review pending."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py",
+      "limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained."
     },
     "set_pptp": {
       "state": "FIXTURE_PASS",

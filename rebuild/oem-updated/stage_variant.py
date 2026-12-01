@@ -216,7 +216,12 @@ def stage(image, out):
             path.write_text(value)
             subprocess.run(["node","--check",str(path)],check=True)
         # Retire legacy write actions while retaining their read-only screens.
-        for name, first, last, offset, digest, replacement in [('chunk-054410f4.4ba087eb.js', 'set_disk:function()', '},created:function()', 0, 'ef4f24ae784de28098b197b0784e072cb4716f2240e821ec23d0ed0871d8b964', 'set_disk:function(){this.$message.warning("Disk inventory only. Removal is not available on this firmware.")}'), ('chunk-67a9aa7e.bc7a8d2d.js', 'setWan:function(t)', '}}}),c=o', 1, '7c2ff2d96397c724311a6f7fdb4dfbf4c4c4e1a4dee28e7b179de868283f0701', 'setWan:function(){this.$message.warning("Physical WAN/LAN port mapping is fixed on WE5927-2SIM.")},set_wan:function(){this.$message.warning("Physical port remapping is unavailable.")}'), ('chunk-35f2fde8.10293474.js', 'meshAction:function()', '},created:function()', 0, 'e50c1d925487f63136e92b942309eaaf2a3f11b71b29c92ab922600db049932d', 'meshAction:function(){this.$message.warning("Mesh provisioning is unavailable. Use the read-only mesh inventory in Native services.")}')]:
+        retired_actions = (
+            ('chunk-054410f4.4ba087eb.js', 'set_disk:function()', '},created:function()', 0, 'ef4f24ae784de28098b197b0784e072cb4716f2240e821ec23d0ed0871d8b964', 'set_disk:function(){this.$message.warning("Disk inventory only. Removal is not available on this firmware.")}'),
+            ('chunk-67a9aa7e.bc7a8d2d.js', 'setWan:function(t)', '}}}),c=o', 1, '7c2ff2d96397c724311a6f7fdb4dfbf4c4c4e1a4dee28e7b179de868283f0701', 'setWan:function(){this.$message.warning("Physical WAN/LAN port mapping is fixed on WE5927-2SIM.")},set_wan:function(){this.$message.warning("Physical port remapping is unavailable.")}'),
+            ('chunk-35f2fde8.10293474.js', 'meshAction:function()', '},created:function()', 0, 'e50c1d925487f63136e92b942309eaaf2a3f11b71b29c92ab922600db049932d', 'meshAction:function(){this.$message.warning("Mesh provisioning is unavailable. Use the read-only mesh inventory in Native services.")}'),
+        )
+        for name, first, last, offset, digest, replacement in retired_actions:
             stock = (files / "www/assets/js" / name).read_text()
             start = stock.index(first)
             end = stock.index(last, start) + offset
