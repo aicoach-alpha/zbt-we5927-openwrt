@@ -272,6 +272,16 @@ def stage(image, out):
             raise ValueError("OEM firmware component changed")
         firmware_view = (HERE / "frontend/firmware-view.js").read_text().strip()
         edit_chunk(firmware_name, [(component, "var u=" + firmware_view + ",a=u.render,n=[]")])
+        # Guest remains optional; the legacy GET configuration form is retired.
+        guest_name = "chunk-2d0c11c7.1bbced5d.js"
+        stock = (files / "www/assets/js" / guest_name).read_text()
+        start = stock.index("var i=function()")
+        end = stock.index(',o=a,u=s("2877")', start)
+        component = stock[start:end]
+        if sha(component.encode()) != "5ac1c83f0c347983ba7200060fbb85444e673ac75f37133a1ed5a06d1ad7a8b8":
+            raise ValueError("OEM guest component changed")
+        guest_view = (HERE / "frontend/guest-view.js").read_text().strip()
+        edit_chunk(guest_name, [(component, "var a=" + guest_view + ",i=a.render,n=[]")])
         voice_name = "chunk-2d0d6200.6fca3f4f.js"
         voice = (files / "www/assets/js" / voice_name).read_text()
         start = voice.index("var i=function")
