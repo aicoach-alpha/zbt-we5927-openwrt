@@ -1,6 +1,7 @@
 """Fail closed before expensive compilation; inventory comes from verified OEM staging."""
 import argparse
 import collections
+import hashlib
 import json
 from pathlib import Path
 
@@ -20,7 +21,7 @@ def check(manifest, acceptance):
         state = row["state"]
         # Denying an unsafe/nonexistent hardware feature must be reviewed and
         # its UI disabled and negative behavior tested, not silently counted.
-        if state not in {"FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"} or not row.get("evidence") or row.get("limitations"):
+        if state not in {"FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"} or not row.get("evidence") or row.get("limitations") or row.get("release_limitations") or row.get("candidate_review"):
             blocked.append(op)
     gates = acceptance["additional_gates"]
     if set(gates) != REQUIRED_GATES:
@@ -35,6 +36,48 @@ CANDIDATE_GATES = {
     "dependencies_and_target_reviewed", "security_and_rollback_reviewed",
 }
 
+REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port"}
+RETIRED_REVIEW_SCHEMA = "oem-retired-actions-source-review.v1"
+REVIEW_SOURCE_FILES = {
+    "rebuild/oem-updated/backend/webapi", "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/frontend/menu_policy.py",
+    "scripts/tests/test_oem_retired_actions.py", "scripts/tests/test_oem_module_status.py",
+    "scripts/tests/test_oem_menu_policy.py",
+}
+REVIEW_LOGS = {
+    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": 2,
+    "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": 16,
+    "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": 1,
+}
+def retired_review_valid(op, row, reference, root=None):
+    """Only source-level denial, never a substitute for browser or release UAT."""
+    if (op not in REVIEWED_RETIRED_OPS or row.get("state") != "SOURCE_DISABLED_REVIEWED"
+            or row.get("candidate_review") != RETIRED_REVIEW_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/retired-actions-source-review.json").read_text())
+        if (r["schema"] != RETIRED_REVIEW_SCHEMA or r["reference_sha256"] != reference
+                or set(r["operations"]) != REVIEWED_RETIRED_OPS
+                or r["scope"] != "source_disabled_only"
+                or r["hardware_uat"] != "not_run" or r["browser_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != REVIEW_SOURCE_FILES
+                or set(r["logs"]) != set(REVIEW_LOGS)):
+            return False
+        for name, digest in (r["source_sha256"] | r["logs"]).items():
+            path = root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                return False
+        for name, count in REVIEW_LOGS.items():
+            log = (root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -42,7 +85,9 @@ def check_candidate(manifest, acceptance):
     for op, row in entries.items():
         if (row["state"] not in {"SOURCE_COMPLETE", "SOURCE_DISABLED_REVIEWED",
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
-                or not row.get("evidence") or row.get("limitations")):
+                or not row.get("evidence") or row.get("limitations")
+                or ((row.get("candidate_review") or row.get("release_limitations"))
+                    and not retired_review_valid(op, row, manifest["reference_sha256"]))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

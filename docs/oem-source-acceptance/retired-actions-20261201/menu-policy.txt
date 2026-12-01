@@ -1,0 +1,6 @@
+test_profiles_hide_unavailable_forms_but_keep_guest_discoverable (test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

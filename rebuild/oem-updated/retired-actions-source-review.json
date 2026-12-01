@@ -1,0 +1,27 @@
+{
+  "schema": "oem-retired-actions-source-review.v1",
+  "source_commit": "7ada86a95b6473eb5bd5c5afe322053aaabce8c9",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": [
+    "mesh_botton",
+    "set_disk",
+    "set_port"
+  ],
+  "source_sha256": {
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/stage_variant.py": "3b70e2ab0d3452f5e2a5a3c74cf33749975e8e1ef005b0898a5b5b446fe9dd97",
+    "rebuild/oem-updated/frontend/menu_policy.py": "f0247cb896ca6061c6247a76216972c6c062b05c3fd7978d2461e1f4f0ba7d57",
+    "scripts/tests/test_oem_retired_actions.py": "8d2d8ff0a6200084bf812c9cc68d2818a2834e06ae832d8f98d22e15be41adb0",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/tests/test_oem_menu_policy.py": "98c23a04c5a32a4bd17043c22cad1c0cc0431be1b68f3082a51400cc8bd0ee24"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "343ee7b96b6d5e8c65ad7b699a40667b2f8ea86f9730d2c04965724dbc106502",
+    "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "4769f5a3de66d69a858c5b8c2c3a537f054924e19eb7d21a67c6b05e13fec80e",
+    "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": "7a055904db5ec7f80ea3717fd0f7a6bcbcaa154be5ecd67a168cce931cf87ed4"
+  },
+  "scope": "source_disabled_only",
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}
