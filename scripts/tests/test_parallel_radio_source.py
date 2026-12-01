@@ -21,14 +21,19 @@ class ScopeIntegration(unittest.TestCase):
         self.assertEqual(RECORD["hardware_uat"],"not_run")
         for item in RECORD["reused_byte_identical_sources"]:
             with self.subTest(path=item["path"]):
-                digest=hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest()
-                if digest==item["sha256"]:continue
-                self.assertEqual(digest,item.get("oem_successor_sha256"))
-                commit=item.get("oem_successor_commit")
-                self.assertEqual(commit,"45c5d9bf83495a138e1e9dfd66a836a3dbae0a39")
-                subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",commit,"HEAD"],check=True)
-                committed=subprocess.check_output(["git","-C",str(ROOT),"show",commit+":"+item["path"]])
-                self.assertEqual(hashlib.sha256(committed).hexdigest(),digest)
+                # Original imported digest is retained; its external historical
+                # Git object is unavailable in this repository. Verify both
+                # reachable reviewed successors and exact current bytes.
+                accepted=item["sha256"]
+                for prefix,pinned in (("oem_successor","45c5d9bf83495a138e1e9dfd66a836a3dbae0a39"),("oem_later_successor","f0da1b96c73667045cbed0545418df55a8d5e2c9")):
+                    if prefix+"_commit" not in item:continue
+                    commit=item[prefix+"_commit"]
+                    self.assertEqual(commit,pinned)
+                    subprocess.run(["git","-C",str(ROOT),"merge-base","--is-ancestor",commit,"HEAD"],check=True)
+                    committed=subprocess.check_output(["git","-C",str(ROOT),"show",commit+":"+item["path"]])
+                    accepted=hashlib.sha256(committed).hexdigest()
+                    self.assertEqual(accepted,item[prefix+"_sha256"])
+                self.assertEqual(hashlib.sha256((ROOT/item["path"]).read_bytes()).hexdigest(),accepted)
     def test_no_duplicate_ui_ids_and_scripts_load_after_main(self):
         import re
         ids=re.findall(r'\bid="([^"]+)"',HTML)
