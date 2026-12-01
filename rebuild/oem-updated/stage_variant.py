@@ -303,6 +303,12 @@ def stage(image, out):
             edit_chunk(name, [
                 (source[start:end], 't._e()'),
                 (source[method:next_method], ''),
+                (source[source.index("get_signal:function()"):source.index("get_logInfo:function()")],
+                 (HERE / "frontend/lte-poll-methods.js").read_text().strip() + ","),
+                ('beforeDestroy:function(){clearInterval(this.timer),this.timer=null}',
+                 'beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLtePoll()}'),
+                ('deactivated:function(){clearInterval(this.timer),this.timer=null}',
+                 'deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLtePoll()}'),
             ])
         name = "chunk-2d0b2983.5d159001.js"
         source = (files / "www/assets/js" / name).read_text()
