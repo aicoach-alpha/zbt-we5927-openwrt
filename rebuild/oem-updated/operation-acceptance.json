@@ -887,10 +887,12 @@
       "source_review": "Exact staged UI, isolated provider fixture and unchanged native source evidence verified. No browser or physical runtime acceptance."
     },
     "set_static_route": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.routes:save/remove",
-      "evidence": "scripts/tests/test_owner_routes_acceptance.py; scripts/uat/test-routes-host.py; scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_route_ttl_writes.py",
-      "limitations": "Owned IPv4 route CRUD, canonical mask conversion, manual activation; custom metric unsupported. Native UCI and isolated adapter/rollback fixtures passed. Real netifd routes, nft/fw4 and packet enforcement, original OEM form and physical UAT pending."
+      "evidence": "scripts/tests/test_owner_routes_acceptance.py; scripts/uat/test-routes-host.py; scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_route_ttl_writes.py; rebuild/oem-updated/route-write-source-review.json",
+      "release_limitations": "Owned IPv4 route CRUD, canonical mask conversion, manual activation; custom metric unsupported. Native UCI and isolated adapter/rollback fixtures passed. Real netifd routes, nft/fw4 and packet enforcement, original OEM form and physical UAT pending.",
+      "candidate_review": "oem-route-write-source-review.v1",
+      "source_review": "Exact staged route editor confirmation and ownership, isolated adapter save/remove receipts and existing native route transaction evidence. Runtime routing, physical and browser acceptance not granted."
     },
     "set_ttl": {
       "state": "FIXTURE_PASS",

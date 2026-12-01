@@ -280,7 +280,11 @@ class PrebuildGate(unittest.TestCase):
             row=self.a["operations"][op]
             self.assertTrue(valid(op,row,self.a["reference_sha256"]))
             self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        # Read-only evidence cannot authorize a write by itself.
+        row=self.a["operations"]["set_static_route"]
+        self.a["operations"]["set_static_route"]=row|{"candidate_review":"oem-route-read-source-review.v1"}
         self.assertIn("set_static_route",check_candidate(self.m,self.a)[1])
+        self.a["operations"]["set_static_route"]=row
 
     def test_maintenance_source_review_preserves_release_lock(self):
         import tempfile, shutil
@@ -299,3 +303,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"docs/oem-source-acceptance/maintenance-20261201/real-upload.txt"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))
+
+    def test_route_write_receipt_retains_release_and_drift_gate(self):
+        import tempfile, shutil
+        from prebuild_gate import ROUTE_WRITE_FILES,ROUTE_WRITE_LOGS,route_write_review_valid
+        op="set_static_route"
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        row=self.a["operations"][op]
+        self.assertFalse(route_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in ROUTE_WRITE_FILES|set(ROUTE_WRITE_LOGS)|{"rebuild/oem-updated/route-write-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            self.assertTrue(route_write_review_valid(op,row,self.a["reference_sha256"],root))
+            path=root/"scripts/tests/test_oem_route_staged_write.py"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(route_write_review_valid(op,row,self.a["reference_sha256"],root))

@@ -1,0 +1,6 @@
+test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.904s
+
+OK
