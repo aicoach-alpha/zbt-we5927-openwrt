@@ -463,9 +463,11 @@
       "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_web_msg": {
-      "state": "FIXTURE_PASS",
-      "evidence": "scripts/tests/test_oem_board_radio_reads.py",
-      "limitations": "Native exact board identity and version, LAN metadata from simulated target. Isolated fixture acceptance only; target and browser UAT pending."
+      "state": "SOURCE_COMPLETE",
+      "evidence": "scripts/tests/test_oem_board_radio_reads.py; rebuild/oem-updated/board-guest-source-review.json; scripts/tests/test_oem_board_guest_source_review.py",
+      "release_limitations": "Native exact board identity and version, LAN metadata from simulated target. Isolated fixture acceptance only; target and browser UAT pending.",
+      "candidate_review": "oem-board-guest-source-review.v1",
+      "source_review": "Exact staged board or guest read contract and isolated provider fixture verified. No physical or browser UAT; no write or connectivity acceptance."
     },
     "get_wifi_apclient_config": {
       "state": "FIXTURE_PASS",
@@ -486,10 +488,12 @@
       "limitations": "Bounded deduplicated primary AP clients, ARP and owned blacklist membership, not actual connectivity or all firewall rules. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "get_wifi_guest": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.guest:status",
-      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state; scripts/tests/test_oem_guest_view.py; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Native configured and enabled state, no verified isolation. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending."
+      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state; scripts/tests/test_oem_guest_view.py; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/board-guest-source-review.json; scripts/tests/test_oem_board_guest_source_review.py",
+      "release_limitations": "Native configured and enabled state, no verified isolation. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending.",
+      "candidate_review": "oem-board-guest-source-review.v1",
+      "source_review": "Exact staged board or guest read contract and isolated provider fixture verified. No physical or browser UAT; no write or connectivity acceptance."
     },
     "get_wifi_guest5": {
       "state": "SOURCE_DISABLED_REVIEWED",

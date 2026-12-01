@@ -132,3 +132,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/backend/read-only-adapter.sh"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(monitor_review_valid("get_port",row,self.a["reference_sha256"],root))
+
+    def test_board_guest_scope_preserves_release_and_detects_drift(self):
+        import tempfile, shutil
+        from prebuild_gate import BOARD_GUEST_OPS, BOARD_GUEST_FILES, BOARD_GUEST_LOGS, board_guest_review_valid
+        ops=set(BOARD_GUEST_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in BOARD_GUEST_FILES|set(BOARD_GUEST_LOGS)|{"rebuild/oem-updated/board-guest-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            row=self.a["operations"]["get_wifi_guest"]
+            self.assertTrue(board_guest_review_valid("get_wifi_guest",row,self.a["reference_sha256"],root))
+            self.assertFalse(board_guest_review_valid("get_wifi_guest",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/guest-view.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(board_guest_review_valid("get_wifi_guest",row,self.a["reference_sha256"],root))

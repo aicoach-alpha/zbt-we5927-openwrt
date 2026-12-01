@@ -1,0 +1,34 @@
+{
+  "schema": "oem-board-guest-source-review.v1",
+  "source_base_commit": "5bb501f969fd225dce7f260f62e8b72aaac83d99",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_web_msg": "SOURCE_COMPLETE",
+    "get_wifi_guest": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "1d90808df45c1521f5d562a969c20177aade710f9eba881eb4c84e423c384b08",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
+    "rebuild/oem-updated/frontend/tools.js": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
+    "rebuild/oem-updated/stage_variant.py": "acc37b77f450708b30ebe25507eca13422787cac1bd043384ba10c7efd202a16",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
+    "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",
+    "scripts/tests/test_oem_board_guest_source_review.py": "6c0c949906abe28a8bd7663194e4321632fa87384ef684026e229cbe3130b07b",
+    "scripts/tests/test_oem_board_radio_reads.py": "908a012f5cf0ce1472929fd5f522f73c13e4e1f981565703e8b86ea3505359d9",
+    "scripts/tests/test_oem_guest_observation_reads.py": "e9827d21ff51e7c6d8e54aed6d8d7286f22dbb543af9e736bb63e2a26f4f59d1",
+    "scripts/tests/test_oem_guest_view.py": "4b8b815aee44a18d3f2bb6d26add421228b199d4c3128215ab00011b65d49193"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "8d9692f96d36c304ba52bac9bc3e397864be32aa941ef18b06bd88ab6290c2ed",
+    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "b229b1cfd820bcb2eaf149073729d4700c2a8d6ca9cedc332c2f8ccc79498c9a",
+    "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "1680bbc6f487933c36f0fbcd9cad24a7aafaebffc78d5625f4548457860cd9ac",
+    "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "c3342b1933452bb0edf40c747cb3f3254b4552d59cf1675a6a97965b06994f1c",
+    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "6f891919b84bd083d1c17f8b7f43b9f50b2af7bda3dce314da44f0526331d6b8"
+  },
+  "scope": "board_identity_and_guest_observation_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
