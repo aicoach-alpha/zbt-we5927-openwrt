@@ -1436,7 +1436,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/ui_four_group_navigation.txt",
-        "log_sha256": "a65db1626229b90e23fef9f575b4dca5fcd5c6aea1d7cd76c435624938100eb1"
+        "log_sha256": "e09cea2103b72bebf71251c0882e4c2969592c174a96104cb5c0e78d01c8bef3"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1446,7 +1446,7 @@
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/veci-design.css": "70cd900592f4f6c4b3cc2dbba2c259bed543009b2c7e598fb7cbbfadf5da1670",
         "scripts/tests/test_veci_v2_contract.py": "a59f4edb7e2de31b742b2e3bc6719c3dcfd31d1f978de8f7f6c5157923cc708c",
         "scripts/tests/test_veci_ui_sessions.py": "a5d9bc884e4837b9501df77ea2903380ea99f471f10606471090d4ff00152b10",
-        "scripts/tests/test_owner_controls_native_integration.py": "7229fb00acd41fefc4784579e5d3989849a3318c46e5bfeeea86da3996d57355",
+        "scripts/tests/test_owner_controls_native_integration.py": "f2879be0282f747d7a8061cc162458c3d90a8f4796af9113ad9d87fa19bc0702",
         "scripts/tests/test_veci_v2_all_native_scripts_bootstrap_20261126.py": "fa84b92c4cde26726489bf58ed797c4943f4037c8f459ff1607f6a594514cfd9",
         "scripts/tests/test_veci_v2_gui_all_acl_20261126.py": "0fea745e74f9a806e02f0ed2e1dafc4eb39c3e39f4fd404804a9d45df3cbb295"
       },
