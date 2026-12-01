@@ -228,3 +228,27 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/lte-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(lte_view_review_valid("set_4g_sim",row,self.a["reference_sha256"],root))
+
+    def test_lte_and_optional_receipts_reject_rehashed_failed_logs(self):
+        import tempfile, shutil, hashlib
+        from prebuild_gate import LTE_VIEW_FILES,LTE_VIEW_LOGS,lte_view_review_valid,OPTIONAL_WRITE_FILES,OPTIONAL_WRITE_LOGS,optional_write_review_valid
+        for op,files,logs,name,validate in (
+            ("set_4g_sim",LTE_VIEW_FILES,LTE_VIEW_LOGS,"lte-view",lte_view_review_valid),
+            ("set_ddns",OPTIONAL_WRITE_FILES,OPTIONAL_WRITE_LOGS,"optional-write",optional_write_review_valid),
+        ):
+            with self.subTest(op=op), tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                receipt="rebuild/oem-updated/"+name+"-source-review.json"
+                for f in files|set(logs)|{receipt}:
+                    target=root/f;target.parent.mkdir(parents=True,exist_ok=True)
+                    shutil.copyfile(BASE.parents[1]/f,target)
+                row=self.a["operations"][op]
+                self.assertTrue(validate(op,row,self.a["reference_sha256"],root))
+                f=next(reversed(logs))
+                original=(root/f).read_text()
+                r=json.loads((root/receipt).read_text())
+                for bad in ("Ran 0 tests in 0.1s\n\nOK\n",original.replace("\nOK\n","\nFAILED (failures=1)\n"),original.replace("\nOK\n","\nOK (skipped=1)\n")):
+                    (root/f).write_text(bad)
+                    r["logs"][f]=hashlib.sha256((root/f).read_bytes()).hexdigest()
+                    (root/receipt).write_text(json.dumps(r))
+                    self.assertFalse(validate(op,row,self.a["reference_sha256"],root))

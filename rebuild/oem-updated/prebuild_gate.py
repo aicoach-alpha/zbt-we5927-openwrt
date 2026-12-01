@@ -303,7 +303,10 @@ def optional_write_review_valid(op, row, reference, root=None):
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 return False
         for name,count in OPTIONAL_WRITE_LOGS.items():
-            stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
                 and stage.get("after")==r["source_sha256"]["rebuild/oem-updated/frontend/tools.js"]
@@ -334,7 +337,10 @@ def lte_view_review_valid(op, row, reference, root=None):
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 return False
         for name,count in LTE_VIEW_LOGS.items():
-            stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
         log=(root/"docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt").read_text()
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
