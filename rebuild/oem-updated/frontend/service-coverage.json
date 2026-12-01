@@ -307,10 +307,21 @@
     },
     "service_navigation": {
       "state": "SOURCE_FIXTURE_PASS_NOT_UAT",
-      "scope": "Four groups, 23 validated local targets; no automatic activation",
+      "scope": "Four groups, 24 validated local targets; no automatic activation",
       "evidence": [
         "scripts/tests/test_oem_service_navigation.py"
       ]
+    },
+    "wifi_observation": {
+      "provider": "veci.v2.wifi",
+      "methods": [
+        "info"
+      ],
+      "state": "SOURCE_INTEGRATED_NOT_UAT",
+      "evidence": [
+        "scripts/tests/test_oem_wifi_observation.py"
+      ],
+      "limitations": "Independent iw/hostapd counts and AP interface counters; browser and physical association/traffic UAT pending."
     }
   },
   "remaining": [
