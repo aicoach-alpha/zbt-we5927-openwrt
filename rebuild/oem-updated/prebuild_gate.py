@@ -311,6 +311,41 @@ def optional_write_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+LTE_VIEW_OPS = {'get_4g': 'SOURCE_COMPLETE', 'get_module_status': 'SOURCE_COMPLETE', 'get_module_signal': 'SOURCE_COMPLETE', 'get_4g_log': 'SOURCE_COMPLETE', 'set_4g': 'SOURCE_COMPLETE', 'set_4g_sim': 'SOURCE_COMPLETE'}
+LTE_VIEW_SCHEMA = 'oem-lte-view-source-review.v1'
+LTE_VIEW_FILES = set(['docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
+LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261201/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261201/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1, 'docs/source-acceptance/lte_apn_pin_puk.txt': 4, 'docs/source-acceptance/lte_dual_sim_manual.txt': 7, 'docs/source-acceptance/lte_rndis_data.txt': 8}
+def lte_view_review_valid(op, row, reference, root=None):
+    if (op not in LTE_VIEW_OPS or row.get("state") != LTE_VIEW_OPS[op]
+            or row.get("candidate_review") != LTE_VIEW_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/lte-view-source-review.json").read_text())
+        if (r["schema"] != LTE_VIEW_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != LTE_VIEW_OPS or r["scope"] != "lte_single_action_and_poll_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != LTE_VIEW_FILES or set(r["logs"]) != set(LTE_VIEW_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in LTE_VIEW_LOGS.items():
+            stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
+        log=(root/"docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt").read_text()
+        return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
+                and stage.get("flash_allowed") is False
+                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and stage.get("view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
+                and stage.get("poll_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-poll-methods.js"]
+                and "EXACT_LTE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in log
+                and "STAGED_LTE_COMPONENTS=2/2; SHARED_POLL_HELPER=PASS; BROWSER_UAT=NOT_RUN" in log)
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -327,7 +362,8 @@ def check_candidate(manifest, acceptance):
                              or board_guest_review_valid(op, row, manifest["reference_sha256"])
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"])
                              or optional_review_valid(op, row, manifest["reference_sha256"])
-                             or optional_write_review_valid(op, row, manifest["reference_sha256"])))):
+                             or optional_write_review_valid(op, row, manifest["reference_sha256"])
+                             or lte_view_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

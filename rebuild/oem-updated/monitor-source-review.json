@@ -1,6 +1,6 @@
 {
   "schema": "oem-monitor-source-review.v1",
-  "source_base_commit": "92d886bd7e1221c058d03aa99869daf4dcd9b845",
+  "source_base_commit": "60822fb1b285a71e4e7d7b6d614dd16b542c4165",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_port": "SOURCE_COMPLETE",
@@ -10,7 +10,7 @@
     "get_wan_status": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/stage_variant.py": "9d33f6b50db1820ab3c9b8965d190da5b4c8dcef0be5687330f1f9012988f7e4",
+    "rebuild/oem-updated/stage_variant.py": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -25,7 +25,7 @@
   "logs": {
     "docs/oem-source-acceptance/monitor-20261201/topology.txt": "be26cc82a68798a7d73ff634d0506fef179ef599b6cfe38d1e42de055dd49534",
     "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "331fd3e83ae4fd61c1ab03d01649dd070f65cf279b027b060ebb27d0b57e3c47",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "b8a5c45771298bb0e0c52554f3eb8071de882b48c3eec22d94192f0e47594070",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "ea77d7e65b69d1f97fcc0c4f07c09b9233b54c24a76d4d5712f513437c5d99c9",
     "docs/oem-source-acceptance/monitor-20261201/home.txt": "248b3fac847381b3d8ba1441075e8f3083d5ff2d5b530a686854918dec36d7cb"
   },
   "scope": "read_only_monitoring_source_only",

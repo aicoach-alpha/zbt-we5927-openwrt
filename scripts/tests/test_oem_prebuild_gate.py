@@ -210,3 +210,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/tools.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(optional_write_review_valid("set_ddns",row,self.a["reference_sha256"],root))
+
+    def test_lte_view_source_receipt_keeps_physical_release_locked(self):
+        import tempfile, shutil
+        from prebuild_gate import LTE_VIEW_OPS,LTE_VIEW_FILES,LTE_VIEW_LOGS,lte_view_review_valid
+        ops=set(LTE_VIEW_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in LTE_VIEW_FILES|set(LTE_VIEW_LOGS)|{"rebuild/oem-updated/lte-view-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["set_4g_sim"]
+            self.assertTrue(lte_view_review_valid("set_4g_sim",row,self.a["reference_sha256"],root))
+            self.assertFalse(lte_view_review_valid("set_4g_sim",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/lte-view.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(lte_view_review_valid("set_4g_sim",row,self.a["reference_sha256"],root))

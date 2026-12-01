@@ -292,24 +292,24 @@ def stage(image, out):
             raise ValueError("OEM voice component changed")
         edit_chunk(voice_name, [(original_component,
             'var i=function(){return this.$createElement("p","Voice service unavailable on this profile.")},o=[],c={}')])
-        # Strip privileged controls from the two OEM LTE views. Preserve their
-        # existing modem configuration forms and the separate identity read.
-        for name in ("chunk-bcfb963a.0b89faf7.js", "chunk-1ef12905.aa3de63a.js"):
+        # Keep the shared polling helper and replace only the combined modem form.
+        lte_components = (
+            ("chunk-bcfb963a.0b89faf7.js", "a2db437951402ad88caa55b79bc121a45d35cb35e29881489e63b28bd211f1d7"),
+            ("chunk-1ef12905.aa3de63a.js", "2cf349cc199983d070438865581739f205712962b3c79c0040c1d13114f3b47f"),
+        )
+        for name, digest in lte_components:
             source = (files / "www/assets/js" / name).read_text()
-            start = source.index('1==t.$config.isAt?a("div",{staticClass:"atBox"}')
-            end = source.index(":t._e()", start) + len(":t._e()")
-            method = source.index("set_at:function()")
-            next_method = source.index("get_4g:function(", method)
-            edit_chunk(name, [
-                (source[start:end], 't._e()'),
-                (source[method:next_method], ''),
-                (source[source.index("get_signal:function()"):source.index("get_logInfo:function()")],
-                 (HERE / "frontend/lte-poll-methods.js").read_text().strip() + ","),
-                ('beforeDestroy:function(){clearInterval(this.timer),this.timer=null}',
-                 'beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLtePoll()}'),
-                ('deactivated:function(){clearInterval(this.timer),this.timer=null}',
-                 'deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLtePoll()}'),
-            ])
+            start = source.index("var i=function(){")
+            end = source.index(',r=o,l=(a("de9b"),a("2877"))', start)
+            component = source[start:end]
+            if sha(component.encode()) != digest:
+                raise ValueError("OEM LTE component changed: " + name)
+            view = (HERE / "frontend/lte-view.js").read_text().strip()
+            poll = (HERE / "frontend/lte-poll-methods.js").read_text().strip()
+            if view.count("/*__LTE_POLL_METHODS__*/") != 1:
+                raise ValueError("LTE polling anchor missing")
+            view = view.replace("/*__LTE_POLL_METHODS__*/", poll + ",")
+            edit_chunk(name, [(component, "var o=" + view + ",i=o.render,n=[]")])
         name = "chunk-2d0b2983.5d159001.js"
         source = (files / "www/assets/js" / name).read_text()
         start = source.index(',t("os-input",{attrs:{item:e.origin.set_imei}')

@@ -1,0 +1,25 @@
+{
+  "base_manifest_sha256": "a6135aea5423e4f0294c7e2f96ef66984e5fc00c24c7325b019c64b75b18e99a",
+  "manifest_sha256": "1f0d2ac663b6caa65d47090dc2fd716b0817a446d26292a3131ed17e51405f0b",
+  "source_stage_sha256": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
+  "view_sha256": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
+  "poll_sha256": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
+  "changed_files": {
+    "files/usr/libexec/oem-updated/read-only-adapter": {
+      "before": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
+      "after": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0"
+    },
+    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": {
+      "before": "cf94855a451b361172bceb1951f7933ebe0dfd793bf3f473343970ff02395a13",
+      "after": "55157aa0a3acc609a9f5fdcb4daef3c6b6b598217f4bf972c47247686d551610"
+    },
+    "files/www/assets/js/chunk-1ef12905.aa3de63a.js": {
+      "before": "6dbe66d6b5454ee022361122b3a0826ce1cf11a03d507a7e00a5c99ddd608c5f",
+      "after": "c1df48c222226bd806f9cc7992f43e34140e5b3b3a617dd53a7a9a45f06b41ca"
+    }
+  },
+  "file_count": 109,
+  "all_other_files_identical": true,
+  "full_restage": false,
+  "flash_allowed": false
+}

@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-write-source-review.v1",
-  "source_base_commit": "92d886bd7e1221c058d03aa99869daf4dcd9b845",
+  "source_base_commit": "60822fb1b285a71e4e7d7b6d614dd16b542c4165",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "set_ddns": "SOURCE_COMPLETE",
@@ -10,7 +10,7 @@
     "ddns_detection": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/stage_variant.py": "9d33f6b50db1820ab3c9b8965d190da5b4c8dcef0be5687330f1f9012988f7e4",
+    "rebuild/oem-updated/stage_variant.py": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/write-adapter.sh": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
@@ -27,7 +27,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "74e5ffd9f3dfa60c9b4346b7425872cb91e495bcdcbfa8e12e8a045e8b04e178",
+    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "995f5e0f06544d1a4257f4e305d7adaa926cd9ba580255586553c8e0cf3b6adf",
     "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "2387784bd9bd0e756709ce33ab489f3770f1c094cd7d59bf0577724796ae5f97",
     "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "867d1f059f4adbcab2c56311ebbc5822a8095382a340fb0a1666b0c7c5ba2a32",
     "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "7c1ccc39d77640d9930c2367dc7659fa664e2fb84509c90fb9908878060b85f0"

@@ -1,0 +1,21 @@
+test_5ghz_board_policy_refuses_all_vendor_forms (test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms) ... ok
+test_bad_device_counter_or_state_fails_closed (test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed) ... ok
+test_ddns_events_hide_credentials_and_unrelated_messages (test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages) ... ok
+test_ddns_log_requires_native_log_scope (test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope) ... ok
+test_down_link_does_not_return_stale_ip (test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip) ... ok
+test_gateway_accepts_only_single_modem_and_authenticated_get (test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get) ... ok
+test_gps_and_voice_require_session_and_refuse_hardware_calls (test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls) ... ok
+test_legacy_cloud_and_bootflag_refused (test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused) ... ok
+test_legacy_topology_storage_mptcp_write_refused (test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused) ... ok
+test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused (test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused) ... ok
+test_legacy_wizard_staging_refused (test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused) ... ok
+test_modem_status_uses_live_counter_and_link_state (test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state) ... ok
+test_network_read_dispatch_and_duplicate_empty_op (test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op) ... ok
+test_password_change_is_explicitly_locked_without_mutation (test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation) ... ok
+test_privileged_modem_controls_are_disabled (test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled) ... ok
+test_smb_legacy_editor_and_firmware_apply_locked (test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.109s
+
+OK

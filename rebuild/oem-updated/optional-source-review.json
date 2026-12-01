@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-source-review.v1",
-  "source_base_commit": "92d886bd7e1221c058d03aa99869daf4dcd9b845",
+  "source_base_commit": "60822fb1b285a71e4e7d7b6d614dd16b542c4165",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_ddns": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "get_openvpn_msg": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/stage_variant.py": "9d33f6b50db1820ab3c9b8965d190da5b4c8dcef0be5687330f1f9012988f7e4",
+    "rebuild/oem-updated/stage_variant.py": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/write-adapter.sh": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
@@ -32,7 +32,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "c128a4ebc8445b56d252f8f26cbdf90976590007e080e0e6c66471c328039e98",
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "1b27b4e747049d22b8845a2bc35d6d1d0257cf327d9ebc069e26a17831007c41",
     "docs/oem-source-acceptance/optional-20261201/ddns.txt": "5002215f4c1bd24c8d2c6cf180fb089cdc726ec37d558a40458ca2a5fce7b0dd",
     "docs/oem-source-acceptance/optional-20261201/sqm.txt": "5b996cbb68a2a5a847b3584dc73497ad9673ea2af362c3e4ea4abe3733846c57",
     "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "02d1cc43d8864cb6f838c7326441d494684b2138edeadbdd7d5a84ecac9d77e2",

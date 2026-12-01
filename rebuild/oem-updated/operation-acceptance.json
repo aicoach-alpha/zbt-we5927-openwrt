@@ -94,16 +94,20 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_5ghz_board_policy_refuses_all_vendor_forms"
     },
     "get_4g": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.lte:status",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity",
-      "limitations": "Shared APN and configured slot/failover; no modem hardware or per-SIM APN acceptance. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "Shared APN and configured slot/failover; no modem hardware or per-SIM APN acceptance. Isolated fixture acceptance only.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "get_4g_log": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:logs",
-      "evidence": "scripts/tests/test_oem_client_logs.py",
-      "limitations": "Bounded LTE-related filtered log lines; actual modem and browser pending. Isolated fixture acceptance only; target and browser UAT pending."
+      "evidence": "scripts/tests/test_oem_client_logs.py; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "Bounded LTE-related filtered log lines; actual modem and browser pending. Isolated fixture acceptance only; target and browser UAT pending.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "get_ac_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -266,15 +270,19 @@
       "limitations": "Passive interface/station counts only. No configuration or actual peer connectivity verification; mesh package not selected in base configuration. OEM original form pending."
     },
     "get_module_signal": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "we5927-lte status-fast",
-      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py",
-      "limitations": "Canonical cached modem status; subscriber IDs deliberately redacted; actual modem and browser acceptance pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "Canonical cached modem status; subscriber IDs deliberately redacted; actual modem and browser acceptance pending.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "get_module_status": {
-      "state": "FIXTURE_PASS",
-      "evidence": "scripts/tests/test_oem_module_status.py#ModuleStatus.test_modem_status_uses_live_counter_and_link_state; scripts/tests/test_oem_module_status.py#ModuleStatus.test_down_link_does_not_return_stale_ip",
-      "limitations": "Isolated modem counter/link-state fixture; physical modem and browser acceptance pending."
+      "state": "SOURCE_COMPLETE",
+      "evidence": "scripts/tests/test_oem_module_status.py#ModuleStatus.test_modem_status_uses_live_counter_and_link_state; scripts/tests/test_oem_module_status.py#ModuleStatus.test_down_link_does_not_return_stale_ip; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "Isolated modem counter/link-state fixture; physical modem and browser acceptance pending.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "get_mptcp_info": {
       "state": "FIXTURE_PASS",
@@ -667,16 +675,20 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_5ghz_board_policy_refuses_all_vendor_forms"
     },
     "set_4g": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.lte:setApn/setFailover",
-      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter",
-      "limitations": "APN and failover single-action configuration only; combined form and per-SIM APN pending. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending."
+      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "APN and failover single-action configuration only; combined form and per-SIM APN pending. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "set_4g_sim": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.sim:switchSim",
-      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter",
-      "limitations": "Explicit SIM selection with mock modem and selector; no physical switching evidence. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending."
+      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter; rebuild/oem-updated/lte-view-source-review.json",
+      "release_limitations": "Explicit SIM selection with mock modem and selector; no physical switching evidence. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending.",
+      "candidate_review": "oem-lte-view-source-review.v1",
+      "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "set_ac_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
