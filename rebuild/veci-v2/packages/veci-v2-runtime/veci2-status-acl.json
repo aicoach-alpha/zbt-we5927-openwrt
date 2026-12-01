@@ -197,7 +197,9 @@
         "veci.v2.wifi": [
           "status",
           "info",
-          "activationStatus"
+          "activationStatus",
+          "power",
+          "uplinkStatus"
         ]
       }
     },
@@ -211,7 +213,10 @@
           "setChannel",
           "setAccess",
           "setAuth",
-          "activateAp"
+          "activateAp",
+          "setPower",
+          "saveUplink",
+          "provisionWwan"
         ]
       }
     }
