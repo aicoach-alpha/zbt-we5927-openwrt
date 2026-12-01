@@ -1,9 +1,9 @@
 {
   "scope": "current_source_only_not_image_or_hardware_acceptance",
-  "native_commit": "b4178c6832c9fa9c43d1d1d8c588087c071865f2",
-  "shared_commit": "95d933a459b33523f719709e45e397ea9143a0a9",
+  "native_commit": "c2cbf1908e32d96fbe2ca2ff81ed09b043027c27",
+  "shared_commit": "5c191f7e63c0d00ba3d482d5de461a38b5f51a25",
   "shared_files": 78,
-  "native_identical": 66,
+  "native_identical": 68,
   "native_differences": [
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
@@ -14,16 +14,6 @@
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall",
       "native_sha256": "17b444fc4539969fc4ca2fc55eb554333602f6f4655d6950dd02669d8ca7433c",
       "shared_sha256": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json",
-      "native_sha256": "11a3da690607e9d87b7c7c99ad9b54e1941d1308b206250fc081b1c6e103a189",
-      "shared_sha256": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14"
-    },
-    {
-      "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check",
-      "native_sha256": "7e20c0826cc7e65ae54ded29fe3486977a263a98ead4e85e7deeabd1739a84d1",
-      "shared_sha256": "172fc6ed2f4d9f3f6423eff00772a00ae0364891012978a573f419d51634e980"
     },
     {
       "path": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
@@ -67,7 +57,7 @@
     }
   ],
   "native_source_gate": "39/39 PASS",
-  "shared_stale_receipts": 12,
+  "shared_stale_receipts": 8,
   "oem_stage_commit": "f96924abf0b3b4119c79f04a4ad25f30f8a07840",
   "oem_staged_navigation_targets": 20,
   "firmware_built": false,
@@ -75,13 +65,19 @@
   "oem_latest_reboot_regression": "3 tests PASS",
   "oem_staged_adapter_and_frontend_byte_match": true,
   "firewall_local_candidate": {
-    "commit": "957dc56",
+    "commit": "67d7a15",
     "functional_fixture": "PASS",
     "remaining_native_receipt_blockers": 11,
     "merged": false
   },
   "wifi_reconciliation": {
     "status": "pending",
-    "reason": "Preserve native hostapd and iw independent client observations and live guest AP status; do not replace with less complete shared implementations."
+    "reason": "Preserve native independent client observations and interface counters."
+  },
+  "guest_reconciliation": {
+    "status": "source_integrated",
+    "live_observation_fixture": "PASS",
+    "packet_isolation": "not_run",
+    "startup_default": "disabled"
   }
 }
