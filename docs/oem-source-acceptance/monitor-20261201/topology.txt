@@ -1,0 +1,6 @@
+test_switch_topology_and_counters (test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 7.729s
+
+OK

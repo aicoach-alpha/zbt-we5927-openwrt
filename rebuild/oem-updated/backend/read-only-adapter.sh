@@ -836,11 +836,17 @@ case "$1" in
             next_up="$(printf '%s' "$next_state" | jsonfilter -e '@.up' || true)"
             next_dev="$(printf '%s' "$next_state" | jsonfilter -e '@.l3_device' || printf '%s' "$next_state" | jsonfilter -e '@.device' || true)"
             if [ "$next_up:$next_dev" = "true:$dev" ]; then
-            case "$next_rx:$next_tx" in *[!0-9:]*|:*|*:) ;; *)
+            valid=1
+            for counter in "$next_rx" "$next_tx"; do
+                case "$counter" in ''|*[!0-9]*) valid=0;; esac
+            done
+            if [ "$valid" = 1 ]; then
                 rx_rate="$(awk -v a="$rx" -v b="$next_rx" -v t="$t1" -v u="$t2" 'BEGIN{if(length(a)<=15&&length(b)<=15&&b>=a&&u>t&&u-t<=5)printf "%.0f",(b-a)/(u-t)}')"
                 tx_rate="$(awk -v a="$tx" -v b="$next_tx" -v t="$t1" -v u="$t2" 'BEGIN{if(length(a)<=15&&length(b)<=15&&b>=a&&u>t&&u-t<=5)printf "%.0f",(b-a)/(u-t)}')"
-                rx="$next_rx"; tx="$next_tx";;
-            esac
+                rx="$next_rx"; tx="$next_tx"
+            else
+                rx=""; tx=""
+            fi
             else
                 address=""; ipv6=""; uptime=""; rx=""; tx=""; mac=""; up=unknown
             fi
@@ -942,6 +948,8 @@ case "$1" in
         native="$(ubus -t 5 call veci.v2 ethernetPorts '{}')" || error "Ethernet inventory unavailable"
         [ "$(field '@.available')" = true ] || error "Ethernet inventory unavailable"
         (json_load "$native" && json_get_type typ ports && [ "$typ" = array ]) || error "port inventory invalid"
+        (json_load "$native" && json_select ports && json_get_keys keys &&
+            set -- $keys && [ "$#" = 5 ]) || error "incomplete or oversized switch inventory"
         success "get status success"
         # No invented physical port labels. Report exact switch port numbers.
         if [ "$1" = get_network_topology ]; then
@@ -984,7 +992,9 @@ case "$1" in
         [ "$(field '@.interface')" = usb0 ] || error "unexpected counter source"
         rx="$(field '@.rx_bytes')" || error "RX unavailable"
         tx="$(field '@.tx_bytes')" || error "TX unavailable"
-        case "$rx:$tx" in *[!0-9:]*|:*|*:) error "invalid counters";; esac
+        for counter in "$rx" "$tx"; do
+            case "$counter" in ''|*[!0-9]*) error "invalid counters";; esac
+        done
         success "get traffic counters success"
         json_add_object data
         json_add_string interface usb0; json_add_string rxall "$rx"; json_add_string txall "$tx"

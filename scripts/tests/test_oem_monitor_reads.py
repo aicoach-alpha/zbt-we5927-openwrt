@@ -38,6 +38,24 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
    for op in ("get_lan_status","get_wan_status"):
     data=call(op)["data"];self.assertEqual(data["ipaddr"],"");self.assertEqual(data["link_state"],"false");self.assertEqual(data["rx"],"")
     self.assertEqual(call(op,LIVE=json.dumps(dict(up=True,proto="dhcp")))["code"],"-4")
+   # Exercise actual rate sampling, malformed second sample and interface change.
+   net=d/"net"/"eth0.2";(net/"statistics").mkdir(parents=True)
+   (net/"address").write_text("02:00:00:00:00:01\n")
+   (net/"statistics/rx_bytes").write_text("100\n");(net/"statistics/tx_bytes").write_text("200\n")
+   live=json.dumps({"up":True,"proto":"dhcp","l3_device":"eth0.2","ipv4-address":[{"address":"192.0.2.10"}]})
+   for bad in ("12:34","-1",""):
+    (d/"uptime").write_text("100.00 50.00\n")
+    (net/"statistics/rx_bytes").write_text("100\n");(net/"statistics/tx_bytes").write_text("200\n")
+    cmd("sleep",f'#!/bin/sh\nprintf "%s" "$NEXT_RX" > "{net}/statistics/rx_bytes"\nprintf "%s" 250 > "{net}/statistics/tx_bytes"\necho "101.00 50.00" > "{d}/uptime"\n')
+    result=call("get_wan_status",LIVE=live,NEXT_RX=bad)["data"]
+    self.assertEqual(result["rx"],"");self.assertEqual(result["rxall"],"")
+    self.assertEqual(result["txall"],"")
+   (d/"uptime").write_text("100.00 50.00\n")
+   (net/"statistics/rx_bytes").write_text("100\n");(net/"statistics/tx_bytes").write_text("200\n")
+   result=call("get_wan_status",LIVE=live,NEXT_RX="150")["data"]
+   self.assertEqual(result["rx"],"50");self.assertEqual(result["tx"],"50")
+   self.assertEqual(result["rxall"],"150")
+   cmd("sleep",f'#!/bin/sh\necho "cpu 110 0 110 880 0 0 0 0" > "{d}/stat"\n')
    data=call("get_system_status");self.assertEqual(data["cpu_usage"],"20");self.assertEqual(data["memory_usage"],"50");self.assertEqual(data["online_user_num"],"0")
    data=call("get_disk");self.assertEqual([r["disk_type"] for r in data["data"]],["jffs2","tmpfs"])
    (d/"mounts").write_text("tmpfs /tmp tmpfs rw 0 0\n")

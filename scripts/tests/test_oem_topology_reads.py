@@ -40,7 +40,11 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
    self.assertEqual(call("get_network_topology")["internet"],"4g")
    self.assertEqual(call("get_network_topology",ROUTES="default dev usb0\ndefault dev eth0.2")["internet"],"unknown")
    self.assertEqual(call("get_network_topology",FAIL_ROUTE="1")["code"],"-4")
-   for bad in (ports[:4],ports+[ports[0]],ports[:4]+[ports[0]]):
+   for bad in (ports[:4],ports+[ports[0]],ports+[{}],ports+[None],ports[:4]+[ports[0]]):
     self.assertEqual(call("get_port",PORTS=json.dumps(dict(available=True,ports=bad)))["code"],"-4")
    self.assertEqual(call("get_wan_traffic")["data"]["rxall"],"123")
    self.assertEqual(call("get_wan_traffic",TRAFFIC=json.dumps(traffic|dict(interface="eth0.2")))["code"],"-4")
+
+   for key in ("rx_bytes","tx_bytes"):
+    for bad in ("12:34","-1","",None):
+     self.assertEqual(call("get_wan_traffic",TRAFFIC=json.dumps(traffic|{key:bad}))["code"],"-4")

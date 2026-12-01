@@ -226,10 +226,12 @@
       "limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending."
     },
     "get_lan_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd network.interface.lan + kernel counters",
-      "evidence": "scripts/tests/test_oem_monitor_reads.py",
-      "limitations": "Down interface without device, stale address clearing, unknown rates; live sample fixtures and actual netifd pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_monitor_reads.py; rebuild/oem-updated/monitor-source-review.json",
+      "release_limitations": "Down interface without device, stale address clearing, unknown rates; live sample fixtures and actual netifd pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-monitor-source-review.v1",
+      "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_log_list": {
       "state": "FIXTURE_PASS",
@@ -290,10 +292,12 @@
       "limitations": "Native monitor interval, host and recovery policy read; physical recovery pending. Isolated fixture acceptance only."
     },
     "get_network_topology": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2:ethernetPorts/status + netifd",
-      "evidence": "scripts/tests/test_oem_topology_reads.py",
-      "limitations": "Default route source, ambiguous route handling, native AP and LAN status; no Internet verification or physical topology claim. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_topology_reads.py; rebuild/oem-updated/monitor-source-review.json",
+      "release_limitations": "Default route source, ambiguous route handling, native AP and LAN status; no Internet verification or physical topology claim. Isolated fixture acceptance only.",
+      "candidate_review": "oem-monitor-source-review.v1",
+      "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_ntp": {
       "state": "FIXTURE_PASS",
@@ -326,10 +330,12 @@
       "limitations": "Per-rule enabled count and consistent UTC schedule inventory. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
     },
     "get_port": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2:ethernetPorts",
-      "evidence": "scripts/tests/test_oem_topology_reads.py",
-      "limitations": "Five distinct switch indexes and explicit unknown links; physical port order and target swconfig pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_topology_reads.py; rebuild/oem-updated/monitor-source-review.json",
+      "release_limitations": "Five distinct switch indexes and explicit unknown links; physical port order and target swconfig pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-monitor-source-review.v1",
+      "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_pppoe_status": {
       "state": "FIXTURE_PASS",
@@ -441,16 +447,20 @@
       "limitations": "Native DHCP/static/PPPoE read status and bounded default-route selection; no PPPoE secret returned. PPPoE profile creation and physical WAN acceptance pending."
     },
     "get_wan_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd network.interface.wan + kernel counters",
-      "evidence": "scripts/tests/test_oem_monitor_reads.py",
-      "limitations": "Down interface without device, stale address clearing and unknown rates; physical WAN sampling pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_monitor_reads.py; rebuild/oem-updated/monitor-source-review.json",
+      "release_limitations": "Down interface without device, stale address clearing and unknown rates; physical WAN sampling pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-monitor-source-review.v1",
+      "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_wan_traffic": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2:traffic",
-      "evidence": "scripts/tests/test_oem_topology_reads.py",
-      "limitations": "Exact usb0 counters only, no other WAN aggregation; live counter acceptance pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_topology_reads.py; rebuild/oem-updated/monitor-source-review.json",
+      "release_limitations": "Exact usb0 counters only, no other WAN aggregation; live counter acceptance pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-monitor-source-review.v1",
+      "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_web_msg": {
       "state": "FIXTURE_PASS",

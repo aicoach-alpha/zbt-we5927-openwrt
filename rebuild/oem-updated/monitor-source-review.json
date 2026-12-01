@@ -1,0 +1,35 @@
+{
+  "schema": "oem-monitor-source-review.v1",
+  "source_base_commit": "e5278b2f89462e6b1eb4c3993a8979e20bbaf950",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_port": "SOURCE_COMPLETE",
+    "get_network_topology": "SOURCE_COMPLETE",
+    "get_wan_traffic": "SOURCE_COMPLETE",
+    "get_lan_status": "SOURCE_COMPLETE",
+    "get_wan_status": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "rebuild/oem-updated/stage_variant.py": "acc37b77f450708b30ebe25507eca13422787cac1bd043384ba10c7efd202a16",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "74e3d5a82e6dec1a7dd8363504363f22a5bc7a9e21e3925c259f88b1b5f23639",
+    "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
+    "scripts/tests/test_oem_topology_reads.py": "cbf5784d180aa8052c67c74d126b1230a58b7e8eac7e91f6b160304d167e9343",
+    "scripts/tests/test_oem_monitor_reads.py": "280d00df0a7d447adcb8083423ce5c6477cdb6a6769250916440e71f735b3c06",
+    "scripts/tests/test_oem_monitor_source_review.py": "afe82e322033607434d6bf84ace3470c607d23ef377bbf08c18a32ac944d41f2",
+    "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/monitor-20261201/topology.txt": "52eb1b561b209a52b9df41f3b441fb3087819176b54adefe8846a6c0375ac8d6",
+    "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "bd8362d7656916c54549460510a18ab6617c7895d315feb205fd9a143875c0e0",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "f09fa6dfe67fb8f714c77b2da8a2f49f3dbb809767de8e03b555e552cabdae57",
+    "docs/oem-source-acceptance/monitor-20261201/home.txt": "f7790efdb61f4bf7c7fa7e8152e32d2b7e4added755cfba9830f459fa84884a8"
+  },
+  "scope": "read_only_monitoring_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

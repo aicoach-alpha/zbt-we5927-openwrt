@@ -153,6 +153,36 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+MONITOR_OPS = {'get_port': 'SOURCE_COMPLETE', 'get_network_topology': 'SOURCE_COMPLETE', 'get_wan_traffic': 'SOURCE_COMPLETE', 'get_lan_status': 'SOURCE_COMPLETE', 'get_wan_status': 'SOURCE_COMPLETE'}
+MONITOR_SCHEMA = "oem-monitor-source-review.v1"
+MONITOR_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/home-adapter.sh', 'scripts/tests/test_oem_topology_reads.py', 'scripts/tests/test_oem_monitor_reads.py', 'scripts/tests/test_oem_monitor_source_review.py', 'scripts/tests/test_oem_home_parallel.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json'])
+MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261201/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261201/home.txt': 1}
+def monitor_review_valid(op, row, reference, root=None):
+    if (op not in MONITOR_OPS or row.get("state") != MONITOR_OPS[op]
+            or row.get("candidate_review") != MONITOR_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/monitor-source-review.json").read_text())
+        if (r["schema"] != MONITOR_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != MONITOR_OPS or r["scope"] != "read_only_monitoring_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != MONITOR_FILES or set(r["logs"]) != set(MONITOR_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in MONITOR_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return "EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/source.txt").read_text()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -164,7 +194,8 @@ def check_candidate(manifest, acceptance):
                 or ((row.get("candidate_review") or row.get("release_limitations"))
                     and not (retired_review_valid(op, row, manifest["reference_sha256"])
                              or local_ui_review_valid(op, row, manifest["reference_sha256"])
-                             or firmware_traffic_review_valid(op, row, manifest["reference_sha256"])))):
+                             or firmware_traffic_review_valid(op, row, manifest["reference_sha256"])
+                             or monitor_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:
