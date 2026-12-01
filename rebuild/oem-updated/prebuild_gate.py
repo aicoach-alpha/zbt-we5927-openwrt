@@ -78,6 +78,39 @@ def retired_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+LOCAL_UI_OPS = {"language_get":"SOURCE_COMPLETE", "language_set":"SOURCE_COMPLETE",
+                "set_samba_info":"SOURCE_DISABLED_REVIEWED"}
+LOCAL_UI_SCHEMA = "oem-local-ui-source-review.v1"
+LOCAL_UI_FILES = {'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'scripts/tests/test_oem_smb_view.py', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_language_view.py', 'scripts/tests/test_oem_local_ui_source_review.py'}
+LOCAL_UI_LOGS = {'docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt': 1, 'docs/oem-source-acceptance/local-ui-20261201/language_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261201/smb_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261201/module_status.txt': 16}
+def local_ui_review_valid(op, row, reference, root=None):
+    if (op not in LOCAL_UI_OPS or row.get("state") != LOCAL_UI_OPS[op]
+            or row.get("candidate_review") != LOCAL_UI_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/local-ui-source-review.json").read_text())
+        if (r["schema"] != LOCAL_UI_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != LOCAL_UI_OPS
+                or r["scope"] != "local_preference_and_disabled_editor_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != LOCAL_UI_FILES
+                or set(r["logs"]) != set(LOCAL_UI_LOGS)):
+            return False
+        for name, digest in (r["source_sha256"] | r["logs"]).items():
+            path = root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                return False
+        for name, count in LOCAL_UI_LOGS.items():
+            log = (root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return "EXACT_LOCAL_UI_SOURCE=PASS; LANGUAGE=2; SMB_EDITORS=2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt").read_text()
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -87,7 +120,8 @@ def check_candidate(manifest, acceptance):
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
                 or not row.get("evidence") or row.get("limitations")
                 or ((row.get("candidate_review") or row.get("release_limitations"))
-                    and not retired_review_valid(op, row, manifest["reference_sha256"]))):
+                    and not (retired_review_valid(op, row, manifest["reference_sha256"])
+                             or local_ui_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

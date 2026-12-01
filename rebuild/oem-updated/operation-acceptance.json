@@ -492,15 +492,19 @@
       "limitations": "Two concurrent fixed readers, safe missing-source fallback; actual target latency and original UI bindings pending. Isolated fixture acceptance only."
     },
     "language_get": {
-      "state": "FIXTURE_PASS",
-      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Replacement browser local preference read, invalid stored locale ignored; original language initialization and actual browser UAT pending. Isolated JavaScript fixture only."
+      "state": "SOURCE_COMPLETE",
+      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/local-ui-source-review.json",
+      "release_limitations": "Replacement browser local preference read, invalid stored locale ignored; original language initialization and actual browser UAT pending. Isolated JavaScript fixture only.",
+      "candidate_review": "oem-local-ui-source-review.v1",
+      "source_review": "Exact vendor replacement and executed behavior tests; browser and release acceptance not granted."
     },
     "language_set": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Browser local preference",
-      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Replacement browser local preference mutation, allowlisted locale and reload, invalid selection ignored; no router configuration write; actual browser UAT pending. Isolated JavaScript fixture only."
+      "evidence": "scripts/tests/test_oem_language_view.py; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/local-ui-source-review.json",
+      "release_limitations": "Replacement browser local preference mutation, allowlisted locale and reload, invalid selection ignored; no router configuration write; actual browser UAT pending. Isolated JavaScript fixture only.",
+      "candidate_review": "oem-local-ui-source-review.v1",
+      "source_review": "Exact vendor replacement and executed behavior tests; browser and release acceptance not granted."
     },
     "login": {
       "state": "FIXTURE_PASS",
@@ -783,8 +787,10 @@
     "set_samba_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor plaintext SMB account and share editor refused",
-      "evidence": "scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/frontend/smb-view.js; scripts/tests/test_oem_smb_view.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support. Both stock editor components replaced with native inventory navigation; SMB provisioning not supported."
+      "evidence": "scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/frontend/smb-view.js; scripts/tests/test_oem_smb_view.py; rebuild/oem-updated/local-ui-source-review.json",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support. Both stock editor components replaced with native inventory navigation; SMB provisioning not supported.",
+      "candidate_review": "oem-local-ui-source-review.v1",
+      "source_review": "Exact vendor replacement and executed behavior tests; browser and release acceptance not granted."
     },
     "set_samba_status": {
       "state": "FIXTURE_PASS",

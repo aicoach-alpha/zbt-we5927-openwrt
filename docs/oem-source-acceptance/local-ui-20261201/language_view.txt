@@ -1,0 +1,6 @@
+test_browser_preference_without_router_mutation (test_oem_language_view.LanguageView.test_browser_preference_without_router_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.298s
+
+OK
