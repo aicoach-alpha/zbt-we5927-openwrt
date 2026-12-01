@@ -149,6 +149,31 @@ topology_ok() {
      if(start<=guest+255 && start+size-1>=guest)bad=1}
     END{exit bad+0}' || return 1
 }
+# Read-only live observation; startup settings and packet isolation are distinct.
+guest_runtime() (
+  [ "$1" = 1 ] || { printf unavailable; exit 0; }
+  command -v ubus >/dev/null 2>&1 && command -v jsonfilter >/dev/null 2>&1 &&
+    command -v iw >/dev/null 2>&1 && command -v timeout >/dev/null 2>&1 ||
+    { printf unavailable; exit 0; }
+  snapshot=$(ubus -S -t 3 call network.wireless status '{}' 2>/dev/null) ||
+    { printf unavailable; exit 0; }
+  guest_if=$(printf '%s' "$snapshot" | jsonfilter -e '@.radio0.interfaces[@.section="veci_guest"].ifname' 2>/dev/null || :)
+  case "$guest_if" in
+    '') printf not_observed; exit 0;;
+    .|..|-*|*[!A-Za-z0-9_.-]*) printf unavailable; exit 0;;
+  esac
+  radio=$(timeout 3 iw dev "$guest_if" info 2>/dev/null) || { printf unavailable; exit 0; }
+  printf '%s\n' "$radio" | grep -Eq '^[[:space:]]*type AP$' ||
+    { printf not_observed; exit 0; }
+  hp=$(ubus -S -t 3 call "hostapd.$guest_if" get_status '{}' 2>/dev/null) ||
+    { printf unavailable; exit 0; }
+  hp_state=$(printf '%s' "$hp" | jsonfilter -e '@.status' 2>/dev/null || :)
+  case "$hp_state" in
+    ENABLED) printf ap_running_unverified;;
+    DISABLED|UNINITIALIZED) printf not_observed;;
+    *) printf unavailable;;
+  esac
+)
 native_status() {
   state=unconfigured; eligible=0; enabled=0; configured=0
   if eq wireless.veci_guest.veci2_managed 1; then
@@ -167,6 +192,7 @@ native_status() {
   json_add_boolean native_eligible "$eligible"; json_add_string configuration_state "$state"
   json_add_string mode native; json_add_string revision "$rev"
   json_add_string ssid "$(get wireless.veci_guest.ssid)"
+  json_add_string guest_ap_runtime "$(guest_runtime "$configured")"
   json_add_null guest_isolation_verified; json_dump
 }
 native_write() {
@@ -249,4 +275,6 @@ if [ -x /usr/libexec/rpcd/veci.app.guest ]; then
   fi
 fi
 # Isolasi runtime tidak dapat diklaim tanpa nft + actual guest/client UAT.
-printf '{"ok":true,"installed":%s,"configured":%s,"enabled_configured":%s,"configuration_state":"%s","guest_isolation_verified":null}\n' "$installed" "$configured" "$enabled" "$mode"
+ap_state=unavailable
+if [ "$installed:$configured" = true:true ]; then ap_state=$(guest_runtime 1); fi
+printf '{"ok":true,"installed":%s,"configured":%s,"enabled_configured":%s,"configuration_state":"%s","guest_ap_runtime":"%s","guest_isolation_verified":null}\n' "$installed" "$configured" "$enabled" "$mode" "$ap_state"
