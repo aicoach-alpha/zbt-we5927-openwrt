@@ -1,7 +1,7 @@
 test_board_and_guest_staged_contract (test_oem_board_guest_source_review.BoardGuestReview.test_board_and_guest_staged_contract) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.007s
+Ran 1 test in 0.041s
 
 OK
 BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN

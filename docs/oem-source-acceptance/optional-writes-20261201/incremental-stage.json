@@ -1,0 +1,11 @@
+{
+  "base_stage": "cccec88 combined optional source",
+  "base_manifest_sha256": "a6135aea5423e4f0294c7e2f96ef66984e5fc00c24c7325b019c64b75b18e99a",
+  "changed_file": "files/www/oem-tools/tools.js",
+  "before": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
+  "after": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
+  "file_count": 109,
+  "all_other_files_identical": true,
+  "full_restage": false,
+  "flash_allowed": false
+}

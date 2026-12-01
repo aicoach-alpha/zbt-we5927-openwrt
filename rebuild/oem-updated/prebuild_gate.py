@@ -280,6 +280,37 @@ def optional_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+OPTIONAL_WRITE_OPS = {'set_ddns': 'SOURCE_COMPLETE', 'set_qos': 'SOURCE_COMPLETE', 'set_qos_status': 'SOURCE_COMPLETE', 'set_openvpn': 'SOURCE_COMPLETE', 'ddns_detection': 'SOURCE_COMPLETE'}
+OPTIONAL_WRITE_SCHEMA = 'oem-optional-write-source-review.v1'
+OPTIONAL_WRITE_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'scripts/tests/test_oem_optional_transaction_view.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_oem_discovery_writes.py', 'docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json'])
+OPTIONAL_WRITE_LOGS = {'docs/oem-source-acceptance/optional-writes-20261201/transaction.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261201/native.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261201/discovery.txt': 1, 'docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt': 1}
+def optional_write_review_valid(op, row, reference, root=None):
+    if (op not in OPTIONAL_WRITE_OPS or row.get("state") != OPTIONAL_WRITE_OPS[op]
+            or row.get("candidate_review") != OPTIONAL_WRITE_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/optional-write-source-review.json").read_text())
+        if (r["schema"] != OPTIONAL_WRITE_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != OPTIONAL_WRITE_OPS or r["scope"] != "optional_config_transaction_and_lookup_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != OPTIONAL_WRITE_FILES or set(r["logs"]) != set(OPTIONAL_WRITE_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in OPTIONAL_WRITE_LOGS.items():
+            stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
+        return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
+                and stage.get("flash_allowed") is False
+                and stage.get("after")==r["source_sha256"]["rebuild/oem-updated/frontend/tools.js"]
+                and "STAGED_OPTIONAL_TRANSACTIONS=5/5; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/optional-writes-20261201/transaction.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -295,7 +326,8 @@ def check_candidate(manifest, acceptance):
                              or monitor_review_valid(op, row, manifest["reference_sha256"])
                              or board_guest_review_valid(op, row, manifest["reference_sha256"])
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"])
-                             or optional_review_valid(op, row, manifest["reference_sha256"])))):
+                             or optional_review_valid(op, row, manifest["reference_sha256"])
+                             or optional_write_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

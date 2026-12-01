@@ -53,10 +53,12 @@
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "ddns_detection": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:ddnsLookup",
-      "evidence": "scripts/tests/test_oem_discovery_writes.py",
-      "limitations": "Bounded native lookup result with explicit no provider-update proof; actual DNS provider pending. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_discovery_writes.py; rebuild/oem-updated/optional-write-source-review.json",
+      "release_limitations": "Bounded native lookup result with explicit no provider-update proof; actual DNS provider pending. Isolated fixture acceptance only; original OEM browser UAT pending.",
+      "candidate_review": "oem-optional-write-source-review.v1",
+      "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "delete_static_dhcp": {
       "state": "FIXTURE_PASS",
@@ -704,10 +706,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "set_ddns": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:setOptionalStartup",
-      "evidence": "scripts/tests/test_oem_optional_native.py#OptionalNative.test_ddns_and_openvpn_existing_profile_startup; scripts/tests/test_oem_optional_writes.py",
-      "limitations": "Existing installed profile startup only, HTTPS/provider checks, no credentials returned; actual DNS update and provisioning pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_optional_native.py#OptionalNative.test_ddns_and_openvpn_existing_profile_startup; scripts/tests/test_oem_optional_writes.py; rebuild/oem-updated/optional-write-source-review.json",
+      "release_limitations": "Existing installed profile startup only, HTTPS/provider checks, no credentials returned; actual DNS update and provisioning pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-optional-write-source-review.v1",
+      "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_dhcp_config": {
       "state": "FIXTURE_PASS",
@@ -783,10 +787,12 @@
       "limitations": "Existing NTP client server list, validated hostname and readback; restart and rollback mocked. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
     },
     "set_openvpn": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:setOpenvpnStartup",
-      "evidence": "scripts/tests/test_oem_optional_native.py#OptionalNative.test_ddns_and_openvpn_existing_profile_startup; scripts/tests/test_oem_optional_writes.py",
-      "limitations": "Existing simple TLS client startup only, remote and peer-name checks and unreviewed options rejected; synthetic files, no tunnel or real certificate validation, package not present in clean target build. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_optional_native.py#OptionalNative.test_ddns_and_openvpn_existing_profile_startup; scripts/tests/test_oem_optional_writes.py; rebuild/oem-updated/optional-write-source-review.json",
+      "release_limitations": "Existing simple TLS client startup only, remote and peer-name checks and unreviewed options rejected; synthetic files, no tunnel or real certificate validation, package not present in clean target build. Isolated fixture acceptance only.",
+      "candidate_review": "oem-optional-write-source-review.v1",
+      "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_parents_ctrl_rule": {
       "state": "FIXTURE_PASS",
@@ -815,16 +821,20 @@
       "limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented."
     },
     "set_qos": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:saveSqm",
-      "evidence": "scripts/tests/test_oem_optional_native.py; scripts/tests/test_oem_optional_writes.py",
-      "limitations": "Owned disabled SQM profile create/edit with rollback and readback; package presence, actual queue and original form pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_optional_native.py; scripts/tests/test_oem_optional_writes.py; rebuild/oem-updated/optional-write-source-review.json",
+      "release_limitations": "Owned disabled SQM profile create/edit with rollback and readback; package presence, actual queue and original form pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-optional-write-source-review.v1",
+      "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_qos_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:setOptionalStartup",
-      "evidence": "scripts/tests/test_oem_optional_native.py; scripts/tests/test_oem_optional_writes.py",
-      "limitations": "Installed SQM next-boot config enable/disable; real service activation and shaping pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_optional_native.py; scripts/tests/test_oem_optional_writes.py; rebuild/oem-updated/optional-write-source-review.json",
+      "release_limitations": "Installed SQM next-boot config enable/disable; real service activation and shaping pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-optional-write-source-review.v1",
+      "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_redirect_dnat": {
       "state": "FIXTURE_PASS",

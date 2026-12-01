@@ -189,3 +189,24 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/optional-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(optional_review_valid("get_ddns",row,self.a["reference_sha256"],root))
+
+    def test_optional_write_review_preserves_release_and_drift_guard(self):
+        import tempfile, shutil
+        from prebuild_gate import OPTIONAL_WRITE_OPS,OPTIONAL_WRITE_FILES,OPTIONAL_WRITE_LOGS,optional_write_review_valid
+        ops=set(OPTIONAL_WRITE_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        for op in ops:
+            row=self.a["operations"][op]
+            self.assertFalse(optional_write_review_valid(op,row,"wrong_reference"))
+            self.assertFalse(optional_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in OPTIONAL_WRITE_FILES|set(OPTIONAL_WRITE_LOGS)|{"rebuild/oem-updated/optional-write-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["set_ddns"]
+            self.assertTrue(optional_write_review_valid("set_ddns",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/tools.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(optional_write_review_valid("set_ddns",row,self.a["reference_sha256"],root))

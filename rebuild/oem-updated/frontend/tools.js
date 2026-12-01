@@ -328,7 +328,7 @@ el('schedule-form').onsubmit=async e=>{
   }catch(err){if(sid===token)el('schedule-result').textContent=err.message;}
 };
 
-let optionalProfiles={ddns:null,sqm:null},sqmRevision="";
+let optionalProfiles={ddns:null,sqm:null},sqmRevision="",optionalBusy=false;
 function resetOptional(){
   optionalProfiles={ddns:null,sqm:null};
   sqmRevision="";el("sqm-form").reset();el("sqm-save").disabled=true;
@@ -338,11 +338,12 @@ function resetOptional(){
   el('ddns-check').disabled=true;el('ddns-lookup-result').textContent='';
 }
 el('optional-refresh').onclick=async()=>{
-  const token=sid,b=el('optional-refresh');if(!token||b.disabled)return;
-  b.disabled=true;resetOptional();
+  const token=sid,b=el('optional-refresh');if(!token||b.disabled||optionalBusy)return;
+  b.disabled=true;optionalBusy=true;resetOptional();
   try{
     for(const [key,op] of [['ddns','get_ddns'],['sqm','get_qos']]){
       const x=await oem(op,undefined,token);
+      if(sid!==token)throw Error('Session changed');
       if(!['absent','unconfigured','enabled','disabled'].includes(x.state))throw Error('Invalid addon state');
       const ready=['enabled','disabled'].includes(x.state)&&/^[0-9a-f]{64}$/.test(x.revision||'');
       optionalProfiles[key]=ready?x:null;
@@ -360,31 +361,35 @@ el('optional-refresh').onclick=async()=>{
       }
     }
   }catch(e){if(sid===token){resetOptional();el('ddns-result').textContent=e.message;}}
-  finally{b.disabled=false;}
+  finally{optionalBusy=false;b.disabled=false;}
 };
 async function toggleOptional(key){
-  const token=sid,x=optionalProfiles[key];if(!token||!x)return;
+  const token=sid,x=optionalProfiles[key];if(!token||!x||optionalBusy||el(key+'-toggle').disabled)return;
   const enable=x.state==='disabled',action=(enable?'ENABLE_':'DISABLE_')+key.toUpperCase()+'_NEXT_BOOT';
   if(!window.confirm((enable?'Enable ':'Disable ')+key+' at next manual boot?'))return;
-  optionalProfiles[key]=null;el(key+'-toggle').disabled=true;
+  optionalBusy=true;optionalProfiles[key]=null;el(key+'-toggle').disabled=true;
+  if(key==='ddns')el('ddns-check').disabled=true;
   if(key==='sqm'){sqmRevision='';el('sqm-save').disabled=true;}
   try{
     const body={revision:x.revision,confirmation:action};
     body[key==='ddns'?'enabled':'qos_enabled']=enable?'1':'0';
-    await oem(key==='ddns'?'set_ddns':'set_qos_status',body,token);
+    const receipt=await oem(key==='ddns'?'set_ddns':'set_qos_status',body,token);
+    if(receipt.apply_state!=='pending_manual_activation')throw Error('Startup save unconfirmed');
     if(sid===token)el(key+'-result').textContent='Saved. Refresh profile state; manual activation required.';
   }catch(e){if(sid===token)el(key+'-result').textContent=e.message;}
+  finally{optionalBusy=false;}
 }
 el('ddns-toggle').onclick=()=>toggleOptional('ddns');
 el('sqm-toggle').onclick=()=>toggleOptional('sqm');
 el('ddns-check').onclick=async()=>{
-  const token=sid,b=el('ddns-check');if(!token||b.disabled)return;
-  b.disabled=true;
+  const token=sid,b=el('ddns-check');if(!token||b.disabled||optionalBusy||!optionalProfiles.ddns)return;
+  b.disabled=true;optionalBusy=true;
   try{
     const x=await oem('ddns_detection',{confirmation:'CHECK_DDNS_LOOKUP'},token);
+    if(x.provider_update_verified!=='false'||!/^([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0-4][0-9]|25[0-5])$/.test(x.exit_code||'')||typeof x.detection_ret!=='string')throw Error('Lookup receipt unconfirmed');
     if(sid===token)el('ddns-lookup-result').textContent='DNS lookup exit: '+x.exit_code+' (provider update unverified)\n'+x.detection_ret;
   }catch(e){if(sid===token)el('ddns-lookup-result').textContent=e.message;}
-  finally{if(sid===token&&optionalProfiles.ddns)b.disabled=false;}
+  finally{optionalBusy=false;if(sid===token&&optionalProfiles.ddns)b.disabled=false;}
 };
 
 let ttlRevision='';
@@ -412,14 +417,16 @@ el('ttl-form').onsubmit=async e=>{
 };
 
 el('sqm-form').onsubmit=async e=>{
-  e.preventDefault();const token=sid,revision=sqmRevision;if(!token||!revision)return;
+  e.preventDefault();const token=sid,revision=sqmRevision;if(!token||!revision||optionalBusy||el('sqm-save').disabled)return;
   const [qdisc,script]=el('sqm-queue').value.split(':');
   if(!window.confirm('Save a disabled SQM profile? Enable separately after reviewing.'))return;
-  sqmRevision='';el('sqm-save').disabled=true;el('sqm-toggle').disabled=true;optionalProfiles.sqm=null;
+  optionalBusy=true;sqmRevision='';el('sqm-save').disabled=true;el('sqm-toggle').disabled=true;optionalProfiles.sqm=null;
   try{
-    await oem('set_qos',{revision,confirmation:'SAVE_SQM_NEXT_BOOT',interface:el('sqm-interface').value,download:el('sqm-download').value,upload:el('sqm-upload').value,qdisc,script},token);
+    const receipt=await oem('set_qos',{revision,confirmation:'SAVE_SQM_NEXT_BOOT',interface:el('sqm-interface').value,download:el('sqm-download').value,upload:el('sqm-upload').value,qdisc,script},token);
+    if(receipt.apply_state!=='pending_manual_activation')throw Error('Profile save unconfirmed');
     if(sid===token)el('sqm-result').textContent='Disabled profile saved. Refresh before enabling.';
   }catch(e){if(sid===token)el('sqm-result').textContent=e.message;}
+  finally{optionalBusy=false;}
 };
 
 let pppoeRevision='';
@@ -535,13 +542,13 @@ el('parent-form').onsubmit=e=>{e.preventDefault();changeParent('save');};
 el('parent-toggle').onclick=()=>changeParent('toggle');
 el('parent-delete').onclick=()=>changeParent('delete');
 
-let vpnProfile=null;
+let vpnProfile=null,vpnBusy=false;
 function resetVpn(){
   vpnProfile=null;el('vpn-toggle').disabled=true;el('vpn-result').textContent='';el('smb-result').textContent='';
 }
 el('vpn-refresh').onclick=async()=>{
-  const token=sid,b=el('vpn-refresh');if(!token||b.disabled)return;
-  b.disabled=true;vpnProfile=null;el('vpn-toggle').disabled=true;
+  const token=sid,b=el('vpn-refresh');if(!token||b.disabled||vpnBusy)return;
+  b.disabled=true;vpnBusy=true;vpnProfile=null;el('vpn-toggle').disabled=true;
   try{
     const x=await oem('get_openvpn_msg',undefined,token);
     if(sid!==token)return;
@@ -550,17 +557,19 @@ el('vpn-refresh').onclick=async()=>{
     vpnProfile=x;el('vpn-toggle').disabled=x.state==='disabled'&&x.eligible!=='true';
     el('vpn-toggle').textContent=x.state==='enabled'?'Disable at next boot':'Enable at next boot';
   }catch(e){if(sid===token)el('vpn-result').textContent=e.message;}
-  finally{b.disabled=false;}
+  finally{vpnBusy=false;b.disabled=false;}
 };
 el('vpn-toggle').onclick=async()=>{
-  const token=sid,x=vpnProfile;if(!token||!x)return;
+  const token=sid,x=vpnProfile;if(!token||!x||vpnBusy||el('vpn-toggle').disabled)return;
   const enable=x.state==='disabled';
   if(!window.confirm('Save OpenVPN startup preference for next manual activation?'))return;
-  vpnProfile=null;el('vpn-toggle').disabled=true;
+  vpnBusy=true;vpnProfile=null;el('vpn-toggle').disabled=true;
   try{
-    await oem('set_openvpn',{revision:x.revision,enabled:enable?'1':'0',confirmation:enable?'ENABLE_OPENVPN_NEXT_BOOT':'DISABLE_OPENVPN_NEXT_BOOT'},token);
+    const receipt=await oem('set_openvpn',{revision:x.revision,enabled:enable?'1':'0',confirmation:enable?'ENABLE_OPENVPN_NEXT_BOOT':'DISABLE_OPENVPN_NEXT_BOOT'},token);
+    if(receipt.state!==(enable?'enabled':'disabled'))throw Error('Startup save unconfirmed');
     if(sid===token)el('vpn-result').textContent='Startup saved. Refresh before any further change.';
   }catch(e){if(sid===token)el('vpn-result').textContent=e.message;}
+  finally{vpnBusy=false;}
 };
 el('smb-refresh').onclick=async()=>{
   const token=sid,b=el('smb-refresh');if(!token||b.disabled)return;

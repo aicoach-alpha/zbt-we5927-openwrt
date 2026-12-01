@@ -1,0 +1,7 @@
+test_ddns_and_openvpn_existing_profile_startup (test_oem_optional_native.OptionalNative.test_ddns_and_openvpn_existing_profile_startup) ... ok
+test_sqm_save_toggle_rollback_and_ddns_disable (test_oem_optional_native.OptionalNative.test_sqm_save_toggle_rollback_and_ddns_disable) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.956s
+
+OK

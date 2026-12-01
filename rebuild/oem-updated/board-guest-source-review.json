@@ -1,6 +1,6 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "cccec88d5d2ab0f4b466dc41526fddcc8b26c681",
+  "source_base_commit": "a1f2112fcb40dc257691f1ad82843a5b4cd23db7",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
@@ -10,7 +10,7 @@
     "rebuild/oem-updated/backend/read-only-adapter.sh": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
-    "rebuild/oem-updated/frontend/tools.js": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
+    "rebuild/oem-updated/frontend/tools.js": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
     "rebuild/oem-updated/stage_variant.py": "518c63432332ad790290a882af4c98643b45fd4c364f8c3433319b7145cb1f4e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
@@ -25,7 +25,7 @@
     "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "b727e3e6e8f883bfa53fa175a5aacf53863cc32712dcb9f998464c987d755bf1",
     "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "1680bbc6f487933c36f0fbcd9cad24a7aafaebffc78d5625f4548457860cd9ac",
     "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "c3342b1933452bb0edf40c747cb3f3254b4552d59cf1675a6a97965b06994f1c",
-    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "bd222062afa90468ab48bb7f250ec8920d6fad5b33517fb68668bf5c9e6b88c6"
+    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "645b5996f478a42ef76afa695c4fadb8837ca6664eb2b954934f8bc1b8823e4a"
   },
   "scope": "board_identity_and_guest_observation_source_only",
   "browser_uat": "not_run",
