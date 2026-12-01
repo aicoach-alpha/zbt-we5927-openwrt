@@ -11,3 +11,12 @@ class BuildConfig(unittest.TestCase):
   self.assertIn("CONFIG_PACKAGE_uspot",check(base+"\nCONFIG_PACKAGE_uspot=y")[1])
   self.assertIn("CONFIG_BUSYBOX_CONFIG_PING6",check(base+"\nCONFIG_BUSYBOX_CUSTOM=y")[0])
   with self.assertRaises(ValueError):check(base+"\nCONFIG_PACKAGE_coreutils-timeout=m")
+
+
+ def test_exact_device_and_conflicting_disabled_assignments(self):
+  base="\n".join(sorted(k+"=y" for k in TARGET|{"CONFIG_PACKAGE_"+p for p in REQUIRED}))
+  for extra in ("CONFIG_TARGET_ramips_mt76x8_DEVICE_other_board","CONFIG_TARGET_MULTI_PROFILE","CONFIG_TARGET_ALL_PROFILES"):
+   self.assertIn(extra,check(base+"\n"+extra+"=y")[1])
+  for line in ("# CONFIG_PACKAGE_rpcd is not set","CONFIG_PACKAGE_rpcd=y"):
+   with self.assertRaises(ValueError):check(base+"\n"+line)
+  self.assertEqual(check(base+"\n# CONFIG_PACKAGE_luci is not set"),([],[]))

@@ -9,6 +9,7 @@ CGI=ROOT/"rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify"
 SIGNED_CANDIDATES={
  "1628dcd0f93c0154c7ce7e475cab5dbe2c355280c50141af2c8c7e71c38118ee":"1c874bcaf2f291e51283cbc630d399abeec7bde1",
  "e27ee4782bc4cb8dc687ebf9c8b5623181f3eccab72c8f97af32bec3fec0f598":"29f3a41979fab5bd0ebd4cebdedc00bbd591deb7",
+ "785b3c324904981311cd4bd81010449fc87d5bc9c220762de65ece56262936ed":"b4178c6832c9fa9c43d1d1d8c588087c071865f2",
 }
 class OemUpload(unittest.TestCase):
  def test_positive_verify_only_and_denials(self):

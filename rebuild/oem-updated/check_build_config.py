@@ -21,11 +21,23 @@ def check(config):
     for line in config.splitlines():
         if line.startswith("CONFIG_") and "=" in line:
             key,value=line.split("=",1)
-            if key in entries and entries[key]!=value:
-                raise ValueError("conflicting assignment: "+key)
-            entries[key]=value
+        elif line.startswith("# CONFIG_") and line.endswith(" is not set"):
+            key,value=line[2:-11],"n"
+        else:
+            continue
+        if key in entries:
+            raise ValueError("duplicate or conflicting assignment: "+key)
+        entries[key]=value
     missing=sorted(k for k in TARGET|{"CONFIG_PACKAGE_"+p for p in REQUIRED} if entries.get(k)!="y")
     forbidden=sorted(k for k,v in entries.items() if v=="y" and k.startswith("CONFIG_PACKAGE_") and (k[15:] in FORBIDDEN or k[15:]=="luci" or k[15:].startswith("luci-")))
+    # A valid requested board must not mask extra selected device profiles.
+    forbidden.extend(sorted(k for k,v in entries.items()
+                            if v=="y" and k.startswith("CONFIG_TARGET_")
+                            and "_DEVICE_" in k and k not in TARGET))
+    if entries.get("CONFIG_TARGET_MULTI_PROFILE")=="y":
+        forbidden.append("CONFIG_TARGET_MULTI_PROFILE")
+    if entries.get("CONFIG_TARGET_ALL_PROFILES")=="y":
+        forbidden.append("CONFIG_TARGET_ALL_PROFILES")
     if entries.get("CONFIG_BUSYBOX_CUSTOM")=="y":
         missing.extend("CONFIG_BUSYBOX_CONFIG_"+a for a in ("PING","PING6","NSLOOKUP","TRACEROUTE","TRACEROUTE6") if entries.get("CONFIG_BUSYBOX_CONFIG_"+a)!="y")
     return missing,forbidden
