@@ -1,13 +1,13 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "48566047210a80b9db7f718e98da7dc25ee100b6",
+  "source_base_commit": "6c74b595677f6c98dd24372868bb517c1d04f40a",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
     "get_wifi_guest": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "74e3d5a82e6dec1a7dd8363504363f22a5bc7a9e21e3925c259f88b1b5f23639",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
     "rebuild/oem-updated/frontend/tools.js": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
@@ -21,8 +21,8 @@
     "scripts/tests/test_oem_guest_view.py": "4b8b815aee44a18d3f2bb6d26add421228b199d4c3128215ab00011b65d49193"
   },
   "logs": {
-    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "acc46ff005a5e7dd714312c903836939325e3ace867bd322872861ff7a18ea87",
-    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "34705a8f3d606c99c9c8eecd4250223003b9802bdf3721f8106ec9413294ffe5",
+    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "77415ee9e7b150974e692a48453e1b1856818de3ef7d7be6692a3e065b5e2f92",
+    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "b727e3e6e8f883bfa53fa175a5aacf53863cc32712dcb9f998464c987d755bf1",
     "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "1680bbc6f487933c36f0fbcd9cad24a7aafaebffc78d5625f4548457860cd9ac",
     "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "c3342b1933452bb0edf40c747cb3f3254b4552d59cf1675a6a97965b06994f1c",
     "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "6c69d622d488f8bd564867b71dc4d0597e617a1ccca187686c6cdeae51e47a1b"
