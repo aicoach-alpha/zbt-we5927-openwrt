@@ -204,6 +204,15 @@ def stage(image, out):
                 value=value.replace(old,new)
             path.write_text(value)
             subprocess.run(["node","--check",str(path)],check=True)
+        # Native managed route editor; vendor metric form is incompatible.
+        route_name="chunk-f4abe284.0366174d.js"
+        route_source=(files / "www/assets/js" / route_name).read_text()
+        start=route_source.index("var r=function()")
+        end=route_source.index(",s=o,c=",start)
+        component=route_source[start:end]
+        if sha(component.encode())!="96bee17676b3deed982112e1322acde341737821eed5a6ac4e8e44d9311e31b0":
+            raise ValueError("OEM route component changed")
+        edit_chunk(route_name, [(component,"var o="+(HERE / "frontend/route-view.js").read_text().strip()+",r=o.render,a=[]")])
         # Retire legacy write actions while retaining their read-only screens.
         retired_actions = (
             ('chunk-054410f4.4ba087eb.js', 'set_disk:function()', '},created:function()', 0, 'ef4f24ae784de28098b197b0784e072cb4716f2240e821ec23d0ed0871d8b964', 'set_disk:function(){this.$message.warning("Disk inventory only. Removal is not available on this firmware.")}'),
