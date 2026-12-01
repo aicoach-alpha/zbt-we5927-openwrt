@@ -83,7 +83,10 @@
       "default": "unconfigured_disabled",
       "activation": "explicit manual configuration, subsequent manual reboot",
       "state": "SOURCE_INTEGRATED_NOT_UAT",
-      "limitations": "Actual host UCI provisioning, rollback and toggle fixtures passed; fw4 mocked; physical isolation and original OEM form pending."
+      "limitations": "Native host UCI provisioning, rollback and toggle fixtures passed; fw4 mocked; original Guest page now reads startup status and links to native service controls. Physical isolation and browser UAT pending.",
+      "evidence": [
+        "scripts/tests/test_oem_guest_view.py"
+      ]
     },
     "firewall_defaults": {
       "provider": "veci.v2.firewall",
@@ -304,7 +307,7 @@
     },
     "service_navigation": {
       "state": "SOURCE_FIXTURE_PASS_NOT_UAT",
-      "scope": "Four groups, 20 validated local targets; no automatic activation",
+      "scope": "Four groups, 23 validated local targets; no automatic activation",
       "evidence": [
         "scripts/tests/test_oem_service_navigation.py"
       ]

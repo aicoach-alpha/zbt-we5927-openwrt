@@ -464,8 +464,8 @@
     "get_wifi_guest": {
       "state": "FIXTURE_PASS",
       "provider": "veci.v2.guest:status",
-      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state",
-      "limitations": "Native configured and enabled state, no verified isolation. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state; scripts/tests/test_oem_guest_view.py; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Native configured and enabled state, no verified isolation. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending."
     },
     "get_wifi_guest5": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -836,8 +836,8 @@
     "set_wifi_guest": {
       "state": "FIXTURE_PASS",
       "provider": "veci.v2.guest:setNativeStartup / veci.v2.addon:setPortalStartup",
-      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py",
-      "limitations": "Native disabled-first provisioning and next-boot toggle, AP activation interlock and scoped legacy portal adapter; actual radio isolation and original form pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_guest_view.py; rebuild/oem-updated/stage_variant.py",
+      "limitations": "Native disabled-first provisioning and next-boot toggle, AP activation interlock and scoped legacy portal adapter; actual radio isolation and original form pending. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending."
     },
     "set_wifi_guest5": {
       "state": "SOURCE_DISABLED_REVIEWED",
