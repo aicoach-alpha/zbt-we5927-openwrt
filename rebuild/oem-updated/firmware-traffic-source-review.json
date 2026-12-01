@@ -1,6 +1,6 @@
 {
   "schema": "oem-firmware-traffic-source-review.v1",
-  "source_base_commit": "6c74b595677f6c98dd24372868bb517c1d04f40a",
+  "source_base_commit": "cccec88d5d2ab0f4b466dc41526fddcc8b26c681",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_sys_version": "SOURCE_COMPLETE",
@@ -9,7 +9,7 @@
     "refresh_days_traffic": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/stage_variant.py": "acc37b77f450708b30ebe25507eca13422787cac1bd043384ba10c7efd202a16",
+    "rebuild/oem-updated/stage_variant.py": "518c63432332ad790290a882af4c98643b45fd4c364f8c3433319b7145cb1f4e",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
     "rebuild/oem-updated/backend/verify-only.sh": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
@@ -26,7 +26,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json": "6ac441515a7b90f8887d3b8e5c5b0340d3bf47134c779d37b41823514671de33"
   },
   "logs": {
-    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "dae28bf46bb9aea17fd3fc5f1650813d0e2c421b9bd749550b9f01bb0ca9c729",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "01cd5ab2cc80c0f4578d3888bd715765f1a5a68f4e3031a8302a3ced302294b9",
     "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt": "fedf0d2d704f56bb8453c1e913ba5649bd9e61e81d428824b3d7b889137eea0d",
     "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt": "fe6ef52374d0cc4835f000b985f02cb6cf90b820a17ee289d2d4cec8a65e8705",
     "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt": "08c61fee81c7f1a757039cf3723afca72121ae693039d1fd3dfda0a8893a352c",

@@ -1,0 +1,6 @@
+test_optional_openvpn_profile_status (test_oem_network_reads.NetworkReads.test_optional_openvpn_profile_status) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.870s
+
+OK

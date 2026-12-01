@@ -1,0 +1,7 @@
+test_ddns_events_hide_credentials_and_unrelated_messages (test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages) ... ok
+test_ddns_log_requires_native_log_scope (test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.078s
+
+OK

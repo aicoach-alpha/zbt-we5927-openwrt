@@ -1,7 +1,8 @@
-.
+test_exact_retired_assets (test_oem_retired_staged_review.StagedReview.test_exact_retired_assets) ... ok
+
 ----------------------------------------------------------------------
-Ran 1 test in 0.458s
+Ran 1 test in 0.899s
 
 OK
 RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN
-STAGED_MANIFEST_SHA256=85afee70742b6a4f5fc47936b0484ee36c59ab7a4cb57be7f29fbfa6d53c0812
+STAGED_MANIFEST_SHA256=a6135aea5423e4f0294c7e2f96ef66984e5fc00c24c7325b019c64b75b18e99a

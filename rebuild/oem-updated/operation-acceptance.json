@@ -143,22 +143,28 @@
       "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "get_ddns": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:ddnsStatus",
-      "evidence": "scripts/tests/test_oem_optional_reads.py",
-      "limitations": "DDNS installed/absent and configured enabled/disabled profile identity, no credentials returned. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "scripts/tests/test_oem_optional_reads.py; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "DDNS installed/absent and configured enabled/disabled profile identity, no credentials returned. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_ddns_log": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:logs",
-      "evidence": "scripts/tests/test_oem_module_status.py#ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages; scripts/tests/test_oem_module_status.py#ModuleStatus.test_ddns_log_requires_native_log_scope",
-      "limitations": "Bounded redacted recent event classes. Integrated OEM screen and actual ddns-scripts on target pending."
+      "evidence": "scripts/tests/test_oem_module_status.py#ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages; scripts/tests/test_oem_module_status.py#ModuleStatus.test_ddns_log_requires_native_log_scope; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "Bounded redacted recent event classes. Integrated OEM screen and actual ddns-scripts on target pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_ddns_stat": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:ddnsStatus",
-      "evidence": "scripts/tests/test_oem_optional_reads.py",
-      "limitations": "DDNS startup state only, update success unknown. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "scripts/tests/test_oem_optional_reads.py; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "DDNS startup state only, update success unknown. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_dhcp_allocation": {
       "state": "FIXTURE_PASS",
@@ -306,10 +312,12 @@
       "limitations": "Configured timezone only; full picker mapping pending."
     },
     "get_openvpn_msg": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "UCI openvpn.sample_client (public settings)",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_openvpn_profile_status",
-      "limitations": "Native provider response translation fixture; actual package, TLS profile eligibility and browser integration pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_openvpn_profile_status; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "Native provider response translation fixture; actual package, TLS profile eligibility and browser integration pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_openvpn_status": {
       "state": "FIXTURE_PASS",
@@ -362,16 +370,20 @@
       "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
     },
     "get_qos": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:sqmStatus",
-      "evidence": "scripts/tests/test_oem_optional_reads.py",
-      "limitations": "SQM installed/absent and configured profile with consistent enabled flag. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "scripts/tests/test_oem_optional_reads.py; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "SQM installed/absent and configured profile with consistent enabled flag. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_qos_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:sqmStatus",
-      "evidence": "scripts/tests/test_oem_optional_reads.py",
-      "limitations": "SQM configuration state, actual shaping unknown. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "scripts/tests/test_oem_optional_reads.py; rebuild/oem-updated/optional-source-review.json",
+      "release_limitations": "SQM configuration state, actual shaping unknown. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending.",
+      "candidate_review": "oem-optional-source-review.v1",
+      "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_redirect_dnat": {
       "state": "FIXTURE_PASS",

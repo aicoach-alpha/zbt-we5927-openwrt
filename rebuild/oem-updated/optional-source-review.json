@@ -1,0 +1,49 @@
+{
+  "schema": "oem-optional-source-review.v1",
+  "source_base_commit": "cccec88d5d2ab0f4b466dc41526fddcc8b26c681",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_ddns": "SOURCE_COMPLETE",
+    "get_ddns_stat": "SOURCE_COMPLETE",
+    "get_ddns_log": "SOURCE_COMPLETE",
+    "get_qos": "SOURCE_COMPLETE",
+    "get_qos_status": "SOURCE_COMPLETE",
+    "get_openvpn_msg": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "rebuild/oem-updated/stage_variant.py": "518c63432332ad790290a882af4c98643b45fd4c364f8c3433319b7145cb1f4e",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "6af045b08c01095d6af47630d56e4e9808b8c32f94df0efcd0745ea843e1c387",
+    "rebuild/oem-updated/backend/write-adapter.sh": "89d3afb6eea5c95c65d78fe0d8ab843512f76ebf9fea2d5ec3fcbb466178a02c",
+    "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
+    "rebuild/oem-updated/frontend/tools.js": "6abfce68e07b45b18de806ed1e99dd70515f6019a508ff649860e1a99a88b8ea",
+    "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
+    "scripts/tests/test_oem_optional_view.py": "08f09f059b47994642c62775553b77163c7ee9e24f0dd44d20aded695c7ce986",
+    "scripts/tests/test_oem_optional_reads.py": "e82f0f994dfe7f6546fff1c365930b350fc6dd04c85a39c6d6c3f75ae624026d",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/tests/test_oem_optional_native.py": "a01061b3e211e4639c419d31b7722a846ea957e727cc0f12d89b1b3bcc2ff32d",
+    "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38",
+    "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e",
+    "scripts/tests/test_oem_service_navigation.py": "e84458389511a2c4d01fe5509392f822b5b50ab47044e0a4c50a27a38c43ad02",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "0389eadc8a070bb2247d201c25e267fae4610f2c2676d70bc55f5a6d71f3a18c",
+    "docs/oem-source-acceptance/optional-20261201/ddns.txt": "c2ea72f986e196a7e59a509b018d36b360454b8808e983c55132958524e22d33",
+    "docs/oem-source-acceptance/optional-20261201/sqm.txt": "af20594d88b2555093b765d0d724a6ec1d8d71b9b8ef6f396b2529b441e71f96",
+    "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "a4e9fb90bcec9138a8c8766eabc6537947545629ba9c8cc46aeb04248584189c",
+    "docs/oem-source-acceptance/optional-20261201/ddns-log.txt": "264416922e25699b53d3c0936371c2c503e98067903a17333e3f6fa905c254f7",
+    "docs/oem-source-acceptance/optional-20261201/native-addon.txt": "fc8ddd6e5ed4390f398797e388206f0387de81236e434b8eeed21c2ebb0e5895",
+    "docs/oem-source-acceptance/optional-20261201/writes.txt": "7c1ccc39d77640d9930c2367dc7659fa664e2fb84509c90fb9908878060b85f0",
+    "docs/oem-source-acceptance/optional-20261201/addon.txt": "b423f6fffce438d81a601e3d51ec988eaac74a72145446928fc155ca95e6fa1d",
+    "docs/oem-source-acceptance/optional-20261201/navigation.txt": "d2d4f5a0bf130eeed34deb7231d8559372e5067a2e085e7bb9ebf7f7fc27a871"
+  },
+  "scope": "native_optional_profile_read_only_ui_source",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

@@ -216,6 +216,37 @@ def board_guest_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+OPTIONAL_OPS = {'get_ddns': 'SOURCE_COMPLETE', 'get_ddns_stat': 'SOURCE_COMPLETE', 'get_ddns_log': 'SOURCE_COMPLETE', 'get_qos': 'SOURCE_COMPLETE', 'get_qos_status': 'SOURCE_COMPLETE', 'get_openvpn_msg': 'SOURCE_COMPLETE'}
+OPTIONAL_SCHEMA = "oem-optional-source-review.v1"
+OPTIONAL_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/service_navigation.py', 'scripts/tests/test_oem_optional_view.py', 'scripts/tests/test_oem_optional_reads.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_owner_addon_profiles_source.py', 'scripts/tests/test_oem_service_navigation.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin'])
+OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261201/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261201/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261201/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261201/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261201/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261201/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261201/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261201/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261201/navigation.txt': 1}
+def optional_review_valid(op, row, reference, root=None):
+    if (op not in OPTIONAL_OPS or row.get("state") != OPTIONAL_OPS[op]
+            or row.get("candidate_review") != OPTIONAL_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/optional-source-review.json").read_text())
+        if (r["schema"] != OPTIONAL_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != OPTIONAL_OPS or r["scope"] != "native_optional_profile_read_only_ui_source"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != OPTIONAL_FILES or set(r["logs"]) != set(OPTIONAL_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in OPTIONAL_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        log=(root/"docs/oem-source-acceptance/optional-20261201/optional.txt").read_text()
+        return "EXACT_OPTIONAL_COMPONENTS=3/3; BROWSER_UAT=NOT_RUN" in log and "STAGED_OPTIONAL_VIEWS=3/3; NATIVE_TARGETS=2/2; BROWSER_UAT=NOT_RUN" in log
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -229,7 +260,8 @@ def check_candidate(manifest, acceptance):
                              or local_ui_review_valid(op, row, manifest["reference_sha256"])
                              or firmware_traffic_review_valid(op, row, manifest["reference_sha256"])
                              or monitor_review_valid(op, row, manifest["reference_sha256"])
-                             or board_guest_review_valid(op, row, manifest["reference_sha256"])))):
+                             or board_guest_review_valid(op, row, manifest["reference_sha256"])
+                             or optional_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

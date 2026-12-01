@@ -1,0 +1,6 @@
+test_unique_targets_and_private_main (test_oem_service_navigation.ServiceNavigation.test_unique_targets_and_private_main) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

@@ -5,7 +5,7 @@ P=Path(__file__).resolve().parents[2]/"rebuild/oem-updated/backend/read-only-ada
 PREFIX=os.environ.get("VECI_LIBUBOX_PREFIX","")
 @unittest.skipUnless(Path(PREFIX,"bin/jshn").is_file(),"native libubox required")
 class OptionalReads(unittest.TestCase):
- def test_status_contracts(self):
+ def check_status_contracts(self,svc_filter):
   with tempfile.TemporaryDirectory() as t:
    d=Path(t);p=d/"adapter";p.write_text(P.read_text().replace("/usr/share/libubox/jshn.sh",str(Path(PREFIX,"share/libubox/jshn.sh"))))
    def cmd(n,s):
@@ -31,6 +31,7 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
     r=subprocess.run(["bash",str(p),op],env=env|kw,text=True,capture_output=True,timeout=6)
     self.assertTrue(r.stdout,r.stderr);return json.loads(r.stdout)
    for svc,ops in (("ddns",("get_ddns","get_ddns_stat")),("sqm",("get_qos","get_qos_status"))):
+    if svc!=svc_filter:continue
     for op in ops:
      for state,flag in (("absent","0"),("unconfigured","0"),("disabled","0"),("enabled","1")):
       profile=dict(ok=True,service=svc,state=state,enabled=flag,revision="a"*64,password="fixture-secret",interface="usb0",download="10000",upload="2000",qdisc="cake",script="piece_of_cake.qos")
@@ -40,6 +41,11 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
       if svc=="sqm":self.assertEqual(len(data["data"]),int(state in ("disabled","enabled")))
       self.assertEqual(call(op,PROFILE=json.dumps(profile|dict(enabled=str(1-int(flag)))))["code"],"-4")
       self.assertEqual(call(op,PROFILE=json.dumps(profile|dict(service="other")))["code"],"-4")
+   if svc_filter!="openvpn":return
    for inv,flag in (({},"0"),({"openvpn":{"instances":{"lab":{"running":True}}}},"1"),({"openvpn":{"instances":{"lab":{"running":False}}}},"0")):
     data=call("get_openvpn_status",SERVICE=json.dumps(inv));self.assertEqual(data["openvpn_status"],flag);self.assertEqual(data["tunnel_verified"],"false")
    self.assertEqual(call("get_openvpn_status",SERVICE='{"openvpn":3}')["code"],"-4")
+
+ def test_ddns(self):self.check_status_contracts("ddns")
+ def test_sqm(self):self.check_status_contracts("sqm")
+ def test_openvpn(self):self.check_status_contracts("openvpn")

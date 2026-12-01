@@ -1,0 +1,6 @@
+test_sqm (test_oem_optional_reads.OptionalReads.test_sqm) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 9.312s
+
+OK

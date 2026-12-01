@@ -1,0 +1,6 @@
+test_optional_receipts (test_oem_optional_writes.OptionalWrites.test_optional_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 18.214s
+
+OK
