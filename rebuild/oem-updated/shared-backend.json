@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "upstream_commit": "95d933a459b33523f719709e45e397ea9143a0a9",
+  "upstream_commit": "5c191f7e63c0d00ba3d482d5de461a38b5f51a25",
   "upstream_branch": "feat/shared-dhcp-pool-traffic-20261126",
   "status": "source_synced_not_runtime_accepted",
   "files": {
@@ -26,7 +26,7 @@
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-gpio-watchdog": "2c90358adf9d9f932f7c9e2df0eb76236c5803012ee277a7d7054722af7813f4",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "172fc6ed2f4d9f3f6423eff00772a00ae0364891012978a573f419d51634e980",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "8ce0b5f9aaffefc4aab7ee490fb92badb443f1074cf2d5c8b129d7d8d2991f56",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
