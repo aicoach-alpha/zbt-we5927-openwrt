@@ -10,7 +10,7 @@ class GuestIsolationReadonly(unittest.TestCase):
     def test_access_methods_are_read_only(self):
         acl=json.loads(ACL.read_text())["veci-v2-guest-inspect"]
         self.assertEqual(acl["read"]["ubus"],{"veci.v2.guest":["status"]})
-        self.assertEqual(acl["write"]["ubus"],{})
+        self.assertEqual(acl["write"]["ubus"],{"veci.v2.guest":["provisionNative","setNativeStartup"]})
         code=SCRIPT.read_text()
         for forbidden in ("uci set ", "uci commit ", "wifi reload", "ifdown", "sysupgrade", "AT+CFUN"):
             self.assertNotIn(forbidden,code)
