@@ -218,11 +218,22 @@ def stage(image, out):
             if sha(old.encode()) != digest:
                 raise ValueError("OEM retired action anchor changed: " + name)
             edit_chunk(name, [(old, replacement)])
-        # Both desktop and compact OEM forms logged password-bearing objects.
-        for name, variable in (("chunk-33a47ebe.c8f6e7f1.js", "t"),
-                               ("chunk-2d213e1f.23b815a9.js", "s")):
-            call = 'this.proxy_req("post","/webapi?op=set_samba_info"'
-            edit_chunk(name, [('console.log(' + variable + '),' + call, call)])
+        # Retire both SMB edit components, including direct navigation.
+        # Existing native inventory is the only supported service surface.
+        smb_components = (
+            ('chunk-33a47ebe.c8f6e7f1.js', '9b7917180a6d673224dc39d768ae02728d3c4baf57340997f1b291a694bcbdaf'),
+            ('chunk-2d213e1f.23b815a9.js', '1d12924b6cdb52e97f76a83d06f55463286c93146d1e2be6c8302e27afe4ef32'),
+        )
+        for name, digest in smb_components:
+            stock = (files / "www/assets/js" / name).read_text()
+            marker = 'af26:function' if 'af26:function' in stock else '"af26":function'
+            start = stock.index('var a=function()', stock.index(marker))
+            end = stock.index(',l=n,o=e("2877")', start)
+            component = stock[start:end]
+            if sha(component.encode()) != digest:
+                raise ValueError("OEM SMB component changed: " + name)
+            view = (HERE / "frontend/smb-view.js").read_text().strip()
+            edit_chunk(name, [(component, "var n=" + view + ",a=n.render,i=[]")])
         for name in ("chunk-74b534eb.83542645.js", "chunk-2d2213f8.4e8313da.js"):
             edit_chunk(name, [
                 ('t.values=t.obj_to_arr(e,t.form_dict),console.log(t.values)',
