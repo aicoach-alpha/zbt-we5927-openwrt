@@ -486,6 +486,11 @@ case "$1" in
         json_add_string installed "$installed"
         json_add_string configured "$configured"
         json_add_string isolation_verified unknown
+        # Runtime observation is not configuration state or packet isolation.
+        runtime="$(field '@.guest_ap_runtime' || true)"
+        case "$runtime" in ap_running_unverified|not_observed|unavailable) ;; *) runtime=unavailable;; esac
+        if [ "$configured" != true ]; then runtime=unavailable; fi
+        json_add_string guest_ap_runtime "$runtime"
         json_add_string mode "$(field '@.mode' || true)"
         json_add_string revision "$(field '@.revision' || true)"
         ;;
