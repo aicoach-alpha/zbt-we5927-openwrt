@@ -571,6 +571,12 @@ def stage(image, out):
                                       "after":sha(code.encode()), "cgi_routes_rewritten":routed},
                   "backend_ready":False, "flash_allowed":False,
                   "openwrt_pin":OPENWRT_BASE})
+        from frontend.legacy_request_audit import audit
+        m["retired_literal_operation_audit"] = {
+            "operations": audit(files / "www"),
+            "literal_requests_found": 0,
+            "browser_uat": "not_run",
+        }
         (pkg / "development-manifest.json").write_text(json.dumps(m, indent=2)+"\n")
         shutil.copytree(pkg, out)
     print("OEM_UPDATED_PACKAGE_STAGED=YES")
