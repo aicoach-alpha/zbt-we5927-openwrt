@@ -12,6 +12,10 @@ deny() { reply '403 Forbidden' '{"error":"access_denied"}'; }
 [ "${REQUEST_METHOD:-}" = POST ] && [ "${CONTENT_TYPE:-}" = application/octet-stream ] || bad
 length=${CONTENT_LENGTH:-}
 case "$length" in ''|*[!0-9]*|0*) bad ;; esac
+# OEM wrapper sets this server-side flag, never from CGI request parameters.
+if [ "${VECI_OEM_VERIFY_ONLY:-0}" = 1 ] && [ -n "${QUERY_STRING:-}" ]; then
+  reply '403 Forbidden' '{"error":"installation_locked"}'
+fi
 operation=verify
 header=96
 case "${QUERY_STRING:-}" in
@@ -55,9 +59,10 @@ fi
 verify=/usr/libexec/veci2-verify-image
 exec 9<"$verify"
 flock -n 9 || reply '409 Conflict' '{"error":"verification_busy"}'
+[ ! -e /var/run/veci2-reboot-requested ] && [ ! -L /var/run/veci2-reboot-requested ] || reply '409 Conflict' '{"error":"reboot_pending"}'
 mode=$(cat /etc/veci2-update-policy 2>/dev/null) || mode=
 allow_install=false
-[ "$mode" != manual ] || allow_install=true
+if [ "$mode" = manual ] && [ "${VECI_OEM_VERIFY_ONLY:-0}" != 1 ]; then allow_install=true; fi
 if [ "$operation" = apply ] && [ "$allow_install" != true ]; then
   reply '403 Forbidden' '{"error":"installation_locked"}'
 fi
@@ -112,6 +117,10 @@ if [ "$operation" = apply ]; then
   (sleep 2; /sbin/sysupgrade "$work/image" || logger -t veci2-upgrade 'sysupgrade failed'; rm -rf "$work") </dev/null >/dev/null 2>&1 &
   trap - EXIT
   reply '202 Accepted' "{\"accepted\":true,\"sha256\":\"$digest\"}"
+fi
+# OEM verification is observational and must never mint an apply ticket.
+if [ "${VECI_OEM_VERIFY_ONLY:-0}" = 1 ]; then
+  reply '200 OK' "{\"verified\":true,\"install_allowed\":false,\"sha256\":\"$digest\"}"
 fi
 head -c 32 /dev/urandom > "$work/nonce"
 [ "$(wc -c < "$work/nonce")" -eq 32 ] || reply '503 Service Unavailable' '{"error":"ticket_unavailable"}'

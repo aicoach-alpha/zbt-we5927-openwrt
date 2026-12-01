@@ -24,7 +24,8 @@
       "ubus": {
         "veci.v2.dhcp": [
           "add",
-          "delete"
+          "delete",
+          "setPool"
         ]
       }
     }
@@ -178,14 +179,17 @@
           "logs",
           "leds",
           "observability",
-          "diagnostics"
+          "diagnostics",
+          "rebootStatus",
+          "resetReadiness"
         ]
       }
     },
     "write": {
       "ubus": {
         "veci.v2.system": [
-          "setNtp"
+          "setNtp",
+          "rebootNow"
         ]
       }
     }
