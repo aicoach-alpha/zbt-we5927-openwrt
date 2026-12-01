@@ -45,6 +45,7 @@ function clearSession() {
   el("tunnel-result").textContent="";
   el("mesh-result").textContent="";
   globalThis.VeciUplink?.reset?.();
+  globalThis.OemWifiObservation?.reset?.();
   pppoeRevision="";el("pppoe-profile").reset();el("pppoe-save").disabled=true;el("pppoe-result").textContent="";
   ttlRevision='';el('ttl-form').reset();el('ttl-save').disabled=true;el('ttl-result').textContent='';
   macRevision=''; el('mac-form').reset(); el('mac-save').disabled=true; el('mac-result').textContent='';

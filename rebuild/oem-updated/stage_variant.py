@@ -396,7 +396,7 @@ def stage(image, out):
         # SMS UI is now canonical; do not fork or rewrite the shared module.
         if (tools / "sms-center.js").read_bytes() != (shared / "veci2/sms-center.js").read_bytes():
             raise ValueError("SMS frontend source divergence")
-        for name in ("tools.js", "tools.css"):
+        for name in ("tools.js", "tools.css", "wifi-observation.js"):
             shutil.copyfile(HERE / "frontend" / name, tools / name)
         # Extract only the reviewed panels and keep the OEM root landing intact.
         native_html = (shared / "veci2/index.html").read_text()
@@ -449,6 +449,9 @@ def stage(image, out):
             '<button id="mac-refresh" type="button">Baca daftar</button><form id="mac-form">'
             '<label>MAC address, satu per baris<textarea id="mac-list" rows="5" maxlength="288"></textarea></label>'
             '<button id="mac-save" disabled>Simpan daftar</button></form><p id="mac-result" role="status"></p></article>'
+            '<article><h2>Observasi Wi-Fi 2.4 GHz</h2><p>Jumlah station dari iw dan hostapd, bukan uji konektivitas client.</p>'
+            '<button id="wifi-observation-refresh" type="button">Baca observasi</button>'
+            '<pre id="wifi-observation-result" role="status"></pre></article>'
             '<article><h2>Wi-Fi transmit power</h2><p>Power dBm, or auto. Manual setting must be within the current regulatory limit. No live radio restart.</p>'
             '<button id="power-refresh" type="button">Baca power</button><form id="power-form">'
             '<label>Power (auto atau dBm)<input id="power-value" required maxlength="4"></label>'
@@ -518,7 +521,7 @@ def stage(image, out):
             '<label>Expected SHA-256<input id="firmware-sha" maxlength="64" required></label>'
             '<button id="firmware-submit">Verify only</button></form><p id="firmware-result" role="status"></p></article></main>'
             '<script src="sms-codec.js"></script><script src="sms-center.js"></script>'
-            '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script></body></html>')
+            '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="wifi-observation.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script></body></html>')
         from frontend.service_navigation import add_navigation
         service_page = tools / "index.html"
         service_page.write_text(add_navigation(service_page.read_text()))
