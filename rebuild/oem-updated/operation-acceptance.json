@@ -31,20 +31,20 @@
     "config_ss_redir": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
-      "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
     },
     "config_ss_tunnel_dns": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
-      "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
     },
     "config_ss_tunnel_server": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor Shadowsocks configuration not supported; native optional addon provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
-      "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
     },
     "ddns_detection": {
       "state": "FIXTURE_PASS",
@@ -61,8 +61,8 @@
     "enable_mptcp_set": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Target kernel configuration does not select MPTCP; legacy anyos setting cannot establish native multipath.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused",
-      "limitations": "Explicit rejection only, not functional support. Original UI and release review pending."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
     },
     "getAutoreboot": {
       "state": "FIXTURE_PASS",
@@ -523,9 +523,9 @@
     "mesh_botton": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor mesh script retired; native mesh provisioning pending.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json",
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
       "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained.",
-      "release_limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "online_upgrade_apply": {
@@ -666,9 +666,9 @@
     "set_disk": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy public web-root deletion rejected; separate safe native storage lifecycle remains unimplemented.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json",
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
       "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained.",
-      "release_limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "set_dmz": {
@@ -751,9 +751,9 @@
     "set_port": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Target uses fixed board topology; legacy switch remapping is not compatible without board-specific verification.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json",
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_topology_storage_mptcp_write_refused; rebuild/oem-updated/stage_variant.py; scripts/tests/test_oem_retired_actions.py; rebuild/oem-updated/retired-actions-source-review.json; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
       "source_review": "Legacy write intentionally unsupported; original handler now only explains unavailability. Backend refusal and staged removal verified. Inventory retained.",
-      "release_limitations": "Original mutation handler replaced and isolated JS fixture/staging passed. Browser and release review pending; not functional support.",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "set_pptp": {
@@ -783,8 +783,8 @@
     "set_samba_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Legacy vendor plaintext SMB account and share editor refused",
-      "evidence": "scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked",
-      "limitations": "Legacy refusal only; native authenticated SMB share provisioning remains unavailable. Package not selected by default."
+      "evidence": "scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/frontend/smb-view.js; scripts/tests/test_oem_smb_view.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support. Both stock editor components replaced with native inventory navigation; SMB provisioning not supported."
     },
     "set_samba_status": {
       "state": "FIXTURE_PASS",
@@ -925,8 +925,8 @@
     "url_upgrade": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Arbitrary URL installation retired; pinned signed update path required and release-gated.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
-      "limitations": "Explicit refusal fixture passed; original UI handling and release review pending. Not a functional implementation."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
+      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
     }
   },
   "additional_gates": {
