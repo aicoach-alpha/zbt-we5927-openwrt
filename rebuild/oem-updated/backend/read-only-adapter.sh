@@ -80,7 +80,12 @@ case "$1" in
         case "$ignore" in 1) enabled=0;; ''|0) enabled=1;; *) error "invalid DHCP flag";; esac
         start="$(get dhcp.lan.start)" || error "DHCP start unavailable"
         limit="$(get dhcp.lan.limit)" || error "DHCP limit unavailable"
-        case "$start:$limit" in *[!0-9:]*|:*|*:) error "invalid DHCP range";; esac
+        # Both values enter shell arithmetic; require bounded decimal offsets.
+        for offset in "$start" "$limit"; do
+            case "$offset" in ''|0*|*[!0-9]*) error "invalid DHCP range";; esac
+            [ "${#offset}" -le 5 ] || error "invalid DHCP range"
+        done
+        [ "$((start+limit))" -le 99999 ] || error "invalid DHCP range"
         lease="$(get dhcp.lan.leasetime)" || error "DHCP lease unavailable"
         address="$(get network.lan.ipaddr)" || error "LAN address unavailable"
         address="${address%/*}"
