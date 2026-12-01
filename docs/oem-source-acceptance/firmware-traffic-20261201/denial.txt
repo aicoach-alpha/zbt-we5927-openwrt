@@ -1,0 +1,6 @@
+test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused (test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.098s
+
+OK

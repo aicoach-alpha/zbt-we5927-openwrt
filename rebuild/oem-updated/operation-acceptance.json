@@ -127,10 +127,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "get_days_traffic": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.observability:trafficHistory",
-      "evidence": "scripts/tests/test_owner_24x7_observability_native.py#Native24x7Observability.test_traffic_history_gap_and_counter_reset; scripts/tests/test_oem_network_reads.py#NetworkReads.test_traffic_history_is_observed_not_extrapolated; scripts/tests/test_oem_traffic_view.py",
-      "limitations": "Trailing 24h observed partial byte totals, missing values and discontinuities; not seven-day usage or carrier quota; UI and real device counters pending. Isolated fixture acceptance only. Original traffic page now staged with observed 24-hour native contract; live browser UAT pending."
+      "evidence": "scripts/tests/test_owner_24x7_observability_native.py#Native24x7Observability.test_traffic_history_gap_and_counter_reset; scripts/tests/test_oem_network_reads.py#NetworkReads.test_traffic_history_is_observed_not_extrapolated; scripts/tests/test_oem_traffic_view.py; rebuild/oem-updated/firmware-traffic-source-review.json",
+      "release_limitations": "Trailing 24h observed partial byte totals, missing values and discontinuities; not seven-day usage or carrier quota; UI and real device counters pending. Isolated fixture acceptance only. Original traffic page now staged with observed 24-hour native contract; live browser UAT pending.",
+      "candidate_review": "oem-firmware-traffic-source-review.v1",
+      "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "get_ddns": {
       "state": "FIXTURE_PASS",
@@ -400,10 +402,12 @@
       "limitations": "IPv4 configured route read and BusyBox-compatible prefix conversion; policy routing omitted. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
     },
     "get_sys_version": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native OpenWrt board/UCI/RPC",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads",
-      "limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_initial_version_lan_dhcp_reads; rebuild/oem-updated/firmware-traffic-source-review.json",
+      "release_limitations": "Isolated adapter read fixture passed; native runtime and browser acceptance pending.",
+      "candidate_review": "oem-firmware-traffic-source-review.v1",
+      "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "get_system_status": {
       "state": "FIXTURE_PASS",
@@ -538,10 +542,12 @@
       "limitations": "Installation locked. Shared manual/OTA receipt and pending-reboot interlock fixtures passed with mock installer. Actual signed apply and release acceptance remain UNIMPLEMENTED."
     },
     "online_upgrade_check": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.updatepolicy:status",
-      "evidence": "scripts/tests/test_oem_verify_boundary.py",
-      "limitations": "Unverified OEM catalog explicitly noninstallable; no OTA URL, manual and verify_only policy both fail closed. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_verify_boundary.py; rebuild/oem-updated/firmware-traffic-source-review.json",
+      "release_limitations": "Unverified OEM catalog explicitly noninstallable; no OTA URL, manual and verify_only policy both fail closed. Isolated fixture acceptance only.",
+      "candidate_review": "oem-firmware-traffic-source-review.v1",
+      "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "pppoe_detection": {
       "state": "FIXTURE_PASS",
@@ -568,10 +574,12 @@
       "limitations": "Isolated native provider and OEM adapter fixtures validate explicit confirmation, permission, stale/duplicate boot identity, maintenance locks, uncertain outcome and receipt bound to prior boot. JavaScript fixture validates confirmation, duplicate suppression, session boundary and truthful receipt; original menu redirects to supplementary control at staging source level. Actual browser and post-reboot physical recovery remain unverified."
     },
     "refresh_days_traffic": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.observability:trafficHistory",
-      "evidence": "scripts/tests/test_owner_24x7_observability_native.py#Native24x7Observability.test_traffic_history_gap_and_counter_reset; scripts/tests/test_oem_network_reads.py#NetworkReads.test_traffic_history_is_observed_not_extrapolated; scripts/tests/test_oem_traffic_view.py",
-      "limitations": "Read-only refresh of volatile measured intervals; no fabricated backfill. Isolated fixture acceptance only. Original traffic page now staged with observed 24-hour native contract; live browser UAT pending."
+      "evidence": "scripts/tests/test_owner_24x7_observability_native.py#Native24x7Observability.test_traffic_history_gap_and_counter_reset; scripts/tests/test_oem_network_reads.py#NetworkReads.test_traffic_history_is_observed_not_extrapolated; scripts/tests/test_oem_traffic_view.py; rebuild/oem-updated/firmware-traffic-source-review.json",
+      "release_limitations": "Read-only refresh of volatile measured intervals; no fabricated backfill. Isolated fixture acceptance only. Original traffic page now staged with observed 24-hour native contract; live browser UAT pending.",
+      "candidate_review": "oem-firmware-traffic-source-review.v1",
+      "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "reset": {
       "state": "UNIMPLEMENTED",
@@ -931,8 +939,10 @@
     "url_upgrade": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Arbitrary URL installation retired; pinned signed update path required and release-gated.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py",
-      "limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support."
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused; rebuild/oem-updated/frontend/legacy_request_audit.py; scripts/tests/test_oem_legacy_request_audit.py; rebuild/oem-updated/firmware-traffic-source-review.json",
+      "release_limitations": "Staged static asset audit found no literal request for this operation. Backend refusal fixture passed. Computed URL/browser reachability and release review remain pending; not functional support.",
+      "candidate_review": "oem-firmware-traffic-source-review.v1",
+      "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     }
   },
   "additional_gates": {

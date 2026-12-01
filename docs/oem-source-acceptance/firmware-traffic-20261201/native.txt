@@ -1,0 +1,6 @@
+test_traffic_history_gap_and_counter_reset (test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+OK

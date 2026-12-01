@@ -1,0 +1,6 @@
+test_traffic_history_is_observed_not_extrapolated (test_oem_network_reads.NetworkReads.test_traffic_history_is_observed_not_extrapolated) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.167s
+
+OK

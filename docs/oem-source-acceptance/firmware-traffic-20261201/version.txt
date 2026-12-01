@@ -1,0 +1,6 @@
+test_initial_version_lan_dhcp_reads (test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.920s
+
+OK

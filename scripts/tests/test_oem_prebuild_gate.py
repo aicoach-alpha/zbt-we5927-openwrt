@@ -88,3 +88,24 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/smb-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(local_ui_review_valid("language_get",row,self.a["reference_sha256"],root))
+
+    def test_firmware_traffic_receipt_is_source_only_and_drift_reopens(self):
+        import tempfile, shutil
+        from prebuild_gate import FIRMWARE_TRAFFIC_OPS,FIRMWARE_TRAFFIC_FILES,FIRMWARE_TRAFFIC_LOGS,firmware_traffic_review_valid
+        ops=set(FIRMWARE_TRAFFIC_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        for op in ops:
+            row=self.a["operations"][op]
+            self.assertFalse(firmware_traffic_review_valid(op,row,"wrong_reference"))
+            self.assertFalse(firmware_traffic_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in FIRMWARE_TRAFFIC_FILES|set(FIRMWARE_TRAFFIC_LOGS)|{"rebuild/oem-updated/firmware-traffic-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["get_days_traffic"]
+            self.assertTrue(firmware_traffic_review_valid("get_days_traffic",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/traffic-view.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(firmware_traffic_review_valid("get_days_traffic",row,self.a["reference_sha256"],root))

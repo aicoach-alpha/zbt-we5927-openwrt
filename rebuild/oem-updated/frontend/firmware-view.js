@@ -9,7 +9,7 @@
         this.version = result.sysversion;
     }).catch(() => {});
     this.$req.get('/webapi?op=online_upgrade_check').then(result => {
-      if (result && String(result.code) === '-6' && result.release_status === 'unverified')
+      if (result && String(result.code) === '-6' && result.release_status === 'unverified' && result.install_allowed === false && result.catalog_verified === false && !result.url)
         this.catalog = 'Belum ada katalog rilis OEM terverifikasi.';
     }).catch(() => {});
   },
