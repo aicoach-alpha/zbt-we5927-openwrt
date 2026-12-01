@@ -204,6 +204,15 @@ def stage(image, out):
                 value=value.replace(old,new)
             path.write_text(value)
             subprocess.run(["node","--check",str(path)],check=True)
+        # Replace the obsolete vendor power modes with the native dBm contract.
+        power_name="chunk-2d0de517.2890033a.js"
+        power_source=(files / "www/assets/js" / power_name).read_text()
+        start=power_source.index("var s=function(){")
+        end=power_source.index(',c=a,n=i("2877")',start)
+        component=power_source[start:end]
+        if sha(component.encode())!="bdadb7969bd23b8a461713aff8a7336a3efbf94ec46e5d1707806a9c1116b905":
+            raise ValueError("OEM power component changed")
+        edit_chunk(power_name, [(component,"var a="+(HERE / "frontend/power-view.js").read_text().strip()+",s=a.render,l=[]")])
         # Native managed route editor; vendor metric form is incompatible.
         route_name="chunk-f4abe284.0366174d.js"
         route_source=(files / "www/assets/js" / route_name).read_text()
