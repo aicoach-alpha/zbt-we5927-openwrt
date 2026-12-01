@@ -8,7 +8,7 @@ fail() { json_init; json_add_string code -4; json_add_string reason "$1"; json_d
 read_field() { printf '%s' "$body" | jsonfilter -e "$1"; }
 native_field() { printf '%s' "$native" | jsonfilter -e "$1"; }
 rpc() {
-    case "$1:$2" in veci.v2.dhcp:add|veci.v2.dhcp:delete|veci.v2.dhcp:status|veci.v2.dhcp:setPool|veci.v2.addon:setPortalStartup|veci.v2.guest:setNativeStartup|veci.v2.addon:setOptionalStartup|veci.v2.addon:saveSqm|veci.v2.addon:setOpenvpnStartup|veci.v2.addon:disableLegacyTunnel|veci.v2.addon:disableSmbStartup|veci.v2.addon:ddnsLookup|veci.v2.system:setNtp|veci.v2.system:rebootNow|veci.v2.firewall:status|veci.v2.firewall:setDmz|veci.v2.firewall:setDefaults|veci.v2.firewall:setOffload|veci.v2.firewall:setMacBlock|veci.v2.firewall:setTtl|veci.v2.firewall:saveAcl|veci.v2.firewall:aclStatus|veci.v2.firewall:parentStatus|veci.v2.firewall:saveParent|veci.v2.interfaces:status|veci.v2.interfaces:save|veci.v2.interfaces:pppoeAction|veci.v2.interfaces:pppoeDiscovery|veci.v2.lte:status|veci.v2.lte:setApn|veci.v2.lte:setFailover|veci.v2.lte:setMonitor|veci.v2.sim:switchSim|veci.v2.wifi:setSsid|veci.v2.wifi:setChannel|veci.v2.wifi:setAutoChannel|veci.v2.wifi:setVisibility|veci.v2.wifi:setAuth|veci.v2.wifi:setAccess|veci.v2.wifi:setPower|veci.v2.wifi:saveUplink|veci.v2.cron:setReboot|veci.v2.routes:save|veci.v2.routes:remove|veci.v2.firewall:addForward|veci.v2.firewall:deleteForward) ;; *) fail "unsupported RPC";; esac
+    case "$1:$2" in veci.v2.dhcp:add|veci.v2.dhcp:delete|veci.v2.dhcp:status|veci.v2.dhcp:setPool|veci.v2.addon:setPortalStartup|veci.v2.guest:setNativeStartup|veci.v2.addon:setOptionalStartup|veci.v2.addon:saveSqm|veci.v2.addon:setOpenvpnStartup|veci.v2.addon:disableLegacyTunnel|veci.v2.addon:disableSmbStartup|veci.v2.addon:ddnsLookup|veci.v2.system:setNtp|veci.v2.system:rebootNow|veci.v2.firewall:status|veci.v2.firewall:setDmz|veci.v2.firewall:setDefaults|veci.v2.firewall:setOffload|veci.v2.firewall:setMacBlock|veci.v2.firewall:setTtl|veci.v2.firewall:saveAcl|veci.v2.firewall:aclStatus|veci.v2.firewall:parentStatus|veci.v2.firewall:saveParent|veci.v2.interfaces:status|veci.v2.interfaces:save|veci.v2.interfaces:pppoeAction|veci.v2.interfaces:pppoeDiscovery|veci.v2.lte:status|veci.v2.lte:setApn|veci.v2.lte:setFailover|veci.v2.lte:setMonitor|veci.v2.sim:switchSim|veci.v2.wifi:setSsid|veci.v2.wifi:setChannel|veci.v2.wifi:setAutoChannel|veci.v2.wifi:setVisibility|veci.v2.wifi:setAuth|veci.v2.wifi:setAccess|veci.v2.wifi:setPower|veci.v2.wifi:saveUplink|veci.v2.cron:setReboot|veci.v2.routes:status|veci.v2.routes:save|veci.v2.routes:remove|veci.v2.firewall:addForward|veci.v2.firewall:deleteForward) ;; *) fail "unsupported RPC";; esac
     # Do not bypass the session's permission on the actual backend method.
     json_init; json_add_string ubus_rpc_session "$session"; json_add_string scope ubus
     json_add_string object "$1"; json_add_string function "$2"
@@ -684,6 +684,28 @@ case "$op" in
         case "$name" in veci2_route_*) name="${name#veci2_route_}";; esac
         case "$name" in ''|*[!a-zA-Z0-9_]*) fail "invalid route name";; esac
         [ "${#name}" -le 24 ] || fail "invalid route name"
+        # Match only main-table owned IPv4 routes in the same native revision.
+        # The native compare-and-swap prevents a concurrent policy change.
+        printf '%s\n' "$revision" | grep -Eq '^[0-9a-f]{64}$' || fail "invalid route revision"
+        case "$action" in SAVE_ROUTE|DELETE_ROUTE) ;; *) fail "confirmation mismatch";; esac
+        rpc veci.v2.routes status '{}'
+        [ "$(native_field '@.revision')" = "$revision" ] || fail "stale route configuration"
+        (json_load "$native" && json_get_type typ entries && [ "$typ" = array ]) || fail "route inventory unavailable"
+        idx=0; found=0
+        while [ "$idx" -lt 256 ]; do
+            entry="$(native_field "@.entries[$idx].section" || true)"
+            [ -n "$entry" ] || break
+            if [ "$entry" = "veci2_route_$name" ]; then
+                [ "$found" = 0 ] || fail "ambiguous route name"
+                [ "$(native_field "@.entries[$idx].kind")" = route ] &&
+                [ "$(native_field "@.entries[$idx].editable")" = true ] &&
+                [ "$(native_field "@.entries[$idx].table")" = 254 ] || fail "route name belongs to an unsupported or unmanaged entry"
+                found=1
+            fi
+            idx=$((idx+1))
+        done
+        [ -z "$(native_field '@.entries[256].section' || true)" ] || fail "route inventory oversized"
+        [ "$action" != DELETE_ROUTE ] || [ "$found" = 1 ] || fail "managed route not found"
         json_init; json_add_string name "$name"; json_add_string revision "$revision"
         case "$action" in
             DELETE_ROUTE)
