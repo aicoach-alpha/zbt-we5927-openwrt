@@ -270,3 +270,14 @@ class PrebuildGate(unittest.TestCase):
             path=root/"scripts/tests/test_oem_dhcp_staged_transactions.py"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))
+
+    def test_route_read_and_reservation_add_source_only(self):
+        from prebuild_gate import route_read_review_valid,dhcp_reservation_review_valid
+        accepted={"get_static_route","set_static_dhcp"}
+        self.assertFalse(accepted.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(accepted.issubset(check(self.m,self.a)[1]))
+        for op,valid in (("get_static_route",route_read_review_valid),("set_static_dhcp",dhcp_reservation_review_valid)):
+            row=self.a["operations"][op]
+            self.assertTrue(valid(op,row,self.a["reference_sha256"]))
+            self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        self.assertIn("set_static_route",check_candidate(self.m,self.a)[1])

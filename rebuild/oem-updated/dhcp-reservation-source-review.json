@@ -1,10 +1,11 @@
 {
   "schema": "oem-dhcp-reservation-source-review.v1",
-  "source_base_commit": "5bdecc040f2e5da09042644bf986cf857621ccd8",
+  "source_base_commit": "69efe1cd5b43d30fa0ba1edaebd0427db9b23d19",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_static_dhcp": "SOURCE_COMPLETE",
-    "delete_static_dhcp": "SOURCE_COMPLETE"
+    "delete_static_dhcp": "SOURCE_COMPLETE",
+    "set_static_dhcp": "SOURCE_COMPLETE"
   },
   "source_sha256": {
     "docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json": "b49d273b0e52524a23477823b18890e76724d2006d9d6c257fefecff186643f7",
@@ -24,6 +25,7 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
     "scripts/tests/test_oem_dhcp_reservation_refresh.py": "68af1c57afe8c4813f9b62271b58d10b868e75e1ea2b5931a6b8d685669c13c9",
+    "scripts/tests/test_oem_dhcp_staged_add.py": "d47268bd703a7fb621e9223992f268a56243754f713b63c98e0d8191c5ebeea7",
     "scripts/tests/test_oem_dhcp_staged_transactions.py": "0f74b0fce447aee7747f98fadc19ea02037d03d13b3b42f655027ed06bceb044",
     "scripts/tests/test_oem_dhcp_writes.py": "feb74d855796cabfa1c637bc69e75811c27eea30e6cb9e3d3146e215c3a9c61a",
     "scripts/tests/test_oem_native_reuse.py": "7b5777388ed14275ffe8cc44337ee79a07c7c742d55ad4d5cdecef88f1efcb35",
@@ -35,9 +37,10 @@
     "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt": "ff359cc72c2d61c3b41a3c770e04b69b37c620054709b3ef9d5d3c6a28ad23de",
     "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt": "54099268db24f98b69a2d9632a8b70a4e714b9ae7cebb6ee82f32c10b7d12c1a",
     "docs/source-acceptance/dhcp_dns_static_leases.txt": "535de0f5ca22358045ecb3a890731c3d4e301679b19a00b3b4fab659d2af8dbd",
-    "docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt": "bd8d0668d08d8563d68940fa851dadea977dbb8c88908147e7342eb06dede5db"
+    "docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt": "bd8d0668d08d8563d68940fa851dadea977dbb8c88908147e7342eb06dede5db",
+    "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt": "e3a56a4cbdf5c19ab143f3bf4b78d1d496c73716e9c32a4bf4132bf1dc35871e"
   },
-  "scope": "dhcp_reservation_read_and_guarded_delete_source_only",
+  "scope": "dhcp_reservation_read_add_and_guarded_delete_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false

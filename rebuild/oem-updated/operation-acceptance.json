@@ -442,10 +442,12 @@
       "source_review": "Exact staged read/delete method fixture, explicit confirmation, revision rejection, duplicate submission prevention and native source receipt. Source only; no physical service or release acceptance."
     },
     "get_static_route": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.routes:status",
-      "evidence": "scripts/tests/test_oem_policy_reads.py",
-      "limitations": "IPv4 configured route read and BusyBox-compatible prefix conversion; policy routing omitted. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "scripts/tests/test_oem_policy_reads.py; rebuild/oem-updated/route-read-source-review.json; scripts/tests/test_oem_route_staged_read.py",
+      "release_limitations": "IPv4 configured route read and BusyBox-compatible prefix conversion; policy routing omitted. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending.",
+      "candidate_review": "oem-route-read-source-review.v1",
+      "source_review": "Exact staged UI, isolated provider fixture and unchanged native source evidence verified. No browser or physical runtime acceptance."
     },
     "get_sys_version": {
       "state": "SOURCE_COMPLETE",
@@ -873,10 +875,12 @@
       "limitations": "Disable-only installed single service, service identity and receipt validation, no share or runtime verification. Isolated fixture acceptance only; target and browser UAT pending."
     },
     "set_static_dhcp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.dhcp:add",
-      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl",
-      "limitations": "Add a new reservation only; existing reservation editing and custom lease duration not supported. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending."
+      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl; rebuild/oem-updated/dhcp-reservation-source-review.json; scripts/tests/test_oem_dhcp_staged_add.py",
+      "release_limitations": "Add a new reservation only; existing reservation editing and custom lease duration not supported. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending.",
+      "candidate_review": "oem-dhcp-reservation-source-review.v1",
+      "source_review": "Exact staged UI, isolated provider fixture and unchanged native source evidence verified. No browser or physical runtime acceptance."
     },
     "set_static_route": {
       "state": "FIXTURE_PASS",

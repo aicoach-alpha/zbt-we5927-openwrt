@@ -358,12 +358,14 @@ def lte_view_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
-DHCP_RESERVATION_OPS = {'get_static_dhcp': 'SOURCE_COMPLETE', 'delete_static_dhcp': 'SOURCE_COMPLETE'}
+DHCP_RESERVATION_OPS = {'get_static_dhcp': 'SOURCE_COMPLETE', 'delete_static_dhcp': 'SOURCE_COMPLETE', 'set_static_dhcp': 'SOURCE_COMPLETE'}
 DHCP_RESERVATION_SCHEMA = 'oem-dhcp-reservation-source-review.v1'
 DHCP_RESERVATION_FILES = set(['docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_dhcp_staged_transactions.py', 'scripts/tests/test_oem_dhcp_writes.py', 'scripts/tests/test_oem_native_reuse.py', 'scripts/tests/test_owner_dhcp_dns_acceptance.py', 'scripts/uat/test-owner-dhcp-dns.py'])
 DHCP_RESERVATION_LOGS = {'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-read.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt': 1, 'docs/source-acceptance/dhcp_dns_static_leases.txt': 2}
 DHCP_RESERVATION_FILES.update({FULL_DHCP_ROUTE_STAGE, "rebuild/oem-updated/frontend/dhcp-reservation-methods.js", "scripts/tests/test_oem_dhcp_reservation_refresh.py"})
 DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt"]=2
+DHCP_RESERVATION_FILES.add("scripts/tests/test_oem_dhcp_staged_add.py")
+DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt"]=1
 def dhcp_reservation_review_valid(op, row, reference, root=None):
     if (op not in DHCP_RESERVATION_OPS or row.get("state") != DHCP_RESERVATION_OPS[op]
             or row.get("candidate_review") != DHCP_RESERVATION_SCHEMA
@@ -374,7 +376,7 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
         r = json.loads((root/"rebuild/oem-updated/dhcp-reservation-source-review.json").read_text())
         if (r["schema"] != DHCP_RESERVATION_SCHEMA or r["reference_sha256"] != reference
                 or r["operations"] != DHCP_RESERVATION_OPS
-                or r["scope"] != "dhcp_reservation_read_and_guarded_delete_source_only"
+                or r["scope"] != "dhcp_reservation_read_add_and_guarded_delete_source_only"
                 or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != DHCP_RESERVATION_FILES
@@ -397,7 +399,46 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
                 and proof.get("backend_exact") is True and proof.get("flash_allowed") is False
                 and proof.get("browser_uat")=="not_run"
                 and proof.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof.get("manifest_sha256")==stage.get("manifest_sha256"))
+                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
+                and "EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
+ROUTE_READ_OPS = {'get_static_route': 'SOURCE_COMPLETE'}
+ROUTE_READ_SCHEMA = 'oem-route-read-source-review.v1'
+ROUTE_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/route-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js', 'scripts/tests/test_oem_policy_reads.py', 'scripts/tests/test_oem_route_staged_read.py', 'scripts/tests/test_owner_routes_acceptance.py', 'scripts/uat/test-routes-host.py'])
+ROUTE_READ_LOGS = {'docs/oem-source-acceptance/route-read-20261201/staged.txt': 1, 'docs/oem-source-acceptance/route-read-20261201/adapter.txt': 1, 'docs/source-acceptance/static_routes_policy.txt': 2}
+def route_read_review_valid(op, row, reference, root=None):
+    if (op not in ROUTE_READ_OPS or row.get("state") != ROUTE_READ_OPS[op]
+            or row.get("candidate_review") != ROUTE_READ_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/route-read-source-review.json").read_text())
+        if (r["schema"] != ROUTE_READ_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != ROUTE_READ_OPS
+                or r["scope"] != "configured_ipv4_route_inventory_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != ROUTE_READ_FILES
+                or set(r["logs"]) != set(ROUTE_READ_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in ROUTE_READ_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
+                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
+                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and stage.get("route_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/route-view.js"]
+                and "EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/route-read-20261201/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -419,7 +460,8 @@ def check_candidate(manifest, acceptance):
                              or optional_review_valid(op, row, manifest["reference_sha256"])
                              or optional_write_review_valid(op, row, manifest["reference_sha256"])
                              or lte_view_review_valid(op, row, manifest["reference_sha256"])
-                             or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"])))):
+                             or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"])
+                             or route_read_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:
