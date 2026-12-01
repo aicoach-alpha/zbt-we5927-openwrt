@@ -7,67 +7,74 @@
   const inspectButton = el('backup-restore-check');
   const applyButton = el('backup-restore-apply');
   const restoreMessage = el('backup-restore-message');
-  let inspected = null;
+  let inspected = null, generation = 0, busy = false;
   const digestOf = async data => Array.from(new Uint8Array(
     await crypto.subtle.digest('SHA-256', data)),
     byte => byte.toString(16).padStart(2,'0')).join('');
+  const current = context => sid === context.session &&
+    restoreFile.files?.[0] === context.file && generation === context.generation;
+  const setBusy = value => {
+    busy = value;
+    inspectButton.disabled = value;
+    applyButton.disabled = value || !inspected || !current(inspected);
+  };
   restoreFile.onchange = () => {
+    generation++;
     inspected = null;
     applyButton.disabled = true;
     restoreMessage.textContent = '';
   };
-  const restoreRequest = async (phase, ticket) => {
-    if (!sid || !restoreFile.files?.length) throw Error('Pilih arsip cadangan terlebih dahulu.');
-    const session = sid;
-    const archive = await restoreFile.files[0].arrayBuffer();
+  const restoreRequest = async (phase, context) => {
+    if (!current(context)) throw Error('Arsip/sesi berubah. Inspeksi ulang diperlukan.');
+    const archive = await context.file.arrayBuffer();
     if (!archive.byteLength || archive.byteLength > 2097152) throw Error('Ukuran arsip tidak didukung.');
     const digest = await digestOf(archive);
-    if (phase === 'apply' && (!ticket || !inspected || digest !== inspected.digest ||
-                               session !== inspected.session))
+    if (!current(context) || (phase === 'apply' &&
+        (!/^[a-f0-9]{64}$/.test(context.ticket || '') || digest !== context.digest)))
       throw Error('Arsip/sesi berubah. Inspeksi ulang diperlukan.');
-    const meta = new TextEncoder().encode(session + digest + (ticket || ''));
+    const meta = new TextEncoder().encode(context.session + digest + (context.ticket || ''));
     const body = new Uint8Array(meta.length + archive.byteLength);
     body.set(meta);
     body.set(new Uint8Array(archive), meta.length);
     const response = await fetch('/cgi-bin/veci2-restore?' + phase, {
-      method:'POST', credentials:'omit', cache:'no-store',
+      method:'POST', credentials:'omit', cache:'no-store', redirect:'error',
       headers:{'Content-Type':'application/octet-stream'}, body
     });
     const result = await response.json();
-    if (sid !== session) throw Error('Sesi login berubah, ulangi inspeksi.');
-    if (!response.ok || !result.ok) throw Error(result.error || ('HTTP ' + response.status));
-    return {session,digest,result};
+    if (!current(context)) throw Error('Arsip/sesi berubah. Inspeksi ulang diperlukan.');
+    if (!response.ok || !result || result.ok !== true) throw Error(result?.error || ('HTTP ' + response.status));
+    return {digest,result};
   };
   inspectButton.onclick = async () => {
-    if (inspectButton.disabled) return;
+    if (busy || inspectButton.disabled || !sid || !restoreFile.files?.[0]) return;
+    const context = {session:sid,file:restoreFile.files[0],generation:++generation};
     inspected = null;
-    applyButton.disabled = true;
-    inspectButton.disabled = true;
+    setBusy(true);
     restoreMessage.textContent = 'Memeriksa arsip di router…';
     try {
-      const verified = await restoreRequest('inspect','');
-      inspected = {session:verified.session,digest:verified.digest,
-                   ticket:verified.result.ticket};
+      const {digest,result} = await restoreRequest('inspect',context);
+      if (result.archive_checked !== true || result.requires_confirmation !== true ||
+          !/^[a-f0-9]{64}$/.test(result.ticket || '')) throw Error('Receipt inspeksi tidak valid.');
+      inspected = {...context,digest,ticket:result.ticket};
       restoreMessage.textContent = 'Arsip lolos inspeksi format dan identitas board. Belum diterapkan.';
-      applyButton.disabled = false;
-    } catch (error) { restoreMessage.textContent = 'Inspeksi ditolak: ' + error.message; }
-    finally {inspectButton.disabled = false;}
+    } catch (error) { if (current(context)) restoreMessage.textContent = 'Inspeksi ditolak: ' + error.message; }
+    finally {setBusy(false);}
   };
   applyButton.onclick = async () => {
-    if (!inspected || applyButton.disabled || inspected.session !== sid) return;
+    if (busy || !inspected || applyButton.disabled || !current(inspected)) return;
     if (!window.confirm('RESTORE akan mengganti konfigurasi sistem. Router mungkin kehilangan koneksi dan memerlukan reboot manual. Lanjutkan?')) return;
-    const old = inspected;
-    applyButton.disabled = true;
+    const context = inspected;
+    inspected = null;
+    setBusy(true);
     restoreMessage.textContent = 'Menjalankan restore konfigurasi…';
     try {
-      const verified = await restoreRequest('apply',old.ticket);
-      if (verified.digest !== old.digest) throw Error('Arsip berubah. Periksa ulang sebelum restore.');
-      restoreMessage.textContent = verified.result.reboot_required
-        ? 'Konfigurasi dipulihkan. Reboot manual diperlukan; uji konektivitas setelah reboot.'
-        : 'Restore belum dikonfirmasi.';
+      const {result} = await restoreRequest('apply',context);
+      if (result.restore_applied !== true || result.reboot_required !== true)
+        throw Error('Receipt restore tidak valid.');
+      restoreMessage.textContent = 'Konfigurasi dipulihkan. Reboot manual diperlukan; uji konektivitas setelah reboot.';
     } catch (error) {
-      restoreMessage.textContent = 'Restore gagal / belum terkonfirmasi: ' + error.message;
-    } finally {inspected = null;}
+      if (current(context)) restoreMessage.textContent = 'Restore gagal / belum terkonfirmasi: ' + error.message;
+    } finally {setBusy(false);}
   };
   button.onclick = async () => {
     const session = sid;
