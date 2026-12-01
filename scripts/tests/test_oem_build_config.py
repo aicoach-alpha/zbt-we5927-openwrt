@@ -20,3 +20,11 @@ class BuildConfig(unittest.TestCase):
   for line in ("# CONFIG_PACKAGE_rpcd is not set","CONFIG_PACKAGE_rpcd=y"):
    with self.assertRaises(ValueError):check(base+"\n"+line)
   self.assertEqual(check(base+"\n# CONFIG_PACKAGE_luci is not set"),([],[]))
+
+ def test_required_radio_modem_and_ipv6_packages_are_builtin(self):
+  base="\n".join(sorted(k+"=y" for k in TARGET|{"CONFIG_PACKAGE_"+p for p in REQUIRED}))
+  for pkg in ("kmod-mt7603","wpad-basic-mbedtls","kmod-usb-net-rndis","kmod-usb-serial-option","odhcp6c","odhcpd-ipv6only","dropbear"):
+   key="CONFIG_PACKAGE_"+pkg
+   with self.subTest(package=pkg):
+    self.assertIn(key,check(base.replace(key+"=y","# "+key+" is not set"))[0])
+    self.assertIn(key,check(base.replace(key+"=y",key+"=m"))[0])

@@ -10,6 +10,12 @@ REQUIRED = {
     "veci-v2-runtime", "veci-v2-sms", "veci-v2-ipv6",
     "veci-v2-package-manager", "veci-wifi-guardian", "we5927-lte",
     "oem-updated-ui-dev",
+    # Exact physical board/modem capabilities, not merely management packages.
+    "dropbear", "kmod-mt7603", "kmod-mt76-core",
+    "hostapd-common", "wpad-basic-mbedtls",
+    "kmod-usb-net-rndis", "kmod-usb-serial", "kmod-usb-serial-option",
+    "kmod-usb-serial-wwan", "odhcp6c", "odhcpd-ipv6only",
+
 }
 FORBIDDEN = {"veci-v2-ui","veci-default-ui","veci-cellular-we5927",
              "veci-app-guest","veci-app-voucher","uspot","uspot-www"}
