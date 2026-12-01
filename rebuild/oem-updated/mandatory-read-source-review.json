@@ -1,6 +1,6 @@
 {
   "schema": "oem-mandatory-read-source-review.v1",
-  "source_base_commit": "60822fb1b285a71e4e7d7b6d614dd16b542c4165",
+  "source_base_commit": "5bdecc040f2e5da09042644bf986cf857621ccd8",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_lan_config": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/stage_variant.py": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
+    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31",

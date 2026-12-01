@@ -318,6 +318,8 @@ LTE_VIEW_OPS = {'get_4g': 'SOURCE_COMPLETE', 'get_module_status': 'SOURCE_COMPLE
 LTE_VIEW_SCHEMA = 'oem-lte-view-source-review.v1'
 LTE_VIEW_FILES = set(['docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
 LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261201/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261201/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1, 'docs/source-acceptance/lte_apn_pin_puk.txt': 4, 'docs/source-acceptance/lte_dual_sim_manual.txt': 7, 'docs/source-acceptance/lte_rndis_data.txt': 8}
+FULL_DHCP_ROUTE_STAGE = 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'
+LTE_VIEW_FILES.add(FULL_DHCP_ROUTE_STAGE)
 def lte_view_review_valid(op, row, reference, root=None):
     if (op not in LTE_VIEW_OPS or row.get("state") != LTE_VIEW_OPS[op]
             or row.get("candidate_review") != LTE_VIEW_SCHEMA
@@ -342,11 +344,15 @@ def lte_view_review_valid(op, row, reference, root=None):
                 return False
         stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
         log=(root/"docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt").read_text()
+        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and stage.get("view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
-                and stage.get("poll_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-poll-methods.js"]
+                and full.get("full_restage") is True and full.get("backend_exact") is True
+                and full.get("flash_allowed") is False and full.get("reference_sha256")==reference
+                and full.get("browser_uat")=="not_run" and full.get("hardware_uat")=="not_run"
+                and full.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and full.get("view_sha256")==stage.get("view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
+                and full.get("poll_sha256")==stage.get("poll_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-poll-methods.js"]
                 and "EXACT_LTE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in log
                 and "STAGED_LTE_COMPONENTS=2/2; SHARED_POLL_HELPER=PASS; BROWSER_UAT=NOT_RUN" in log)
     except (OSError, ValueError, KeyError, TypeError):
@@ -356,6 +362,8 @@ DHCP_RESERVATION_OPS = {'get_static_dhcp': 'SOURCE_COMPLETE', 'delete_static_dhc
 DHCP_RESERVATION_SCHEMA = 'oem-dhcp-reservation-source-review.v1'
 DHCP_RESERVATION_FILES = set(['docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_dhcp_staged_transactions.py', 'scripts/tests/test_oem_dhcp_writes.py', 'scripts/tests/test_oem_native_reuse.py', 'scripts/tests/test_owner_dhcp_dns_acceptance.py', 'scripts/uat/test-owner-dhcp-dns.py'])
 DHCP_RESERVATION_LOGS = {'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-read.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt': 1, 'docs/source-acceptance/dhcp_dns_static_leases.txt': 2}
+DHCP_RESERVATION_FILES.update({FULL_DHCP_ROUTE_STAGE, "rebuild/oem-updated/frontend/dhcp-reservation-methods.js", "scripts/tests/test_oem_dhcp_reservation_refresh.py"})
+DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt"]=2
 def dhcp_reservation_review_valid(op, row, reference, root=None):
     if (op not in DHCP_RESERVATION_OPS or row.get("state") != DHCP_RESERVATION_OPS[op]
             or row.get("candidate_review") != DHCP_RESERVATION_SCHEMA
@@ -381,8 +389,12 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
         proof=json.loads((root/"docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json").read_text())
-        stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
-        return (proof.get("backend_exact") is True and proof.get("flash_allowed") is False
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
+                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
+                and stage.get("dhcp_methods_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/dhcp-reservation-methods.js"]
+                and proof.get("component_sha256")==stage.get("component_sha256",{}).get("chunk-003dfc75.536cfc93.js")
+                and proof.get("backend_exact") is True and proof.get("flash_allowed") is False
                 and proof.get("browser_uat")=="not_run"
                 and proof.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
                 and proof.get("manifest_sha256")==stage.get("manifest_sha256"))

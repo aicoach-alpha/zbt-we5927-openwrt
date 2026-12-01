@@ -9,7 +9,7 @@ class StagedDhcpTransactions(unittest.TestCase):
   js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const s=fs.readFileSync(process.argv[1],'utf8');
-const a=s.indexOf('removeBatch:function(t)'),b=s.indexOf(',get_dhcp_config:function()',a);
+const a=s.indexOf('put_static:function()'),b=s.indexOf(',get_dhcp_config:function()',a);
 assert(a>=0&&b>a);
 const ctx={console:{log(){}},window:{confirm:()=>approve},Array};
 let approve=false,reads=0,posts=[],errors=[],result={code:'1'},revision='a'.repeat(64);
@@ -25,13 +25,14 @@ const flush=()=>new Promise(r=>setImmediate(r));
  assert.equal(v._reservationRevision,revision);assert.equal(v.exists_list[0].mac,row.mac);
  v.removeBatch(row);assert.equal(posts.length,0);
  approve=true;v._reservationRevision='invalid';v.removeBatch(row);assert.equal(posts.length,0);
- await v.get_static_dhcp();v.removeBatch(row);v.removeBatch(row);await flush();
+ await v.get_static_dhcp();const pending=v.removeBatch(row);v.removeBatch(row);await pending;
  assert.equal(posts.length,1);assert.equal(posts[0][0],'/cgi-bin/webapi?op=delete_static_dhcp');
  assert.equal(posts[0][1].revision,revision);assert.equal(posts[0][1].confirmation,'DELETE_RESERVATION');
  assert.equal(reads,3);
- result={code:'-4'};v.removeBatch(row);await flush();
+ result={code:'-4'};await v.removeBatch(row);
  assert.equal(posts.length,2);assert.equal(v._reservationRevision,'');assert.equal(reads,3);
  assert(errors.some(x=>x.includes('not confirmed')));
+ v.$req.get=async()=>{throw Error('offline')};await v.get_static_dhcp();assert.equal(v.exists_list.length,0);assert.equal(v.check_list.length,0);assert.equal(v._reservationRevision,'');v.removeBatch(row);assert.equal(posts.length,2);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(p)],check=True,timeout=5)

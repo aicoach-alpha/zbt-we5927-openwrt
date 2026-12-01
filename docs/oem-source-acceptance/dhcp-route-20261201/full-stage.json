@@ -1,0 +1,20 @@
+{
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "source_stage_sha256": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
+  "view_sha256": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
+  "poll_sha256": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
+  "dhcp_methods_sha256": "3ba0c7c3d92ed42a7278291587bbc8b57f6a4ed72cc7a18d2357a3bd432bfb5e",
+  "route_view_sha256": "e947841a6b22682bb491174b1815ea4ad73aa93c7c9d91bae9118ad257c45c50",
+  "component_sha256": {
+    "chunk-003dfc75.536cfc93.js": "5cb6c1fcf8fb68753d17c07c3a90d1a358df773d83b5973a0f3329403921f4f3",
+    "chunk-f4abe284.0366174d.js": "b0c3eec3e2ee56e19130aa794816b9d97f048c3ee743be045f5fb02e07e03617",
+    "chunk-bcfb963a.0b89faf7.js": "55157aa0a3acc609a9f5fdcb4daef3c6b6b598217f4bf972c47247686d551610",
+    "chunk-1ef12905.aa3de63a.js": "c1df48c222226bd806f9cc7992f43e34140e5b3b3a617dd53a7a9a45f06b41ca"
+  },
+  "backend_exact": true,
+  "full_restage": true,
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

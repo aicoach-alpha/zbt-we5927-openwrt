@@ -1,6 +1,6 @@
 {
   "schema": "oem-firmware-traffic-source-review.v1",
-  "source_base_commit": "60822fb1b285a71e4e7d7b6d614dd16b542c4165",
+  "source_base_commit": "5bdecc040f2e5da09042644bf986cf857621ccd8",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_sys_version": "SOURCE_COMPLETE",
@@ -9,24 +9,24 @@
     "refresh_days_traffic": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/stage_variant.py": "5db54d3c552705bf63e98989c5f7e85313bf7ab312b2a578cedc9cfe3644e2dc",
-    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/verify-only.sh": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/firmware-view.js": "cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a",
     "rebuild/oem-updated/frontend/traffic-view.js": "9982aeb29ecea9815f0627e6f891fa77766f0725b3776620970413dd78e89b36",
-    "scripts/tests/test_oem_firmware_traffic_source_review.py": "d3156e474168f8ea48344949d6c8f2d45d31fb1edda18c95afc086183788463f",
-    "scripts/tests/test_owner_24x7_observability_native.py": "856d07bc56147ab3e45e09d309759301127b6c6a9d0013768d7431d6f1db32fa",
-    "scripts/tests/test_oem_traffic_view.py": "982c487c1e37b31ee5ea4721ac34a1cf90977e8ee23558d950c0d915f3e1b173",
-    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
-    "scripts/tests/test_oem_verify_boundary.py": "4252c404af6890833b36f3a7f588ab33a3ccc257ea299b9112837f5eaf83732f",
-    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "rebuild/oem-updated/stage_variant.py": "6268b4b910d9b6ed8d742f7f15faaafa32a50a45d816ad40772fbcb1b55c7429",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe": "de0c50024bf99f9bf3723f460075c8ccd3c1ea78bec566288fb2f3c5e01796e1",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json": "6ac441515a7b90f8887d3b8e5c5b0340d3bf47134c779d37b41823514671de33",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc": "3160e026e1b262e122207f2a9a141d1b3ed057ffe4bc3bc953817a1c326bd812",
-    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json": "6ac441515a7b90f8887d3b8e5c5b0340d3bf47134c779d37b41823514671de33"
+    "scripts/tests/test_oem_firmware_traffic_source_review.py": "d3156e474168f8ea48344949d6c8f2d45d31fb1edda18c95afc086183788463f",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_traffic_view.py": "982c487c1e37b31ee5ea4721ac34a1cf90977e8ee23558d950c0d915f3e1b173",
+    "scripts/tests/test_oem_verify_boundary.py": "4252c404af6890833b36f3a7f588ab33a3ccc257ea299b9112837f5eaf83732f",
+    "scripts/tests/test_owner_24x7_observability_native.py": "856d07bc56147ab3e45e09d309759301127b6c6a9d0013768d7431d6f1db32fa"
   },
   "logs": {
-    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "7d7b00f54a8548bc039a2ed70af15ba20efb118cd68f3930ff0064bd9147ab76",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "1373d579442be851770183c0bad195182eb7df1a4a3a20bb8c013b01205d9ae9",
     "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt": "fedf0d2d704f56bb8453c1e913ba5649bd9e61e81d428824b3d7b889137eea0d",
     "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt": "fe6ef52374d0cc4835f000b985f02cb6cf90b820a17ee289d2d4cec8a65e8705",
     "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt": "88da0941f8b723bbe3fa8cc65302354baa5d1a0b058b4d1484221a834b9e263d",
