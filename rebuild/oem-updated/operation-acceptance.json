@@ -624,10 +624,12 @@
       "limitations": "Ethernet-only down/up pending request, native UCI and mocked netifd; actual reconnect pending. Isolated fixture acceptance only."
     },
     "reboot": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:rebootStatus/rebootNow",
-      "evidence": "scripts/tests/test_oem_manual_reboot.py; scripts/tests/test_oem_system_writes.py#SystemWrites.test_manual_reboot_receipt_and_exact_permission; scripts/tests/test_oem_reboot_ui.py; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Isolated native provider and OEM adapter fixtures validate explicit confirmation, permission, stale/duplicate boot identity, maintenance locks, uncertain outcome and receipt bound to prior boot. JavaScript fixture validates confirmation, duplicate suppression, session boundary and truthful receipt; original menu redirects to supplementary control at staging source level. Actual browser and post-reboot physical recovery remain unverified."
+      "evidence": "scripts/tests/test_oem_manual_reboot.py; scripts/tests/test_oem_system_writes.py#SystemWrites.test_manual_reboot_receipt_and_exact_permission; scripts/tests/test_oem_reboot_ui.py; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/maintenance-source-review.json",
+      "release_limitations": "Isolated native provider and OEM adapter fixtures validate explicit confirmation, permission, stale/duplicate boot identity, maintenance locks, uncertain outcome and receipt bound to prior boot. JavaScript fixture validates confirmation, duplicate suppression, session boundary and truthful receipt; original menu redirects to supplementary control at staging source level. Actual browser and post-reboot physical recovery remain unverified.",
+      "candidate_review": "oem-maintenance-source-review.v1",
+      "source_review": "Exact full staged UI, isolated native and adapter regression, real cryptographic verification of signed 3746640; sysupgrade -T mocked. No live reboot, scheduled execution, installation or release approval."
     },
     "refresh_days_traffic": {
       "state": "SOURCE_COMPLETE",
@@ -654,10 +656,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_privileged_modem_controls_are_disabled"
     },
     "setAutoreboot": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.cron:setReboot",
-      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py; scripts/tests/test_oem_system_writes.py",
-      "limitations": "Native isolated spool enable/disable lifecycle and stale revision guard; simulated cron readiness, actual scheduled execution not tested. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "scripts/uat/test-cron-host.py; scripts/tests/test_owner_cron_acceptance.py; scripts/tests/test_oem_system_writes.py; rebuild/oem-updated/maintenance-source-review.json",
+      "release_limitations": "Native isolated spool enable/disable lifecycle and stale revision guard; simulated cron readiness, actual scheduled execution not tested. Isolated fixture acceptance only; original OEM browser UAT pending.",
+      "candidate_review": "oem-maintenance-source-review.v1",
+      "source_review": "Exact full staged UI, isolated native and adapter regression, real cryptographic verification of signed 3746640; sysupgrade -T mocked. No live reboot, scheduled execution, installation or release approval."
     },
     "setWiFi2": {
       "state": "FIXTURE_PASS",
@@ -976,11 +980,13 @@
       "limitations": "Installation locked. Shared manual/OTA receipt and pending-reboot interlock fixtures passed with mock installer. Actual signed apply and release acceptance remain UNIMPLEMENTED."
     },
     "sysupgrade_upload_file": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Existing VeCI native authenticated CGI",
       "replacement_route": "POST /cgi-bin/oem-verify",
-      "evidence": "scripts/tests/test_oem_signed_upload.py#OemUpload.test_positive_verify_only_and_denials; scripts/tests/test_oem_verify_boundary.py; rebuild/oem-updated/backend/verify-only.sh",
-      "limitations": "Native shared CGI and actual signed candidate 1c874bc with real offline fwtool/ucert verified on host with board/MTD/session/sysupgrade -T fixtures. Tampered image, unauthorized session, pending reboot and nonempty query denied. No install ticket even under manual policy. Original vendor browser upload form and physical sysupgrade -T/UAT pending; no installation authorization."
+      "evidence": "scripts/tests/test_oem_signed_upload.py#OemUpload.test_positive_verify_only_and_denials; scripts/tests/test_oem_verify_boundary.py; rebuild/oem-updated/backend/verify-only.sh; rebuild/oem-updated/maintenance-source-review.json",
+      "release_limitations": "Native shared CGI and actual signed candidate 1c874bc with real offline fwtool/ucert verified on host with board/MTD/session/sysupgrade -T fixtures. Tampered image, unauthorized session, pending reboot and nonempty query denied. No install ticket even under manual policy. Original vendor browser upload form and physical sysupgrade -T/UAT pending; no installation authorization.",
+      "candidate_review": "oem-maintenance-source-review.v1",
+      "source_review": "Exact full staged UI, isolated native and adapter regression, real cryptographic verification of signed 3746640; sysupgrade -T mocked. No live reboot, scheduled execution, installation or release approval."
     },
     "test_nslookup": {
       "state": "FIXTURE_PASS",

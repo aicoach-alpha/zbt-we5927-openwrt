@@ -281,3 +281,21 @@ class PrebuildGate(unittest.TestCase):
             self.assertTrue(valid(op,row,self.a["reference_sha256"]))
             self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
         self.assertIn("set_static_route",check_candidate(self.m,self.a)[1])
+
+    def test_maintenance_source_review_preserves_release_lock(self):
+        import tempfile, shutil
+        from prebuild_gate import MAINTENANCE_OPS,MAINTENANCE_FILES,MAINTENANCE_LOGS,maintenance_review_valid
+        ops=set(MAINTENANCE_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in MAINTENANCE_FILES|set(MAINTENANCE_LOGS)|{"rebuild/oem-updated/maintenance-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["sysupgrade_upload_file"]
+            self.assertTrue(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))
+            self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"docs/oem-source-acceptance/maintenance-20261201/real-upload.txt"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))

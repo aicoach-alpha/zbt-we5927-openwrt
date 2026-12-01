@@ -442,6 +442,47 @@ def route_read_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+MAINTENANCE_OPS = {'sysupgrade_upload_file': 'SOURCE_COMPLETE', 'setAutoreboot': 'SOURCE_COMPLETE', 'reboot': 'SOURCE_COMPLETE'}
+MAINTENANCE_SCHEMA = 'oem-maintenance-source-review.v1'
+MAINTENANCE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/schedule-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron.awk', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/cron.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_maintenance_staged.py', 'scripts/tests/test_oem_manual_reboot.py', 'scripts/tests/test_oem_reboot_ui.py', 'scripts/tests/test_oem_schedule_transaction_view.py', 'scripts/tests/test_oem_signed_upload.py', 'scripts/tests/test_oem_system_writes.py', 'scripts/tests/test_owner_cron_acceptance.py', 'scripts/tests/test_veci_single_firmware_update_ui.py', 'scripts/tests/test_veci_update_policy.py', 'scripts/tests/test_verify_veci_image.py', 'scripts/uat/test-cron-host.py'])
+MAINTENANCE_LOGS = {'docs/source-acceptance/system_cron_scheduler.txt': 3, 'docs/source-acceptance/system_manual_sysupgrade.txt': 7, 'docs/oem-source-acceptance/maintenance-20261201/real-upload.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/schedule.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/system.txt': 2, 'docs/oem-source-acceptance/maintenance-20261201/reboot-ui.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/reboot-native.txt': 3, 'docs/oem-source-acceptance/maintenance-20261201/staged-current.txt': 1}
+def maintenance_review_valid(op, row, reference, root=None):
+    if (op not in MAINTENANCE_OPS or row.get("state") != MAINTENANCE_OPS[op]
+            or row.get("candidate_review") != MAINTENANCE_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/maintenance-source-review.json").read_text())
+        if (r["schema"] != MAINTENANCE_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != MAINTENANCE_OPS
+                or r["scope"] != "verify_only_and_confirmed_maintenance_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != MAINTENANCE_FILES
+                or set(r["logs"]) != set(MAINTENANCE_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in MAINTENANCE_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        proof=json.loads((root/"docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json").read_text())
+        stage=json.loads((root/"docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json").read_text())
+        return (proof.get("flash_allowed") is False and proof.get("full_restage") is True
+                and proof.get("sysupgrade_T")=="mock_only" and proof.get("physical_recovery")=="not_tested"
+                and proof.get("signed_sha256")=="0bd59f6f45172fcf5d5defbbfde9c3be605fa3bcf601b20b0bd475263220af81"
+                and proof.get("signed_source_commit")=="37466405e192088b1b1d1f0d2884f72c5209e0d9"
+                and proof.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
+                and 'REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT=37466405e192088b1b1d1f0d2884f72c5209e0d9; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT' in (root/"docs/oem-source-acceptance/maintenance-20261201/real-upload.txt").read_text()
+                and 'EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/maintenance-20261201/staged-current.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -461,7 +502,8 @@ def check_candidate(manifest, acceptance):
                              or optional_write_review_valid(op, row, manifest["reference_sha256"])
                              or lte_view_review_valid(op, row, manifest["reference_sha256"])
                              or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"])
-                             or route_read_review_valid(op, row, manifest["reference_sha256"])))):
+                             or route_read_review_valid(op, row, manifest["reference_sha256"])
+                             or maintenance_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

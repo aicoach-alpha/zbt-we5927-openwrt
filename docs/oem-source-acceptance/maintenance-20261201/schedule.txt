@@ -1,0 +1,6 @@
+test_confirmation_single_flight_and_refresh_after_save (test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.318s
+
+OK

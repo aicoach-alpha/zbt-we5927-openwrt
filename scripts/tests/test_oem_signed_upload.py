@@ -7,6 +7,7 @@ R=ROOT/"rebuild/veci-v2/packages/veci-v2-runtime"
 CGI=ROOT/"rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify"
 # Exact laboratory artifacts only; never accept a digest supplied by the caller.
 SIGNED_CANDIDATES={
+ "0bd59f6f45172fcf5d5defbbfde9c3be605fa3bcf601b20b0bd475263220af81":"37466405e192088b1b1d1f0d2884f72c5209e0d9",
  "1628dcd0f93c0154c7ce7e475cab5dbe2c355280c50141af2c8c7e71c38118ee":"1c874bcaf2f291e51283cbc630d399abeec7bde1",
  "e27ee4782bc4cb8dc687ebf9c8b5623181f3eccab72c8f97af32bec3fec0f598":"29f3a41979fab5bd0ebd4cebdedc00bbd591deb7",
  "785b3c324904981311cd4bd81010449fc87d5bc9c220762de65ece56262936ed":"b4178c6832c9fa9c43d1d1d8c588087c071865f2",

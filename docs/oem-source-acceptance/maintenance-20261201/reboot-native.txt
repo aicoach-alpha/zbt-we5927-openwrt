@@ -1,0 +1,8 @@
+test_confirm_stale_and_duplicate (test_oem_manual_reboot.ManualReboot.test_confirm_stale_and_duplicate) ... ok
+test_factory_reset_readiness_never_authorizes_reset (test_oem_manual_reboot.ManualReboot.test_factory_reset_readiness_never_authorizes_reset) ... ok
+test_maintenance_lock_and_uncertain_result (test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.220s
+
+OK

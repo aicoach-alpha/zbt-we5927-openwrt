@@ -1,0 +1,7 @@
+test_positive_verify_only_and_denials (test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials) ... REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT=37466405e192088b1b1d1f0d2884f72c5209e0d9; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.009s
+
+OK
