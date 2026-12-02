@@ -1,6 +1,6 @@
 {
   "schema": "oem-backup-export-source-review.v1",
-  "source_base_commit": "c7caca6",
+  "source_base_commit": "c00f4e63a27a1482414a0ae1de7caa291b3b94c9",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "sysupgrade_backup": "SOURCE_COMPLETE"
@@ -15,16 +15,17 @@
     "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
-    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6ab4a2c37925a3071511f84c1ccf0f42105ac7be23fb63f837d8ae6af961dd11",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
     "scripts/tests/test_oem_backup_staged_export.py": "9ec6a4661915530940131763224f5fbf9afe48853a87269eb3b4e5cede0569a7",
-    "scripts/tests/test_owner_backup_restore_native.py": "23ba4d7227442ac1095ddcee5a2f3fc20c88413ef3f9b1d966f17bb54f37596f",
-    "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
+    "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
+    "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091",
+    "docs/oem-source-acceptance/restore-20261202/stage-delta.json": "bc5dad9bb1d567b05780818674999a32d3606b471d98c168e94d630ff75991e1"
   },
   "logs": {
-    "docs/source-acceptance/system_backup_restore.txt": "0d55f29cb38269ee1a29441a5ba724fc78628a24e424f93b008bfd1c35c95954",
+    "docs/source-acceptance/system_backup_restore.txt": "6aa85448cdad6b47317ef91d83a45e363206cd40d143b97796023269bc5619db",
     "docs/oem-source-acceptance/backup-export-20261201/export.txt": "0745d090de2e79612589855d60fd4e3dd301046f8f3e35195c79479aa0f556f5",
-    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "71c731bfd6dc1c79f5e964b0e1c4ad13b480c4ff0df8b4f7391b6ec6fe9ef848"
+    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "393072cad7681bc121281ee21f7d8d067268b429f181cf9baba024f7ced3d634"
   },
   "scope": "authenticated_private_backup_export_source_only",
   "browser_uat": "not_run",

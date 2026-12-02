@@ -357,3 +357,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/power-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
+
+    def test_restore_review_source_only_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import RESTORE_OPS,RESTORE_FILES,RESTORE_LOGS,restore_review_valid
+        ops=set(RESTORE_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in RESTORE_FILES|set(RESTORE_LOGS)|{"rebuild/oem-updated/restore-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["sysupgrade_backup_execute"]
+            self.assertTrue(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
+            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"docs/oem-source-acceptance/restore-20261202/stage-delta.json"
+            path.write_text(path.read_text()+"\n")
+            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))

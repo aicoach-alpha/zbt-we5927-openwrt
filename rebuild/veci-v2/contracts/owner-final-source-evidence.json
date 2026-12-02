@@ -1005,7 +1005,7 @@
         "hardware_uat": "not_run",
         "kind": "executed_source_tests",
         "log_file": "docs/source-acceptance/system_backup_restore.txt",
-        "log_sha256": "0d55f29cb38269ee1a29441a5ba724fc78628a24e424f93b008bfd1c35c95954"
+        "log_sha256": "6aa85448cdad6b47317ef91d83a45e363206cd40d143b97796023269bc5619db"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1015,9 +1015,9 @@
         "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6ab4a2c37925a3071511f84c1ccf0f42105ac7be23fb63f837d8ae6af961dd11",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
-        "scripts/tests/test_owner_backup_restore_native.py": "23ba4d7227442ac1095ddcee5a2f3fc20c88413ef3f9b1d966f17bb54f37596f",
+        "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
         "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
       },
       "status": "pass",
@@ -1026,7 +1026,8 @@
         "test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
         "test_https_admin_digest_and_two_phase_receipt",
         "test_ui_acl_install_and_shell_syntax",
-        "test_export_requires_live_grant_and_intact_archive"
+        "test_export_requires_live_grant_and_intact_archive",
+        "test_restore_ui_receipt_and_single_flight"
       ],
       "test_source_files": [
         "scripts/tests/test_owner_backup_restore_native.py",

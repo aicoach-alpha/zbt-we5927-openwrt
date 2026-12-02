@@ -969,18 +969,22 @@
       "source_review": "Exact staged private export route and JS fixture, SHA256 and session mismatch denial, live-grant mock native receipt; no physical backup or restore acceptance."
     },
     "sysupgrade_backup_execute": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Existing VeCI native authenticated CGI",
       "replacement_route": "POST /cgi-bin/veci2-restore?apply",
-      "evidence": "scripts/tests/test_owner_backup_restore_native.py",
-      "limitations": "Replacement native two-phase restore receipt and mocked restore only; no actual restore performed. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_owner_backup_restore_native.py; rebuild/oem-updated/restore-source-review.json",
+      "release_limitations": "Replacement native two-phase restore receipt and mocked restore only; no actual restore performed. Isolated fixture acceptance only.",
+      "candidate_review": "oem-restore-source-review.v1",
+      "source_review": "Exact shared UI/CGI staging and six isolated native source tests, including file/session binding and single-flight. Actual restore and browser/release acceptance not granted."
     },
     "sysupgrade_backup_upload": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Existing VeCI native authenticated CGI",
       "replacement_route": "POST /cgi-bin/veci2-restore?inspect",
-      "evidence": "scripts/tests/test_owner_backup_restore_native.py",
-      "limitations": "Replacement native inspect route, exact board and archive validation; target and browser pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_owner_backup_restore_native.py; rebuild/oem-updated/restore-source-review.json",
+      "release_limitations": "Replacement native inspect route, exact board and archive validation; target and browser pending. Isolated fixture acceptance only.",
+      "candidate_review": "oem-restore-source-review.v1",
+      "source_review": "Exact shared UI/CGI staging and six isolated native source tests, including file/session binding and single-flight. Actual restore and browser/release acceptance not granted."
     },
     "sysupgrade_execute": {
       "state": "UNIMPLEMENTED",
