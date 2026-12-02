@@ -414,6 +414,17 @@ def stage(image, out):
             ('dhcp_allocation:[],timer:null','dhcp_allocation:[],leaseState:"unavailable",timer:null'),
             ('t._v(" "+t._s(t.info1.title)+": ")',
              't._v(" "+t._s(t.info1.title)+": "+({loading:"Refreshing",observed:"Observed leases",empty:"No active leases",unavailable:"Lease data unavailable"}[t.leaseState]||"Lease data unavailable"))')])
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("get_dhcp_config:function()")
+        end=dhcp_source.index("get_dhcp_allocation:function()",start)
+        save=dhcp_source.index("set_dhcp_config:function()")
+        stop=dhcp_source.index("batch_confirm:function()",save)
+        edit_chunk(dhcp_name, [
+            (dhcp_source[start:end],(HERE / "frontend/dhcp-pool-methods.js").read_text().strip()+","),
+            (dhcp_source[save:stop],(HERE / "frontend/dhcp-pool-save.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}","deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead(),this.invalidateDhcpConfig()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}","beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead(),this.invalidateDhcpConfig()}"),
+            ('activated:function(){var t=this;this.timer=setInterval((function(){t.get_dhcp_allocation()}),3e3)}','activated:function(){var t=this;this.get_dhcp_config(),this.timer=setInterval((function(){t.get_dhcp_allocation()}),3e3)}')])
         # Replace the legacy seven-day chart with the actual volatile native
         # 24-hour observation contract, preserving the original navigation.
         traffic_name = "chunk-2d0dac93.ea499f5a.js"

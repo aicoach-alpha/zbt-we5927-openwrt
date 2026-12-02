@@ -17,9 +17,8 @@ class MandatoryReadReview(unittest.TestCase):
   self.assertIn((BASE/"frontend/lan-read-method.js").read_text().strip().replace("/webapi?","/cgi-bin/webapi?"),lan)
   self.assertIn('t._lanRevision=a.revision;',lan)
   dhcp=(a/"chunk-003dfc75.536cfc93.js").read_text()
-  self.assertIn('get("/cgi-bin/webapi?op=get_dhcp_config")',dhcp)
-  self.assertIn('t._dhcpRevision=e.revision;t.prefix=e.data.dhcp_head',dhcp)
-  self.assertIn('["dhcp_enabled","dhcp_start","dhcp_end"]',dhcp)
+  for name in ("dhcp-pool-methods.js","dhcp-pool-save.js"):
+   self.assertIn((BASE/"frontend"/name).read_text().strip().replace("/webapi?","/cgi-bin/webapi?"),dhcp)
   self.assertIn('Unsupported lease format',dhcp)
   sched=(a/"chunk-2d228ff9.2e04f036.js").read_text()
   self.assertIn((BASE/"frontend/schedule-view.js").read_text().strip().replace('/webapi?','/cgi-bin/webapi?'),sched)
