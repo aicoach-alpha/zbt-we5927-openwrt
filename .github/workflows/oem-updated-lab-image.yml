@@ -144,19 +144,14 @@ jobs:
           subprocess.run(["unsquashfs","-no-progress","-offset",str(off),
                           "-d",sys.argv[2],str(p),"www","usr/sbin/we5927-lte",
                           "etc/uci-defaults","etc/oem-updated-release.json",
-                          "usr/libexec/oem-updated","usr/share/rpcd/acl.d"],check=True)
+                          "usr/libexec/oem-updated","usr/share/rpcd/acl.d","etc/opkg/keys/1d8759d36251c36c"],check=True)
           print("IMAGE_BYTES",len(b),"SHA256",hashlib.sha256(b).hexdigest(),"NOMINAL_OVERLAY_RESERVE",reserve)
           PY
           rom="$RUNNER_TEMP/rom"
-          cmp "$rom/www/assets/js/app.d4300432.js" "$root/package/oem-updated-ui-dev/files/www/assets/js/app.d4300432.js"
-          cmp "$rom/www/index.html" "$root/package/oem-updated-ui-dev/files/www/index.html"
-          test -x "$rom/www/cgi-bin/webapi"
+          python3 rebuild/oem-updated/verify_rom_payload.py "$root/package/oem-updated-ui-dev/files" "$rom" > "$RUNNER_TEMP/OEM_ROM_SHA256.json"
+          cmp "$rom/etc/oem-updated-release.json" "$root/files/etc/oem-updated-release.json"
+          cmp "$rom/etc/opkg/keys/1d8759d36251c36c" rebuild/veci-v2/trust/1d8759d36251c36c
           test -x "$rom/usr/sbin/we5927-lte"
-          test -x "$rom/usr/libexec/oem-updated/read-only-adapter"
-          test -x "$rom/etc/uci-defaults/97-oem-updated-https"
-          cmp "$rom/www/cgi-bin/webapi" "$root/package/oem-updated-ui-dev/files/www/cgi-bin/webapi"
-          cmp "$rom/usr/libexec/oem-updated/read-only-adapter" "$root/package/oem-updated-ui-dev/files/usr/libexec/oem-updated/read-only-adapter"
-          cmp "$rom/usr/share/rpcd/acl.d/oem-updated.json" "$root/package/oem-updated-ui-dev/files/usr/share/rpcd/acl.d/oem-updated.json"
           test -s "$rom/etc/oem-updated-release.json"
           test ! -e "$rom/dev"
           test ! -e "$rom/www/veci2/index.html"
@@ -174,6 +169,7 @@ jobs:
           root="$RUNNER_TEMP/openwrt-oem"
           out="$RUNNER_TEMP/oem-lab-artifact"
           mkdir -p "$out"
+          install -m 0644 "$RUNNER_TEMP/OEM_ROM_SHA256.json" "$out/OEM_ROM_SHA256.json"
           mapfile -t images < <(find "$root/bin/targets/ramips/mt76x8" -maxdepth 1 -name '*zbt-we5927*squashfs-sysupgrade.bin' -type f -print)
           test "${#images[@]}" -eq 1
           img="${images[0]}"
@@ -196,6 +192,7 @@ jobs:
                         source_commit=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],
                         run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                         openwrt_commit=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip(),
+                        rom_payload_manifest_sha256=hashlib.sha256((out/"OEM_ROM_SHA256.json").read_bytes()).hexdigest(),
                         rom_inspection="PASS",backend_ready=False,lte_policy_parity="NOT_VERIFIED",
                         release_signature_verified=False,flash_allowed=False)
           (out/"build-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
@@ -237,6 +234,7 @@ jobs:
           test -s build-manifest.json
           test -s READ-ME-LAB-ONLY.txt
           sha256sum -c SHA256SUMS
+          cmp OEM_ROM_SHA256.json "$RUNNER_TEMP/oem-lab-artifact/OEM_ROM_SHA256.json"
           cmp build-manifest.json "$RUNNER_TEMP/oem-lab-artifact/build-manifest.json"
           cmp SHA256SUMS "$RUNNER_TEMP/oem-lab-artifact/SHA256SUMS"
           cmp ZBT-WE5927-OEM-Updated-LAB-NOT-FLASH-APPROVED.bin "$RUNNER_TEMP/oem-lab-artifact/ZBT-WE5927-OEM-Updated-LAB-NOT-FLASH-APPROVED.bin"
