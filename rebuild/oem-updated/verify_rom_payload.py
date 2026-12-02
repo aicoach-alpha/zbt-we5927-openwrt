@@ -10,8 +10,18 @@ def fingerprint(path):
 
 
 def inspect(staged, rom):
-    if not (staged / "www/cgi-bin/webapi").is_file():
-        raise ValueError("OEM staging tree is incomplete")
+    required = {
+        "www/cgi-bin/webapi", "usr/libexec/oem-updated/read-only-adapter",
+        "etc/uci-defaults/97-oem-updated-https", "www/index.html",
+        "www/assets/js/app.d4300432.js", "usr/share/rpcd/acl.d/oem-updated.json",
+    }
+    for rel in required:
+        if not (staged / rel).is_file():
+            raise ValueError(f"mandatory staged input missing: {rel}")
+    for rel in ("www/cgi-bin/webapi", "usr/libexec/oem-updated/read-only-adapter",
+                "etc/uci-defaults/97-oem-updated-https"):
+        if not (rom / rel).is_file() or not (rom / rel).stat().st_mode & 0o111:
+            raise ValueError(f"mandatory ROM executable missing: {rel}")
     hashes = {}
     for source in sorted(staged.rglob("*")):
         if source.is_symlink():
