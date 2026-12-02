@@ -1,0 +1,6 @@
+test_lan_transaction_preserves_wan_and_rejects_unconfirmed (test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.084s
+
+OK
