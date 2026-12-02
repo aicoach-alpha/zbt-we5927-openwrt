@@ -1,0 +1,1 @@
+Isolated source candidate only. Prior main-branch acceptance receipts require renewal against the changed staging source before integration. No browser, physical or release acceptance. Reload requires login again.

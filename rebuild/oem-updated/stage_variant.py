@@ -33,6 +33,10 @@ REPLACEMENTS = (
     ('console.log(l);var i=l.access_token;', 'var i=l.access_token;'),
     ('url:"/webapi/login?op=logout",method:"get"', 'url:"/webapi?op=logout",method:"post"'),
     ('method:"get",params:{token:e}', 'method:"get"'),
+    # Never persist or hydrate authenticated Vuex state or the native session token.
+    ('var l=a("a78e"),i=a.n(l),n="AC_TOKEN";function o(e){return i.a.set(n,e)}function r(){return i.a.get(n)}function s(){return i.a.remove(n)}', 'var l=a("a78e"),i=a.n(l),n="AC_TOKEN",v;try{i.a.remove(n)}catch(e){}function o(e){v=typeof e==="string"&&/^[a-f0-9]{32}$/.test(e)&&e!=="00000000000000000000000000000000"?e:void 0}function r(){return v}function s(){v=void 0;try{i.a.remove(n)}catch(e){}}'),
+    ('sessionStorage.getItem("store")&&(this.$store.replaceState(Object.assign({},this.$store.state,JSON.parse(sessionStorage.getItem("store")))),this.$store.commit("user/RESET_STATE"))', '(function(){try{sessionStorage.removeItem("store")}catch(e){}})()'),
+    ('sessionStorage.setItem("store",JSON.stringify(e.$store.state))', 'sessionStorage.removeItem("store")'),
 )
 MAKEFILE = """include $(TOPDIR)/rules.mk
 PKG_NAME:=oem-updated-ui-dev

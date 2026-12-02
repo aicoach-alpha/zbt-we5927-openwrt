@@ -1,0 +1,9 @@
+{
+  "base_manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "changed_file": "files/www/assets/js/app.d4300432.js",
+  "before": "6e9219794fcc526847f3f2cacc821dfde9ccdf24205b29ea12cdfcd5d4cbed54",
+  "after": "89922c8373f8fab7cc00fdf89816060eceef1b2432e602ec6cb3a3c2c171620b",
+  "unchanged_files": 108,
+  "full_restage": false,
+  "flash_allowed": false
+}
