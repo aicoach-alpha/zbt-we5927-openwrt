@@ -208,6 +208,17 @@ def stage(image, out):
                 value=value.replace(old,new)
             path.write_text(value)
             subprocess.run(["node","--check",str(path)],check=True)
+        survey_method = (HERE / "frontend/survey-method.js").read_text().strip()
+        for name, digest in (
+            ("chunk-2d0a421e.a9021053.js", "ac90c47e71e97bbf8fac54d05af16d599b06a95483759b977d604b41a9f7b805"),
+            ("chunk-74ad2fa9.83e873d7.js", "88f9426af9f5bb68734d85129173b94fce8a4109cc6ef786e492616a6ca119ae"),
+        ):
+            stock = (files / "www/assets/js" / name).read_text()
+            begin = stock.index("site_investigate:function")
+            method = stock[begin:stock.index(",hexToStr:function", begin)]
+            if sha(method.replace("/webapi/webapi?", "/webapi?").replace("/webapi/?", "/webapi?").encode()) != digest:
+                raise ValueError("OEM survey method changed: " + name)
+            edit_chunk(name, [(method, "site_investigate:" + survey_method)])
         # Replace the obsolete vendor power modes with the native dBm contract.
         power_name="chunk-2d0de517.2890033a.js"
         power_source=(files / "www/assets/js" / power_name).read_text()
