@@ -48,3 +48,15 @@ except (KeyError,IndexError,ValueError):sys.exit(1)
    self.assertEqual(call("site_survey",ALLOW="false")["code"],"-4")
    for patch in (dict(bssid="bad"),dict(frequency_mhz=5200)):
     self.assertEqual(call("site_survey",SURVEY=json.dumps(dict(ok=True,networks=[row|patch])))["code"],"-4")
+
+   def survey(rows):
+    return call("site_survey",SURVEY=json.dumps(dict(ok=True,networks=rows)))
+   self.assertEqual(survey([])["data"],[])
+   self.assertEqual(survey([row,{},row])["code"],"-4")
+   self.assertEqual(survey([row]*101)["code"],"-4")
+   hidden=survey([row|dict(ssid="",signal_dbm=None),row|dict(signal_dbm=-52.5)])
+   self.assertEqual(hidden["data"][0]["signal"],"")
+   self.assertEqual(hidden["data"][0]["ssid"],"")
+   self.assertEqual(float(hidden["data"][1]["signal"]),-52.5)
+   for patch in (dict(signal_dbm="strong"),dict(ssid=None),dict(frequency_mhz=True)):
+    self.assertEqual(survey([row|patch])["code"],"-4")

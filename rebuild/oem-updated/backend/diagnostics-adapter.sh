@@ -19,18 +19,32 @@ if [ "$op" = site_survey ]; then
     permit="$(ubus -t 3 call session access "$(json_dump)" | jsonfilter -e '@.access')" || fail "permission unavailable"
     [ "$permit" = true ] || fail "permission denied"
     native="$(ubus -t 18 call veci.v2.wifi survey '{}')" || fail "survey unavailable"
-    field() { printf '%s' "$native" | jsonfilter -e "$1"; }
-    [ "$(field '@.ok')" = true ] || fail "native survey refused"
-    (json_load "$native" && json_get_type typ networks && [ "$typ" = array ]) || fail "survey inventory invalid"
+    # Parse the native inventory once. Expect zero to 100 rows, including hidden SSIDs.
+    json_set_namespace SURVEY_
+    json_load "$native" || fail "survey inventory invalid"
+    json_get_type typ ok && [ "$typ" = boolean ] && json_get_var ok ok && [ "$ok" = 1 ] || fail "native survey refused"
+    json_get_type typ networks && [ "$typ" = array ] && json_select networks || fail "survey inventory invalid"
+    json_get_keys rows
+    set -- $rows
+    [ "$#" -le 100 ] || fail "survey inventory too large"
+    json_set_namespace ""
     json_init; json_add_string code 1; json_add_string reason "native Wi-Fi survey"
     json_add_array data
-    i=0
-    while [ "$i" -lt 100 ]; do
-        bssid="$(field "@.networks[$i].bssid" || true)"
-        [ -n "$bssid" ] || break
+    for index in "$@"; do
+        json_set_namespace SURVEY_
+        json_get_type typ "$index" && [ "$typ" = object ] && json_select "$index" || fail "invalid survey row"
+        json_get_type typ bssid && [ "$typ" = string ] && json_get_var bssid bssid || fail "missing BSSID"
         printf "%s\n" "$bssid" | grep -Eiq '^[0-9a-f]{2}(:[0-9a-f]{2}){5}$' || fail "invalid BSSID"
-        freq="$(field "@.networks[$i].frequency_mhz")" || fail "frequency unavailable"
-        case "$freq" in *[!0-9]*|'') fail "invalid frequency";; esac
+        json_get_type typ frequency_mhz && [ "$typ" = int ] && json_get_var freq frequency_mhz || fail "invalid frequency"
+        json_get_type typ ssid && [ "$typ" = string ] && json_get_var ssid ssid || fail "invalid SSID"
+        json_get_type typ signal_dbm || fail "signal unavailable"
+        case "$typ" in
+            int|double) json_get_var signal signal_dbm ;;
+            null) signal="" ;;
+            *) fail "invalid signal" ;;
+        esac
+        json_select ..
+        json_set_namespace ""
         if [ "$freq" = 2484 ]; then channel=14
         else
             [ "$freq" -ge 2412 ] && [ "$freq" -le 2472 ] && [ $(( (freq-2407)%5 )) = 0 ] || fail "unsupported frequency"
@@ -38,12 +52,11 @@ if [ "$op" = site_survey ]; then
         fi
         json_add_object ""
         json_add_string bssid "$bssid"
-        json_add_string ssid "$(field "@.networks[$i].ssid" || true)"
+        json_add_string ssid "$ssid"
         json_add_string channel "$channel"
-        json_add_string signal "$(field "@.networks[$i].signal_dbm" || true)"
+        json_add_string signal "$signal"
         json_add_string enc "unknown"
         json_close_object
-        i=$((i+1))
     done
     json_close_array; json_dump; exit 0
 fi

@@ -972,7 +972,7 @@
       "state": "FIXTURE_PASS",
       "provider": "veci.v2.wifi:survey",
       "evidence": "scripts/tests/test_oem_diagnostics_adapter.py",
-      "limitations": "Native survey ACL, BSSID and 2.4GHz channel mapping. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "limitations": "Native survey ACL, strict bounded whole-array validation, hidden SSIDs, nullable signal and 2.4GHz channel mapping. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
     },
     "sysupgrade_backup": {
       "state": "SOURCE_COMPLETE",
