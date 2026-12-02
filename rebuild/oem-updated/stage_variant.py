@@ -237,6 +237,15 @@ def stage(image, out):
         if sha(component.encode())!="34f54cd5c6c79acfa3a6c4e651d0d41df9161abd9e0540934abf474cda41774f":
             raise ValueError("OEM watchdog component changed")
         edit_chunk(watchdog_name, [(component,"var r="+(HERE / "frontend/watchdog-view.js").read_text().strip()+",i=r.render,o=[]")])
+        # Only supported native defaults and software offload are editable.
+        for name,start,end,digest,kind,prefix,suffix in (
+            ("chunk-f69e95a2.1b05a45e.js","var i=function(){",",n=l,o=","bf2ef9f69273a7a4ec700d94b72ff22292170d2d134e470a80b0d5010a5685ed","defaults","var l=",",i=l.render,s=[]"),
+            ("chunk-2d2266bc.9711a822.js","var n=function(){",",s=c,o=","f15e8303aaeb344cd85204ef4d74bc581567f51a80e121e9221a71f8ecc59af7","offload","var c=",",n=c.render,i=[]"),
+        ):
+            source=(files / "www/assets/js" / name).read_text()
+            a=source.index(start); b=source.index(end,a); component=source[a:b]
+            if sha(component.encode())!=digest: raise ValueError("OEM firewall component changed")
+            edit_chunk(name, [(component,prefix+(HERE / "frontend/firewall-defaults-view.js").read_text().strip()+"("+json.dumps(kind)+")"+suffix)])
         # Native managed route editor; vendor metric form is incompatible.
         route_name="chunk-f4abe284.0366174d.js"
         route_source=(files / "www/assets/js" / route_name).read_text()
