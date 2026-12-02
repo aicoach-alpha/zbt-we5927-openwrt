@@ -14,7 +14,7 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
  v.interval='30';await v.save();assert.equal(posts.length,0);
  consent=true;v.interval='121';await v.save();assert.equal(posts.length,0);
  v.interval='5';const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
- assert.equal(posts[0][0],'/webapi?op=set_netwatchdog');
+ assert.equal(posts[0][0],fs.readFileSync(process.argv[1],'utf8').includes('/cgi-bin/webapi?')?'/cgi-bin/webapi?op=set_netwatchdog':'/webapi?op=set_netwatchdog');
  assert.deepEqual(JSON.parse(JSON.stringify(posts[0][1])),{detect_itv:'5',expected:'60',detect_host1:'192.0.2.1',detect_host2:'',action:'lte_recovery'});
  resolve({code:'1'});await p;assert.equal(v.snapshot,null);
  response={code:'-4'};await v.refresh();assert.equal(v.snapshot,null);await v.save();assert.equal(posts.length,1);

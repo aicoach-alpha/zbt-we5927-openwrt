@@ -1,0 +1,9 @@
+test_wan_dhcp_and_static (test_oem_network_reads.NetworkReads.test_wan_dhcp_and_static) ... ok
+test_pppoe_uses_only_main_unicast_default_gateway (test_oem_network_reads.NetworkReads.test_pppoe_uses_only_main_unicast_default_gateway) ... ok
+test_wan_failure_closed (test_oem_network_reads.NetworkReads.test_wan_failure_closed) ... ok
+test_wan_down_does_not_return_stale_dhcp_address (test_oem_network_reads.NetworkReads.test_wan_down_does_not_return_stale_dhcp_address) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.904s
+
+OK

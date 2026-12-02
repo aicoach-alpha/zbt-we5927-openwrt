@@ -1,6 +1,6 @@
 {
   "schema": "oem-monitor-source-review.v1",
-  "source_base_commit": "92a5718af5358122cdf55f703bd5d6e9673cbc2a",
+  "source_base_commit": "1599fec11e56d5fb40a70d41eef807a10335e6df",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_port": "SOURCE_COMPLETE",
@@ -13,7 +13,7 @@
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/stage_variant.py": "88b0c4a12f4edb53730449b123dc4add47b3bf3c7af2ae1063131483ab4ed98c",
+    "rebuild/oem-updated/stage_variant.py": "1c3d37e77c52636e0ad20e7c2be7bb53bdfc50a8e81c74326bd3f94314227112",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
@@ -25,7 +25,7 @@
   "logs": {
     "docs/oem-source-acceptance/monitor-20261201/topology.txt": "be26cc82a68798a7d73ff634d0506fef179ef599b6cfe38d1e42de055dd49534",
     "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "331fd3e83ae4fd61c1ab03d01649dd070f65cf279b027b060ebb27d0b57e3c47",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "0d258def00df4d06b41db7dedf70e559e2368795532d275165dccf99bdfa7bcc",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "ed8853b3a92fc43ce15d71a5c3a6c7e3c6d33a70227c680ff3e3b6b49bd83683",
     "docs/oem-source-acceptance/monitor-20261201/home.txt": "248b3fac847381b3d8ba1441075e8f3083d5ff2d5b530a686854918dec36d7cb"
   },
   "scope": "read_only_monitoring_source_only",

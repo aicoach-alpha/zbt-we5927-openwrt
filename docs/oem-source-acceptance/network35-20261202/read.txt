@@ -1,0 +1,7 @@
+test_dhcp_current_and_nonexecuted_host (test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host) ... ok
+test_radio_lte_policy_and_masked_identity (test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.021s
+
+OK
