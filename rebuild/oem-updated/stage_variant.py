@@ -391,6 +391,16 @@ def stage(image, out):
         end=dhcp_source.index("get_dhcp_config:function()",start)
         edit_chunk(dhcp_name, [(dhcp_source[start:end],
             (HERE / "frontend/dhcp-reservation-methods.js").read_text().strip()+",")])
+        # Active leases must never remain visible after failed or late polls.
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("get_dhcp_allocation:function()")
+        end=dhcp_source.index("switch_dhcp:function()",start)
+        edit_chunk(dhcp_name, [(dhcp_source[start:end],
+            (HERE / "frontend/dhcp-lease-method.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer),this.timer=null}",
+             "deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null}",
+             "beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}")])
         # Replace the legacy seven-day chart with the actual volatile native
         # 24-hour observation contract, preserving the original navigation.
         traffic_name = "chunk-2d0dac93.ea499f5a.js"
