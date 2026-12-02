@@ -46,6 +46,13 @@ jobs:
           python3 rebuild/oem-updated/verify_shared_backend.py
           sh scripts/stage-veci-reliability-rc.sh "$root"
           sh rebuild/veci-v2/ci/stage-v2-source.sh "$root"
+          # Reuse the restricted provider from shared source commit 7117370.
+          # Leave remote rotation disabled pending account-wide session revocation.
+          rpcd="$root/package/system/rpcd"
+          grep -Fxq 'PKG_SOURCE_VERSION:=d99f703e4035d03fbcfbada3cb697db346c2b984' "$rpcd/Makefile"
+          patch_path="$rpcd/patches/990-veci-password-only.patch"
+          test ! -e "$patch_path" && test ! -L "$patch_path"
+          install -Dm644 rebuild/veci-v2/packages/veci-v2-runtime/rpcsys-password-only.patch "$patch_path"
           python3 rebuild/oem-updated/stage_variant.py "$vendor" "$root/package/oem-updated-ui-dev"
           # Remove only the known VeCI root landing created by our stagers.
           cmp "$root/files/www/index.html" rebuild/veci-v2/packages/veci-v2-ui/files/www/index.html
