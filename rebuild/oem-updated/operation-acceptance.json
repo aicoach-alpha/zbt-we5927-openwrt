@@ -177,10 +177,12 @@
       "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_dhcp_allocation": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt dnsmasq lease table",
-      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py",
-      "limitations": "Active leases only; physical DHCP and browser validation pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py; scripts/tests/test_oem_lease_status_staged.py; rebuild/oem-updated/mandatory-read-source-review.json",
+      "release_limitations": "Active leases only; physical DHCP and browser validation pending.",
+      "candidate_review": "oem-mandatory-read-source-review.v1",
+      "source_review": "Exact staged lease status distinguishes observed empty from unavailable; authoritative lease fixture, single flight and late response guards verified. Browser and hardware UAT pending."
     },
     "get_dhcp_config": {
       "state": "SOURCE_COMPLETE",

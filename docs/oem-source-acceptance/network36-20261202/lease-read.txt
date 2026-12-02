@@ -1,0 +1,6 @@
+test_dhcp_current_and_nonexecuted_host (test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

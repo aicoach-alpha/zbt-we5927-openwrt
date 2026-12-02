@@ -1,7 +1,7 @@
 test_exact_retired_assets (test_oem_retired_staged_review.StagedReview.test_exact_retired_assets) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.454s
+Ran 1 test in 0.500s
 
 OK
 RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN

@@ -1,16 +1,16 @@
 {
   "schema": "oem-route-read-source-review.v1",
-  "source_base_commit": "1599fec11e56d5fb40a70d41eef807a10335e6df",
+  "source_base_commit": "b7446ed19288ca2f3b690302259f98dbc8fddc07",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_static_route": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "b33dd799052a57ad663b1f966333a9b92a88837445d86fb2ca3f9ef6a0e509c9",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "133db14b5371c67dc869ff72918255441e243bc3153cb06b78708971e544ee8a",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/route-view.js": "e947841a6b22682bb491174b1815ea4ad73aa93c7c9d91bae9118ad257c45c50",
-    "rebuild/oem-updated/stage_variant.py": "1c3d37e77c52636e0ad20e7c2be7bb53bdfc50a8e81c74326bd3f94314227112",
+    "rebuild/oem-updated/stage_variant.py": "52fee047ef296442800b6514eac9682d93f090d68bbdadadb88d8be33caa8d40",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes": "cffcc7b124b806c0182a5770e1ee1f836e274eb7265571136607b566c2687c23",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json": "f4ceaff61b58e31ac7c93484055d88bce670da1799fdd1aa81ea0b38257efa18",
@@ -23,7 +23,7 @@
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb"
   },
   "logs": {
-    "docs/oem-source-acceptance/route-read-20261201/staged.txt": "151c6ee181771cef725f4200f470cbfe7107e10f8dcaa714070b5a5b7742e372",
+    "docs/oem-source-acceptance/route-read-20261201/staged.txt": "517a5c0396dfcfaf57407b313098593f00c64318a14789ccef02b6d109b054a7",
     "docs/oem-source-acceptance/route-read-20261201/adapter.txt": "802927c2ea23085b2405fe2ddfdcc291bb800188177bf1ba9e457d87e5f7d5ed",
     "docs/source-acceptance/static_routes_policy.txt": "3fc56ddbf4404d66bbbdb001901e43aa190476cf090192e2c58a3e2552ef52fe"
   },

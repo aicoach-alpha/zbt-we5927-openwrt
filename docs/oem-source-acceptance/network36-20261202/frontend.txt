@@ -1,0 +1,7 @@
+test_refresh_invalidates_stale_revision_and_late_reply (test_oem_lan_read_view.LanRead.test_refresh_invalidates_stale_revision_and_late_reply) ... ok
+test_stale_and_failed_poll (test_oem_dhcp_lease_view.LeaseView.test_stale_and_failed_poll) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.531s
+
+OK
