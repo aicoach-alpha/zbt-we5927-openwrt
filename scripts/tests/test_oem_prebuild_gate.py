@@ -402,7 +402,9 @@ class PrebuildGate(unittest.TestCase):
         row=self.a["operations"][op]
         self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"]))
         self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
-        self.assertIn("set_lan_config",check_candidate(self.m,self.a)[1])
+        self.assertNotIn("set_lan_config",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_lan_config",check(self.m,self.a)[1])
+        self.assertIn("set_wan_config",check_candidate(self.m,self.a)[1])
 
     def test_memory_session_review_keeps_release_and_password_locked(self):
         import tempfile,shutil
