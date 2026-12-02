@@ -14,8 +14,8 @@ class MandatoryReadReview(unittest.TestCase):
   self.assertEqual((p/"files/www/cgi-bin/webapi").read_bytes(),(BASE/"backend/webapi").read_bytes())
   a=p/"files/www/assets/js"
   lan=(a/"chunk-2d22c110.8a7728fb.js").read_text()
-  self.assertIn('get("/cgi-bin/webapi?op=get_lan_config")',lan)
-  self.assertIn('t._lanRevision=a.revision;var s=a.data;t.ipaddr=s.ipaddr,t.netmask=s.netmask',lan)
+  self.assertIn((BASE/"frontend/lan-read-method.js").read_text().strip().replace("/webapi?","/cgi-bin/webapi?"),lan)
+  self.assertIn('t._lanRevision=a.revision;',lan)
   dhcp=(a/"chunk-003dfc75.536cfc93.js").read_text()
   self.assertIn('get("/cgi-bin/webapi?op=get_dhcp_config")',dhcp)
   self.assertIn('t._dhcpRevision=e.revision;t.prefix=e.data.dhcp_head',dhcp)
