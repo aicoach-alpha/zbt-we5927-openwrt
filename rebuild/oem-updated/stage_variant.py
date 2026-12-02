@@ -213,6 +213,15 @@ def stage(image, out):
         if sha(component.encode())!="bdadb7969bd23b8a461713aff8a7336a3efbf94ec46e5d1707806a9c1116b905":
             raise ValueError("OEM power component changed")
         edit_chunk(power_name, [(component,"var a="+(HERE / "frontend/power-view.js").read_text().strip()+",s=a.render,l=[]")])
+        # Replace vendor global restart form with native LTE monitor interval.
+        watchdog_name="chunk-cf453918.561907ef.js"
+        watchdog_source=(files / "www/assets/js" / watchdog_name).read_text()
+        start=watchdog_source.index("var i=function(){")
+        end=watchdog_source.index(',s=r,c=n("2877")',start)
+        component=watchdog_source[start:end]
+        if sha(component.encode())!="34f54cd5c6c79acfa3a6c4e651d0d41df9161abd9e0540934abf474cda41774f":
+            raise ValueError("OEM watchdog component changed")
+        edit_chunk(watchdog_name, [(component,"var r="+(HERE / "frontend/watchdog-view.js").read_text().strip()+",i=r.render,o=[]")])
         # Native managed route editor; vendor metric form is incompatible.
         route_name="chunk-f4abe284.0366174d.js"
         route_source=(files / "www/assets/js" / route_name).read_text()
