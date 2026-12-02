@@ -1,24 +1,24 @@
 {
   "schema": "oem-watchdog-source-review.v1",
-  "source_base_commit": "3532cb778a7b32bf5cd4944bfaf22c3468792d13",
+  "source_base_commit": "b7446ed19288ca2f3b690302259f98dbc8fddc07",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_netwatchdog": "SOURCE_COMPLETE",
     "set_netwatchdog": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "b33dd799052a57ad663b1f966333a9b92a88837445d86fb2ca3f9ef6a0e509c9",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "133db14b5371c67dc869ff72918255441e243bc3153cb06b78708971e544ee8a",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "docs/oem-source-acceptance/network35-20261202/stage-delta.json": "a150718e960f21c90f5b340b8ddaa0fe6a1e7e4ab7df2d794b14545c9737a6d2",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
-    "rebuild/oem-updated/frontend/dhcp-lease-method.js": "c760df2af677d6d673dc9d1eba2fab077aa0be813e9b88a29df57434b962bce7",
+    "rebuild/oem-updated/frontend/dhcp-lease-method.js": "7a65fd48e13ecdb1ecab60e5eba767e5ae8605ccf55fb7224f568bfdbdea51c8",
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
     "rebuild/oem-updated/frontend/watchdog-view.js": "40e6a6a4c113416c6eac067cc4b036a816054b4f23dba7540713783444802151",
-    "rebuild/oem-updated/stage_variant.py": "1c3d37e77c52636e0ad20e7c2be7bb53bdfc50a8e81c74326bd3f94314227112",
+    "rebuild/oem-updated/stage_variant.py": "52fee047ef296442800b6514eac9682d93f090d68bbdadadb88d8be33caa8d40",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
@@ -30,7 +30,7 @@
     "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
     "scripts/tests/test_lte_sim_switch_failure.py": "92f8e220a47cd35e252f9f76a231865980869068982688f594e7621573f8f7e7",
     "scripts/tests/test_oem_client_logs.py": "ec9b29216ba510bdb1682efcb40294327c5052671ad9be1d07d158c03230b090",
-    "scripts/tests/test_oem_dhcp_lease_view.py": "f809b02f5585e76baa00351fe5b76ca28f529a29f697f70aca19b86f9e7afd37",
+    "scripts/tests/test_oem_dhcp_lease_view.py": "21cf5b493f020ec6c654dd9d239592d38ad2c49b8dc36073abf89e7e97914581",
     "scripts/tests/test_oem_lte_counter_boundary.py": "a994e8e95fc6b07015ec83e0821459f27fb0313e4a4d41db25f32b5f52cff126",
     "scripts/tests/test_oem_lte_poll_view.py": "7edf74f0e67e841cc3553bdfa03b91373c8fcc7534a331a26dcaaa93f7751c24",
     "scripts/tests/test_oem_lte_view.py": "8504eb1f43cc0fa9600029043affa80173293d18c45efe7d642bedb9047cb9b0",
@@ -49,7 +49,7 @@
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469"
   },
   "logs": {
-    "docs/oem-source-acceptance/network35-20261202/staged.txt": "06c389053366afccc313760a6b78c76d5f283213b78c1f8b08530b817c780ba3",
+    "docs/oem-source-acceptance/network35-20261202/staged.txt": "a2a7ca77b948c738b5f242a9a8590826b3cec350b910f7feb4afcfc9e6fc932d",
     "docs/oem-source-acceptance/network35-20261202/read.txt": "0599fc29032da8b14072b9e75c79dbde57d64d1c62433485e6d29ce468c6ce4a",
     "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "dc7425186fad57baa4893fd29a377b0d5320f8e91b692020ecee148325417292",
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "f46d4242fe71a934bc55eb5247ac7d851a868844947b546ed3d670a5b0bea8cb"

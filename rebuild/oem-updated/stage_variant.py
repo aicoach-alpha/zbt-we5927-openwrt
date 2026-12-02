@@ -366,6 +366,15 @@ def stage(image, out):
              'set_lan_config:function(){var t=this;if(t._lanBusy||!t.isValidIP(t.ipaddr,t.netmask)||!/^[0-9a-f]{64}$/.test(t._lanRevision||""))return;if(!window.confirm("Save LAN configuration for next manual activation? Record the new IP address."))return;t._lanBusy=true;var a={ipaddr:t.ipaddr,netmask:t.netmask,revision:t._lanRevision,confirmation:"SAVE_NETWORK"};t._lanRevision="";t.$req.post("/webapi?op=set_lan_config",a).then(function(r){if(!r||r.code!=="1")throw Error("Save rejected");t.$message.success("Saved for next manual activation; no redirect or automatic restart.");return t.get_lan_config()}).catch(function(){t.$message.error("LAN save not confirmed; refresh configuration.")}).finally(function(){t._lanBusy=false})}}'),
             ('this.timer=setInterval(this.get_lan_config,3e3)','this.timer=setInterval(this.get_lan_status,3e3)'),
         ))
+        lan_source=(files / "www/assets/js" / lan_name).read_text()
+        start=lan_source.index("get_lan_config:function()")
+        end=lan_source.index("get_lan_status:function()",start)
+        edit_chunk(lan_name, [(lan_source[start:end],
+            (HERE / "frontend/lan-read-method.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer)}","deactivated:function(){clearInterval(this.timer),this.invalidateLanRead()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer)}","beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead()}"),
+            ('activated:function(){this.$bus.emit("changeTab",2),this.timer=setInterval(this.get_lan_status,3e3)}',
+             'activated:function(){this.$bus.emit("changeTab",2),this.get_lan_config(),this.timer=setInterval(this.get_lan_status,3e3)}')])
         wan_name="chunk-4f3e33ae.e79f6535.js"
         wan_source=(files / "www/assets/js" / wan_name).read_text()
         wan_start=wan_source.index("handleSave:function()")
@@ -405,6 +414,10 @@ def stage(image, out):
              "deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}"),
             ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null}",
              "beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}")])
+        edit_chunk(dhcp_name, [
+            ('dhcp_allocation:[],timer:null','dhcp_allocation:[],leaseState:"unavailable",timer:null'),
+            ('t._v(" "+t._s(t.info1.title)+": ")',
+             't._v(" "+t._s(t.info1.title)+": "+({loading:"Refreshing",observed:"Observed leases",empty:"No active leases",unavailable:"Lease data unavailable"}[t.leaseState]||"Lease data unavailable"))')])
         # Replace the legacy seven-day chart with the actual volatile native
         # 24-hour observation contract, preserving the original navigation.
         traffic_name = "chunk-2d0dac93.ea499f5a.js"

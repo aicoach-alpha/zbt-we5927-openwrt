@@ -1,0 +1,7 @@
+test_observation_label_and_read_guard (test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+EXACT_LEASE_STATUS_AND_LAN_GUARD=PASS; BROWSER_UAT=NOT_RUN

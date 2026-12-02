@@ -1,6 +1,6 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "1599fec11e56d5fb40a70d41eef807a10335e6df",
+  "source_base_commit": "b7446ed19288ca2f3b690302259f98dbc8fddc07",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
     "rebuild/oem-updated/frontend/tools.js": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
-    "rebuild/oem-updated/stage_variant.py": "1c3d37e77c52636e0ad20e7c2be7bb53bdfc50a8e81c74326bd3f94314227112",
+    "rebuild/oem-updated/stage_variant.py": "52fee047ef296442800b6514eac9682d93f090d68bbdadadb88d8be33caa8d40",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
     "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",

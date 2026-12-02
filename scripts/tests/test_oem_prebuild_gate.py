@@ -384,3 +384,12 @@ class PrebuildGate(unittest.TestCase):
             row=self.a["operations"][op]
             self.assertTrue(watchdog_review_valid(op,row,self.a["reference_sha256"]))
             self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+
+    def test_active_lease_read_source_only(self):
+        from prebuild_gate import mandatory_read_review_valid
+        op="get_dhcp_allocation"
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        row=self.a["operations"][op]
+        self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"]))
+        self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
