@@ -564,7 +564,7 @@ def backup_export_review_valid(op, row, reference, root=None):
                 return False
         stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
         delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("manifest_sha256") or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
+        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
             return False
         return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
                 and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
@@ -642,7 +642,7 @@ def restore_review_valid(op, row, reference, root=None):
                 return False
         stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
         delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("manifest_sha256") or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
+        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
             return False
         return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
                 and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
@@ -690,6 +690,43 @@ def watchdog_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+SESSION_OPS = {'login': 'SOURCE_COMPLETE', 'logout': 'SOURCE_COMPLETE', 'long_link': 'SOURCE_COMPLETE'}
+SESSION_SCHEMA = 'oem-memory-session-source-review.v1'
+SESSION_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'scripts/tests/test_oem_session_memory.py', 'scripts/tests/test_oem_session_diagnostic.py', 'scripts/tests/test_oem_password_lock.py', 'scripts/tests/test_oem_cgi_routes.py', 'docs/oem-session-candidate-20261202/full-stage-proof.json', 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'])
+SESSION_LOGS = {'docs/oem-source-acceptance/session-20261202/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261202/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261202/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261202/cgi_routes.txt': 2}
+def session_review_valid(op, row, reference, root=None):
+    if (op not in SESSION_OPS or row.get("state") != SESSION_OPS[op]
+            or row.get("candidate_review") != SESSION_SCHEMA or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/session-source-review.json").read_text())
+        if (r["schema"] != SESSION_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != SESSION_OPS or r["scope"] != "memory_only_native_session_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run" or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != SESSION_FILES or set(r["logs"]) != set(SESSION_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in SESSION_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        proof=json.loads((root/"docs/oem-session-candidate-20261202/full-stage-proof.json").read_text())
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (proof.get("full_restage") is True and proof.get("flash_allowed") is False
+                and proof.get("unchanged_files")==107 and proof.get("changed_app_before")!=proof.get("changed_app_after")
+                and stage.get("full_restage") is True and stage.get("flash_allowed") is False
+                and stage.get("reference_sha256")==reference and stage.get("backend_exact") is True
+                and proof.get("source_stage_sha256")==stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
+                and proof.get("changed_app_after")==stage.get("app_sha256")
+                and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261202/session-final.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -715,7 +752,8 @@ def check_candidate(manifest, acceptance):
                              or backup_export_review_valid(op, row, manifest["reference_sha256"])
                              or power_review_valid(op, row, manifest["reference_sha256"])
                              or restore_review_valid(op, row, manifest["reference_sha256"])
-                             or watchdog_review_valid(op, row, manifest["reference_sha256"])))):
+                             or watchdog_review_valid(op, row, manifest["reference_sha256"])
+                             or session_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

@@ -1,0 +1,11 @@
+test_exact_staged_session_and_gateway (test_oem_session_memory.SessionMemory.test_exact_staged_session_and_gateway) ... ok
+test_exact_vendor_session_patch (test_oem_session_memory.SessionMemory.test_exact_vendor_session_patch) ... ok
+test_snapshot_purge_without_hydration (test_oem_session_memory.SessionMemory.test_snapshot_purge_without_hydration) ... ok
+test_token_module_memory_only (test_oem_session_memory.SessionMemory.test_token_module_memory_only) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.934s
+
+OK
+EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN
+EXACT_VENDOR_SESSION_PATCH=PASS; PERSISTENT_TOKEN_READ_WRITE=ABSENT; BROWSER_UAT=NOT_RUN

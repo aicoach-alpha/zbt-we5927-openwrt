@@ -573,22 +573,28 @@
       "source_review": "Exact vendor replacement and executed behavior tests; browser and release acceptance not granted."
     },
     "login": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native /ubus session.login via OEM JavaScript replacement",
-      "evidence": "scripts/tests/test_oem_session_diagnostic.py#LoginTransport; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Mock fetch confirms POST and nonanonymous token validation; actual vendor browser session, rpcd and target UAT pending."
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#LoginTransport; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/session-source-review.json",
+      "release_limitations": "Mock fetch confirms POST and nonanonymous token validation; actual vendor browser session, rpcd and target UAT pending.",
+      "candidate_review": "oem-memory-session-source-review.v1",
+      "source_review": "Exact full vendor staging and memory-only token/snapshot purge, native mock HTTPS/ACL and method boundaries, token rejection and logout failure fixtures. No live browser or rpcd acceptance."
     },
     "logout": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native rpcd session.destroy via OEM authenticated CGI",
-      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi",
-      "limitations": "Native host libubox and mocked ubus verify HTTPS, ACL, POST, exact session and destroy failure. Actual router session destruction and browser UAT pending."
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi; rebuild/oem-updated/session-source-review.json",
+      "release_limitations": "Native host libubox and mocked ubus verify HTTPS, ACL, POST, exact session and destroy failure. Actual router session destruction and browser UAT pending.",
+      "candidate_review": "oem-memory-session-source-review.v1",
+      "source_review": "Exact full vendor staging and memory-only token/snapshot purge, native mock HTTPS/ACL and method boundaries, token rejection and logout failure fixtures. No live browser or rpcd acceptance."
     },
     "long_link": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native rpcd session.access via OEM authenticated CGI",
-      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi",
-      "limitations": "Authenticated read-only session probe verified with mocked ubus; does not claim session lifetime extension. Actual browser and rpcd UAT pending."
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries; rebuild/oem-updated/backend/webapi; rebuild/oem-updated/session-source-review.json",
+      "release_limitations": "Authenticated read-only session probe verified with mocked ubus; does not claim session lifetime extension. Actual browser and rpcd UAT pending.",
+      "candidate_review": "oem-memory-session-source-review.v1",
+      "source_review": "Exact full vendor staging and memory-only token/snapshot purge, native mock HTTPS/ACL and method boundaries, token rejection and logout failure fixtures. No live browser or rpcd acceptance."
     },
     "mesh_botton": {
       "state": "SOURCE_DISABLED_REVIEWED",

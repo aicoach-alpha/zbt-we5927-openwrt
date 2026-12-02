@@ -1,6 +1,6 @@
 {
   "schema": "oem-monitor-source-review.v1",
-  "source_base_commit": "a98646f4ea2376fe19216321ce134d7264eeb8e2",
+  "source_base_commit": "c143e47",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_port": "SOURCE_COMPLETE",
@@ -13,7 +13,7 @@
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/stage_variant.py": "6b94ff2bf37f7466566cd5c1f259d447f8afb3e2a71a030c270be5d9e6011296",
+    "rebuild/oem-updated/stage_variant.py": "6addaabdd52f0e405dbd4788f6983ca841a9925c29a40e10e6734a267fea51cd",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
@@ -25,7 +25,7 @@
   "logs": {
     "docs/oem-source-acceptance/monitor-20261201/topology.txt": "be26cc82a68798a7d73ff634d0506fef179ef599b6cfe38d1e42de055dd49534",
     "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "331fd3e83ae4fd61c1ab03d01649dd070f65cf279b027b060ebb27d0b57e3c47",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "ed8853b3a92fc43ce15d71a5c3a6c7e3c6d33a70227c680ff3e3b6b49bd83683",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "fdd07c5063024a01f26172810cbda93df596da889971bcc1730f29b5c2ce4e80",
     "docs/oem-source-acceptance/monitor-20261201/home.txt": "248b3fac847381b3d8ba1441075e8f3083d5ff2d5b530a686854918dec36d7cb"
   },
   "scope": "read_only_monitoring_source_only",

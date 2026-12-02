@@ -403,3 +403,22 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"]))
         self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
         self.assertIn("set_lan_config",check_candidate(self.m,self.a)[1])
+
+    def test_memory_session_review_keeps_release_and_password_locked(self):
+        import tempfile,shutil
+        from prebuild_gate import SESSION_OPS,SESSION_FILES,SESSION_LOGS,session_review_valid
+        ops=set(SESSION_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertIn("change_password",check_candidate(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in SESSION_FILES|set(SESSION_LOGS)|{"rebuild/oem-updated/session-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["login"]
+            self.assertTrue(session_review_valid("login",row,self.a["reference_sha256"],root))
+            self.assertFalse(session_review_valid("login",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"scripts/tests/test_oem_session_memory.py"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(session_review_valid("login",row,self.a["reference_sha256"],root))

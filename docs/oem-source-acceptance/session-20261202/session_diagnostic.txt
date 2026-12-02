@@ -1,0 +1,8 @@
+test_fixed_diagnostic_positive_negative_and_acl (test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl) ... ok
+test_session_keepalive_and_logout_boundaries (test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries) ... ok
+test_native_login_transport_accepts_only_valid_nonanonymous_session (test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.397s
+
+OK

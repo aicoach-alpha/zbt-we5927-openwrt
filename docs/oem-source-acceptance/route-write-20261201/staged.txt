@@ -1,7 +1,7 @@
 test_staged_route_transaction (test_oem_route_staged_write.RouteStagedWrite.test_staged_route_transaction) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.317s
+Ran 1 test in 0.267s
 
 OK
 EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN
