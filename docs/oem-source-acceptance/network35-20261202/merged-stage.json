@@ -1,0 +1,9 @@
+{
+  "base_manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "changed_file": "files/www/oem-tools/backup.js",
+  "before": "6ab4a2c37925a3071511f84c1ccf0f42105ac7be23fb63f837d8ae6af961dd11",
+  "after": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
+  "unchanged_files": 108,
+  "full_restage": false,
+  "flash_allowed": false
+}
