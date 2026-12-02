@@ -973,8 +973,8 @@
     "site_survey": {
       "state": "FIXTURE_PASS",
       "provider": "veci.v2.wifi:survey",
-      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py",
-      "limitations": "Native survey ACL, strict bounded whole-array validation, hidden SSIDs, nullable signal and 2.4GHz channel mapping. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; scripts/tests/test_oem_survey_view.cjs; docs/oem-source-acceptance/survey-view-20261202/stage-delta.json",
+      "limitations": "Native survey ACL, strict bounded whole-array validation, hidden SSIDs, nullable signal and 2.4GHz channel mapping. Both staged OEM methods exercised offline, including literal 0x-prefixed SSID, timeout, invalid response and refresh; target applet/service, live networking and original OEM browser UAT pending."
     },
     "sysupgrade_backup": {
       "state": "SOURCE_COMPLETE",

@@ -1,5 +1,5 @@
 {
-  "source_stage_sha256": "6addaabdd52f0e405dbd4788f6983ca841a9925c29a40e10e6734a267fea51cd",
+  "source_stage_sha256": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
   "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
   "signed_sha256": "0bd59f6f45172fcf5d5defbbfde9c3be605fa3bcf601b20b0bd475263220af81",
   "signed_source_commit": "37466405e192088b1b1d1f0d2884f72c5209e0d9",
@@ -7,5 +7,7 @@
   "full_restage": true,
   "sysupgrade_T": "mock_only",
   "physical_recovery": "not_tested",
-  "flash_allowed": false
+  "flash_allowed": false,
+  "survey_restage_delta": "docs/oem-source-acceptance/survey-view-20261202/stage-delta.json",
+  "survey_restage_delta_sha256": "90d1ce5e41eb7d8852b49bfc28855abea41023514885b399adbe571920a2fe01"
 }

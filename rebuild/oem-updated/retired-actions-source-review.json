@@ -17,7 +17,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/menu_policy.py": "f0247cb896ca6061c6247a76216972c6c062b05c3fd7978d2461e1f4f0ba7d57",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "6addaabdd52f0e405dbd4788f6983ca841a9925c29a40e10e6734a267fea51cd",
+    "rebuild/oem-updated/stage_variant.py": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
     "scripts/tests/test_oem_menu_policy.py": "98c23a04c5a32a4bd17043c22cad1c0cc0431be1b68f3082a51400cc8bd0ee24",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_retired_actions.py": "8d2d8ff0a6200084bf812c9cc68d2818a2834e06ae832d8f98d22e15be41adb0",
@@ -33,5 +33,5 @@
   "hardware_uat": "not_run",
   "browser_uat": "not_run",
   "flash_allowed": false,
-  "source_base_commit": "c143e47"
+  "source_base_commit": "5e7435f36f1ef4707a8eb126caa5e51823e471e4"
 }

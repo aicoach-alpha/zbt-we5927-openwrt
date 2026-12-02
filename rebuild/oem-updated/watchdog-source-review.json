@@ -1,13 +1,13 @@
 {
   "schema": "oem-watchdog-source-review.v1",
-  "source_base_commit": "c143e47",
+  "source_base_commit": "5e7435f36f1ef4707a8eb126caa5e51823e471e4",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_netwatchdog": "SOURCE_COMPLETE",
     "set_netwatchdog": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "57b66d3b29a2d69d1fedfba097b8d13411af32283db8dac2f2c81ec47f133ad3",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "e3063bf8d21c85b0ef6ec75e22edd53b27330892a4c24c884c017925d043715f",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "docs/oem-source-acceptance/network35-20261202/stage-delta.json": "a150718e960f21c90f5b340b8ddaa0fe6a1e7e4ab7df2d794b14545c9737a6d2",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
@@ -18,7 +18,7 @@
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
     "rebuild/oem-updated/frontend/watchdog-view.js": "40e6a6a4c113416c6eac067cc4b036a816054b4f23dba7540713783444802151",
-    "rebuild/oem-updated/stage_variant.py": "6addaabdd52f0e405dbd4788f6983ca841a9925c29a40e10e6734a267fea51cd",
+    "rebuild/oem-updated/stage_variant.py": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",

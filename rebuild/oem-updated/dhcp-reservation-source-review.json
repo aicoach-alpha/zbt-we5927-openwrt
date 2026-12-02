@@ -1,6 +1,6 @@
 {
   "schema": "oem-dhcp-reservation-source-review.v1",
-  "source_base_commit": "c143e47",
+  "source_base_commit": "5e7435f36f1ef4707a8eb126caa5e51823e471e4",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_static_dhcp": "SOURCE_COMPLETE",
@@ -8,14 +8,14 @@
     "set_static_dhcp": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json": "f538530bbf09fa8eaf2e46d7e3b8dda35e86bb386e1231ec6d4199100fb33b46",
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "57b66d3b29a2d69d1fedfba097b8d13411af32283db8dac2f2c81ec47f133ad3",
+    "docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json": "d80a777a79047b264b0b6d6f8841dfd9a687f2f228a0407073c5df51fcd92bb3",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "e3063bf8d21c85b0ef6ec75e22edd53b27330892a4c24c884c017925d043715f",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/dhcp-reservation-methods.js": "3ba0c7c3d92ed42a7278291587bbc8b57f6a4ed72cc7a18d2357a3bd432bfb5e",
-    "rebuild/oem-updated/stage_variant.py": "6addaabdd52f0e405dbd4788f6983ca841a9925c29a40e10e6734a267fea51cd",
+    "rebuild/oem-updated/stage_variant.py": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns": "bd260fa658cb7d7447681c5497f254536b91b0ddcf4f7682abf2b8da36499fc5",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
