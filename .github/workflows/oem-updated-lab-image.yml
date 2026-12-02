@@ -26,7 +26,7 @@ jobs:
       - name: Install exact-board build dependencies
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential clang bison flex gawk gettext git gcc-multilib libncurses-dev libssl-dev libjson-c-dev cmake pkg-config busybox rsync subversion swig unzip wget zlib1g-dev python3 python3-setuptools file xz-utils zstd squashfs-tools
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential clang bison flex gawk gettext git gcc-multilib libncurses-dev libssl-dev libjson-c-dev cmake pkg-config busybox rsync subversion swig unzip wget zlib1g-dev python3 python3-setuptools file xz-utils zstd squashfs-tools qemu-user
       - name: Stage original public vendor UI and modern core
         shell: bash
         run: |
@@ -149,13 +149,27 @@ jobs:
           # Keep check=True: real extraction errors must still fail the job.
           assert 96<=used<=len(b)-off, "invalid SquashFS bytes_used"
           subprocess.run(["unsquashfs","-no-progress","-offset",str(off),
-                          "-d",sys.argv[2],str(p),"www","usr/sbin/we5927-lte",
+                          "-d",sys.argv[2],str(p),"www","bin","lib","usr/lib","usr/bin","usr/libexec","usr/sbin/we5927-lte",
                           "etc/uci-defaults","etc/oem-updated-release.json",
-                          "usr/libexec/oem-updated","usr/share/rpcd/acl.d","etc/opkg/keys/1d8759d36251c36c"],check=True)
+                          "usr/share/rpcd/acl.d","etc/opkg/keys/1d8759d36251c36c"],check=True)
           print("IMAGE_BYTES",len(b),"SHA256",hashlib.sha256(b).hexdigest(),"NOMINAL_OVERLAY_RESERVE",reserve)
           PY
           rom="$RUNNER_TEMP/rom"
           python3 rebuild/oem-updated/verify_rom_payload.py "$root/package/oem-updated-ui-dev/files" "$rom" > "$RUNNER_TEMP/OEM_ROM_SHA256.json"
+          PYTHONPATH=rebuild/oem-updated python3 - "$rom" > "$RUNNER_TEMP/TIMEOUT_PROVIDER.json" <<'PYCODE'
+          from pathlib import Path
+          import json, subprocess, sys
+          from verify_rom_payload import timeout_provider
+          rom = Path(sys.argv[1])
+          info = timeout_provider(rom)
+          output = subprocess.check_output(["qemu-mipsel", "-L", str(rom),
+                                            str(rom / info["provider"]), "--version"],
+                                           text=True, timeout=10)
+          version = output.splitlines()[0]
+          if not version.startswith("timeout (GNU coreutils) "):
+              raise ValueError("ROM timeout does not match selected coreutils provider")
+          print(json.dumps(dict(info, version=version), indent=2))
+          PYCODE
           cmp "$rom/etc/oem-updated-release.json" "$root/files/etc/oem-updated-release.json"
           cmp "$rom/etc/opkg/keys/1d8759d36251c36c" rebuild/veci-v2/trust/1d8759d36251c36c
           test -x "$rom/usr/sbin/we5927-lte"
@@ -177,6 +191,7 @@ jobs:
           out="$RUNNER_TEMP/oem-lab-artifact"
           mkdir -p "$out"
           install -m 0644 "$RUNNER_TEMP/OEM_ROM_SHA256.json" "$out/OEM_ROM_SHA256.json"
+          install -m 0644 "$RUNNER_TEMP/TIMEOUT_PROVIDER.json" "$out/TIMEOUT_PROVIDER.json"
           mapfile -t images < <(find "$root/bin/targets/ramips/mt76x8" -maxdepth 1 -name '*zbt-we5927*squashfs-sysupgrade.bin' -type f -print)
           test "${#images[@]}" -eq 1
           img="${images[0]}"
@@ -241,6 +256,7 @@ jobs:
           test -s build-manifest.json
           test -s READ-ME-LAB-ONLY.txt
           sha256sum -c SHA256SUMS
+          cmp TIMEOUT_PROVIDER.json "$RUNNER_TEMP/oem-lab-artifact/TIMEOUT_PROVIDER.json"
           cmp OEM_ROM_SHA256.json "$RUNNER_TEMP/oem-lab-artifact/OEM_ROM_SHA256.json"
           cmp build-manifest.json "$RUNNER_TEMP/oem-lab-artifact/build-manifest.json"
           cmp SHA256SUMS "$RUNNER_TEMP/oem-lab-artifact/SHA256SUMS"
