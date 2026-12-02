@@ -1,7 +1,7 @@
 test_watchdog_and_lease_contracts (test_oem_network35_staged.NetworkStage.test_watchdog_and_lease_contracts) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.945s
+Ran 1 test in 0.640s
 
 OK
 EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN

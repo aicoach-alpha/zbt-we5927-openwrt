@@ -1,7 +1,7 @@
 {
-  "manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
   "component_sha256": "a1219dfe8ce3349ac6d2700c15272c7ac4df3867f8243ed9ac2df4f90d81f6e8",
-  "source_stage_sha256": "52fee047ef296442800b6514eac9682d93f090d68bbdadadb88d8be33caa8d40",
+  "source_stage_sha256": "f2b2366bdcd9a3cdf989109d6968ecc0856c31096ee86d730f9a05e10164f30f",
   "backend_exact": true,
   "browser_uat": "not_run",
   "flash_allowed": false

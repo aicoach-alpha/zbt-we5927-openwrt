@@ -1,7 +1,7 @@
 {
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-  "manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
-  "source_stage_sha256": "52fee047ef296442800b6514eac9682d93f090d68bbdadadb88d8be33caa8d40",
+  "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
+  "source_stage_sha256": "f2b2366bdcd9a3cdf989109d6968ecc0856c31096ee86d730f9a05e10164f30f",
   "view_sha256": "7c7dadd07843675331ac59be3c863b7e032ac06e29546ed736d7465cb4bae4a8",
   "poll_sha256": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
   "dhcp_methods_sha256": "3ba0c7c3d92ed42a7278291587bbc8b57f6a4ed72cc7a18d2357a3bd432bfb5e",
@@ -24,5 +24,8 @@
   "write_adapter_sha256": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
   "watchdog_view_sha256": "40e6a6a4c113416c6eac067cc4b036a816054b4f23dba7540713783444802151",
   "dhcp_lease_method_sha256": "7a65fd48e13ecdb1ecab60e5eba767e5ae8605ccf55fb7224f568bfdbdea51c8",
-  "lan_read_method_sha256": "7eba0ac2be0ed46fb09ec87fd446f09b2496311aaee4e66c4c4189e9235b4673"
+  "lan_read_method_sha256": "7eba0ac2be0ed46fb09ec87fd446f09b2496311aaee4e66c4c4189e9235b4673",
+  "backup_js_sha256": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
+  "restore_delta_base_manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
+  "app_sha256": "89922c8373f8fab7cc00fdf89816060eceef1b2432e602ec6cb3a3c2c171620b"
 }

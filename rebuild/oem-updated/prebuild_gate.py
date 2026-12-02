@@ -560,7 +560,7 @@ def backup_export_review_valid(op, row, reference, root=None):
                 return False
         stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
         delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("manifest_sha256") or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
+        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
             return False
         return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
                 and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
@@ -638,7 +638,7 @@ def restore_review_valid(op, row, reference, root=None):
                 return False
         stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
         delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("manifest_sha256") or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
+        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
             return False
         return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
                 and stage.get("backend_exact") is True and stage.get("flash_allowed") is False

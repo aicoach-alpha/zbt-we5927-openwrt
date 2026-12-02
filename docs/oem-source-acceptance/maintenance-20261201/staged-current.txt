@@ -1,7 +1,7 @@
 test_exact_staged_maintenance_contracts (test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.369s
+Ran 1 test in 0.368s
 
 OK
 EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN
