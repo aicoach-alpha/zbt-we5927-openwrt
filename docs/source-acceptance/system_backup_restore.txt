@@ -6,6 +6,6 @@ test_export_requires_live_grant_and_intact_archive (test_veci_backup_export.Back
 test_restore_ui_receipt_and_single_flight (test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 3.225s
+Ran 6 tests in 4.270s
 
 OK

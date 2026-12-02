@@ -8,6 +8,6 @@ test_guest_gui_does_not_claim_staged_ap_is_live (test_guest_isolation_readonly.G
 test_guest_live_observation_is_not_isolation (test_guest_live_observation.GuestLiveObservation.test_guest_live_observation_is_not_isolation) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.817s
+Ran 8 tests in 0.968s
 
 OK
