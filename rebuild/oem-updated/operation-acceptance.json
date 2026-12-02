@@ -742,10 +742,12 @@
       "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_dhcp_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.dhcp:setPool",
-      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl",
-      "limitations": "DHCP pool bounds, lease duration, revision and enable settings. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending."
+      "evidence": "scripts/uat/test-owner-dhcp-dns.py; scripts/tests/test_owner_dhcp_dns_acceptance.py; scripts/tests/test_oem_dhcp_writes.py#DhcpWrites.test_pool_reservations_and_acl; scripts/tests/test_oem_dhcp_pool_view.py; rebuild/oem-updated/mandatory-read-source-review.json",
+      "release_limitations": "DHCP pool bounds, lease duration, revision and enable settings. Native UCI config mutation, shared network locking and byte-exact rollback passed; dnsmasq restart and ubus adapter simulated. Browser and physical DHCP runtime pending.",
+      "candidate_review": "oem-mandatory-read-source-review.v1",
+      "source_review": "Exact staged guarded pool UI, bounded native lease range, current revision and unchanged native/adapter fixtures verified. Physical activation and rollback UAT pending."
     },
     "set_disk": {
       "state": "SOURCE_DISABLED_REVIEWED",

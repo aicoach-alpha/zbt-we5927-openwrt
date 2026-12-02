@@ -1,0 +1,6 @@
+test_pool_validation_and_stale_revision (test_oem_dhcp_pool_view.PoolView.test_pool_validation_and_stale_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.265s
+
+OK
