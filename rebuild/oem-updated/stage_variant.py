@@ -401,6 +401,10 @@ def stage(image, out):
              "deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}"),
             ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null}",
              "beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}")])
+        edit_chunk(dhcp_name, [
+            ('dhcp_allocation:[],timer:null','dhcp_allocation:[],leaseState:"unavailable",timer:null'),
+            ('t._v(" "+t._s(t.info1.title)+": ")',
+             't._v(" "+t._s(t.info1.title)+": "+({loading:"Refreshing",observed:"Observed leases",empty:"No active leases",unavailable:"Lease data unavailable"}[t.leaseState]||"Lease data unavailable"))')])
         # Replace the legacy seven-day chart with the actual volatile native
         # 24-hour observation contract, preserving the original navigation.
         traffic_name = "chunk-2d0dac93.ea499f5a.js"
