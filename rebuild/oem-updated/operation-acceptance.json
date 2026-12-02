@@ -310,10 +310,12 @@
       "limitations": "Native snapshot software/hardware flags and revision, no actual acceleration proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
     },
     "get_netwatchdog": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.lte:status + we5927_lte.main",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity",
-      "limitations": "Native monitor interval, host and recovery policy read; physical recovery pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity; rebuild/oem-updated/watchdog-source-review.json; scripts/tests/test_oem_network35_staged.py",
+      "release_limitations": "Native monitor interval, host and recovery policy read; physical recovery pending. Isolated fixture acceptance only.",
+      "source_review": "Exact staged monitor UI, POST expected-interval contract and isolated native policy tests verified; physical recovery and browser UAT pending.",
+      "candidate_review": "oem-watchdog-source-review.v1"
     },
     "get_network_topology": {
       "state": "SOURCE_COMPLETE",
@@ -799,10 +801,12 @@
       "limitations": "Software offload only, hardware disabled; conflict with MAC rules rejected. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
     },
     "set_netwatchdog": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.lte:setMonitor",
-      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter",
-      "limitations": "Interval CAS only; host and global reset edits rejected; original form pending. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending."
+      "evidence": "scripts/tests/test_owner_manual_sim_native_acceptance.py; scripts/tests/test_owner_apn_acceptance.py; scripts/tests/test_oem_lte_writes.py#LteWrites.test_policy_and_sim_adapter; rebuild/oem-updated/watchdog-source-review.json; scripts/tests/test_oem_network35_staged.py",
+      "release_limitations": "Interval CAS only; host and global reset edits rejected; original form pending. Native UCI and isolated RPC fixtures passed. Administrative RPC locking only; autonomous LTE manager concurrency, actual USB/GPIO, recovery and browser UAT pending.",
+      "source_review": "Exact staged monitor UI, POST expected-interval contract and isolated native policy tests verified; physical recovery and browser UAT pending.",
+      "candidate_review": "oem-watchdog-source-review.v1"
     },
     "set_ntp": {
       "state": "FIXTURE_PASS",

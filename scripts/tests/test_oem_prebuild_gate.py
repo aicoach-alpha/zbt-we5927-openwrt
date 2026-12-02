@@ -375,3 +375,12 @@ class PrebuildGate(unittest.TestCase):
             path=root/"docs/oem-source-acceptance/restore-20261202/stage-delta.json"
             path.write_text(path.read_text()+"\n")
             self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
+
+    def test_watchdog_scope_stays_source_only(self):
+        from prebuild_gate import WATCHDOG_OPS,watchdog_review_valid
+        self.assertFalse(set(WATCHDOG_OPS).intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(set(WATCHDOG_OPS).issubset(check(self.m,self.a)[1]))
+        for op in WATCHDOG_OPS:
+            row=self.a["operations"][op]
+            self.assertTrue(watchdog_review_valid(op,row,self.a["reference_sha256"]))
+            self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))

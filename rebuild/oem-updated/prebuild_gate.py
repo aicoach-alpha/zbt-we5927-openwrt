@@ -640,6 +640,44 @@ def restore_review_valid(op, row, reference, root=None):
         return False
 
 
+
+WATCHDOG_OPS = {'get_netwatchdog': 'SOURCE_COMPLETE', 'set_netwatchdog': 'SOURCE_COMPLETE'}
+WATCHDOG_SCHEMA = 'oem-watchdog-source-review.v1'
+WATCHDOG_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'docs/oem-source-acceptance/network35-20261202/stage-delta.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/dhcp-lease-method.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/frontend/watchdog-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_dhcp_lease_view.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network35_staged.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_watchdog_view.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
+WATCHDOG_LOGS = {'docs/oem-source-acceptance/network35-20261202/staged.txt': 1, 'docs/oem-source-acceptance/network35-20261202/read.txt': 2, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1}
+def watchdog_review_valid(op, row, reference, root=None):
+    if (op not in WATCHDOG_OPS or row.get("state") != WATCHDOG_OPS[op]
+            or row.get("candidate_review") != WATCHDOG_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/watchdog-source-review.json").read_text())
+        if (r["schema"] != WATCHDOG_SCHEMA or r["reference_sha256"] != reference
+                or r["operations"] != WATCHDOG_OPS
+                or r["scope"] != "native_lte_monitor_interval_source_only"
+                or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"]) != WATCHDOG_FILES
+                or set(r["logs"]) != set(WATCHDOG_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"] | r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in WATCHDOG_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
+                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
+                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and stage.get("watchdog_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/watchdog-view.js"]
+                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/network35-20261202/staged.txt").read_text())
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -664,7 +702,8 @@ def check_candidate(manifest, acceptance):
                              or route_write_review_valid(op, row, manifest["reference_sha256"])
                              or backup_export_review_valid(op, row, manifest["reference_sha256"])
                              or power_review_valid(op, row, manifest["reference_sha256"])
-                             or restore_review_valid(op, row, manifest["reference_sha256"])))):
+                             or restore_review_valid(op, row, manifest["reference_sha256"])
+                             or watchdog_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:
