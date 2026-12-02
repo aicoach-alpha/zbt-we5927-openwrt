@@ -64,24 +64,35 @@ fi
 case "$host" in ''|-*|.*|*[!a-zA-Z0-9.:-]*) fail "invalid host";; esac
 [ "${#host}" -le 253 ] || fail "host too long"
 command -v timeout >/dev/null 2>&1 || fail "diagnostic timeout unavailable"
-rc=0
 case "$op" in
     test_ping)
         if [ "$version" = 4 ]; then tool=ping; else tool=ping6; fi
-        command -v "$tool" >/dev/null 2>&1 || fail "diagnostic applet unavailable"
-        if [ "$version" = 4 ]; then output="$(timeout 10 ping -c 4 -W 2 "$host" 2>&1)" || rc=$?
-        else output="$(timeout 10 ping6 -c 4 -W 2 "$host" 2>&1)" || rc=$?; fi;;
-    test_nslookup) command -v nslookup >/dev/null 2>&1 || fail "diagnostic applet unavailable"; output="$(timeout 10 nslookup "$host" 2>&1)" || rc=$?;;
+        set -- 10 "$tool" -c 4 -W 2 "$host" ;;
+    test_nslookup)
+        tool=nslookup
+        set -- 10 "$tool" "$host" ;;
     test_traceroute)
         if [ "$version" = 4 ]; then tool=traceroute; else tool=traceroute6; fi
-        command -v "$tool" >/dev/null 2>&1 || fail "diagnostic applet unavailable"
-        if [ "$version" = 4 ]; then output="$(timeout 15 traceroute -m 5 -q 1 -w 2 "$host" 2>&1)" || rc=$?
-        else output="$(timeout 15 traceroute6 -m 5 -q 1 -w 2 "$host" 2>&1)" || rc=$?; fi;;
+        set -- 15 "$tool" -m 5 -q 1 -w 2 "$host" ;;
     *) fail "unsupported diagnostic";;
 esac
+command -v "$tool" >/dev/null 2>&1 || fail "diagnostic applet unavailable"
+# Stream at most 4096 bytes into the shell. Drain the rest so a full pipe
+# cannot turn a successful command into a SIGPIPE error.
+status_file="$(mktemp /tmp/oem-diagnostic-status.XXXXXX)" || fail "diagnostic status unavailable"
+trap 'rm -f "$status_file"' EXIT
+output="$(
+    {
+        rc=0
+        timeout "$@" 2>&1 || rc=$?
+        printf '%s\n' "$rc" > "$status_file"
+    } | { head -c 4096 && cat >/dev/null; }
+)" || fail "diagnostic output unavailable"
+IFS= read -r rc < "$status_file" || fail "diagnostic status unavailable"
+case "$rc" in ''|*[!0-9]*) fail "invalid diagnostic status";; esac
 json_init; json_add_string code 1
 if [ "$rc" = 0 ]; then json_add_string reason "diagnostic command completed"
 else json_add_string reason "diagnostic command failed or timed out"; fi
 json_add_int exit_code "$rc"
-json_add_string data "$(printf '%s' "$output" | head -c 4096)"
+json_add_string data "$output"
 json_dump

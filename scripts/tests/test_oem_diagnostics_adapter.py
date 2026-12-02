@@ -37,6 +37,11 @@ except (KeyError,IndexError,ValueError):sys.exit(1)
     result=call(op,version=ver)
     self.assertEqual(result["code"],"1");self.assertIn(expected,result["data"])
     self.assertEqual(call(op,version=ver,RC="1")["exit_code"],1)
+   cmd("nslookup", '#!/bin/sh\nhead -c 262144 /dev/zero | tr "\\000" x\nexit "${RC:-0}"\n')
+   for status in ("0","1","124"):
+    result=call("test_nslookup",RC=status)
+    self.assertEqual(result["data"],"x"*4096)
+    self.assertEqual(result["exit_code"],int(status))
    for host in ("-h","https://example.test","a;reboot","a b","x"*254):
     self.assertEqual(call("test_ping",host)["code"],"-4")
    with lock.open("w") as f:
