@@ -22,11 +22,21 @@ def stage(recipe, revision):
 
 
 def check(metadata, revision):
-    devices = metadata.get("supported_devices")
+    if not isinstance(metadata, dict):
+        raise ValueError("OEM firmware metadata must be an object")
     version = metadata.get("version")
-    if not (metadata.get("veci_variant") == VARIANT and metadata.get("veci_source") == revision
-            and isinstance(version, dict) and version.get("target") == "ramips/mt76x8"
-            and isinstance(devices, list) and "zbtlink,zbt-we5927" in devices):
+    devices = metadata.get("supported_devices")
+    expected = {
+        "dist": "OpenWrt", "version": "25.12.6",
+        "target": "ramips/mt76x8", "board": DEVICE,
+    }
+    if not isinstance(version, dict) or any(version.get(k) != v for k, v in expected.items()):
+        raise ValueError("OEM firmware platform or release mismatch")
+    aliases = ["zbt-we5927", "zbtlink,zbt-we5927"]
+    if not isinstance(devices, list) or not all(isinstance(d, str) for d in devices) or sorted(devices) != aliases:
+        raise ValueError("OEM firmware supported device list mismatch")
+    if (metadata.get("veci_variant") != VARIANT or metadata.get("veci_source") != revision
+            or metadata.get("metadata_version") != "1.1" or metadata.get("compat_version") != "1.0"):
         raise ValueError("OEM firmware identity mismatch")
 
 

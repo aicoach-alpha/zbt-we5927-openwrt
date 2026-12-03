@@ -26,7 +26,7 @@ def smoke(upstream, fwtool):
         board_recipe = source[begin:source.index("\nendef", begin)+6]
         makefile = work / "Makefile"
         makefile.write_text("comma:=,\nempty:=\nspace:=$(empty) $(empty)\n" +
-                            "TARGETID:=ramips/mt76x8\nSUPPORTED_DEVICES:=zbtlink,zbt-we5927\n" +
+                            "VERSION_DIST:=OpenWrt\nVERSION_NUMBER:=25.12.6\nDEVICE_NAME:=zbtlink_zbt-we5927\nTARGETID:=ramips/mt76x8\nSUPPORTED_DEVICES:=zbtlink,zbt-we5927\n" +
                             board_recipe + "\n$(eval $(Device/zbtlink_zbt-we5927))\n" +
                             template + "\nmetadata:\n\t@echo $(call metadata_json)\n")
         metadata = subprocess.check_output(["make", "-s", "metadata"], cwd=work)
@@ -36,7 +36,11 @@ def smoke(upstream, fwtool):
         result = json.loads(subprocess.check_output([fwtool, "-i", "-", image]))
         check(result, revision)
         for path, value in [(("veci_variant",), "full"), (("veci_source",), "0"*40),
-                            (("supported_devices",), []), (("version","target"), "other")]:
+                            (("supported_devices",), []), (("version","target"), "other"),
+                            (("version","board"), "other"), (("version","version"), "25.12.5"),
+                            (("version","dist"), ""), (("compat_version",), "2.0"),
+                            (("metadata_version",), "0"), (("supported_devices",), result["supported_devices"] + ["other"]),
+                            (("supported_devices",), result["supported_devices"] * 2)]:
             changed = copy.deepcopy(result)
             field = changed if len(path) == 1 else changed[path[0]]
             field[path[-1]] = value
@@ -51,7 +55,7 @@ def smoke(upstream, fwtool):
             pass
         else:
             raise AssertionError("accepted conflicting metadata")
-        print("Pinned OpenWrt template + fwtool round trip passed; four mismatches and duplicate staging rejected.")
+        print("Pinned OpenWrt template + fwtool round trip passed; eleven mismatches and duplicate staging rejected.")
 
 
 if __name__ == "__main__":
