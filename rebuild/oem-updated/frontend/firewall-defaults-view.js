@@ -26,7 +26,10 @@
     if(!window.confirm(defaults?'Save supported firewall defaults?':'Change software flow offload? Native policy may reject conflicting rules.'))return;
     const revision=this.revision,body=defaults?{revision,confirmation:'SAVE_FIREWALL_DEFAULTS',drop_invalid:this.drop,syn_flood:this.syn}:{revision,confirmation:'SAVE_SOFTWARE_OFFLOAD',status:this.offload};
     this.invalidate();const epoch=this.epoch;this.busy=true;
-    return Promise.resolve().then(()=>this.$req.post('/webapi?op='+write,body)).then(r=>{
+    return Promise.resolve().then(()=>{
+     if(epoch!==this.epoch)return;
+     return this.$req.post('/webapi?op='+write,body);
+    }).then(r=>{
      if(!r||r.code!=='1')throw Error('Unconfirmed');
      if(epoch===this.epoch)this.message='Configuration accepted. Refresh to read back; runtime behavior not verified.';
     }).catch(()=>{if(epoch===this.epoch)this.message='Change not confirmed. Refresh before retrying.';}).finally(()=>{if(epoch===this.epoch)this.busy=false;});

@@ -13,7 +13,8 @@ const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window
   const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{posts.push([url,body]);return new Promise(r=>resolve=r)}}};
   response={code:'1',revision:'a'.repeat(64),data:kind==='defaults'?{drop_invalid:'1',syn_flood:'1',wan_input:'REJECT'}:{status:'0',hardware_configured:'0'}};
   await v.refresh();assert.equal(v.revision,response.revision);consent=false;await v.save();assert.equal(posts.length,0);
-  consent=true;const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
+  consent=true;const stale=v.save();v.invalidate();await stale;assert.equal(posts.length,0);await v.refresh();
+  const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
   assert.equal(posts[0][0],'/webapi?op='+(kind==='defaults'?'set_fw_setting':'set_nat_acceleration'));
   assert.equal(posts[0][1].confirmation,kind==='defaults'?'SAVE_FIREWALL_DEFAULTS':'SAVE_SOFTWARE_OFFLOAD');
   assert(!('wan_input' in posts[0][1]));assert(!('hardware_configured' in posts[0][1]));
