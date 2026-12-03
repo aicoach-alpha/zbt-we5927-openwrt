@@ -477,3 +477,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/imei-read-method.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(imei_review_valid("get_imei",row,self.a["reference_sha256"],root))
+
+    def test_smb_inventory_keeps_write_and_release_locked(self):
+        import tempfile,shutil
+        from prebuild_gate import SMB_INVENTORY_FILES,SMB_INVENTORY_LOGS,smb_inventory_review_valid
+        self.assertNotIn("get_samba_info",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_samba_status",check_candidate(self.m,self.a)[1])
+        self.assertIn("get_samba_info",check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in SMB_INVENTORY_FILES|set(SMB_INVENTORY_LOGS)|{"rebuild/oem-updated/smb-inventory-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["get_samba_info"]
+            self.assertTrue(smb_inventory_review_valid("get_samba_info",row,self.a["reference_sha256"],root))
+            self.assertFalse(smb_inventory_review_valid("set_samba_status",row,self.a["reference_sha256"],root))
+            path=root/"scripts/tests/test_oem_smb_staged.py"
+            path.write_text(path.read_text()+"\n# drift\n")
+            self.assertFalse(smb_inventory_review_valid("get_samba_info",row,self.a["reference_sha256"],root))
