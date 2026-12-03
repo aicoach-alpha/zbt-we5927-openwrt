@@ -416,6 +416,23 @@ def stage(image, out):
              'deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead()}'),
             ('beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),console.log("distroyed")}',
              'beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead()}')])
+        # Both interface views use the same bounded, fail-closed observation.
+        for iface,name,end_method in (("lan",lan_name,"set_lan_config:function()"),("wan",wan_name,"handleSave:function()")):
+            source=(files / "www/assets/js" / name).read_text()
+            start=source.index("get_"+iface+"_status:function()")
+            end=source.index(end_method,start)
+            methods=(HERE / "frontend/interface-status-methods.js").read_text().strip().replace("__IFACE__",iface)
+            edit_chunk(name,[(source[start:end],methods+",")])
+        edit_chunk(lan_name,[
+            ('t[0]=this.$t("home.protoMap")[this.lan_status.proto],t[1]=this.lan_status.ipaddr,t[2]=this.lan_status.macaddr,t[3]=this.formatValue(this.formatByte(this.lan_status.tx)),t[4]=this.formatValue(this.formatByte(this.lan_status.rx)),t[5]=this.lan_status.txall,t[6]=this.lan_status.rxall,t[7]=this.formatDuration(this.lan_status.uptime)',
+             't[0]=this.$t("home.protoMap")[this.lan_status.proto]||"--",t[1]=this.lan_status.ipaddr||"--",t[2]=this.lan_status.macaddr||"--",t[3]=this.observedStatusValue(this.lan_status.tx),t[4]=this.observedStatusValue(this.lan_status.rx),t[5]=this.observedStatusValue(this.lan_status.txall),t[6]=this.observedStatusValue(this.lan_status.rxall),t[7]=this.observedStatusValue(this.lan_status.uptime,"duration")'),
+            ("deactivated:function(){clearInterval(this.timer),this.invalidateLanRead()}","deactivated:function(){clearInterval(this.timer),this.invalidateLanRead(),this.invalidateInterfaceStatus()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead()}","beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead(),this.invalidateInterfaceStatus()}")])
+        edit_chunk(wan_name,[
+            ('e[3]=this.formatByte(i.tx),e[4]=this.formatByte(i.rx),e[5]=this.formatByte(i.txall),e[6]=this.formatByte(i.rxall),e[7]=this.formatDuration(i.uptime)',
+             'e[3]=this.observedStatusValue(i.tx),e[4]=this.observedStatusValue(i.rx),e[5]=this.observedStatusValue(i.txall),e[6]=this.observedStatusValue(i.rxall),e[7]=this.observedStatusValue(i.uptime,"duration")'),
+            ("deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead()}","deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}"),
+            ('beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead()}','beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}')])
         dhcp_name="chunk-003dfc75.536cfc93.js"
         edit_chunk(dhcp_name, (
             ('get_dhcp_config:function(){var t=this;this.$req.get','get_dhcp_config:function(){var t=this;return this.$req.get'),
