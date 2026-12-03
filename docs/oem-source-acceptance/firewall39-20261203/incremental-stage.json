@@ -1,0 +1,18 @@
+{
+  "base_commit": "8365e08",
+  "base_manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
+  "changed": {
+    "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": {
+      "before": "964b33789500f960220b2539e789a7f9b8b501a67c4990edec15830f9ee2954a",
+      "after": "eb6b4190b05911673b76fe39022b77df0498a4b5556d501d57bcee62fd9c5ef5"
+    },
+    "files/www/assets/js/chunk-2d2266bc.9711a822.js": {
+      "before": "21898957aff60431a43733b84c946932e8862bfd94aaa639e08078d44f02eda5",
+      "after": "8d38a8884527390ada39aef17ebdcb3a058da6c704372f49d3d9c5788a66b87c"
+    }
+  },
+  "unchanged": 107,
+  "full_restage": false,
+  "flash_allowed": false,
+  "source_stage_sha256": "276e2a6f12ca0fcf57a6f14602a965f86f8f3eeeaa07330508f989532b3d71ef"
+}
