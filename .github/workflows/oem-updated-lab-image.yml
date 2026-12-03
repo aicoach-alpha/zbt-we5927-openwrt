@@ -136,13 +136,15 @@ jobs:
           root="$RUNNER_TEMP/openwrt-oem"
           img=$(find "$root/bin/targets/ramips/mt76x8" -maxdepth 1 -name '*zbt-we5927*squashfs-sysupgrade.bin' -type f -print)
           test -f "$img"
-          python3 - "$img" "$RUNNER_TEMP/rom" <<'PY'
-          import pathlib,sys,hashlib,subprocess,struct
+          PYTHONPATH=scripts/ci python3 - "$img" "$RUNNER_TEMP/rom" <<'PY'
+          import pathlib,sys,hashlib,subprocess
           p=pathlib.Path(sys.argv[1]); b=p.read_bytes()
           assert len(b)<=7995392, "firmware partition exceeded"
-          off=b.find(b"hsqs")
+          from we5927_recovery_image_format_gate_20261127 import analyze_bytes
+          layout=analyze_bytes(b, hashlib.sha256(b).hexdigest())["squashfs"]
+          off=layout["offset"]
           assert off>0
-          used=struct.unpack_from("<Q",b,off+40)[0]
+          used=layout["bytes_used"]
           reserve=7995392-((off+used+65535)//65536)*65536
           assert reserve>=524288, "less than 512 KiB nominal overlay reserve"
           # Audit only relevant ROM paths; full extraction tries to create
@@ -201,14 +203,16 @@ jobs:
           img="${images[0]}"
           test -s "$img"
           install -m 0644 "$img" "$out/ZBT-WE5927-OEM-Updated-LAB-NOT-FLASH-APPROVED.bin"
-          python3 - "$out" "$root" <<'PY'
-          import hashlib,json,os,pathlib,struct,subprocess,sys
+          PYTHONPATH=scripts/ci python3 - "$out" "$root" <<'PY'
+          import hashlib,json,os,pathlib,subprocess,sys
           out,root=map(pathlib.Path,sys.argv[1:])
           p=out/"ZBT-WE5927-OEM-Updated-LAB-NOT-FLASH-APPROVED.bin"
           b=p.read_bytes()
-          off=b.find(b"hsqs")
+          from we5927_recovery_image_format_gate_20261127 import analyze_bytes
+          layout=analyze_bytes(b, hashlib.sha256(b).hexdigest())["squashfs"]
+          off=layout["offset"]
           assert 0<off and off+48<=len(b)<=7995392
-          used=struct.unpack_from("<Q",b,off+40)[0]
+          used=layout["bytes_used"]
           assert 96<=used<=len(b)-off
           reserve=7995392-((off+used+65535)//65536)*65536
           assert reserve>=524288
