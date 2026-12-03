@@ -828,6 +828,32 @@ def imei_review_valid(op, row, reference, root=None):
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
+SMB_INVENTORY_SCHEMA = 'oem-smb-inventory-source-review.v1'
+SMB_INVENTORY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_smb_staged.py', 'scripts/tests/test_oem_smb_startup.py', 'scripts/tests/test_oem_smb_view.py'])
+SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261203/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/staged.txt': 1}
+def smb_inventory_review_valid(op, row, reference, root=None):
+    if op!="get_samba_info" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=SMB_INVENTORY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/smb-inventory-source-review.json").read_text())
+        if (r["schema"]!=SMB_INVENTORY_SCHEMA or r["reference_sha256"]!=reference or r["operations"]!={"get_samba_info":"SOURCE_COMPLETE"}
+            or r["scope"]!="read_only_smb_inventory_source" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
+            or set(r["source_sha256"])!=SMB_INVENTORY_FILES or set(r["logs"])!=set(SMB_INVENTORY_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        for name,count in SMB_INVENTORY_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        return (full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
+                and full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and 'SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/smb-inventory-20261203/staged.txt").read_text())
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -857,7 +883,8 @@ def check_candidate(manifest, acceptance):
                              or session_review_valid(op, row, manifest["reference_sha256"])
                              or survey_review_valid(op, row, manifest["reference_sha256"])
                              or wan_read_review_valid(op, row, manifest["reference_sha256"])
-                             or imei_review_valid(op, row, manifest["reference_sha256"])))):
+                             or imei_review_valid(op, row, manifest["reference_sha256"])
+                             or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

@@ -416,10 +416,12 @@
       "limitations": "Bounded forwarding index and ownership, before/after revision check; real concurrent UCI and UI pending. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "get_samba_info": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt Samba4/ksmbd service inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_smb_inventory_no_credentials",
-      "limitations": "Service inventory only; no actual share or configuration verification. Packages not selected in default image; storage and SMB configuration pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_smb_inventory_no_credentials; rebuild/oem-updated/smb-inventory-source-review.json",
+      "release_limitations": "Service inventory only; no actual share or configuration verification. Packages not selected in default image; storage and SMB configuration pending.",
+      "candidate_review": "oem-smb-inventory-source-review.v1",
+      "source_review": "Exact staged vendor inventory navigation, native tools and adapter fixtures. No share or credential disclosure; startup disable adapter tests timed out and write acceptance remains pending."
     },
     "get_ss_dns": {
       "state": "FIXTURE_PASS",

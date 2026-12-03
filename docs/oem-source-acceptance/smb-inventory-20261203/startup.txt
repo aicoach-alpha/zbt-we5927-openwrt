@@ -1,0 +1,8 @@
+test_disable_only_and_revision (test_oem_smb_startup.SmbStartup.test_disable_only_and_revision) ... ok
+test_failed_disable (test_oem_smb_startup.SmbStartup.test_failed_disable) ... ok
+test_status_absent_and_ambiguous (test_oem_smb_startup.SmbStartup.test_status_absent_and_ambiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.733s
+
+OK
