@@ -1,0 +1,9 @@
+{
+  "before": "939c1e586e856586738bade68c2417a688a400d9c90815fcdfa418c0502c7b6b",
+  "after": "5fd733d35b332de36eb5bd094cb50b2b6f9b616cf59f7c7625456ebd1f8bacdb",
+  "scope": "isolated_component",
+  "full_restage": false,
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
