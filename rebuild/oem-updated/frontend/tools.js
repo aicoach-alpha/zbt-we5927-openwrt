@@ -674,31 +674,52 @@ el('legacy-vpn-disable').onclick=async()=>{
 };
 
 let smbStartup=null;
+let smbEpoch=0;
+let smbBusy=false;
 function resetSmbStartup(){
-  smbStartup=null;el('smb-startup-disable').disabled=true;el('smb-startup-result').textContent='';
+  ++smbEpoch;
+  smbBusy=false;
+  smbStartup=null;
+  el('smb-startup-refresh').disabled=false;
+  el('smb-startup-disable').disabled=true;
+  el('smb-startup-result').textContent='';
+}
+function beginSmbRequest(){
+  resetSmbStartup();
+  smbBusy=true;
+  el('smb-startup-refresh').disabled=true;
+  return smbEpoch;
+}
+function finishSmbRequest(epoch){
+  if(epoch!==smbEpoch)return;
+  smbBusy=false;
+  el('smb-startup-refresh').disabled=false;
 }
 el('smb-startup-refresh').onclick=async()=>{
-  const token=sid,b=el('smb-startup-refresh');if(!token||b.disabled)return;
-  b.disabled=true;resetSmbStartup();
+  const token=sid;
+  if(!token||smbBusy)return;
+  const epoch=beginSmbRequest();
   try{
     const x=await rpc('veci.v2.addon','smbStatus',{},token);
-    if(!x.ok||!['absent','ambiguous','enabled','disabled'].includes(x.state))throw Error('SMB startup unavailable');
-    if(sid!==token)return;
+    if(epoch!==smbEpoch||sid!==token)return;
+    if(x.ok!==true||!['absent','ambiguous','enabled','disabled'].includes(x.state))throw Error('SMB startup unavailable');
     el('smb-startup-result').textContent='Service: '+(x.service||'none')+'; startup: '+x.state+'; shares not verified.';
     if(x.state==='enabled'&&['samba4','ksmbd'].includes(x.service)&&/^[0-9a-f]{64}$/.test(x.revision||'')){
       smbStartup=x;el('smb-startup-disable').disabled=false;
     }
-  }catch(e){if(sid===token)el('smb-startup-result').textContent=e.message;}
-  finally{b.disabled=false;}
+  }catch(e){if(epoch===smbEpoch&&sid===token)el('smb-startup-result').textContent=e.message;}
+  finally{finishSmbRequest(epoch);}
 };
 el('smb-startup-disable').onclick=async()=>{
-  const token=sid,x=smbStartup;if(!token||!x)return;
+  const token=sid,x=smbStartup;
+  if(!token||smbBusy||!x)return;
   if(!window.confirm('Disable SMB startup at next boot? Current file-sharing connections are unchanged.'))return;
-  resetSmbStartup();
+  const epoch=beginSmbRequest();
   try{
     await oem('set_samba_status',{service:x.service,revision:x.revision,enabled:'0',confirmation:'DISABLE_SMB_NEXT_BOOT'},token);
-    if(sid===token)el('smb-startup-result').textContent='Startup disabled. Refresh before further changes.';
-  }catch(e){if(sid===token)el('smb-startup-result').textContent=e.message;}
+    if(epoch===smbEpoch&&sid===token)el('smb-startup-result').textContent='Startup disabled. Refresh before further changes.';
+  }catch(e){if(epoch===smbEpoch&&sid===token)el('smb-startup-result').textContent=e.message;}
+  finally{finishSmbRequest(epoch);}
 };
 
 el('reset-check').onclick=async()=>{
