@@ -14,10 +14,11 @@ const assert=require('assert');
 let token='a'.repeat(32), status=0, ok=true, seen;
 global.fetch=async (url,opts)=>{seen={url,opts};return {ok,json:async()=>({result:[status,{ubus_rpc_session:token}]})}};
 (async()=>{
- let r=await i({username:'fixture',password:'fixture-secret'});
+ global.location={protocol:'http:'};await assert.rejects(()=>i({username:'fixture',password:'fixture-secret'}));assert.equal(seen,undefined);
+ global.location.protocol='https:';let r=await i({username:'fixture',password:'fixture-secret'});
  assert.equal(r.access_token,'a'.repeat(32));
  assert.equal(seen.url,'/ubus');assert.equal(seen.opts.method,'POST');
- assert.equal(seen.opts.cache,'no-store');
+ assert.equal(seen.opts.cache,'no-store');assert.equal(seen.opts.redirect,'error');assert.equal(seen.opts.mode,'same-origin');assert.equal(seen.opts.credentials,'omit');
  assert.equal(JSON.parse(seen.opts.body).params[2],'login');
  assert(!seen.url.includes('fixture-secret'));
  for (const bad of ['0'.repeat(32),'bad','A'.repeat(32)]) {
