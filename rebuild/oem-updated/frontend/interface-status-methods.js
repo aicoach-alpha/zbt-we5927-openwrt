@@ -3,7 +3,7 @@ get___IFACE___status:function(){
  const epoch=this._interfaceEpoch||0;
  this.__IFACE___status={};
  const fields=['rx','tx','rxall','txall','uptime'];
- const p=Promise.resolve().then(()=>this.$req.get('/webapi?op=get___IFACE___status')).then(r=>{
+ const p=Promise.resolve().then(()=>this.$req.get('/webapi?op=get___IFACE___status',{timeout:8000})).then(r=>{
   const d=r&&r.data;
   if(!r||r.code!=='1'||!d||!['true','false','unknown'].includes(d.link_state)||!fields.every(k=>typeof d[k]==='string'&&/^[0-9]*$/.test(d[k]))||!['proto','ipaddr','macaddr'].every(k=>typeof d[k]==='string'))throw Error('Interface status unavailable');
   if((this._interfaceEpoch||0)!==epoch)return;
