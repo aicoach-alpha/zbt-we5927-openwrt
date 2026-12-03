@@ -764,6 +764,38 @@ def survey_review_valid(op, row, reference, root=None):
     except (OSError,ValueError,TypeError,KeyError):
         return False
 
+WAN_READ_SCHEMA = 'oem-wan-read-source-review.v1'
+WAN_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-wan-candidate-20261202/integrated-stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/wan-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_wan_guard.py', 'scripts/tests/test_owner_interfaces_acceptance.py', 'scripts/uat/test-interfaces-host.py'])
+WAN_READ_LOGS = {'docs/source-acceptance/interface_wan_lan.txt': 2, 'docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt': 1, 'docs/oem-source-acceptance/wan-read-20261203/wan-read.txt': 3, 'docs/oem-source-acceptance/wan-read-20261203/pppoe.txt': 1}
+def wan_read_review_valid(op, row, reference, root=None):
+    if op!="get_wan_config" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=WAN_READ_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/wan-read-source-review.json").read_text())
+        if (r["schema"]!=WAN_READ_SCHEMA or r["reference_sha256"]!=reference or r["operations"]!={"get_wan_config":"SOURCE_COMPLETE"}
+            or r["scope"]!="guarded_wan_read_source_only" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
+            or set(r["source_sha256"])!=WAN_READ_FILES or set(r["logs"])!=set(WAN_READ_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        for name,count in WAN_READ_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        proof=json.loads((root/"docs/oem-wan-candidate-20261202/integrated-stage-proof.json").read_text())
+        return (full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
+                and proof["full_restage"] is True and proof["flash_allowed"] is False and proof["unchanged_files"]==108
+                and proof["changed_file"]=="files/www/assets/js/chunk-4f3e33ae.e79f6535.js"
+                and proof["after"]==full["component_sha256"]["chunk-4f3e33ae.e79f6535.js"] and proof["before"]!=proof["after"]
+                and proof["manifest_sha256"]==full["manifest_sha256"]
+                and proof["source_stage_sha256"]==full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and full["wan_view_sha256"]==r["source_sha256"]["rebuild/oem-updated/frontend/wan-read-method.js"]
+                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt").read_text())
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -791,7 +823,8 @@ def check_candidate(manifest, acceptance):
                              or restore_review_valid(op, row, manifest["reference_sha256"])
                              or watchdog_review_valid(op, row, manifest["reference_sha256"])
                              or session_review_valid(op, row, manifest["reference_sha256"])
-                             or survey_review_valid(op, row, manifest["reference_sha256"])))):
+                             or survey_review_valid(op, row, manifest["reference_sha256"])
+                             or wan_read_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

@@ -17,21 +17,21 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/menu_policy.py": "f0247cb896ca6061c6247a76216972c6c062b05c3fd7978d2461e1f4f0ba7d57",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
+    "rebuild/oem-updated/stage_variant.py": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
     "scripts/tests/test_oem_menu_policy.py": "98c23a04c5a32a4bd17043c22cad1c0cc0431be1b68f3082a51400cc8bd0ee24",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_retired_actions.py": "8d2d8ff0a6200084bf812c9cc68d2818a2834e06ae832d8f98d22e15be41adb0",
     "scripts/tests/test_oem_retired_staged_review.py": "cce8503543e68c6dbdfd386d317ca3becd125b1dd158b83e81b8cc8ebaf18887"
   },
   "logs": {
-    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "ab516dc3bad75b9af619e2aae0b21d381238b2ceef2481a794f32815b0114ace",
+    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "03c853cfbca9533a3a3deb96687a396695c9bf1bfc287e533ca07f08b2d4d150",
     "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c",
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
-    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "674abe7a96dd94e99e93fc155e3dab7e3b5ea15f217fdcef2d765de9ef18f336"
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "7d84ec83a9309db335f2f4e51518fc058958a4c875e392eb37ac16b0aaec3f63"
   },
   "scope": "source_disabled_only",
   "hardware_uat": "not_run",
   "browser_uat": "not_run",
   "flash_allowed": false,
-  "source_base_commit": "5e7435f36f1ef4707a8eb126caa5e51823e471e4"
+  "source_base_commit": "fb7e1d5766708c59600fa600e8efdec9fea82283"
 }

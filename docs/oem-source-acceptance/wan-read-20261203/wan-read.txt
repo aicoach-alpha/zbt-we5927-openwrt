@@ -1,0 +1,8 @@
+test_wan_dhcp_and_static (test_oem_network_reads.NetworkReads.test_wan_dhcp_and_static) ... ok
+test_wan_down_does_not_return_stale_dhcp_address (test_oem_network_reads.NetworkReads.test_wan_down_does_not_return_stale_dhcp_address) ... ok
+test_wan_failure_closed (test_oem_network_reads.NetworkReads.test_wan_failure_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.514s
+
+OK

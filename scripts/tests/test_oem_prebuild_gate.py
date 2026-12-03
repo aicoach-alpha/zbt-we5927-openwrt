@@ -441,3 +441,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/survey-method.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))
+
+    def test_wan_read_retains_write_and_release_gates(self):
+        import tempfile,shutil
+        from prebuild_gate import WAN_READ_FILES,WAN_READ_LOGS,wan_read_review_valid
+        self.assertNotIn("get_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertIn("get_wan_config",check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in WAN_READ_FILES|set(WAN_READ_LOGS)|{"rebuild/oem-updated/wan-read-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["get_wan_config"]
+            self.assertTrue(wan_read_review_valid("get_wan_config",row,self.a["reference_sha256"],root))
+            self.assertFalse(wan_read_review_valid("set_wan_config",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/wan-read-method.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(wan_read_review_valid("get_wan_config",row,self.a["reference_sha256"],root))

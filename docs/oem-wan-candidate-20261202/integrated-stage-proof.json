@@ -1,0 +1,11 @@
+{
+  "base_commit": "367d8a46fe9fe957a01a8c50d6601306807c5bf9",
+  "source_stage_sha256": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
+  "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
+  "changed_file": "files/www/assets/js/chunk-4f3e33ae.e79f6535.js",
+  "before": "b12bb552b4c1adcae03ad534f76cf074764019a6c34785686210d3b1f29c928a",
+  "after": "db61ad4b57b067f4bc5d3365e7f38b7e985453f2fcc07b84ba96ac8ec52c8d81",
+  "unchanged_files": 108,
+  "full_restage": true,
+  "flash_allowed": false
+}

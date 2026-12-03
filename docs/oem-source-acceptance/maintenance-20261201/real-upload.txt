@@ -2,6 +2,6 @@ test_positive_verify_only_and_denials (test_oem_signed_upload.OemUpload.test_pos
 ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.009s
+Ran 1 test in 4.330s
 
 OK

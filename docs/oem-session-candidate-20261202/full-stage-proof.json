@@ -1,7 +1,7 @@
 {
   "base_manifest_sha256": "1a96d058d96f3b5418219ae6da9c052f5dd20f2b0eb63dd4d741d2254f55d0e7",
   "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
-  "source_stage_sha256": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
+  "source_stage_sha256": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
   "changed_app_before": "6e9219794fcc526847f3f2cacc821dfde9ccdf24205b29ea12cdfcd5d4cbed54",
   "changed_app_after": "89922c8373f8fab7cc00fdf89816060eceef1b2432e602ec6cb3a3c2c171620b",
   "unchanged_files": 107,

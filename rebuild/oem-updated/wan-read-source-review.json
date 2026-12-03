@@ -1,0 +1,36 @@
+{
+  "schema": "oem-wan-read-source-review.v1",
+  "source_base_commit": "fb7e1d5766708c59600fa600e8efdec9fea82283",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_wan_config": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "903a5d0edf75dd6a740b1d02e38783b05ca721bd615254904058b40397ff90c2",
+    "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "b43a879526b07eb24002a43ecc1ed71364cab8712079896ae6c3f89cdf096346",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/frontend/wan-read-method.js": "096fde661b62bf565b2c22a7968c9d6c5a6de31f36b6c057fcf137f9b53bfdc3",
+    "rebuild/oem-updated/stage_variant.py": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "3a19f2584757ba44a4ce3313b5e94c01936145d2018247be1cccc87575dbfeca",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_wan_guard.py": "329eb60ef849fbb692976a2e83b895581f912dd98d7b2272e4948f71f79bd69c",
+    "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
+    "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42"
+  },
+  "logs": {
+    "docs/source-acceptance/interface_wan_lan.txt": "26b282acb2ba33fdc879309d3c7cacf632ee814c6d99ab93b1e827096e49b95f",
+    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "8f0fdab207fd8fc1cdd93d45b2c7e4d4fe14d36340bac3d52c2172798da8a968",
+    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "5864e01388d50070f360df42c5a56922c5e5814576f4e67aa83f640c9b0b8cce",
+    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "d08cde0e9eba9fab3e4a75eb165860ea7406c0ac42a9eb9d832d93a88af978f4"
+  },
+  "scope": "guarded_wan_read_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

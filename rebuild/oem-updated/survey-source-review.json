@@ -1,18 +1,18 @@
 {
   "schema": "oem-survey-source-review.v1",
-  "source_base_commit": "8365e087f57f6010897968f9e196b33412dd664e",
+  "source_base_commit": "fb7e1d5766708c59600fa600e8efdec9fea82283",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "site_survey": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "e3063bf8d21c85b0ef6ec75e22edd53b27330892a4c24c884c017925d043715f",
-    "docs/oem-source-acceptance/survey-review-20261203/exact-stage.json": "f0056dd49a14b2bee97f0c4206ffa0ca59d065c2cd6a115af674f3ac3972dfbf",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "903a5d0edf75dd6a740b1d02e38783b05ca721bd615254904058b40397ff90c2",
+    "docs/oem-source-acceptance/survey-review-20261203/exact-stage.json": "d5ccebe802a1cd6b7c1014048b81902db4adc221340c0f68c809190b4f2f8968",
     "docs/oem-source-acceptance/survey-view-20261202/stage-delta.json": "90d1ce5e41eb7d8852b49bfc28855abea41023514885b399adbe571920a2fe01",
     "rebuild/oem-updated/backend/diagnostics-adapter.sh": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/survey-method.js": "3dc72ff8dd7706c15d23dc4c8738d2042cb7bce19041df3a833358aff1354b2b",
-    "rebuild/oem-updated/stage_variant.py": "a2039332b1fca8a4a8e885cb31a44c8a6622963d64c95edc9b5de9c28af2a73f",
+    "rebuild/oem-updated/stage_variant.py": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",

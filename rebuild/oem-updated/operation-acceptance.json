@@ -479,10 +479,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_gps_and_voice_require_session_and_refuse_hardware_calls"
     },
     "get_wan_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.interfaces:status + netifd",
-      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py",
-      "limitations": "Native DHCP/static/PPPoE read status and bounded default-route selection; no PPPoE secret returned. PPPoE profile creation and physical WAN acceptance pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py; rebuild/oem-updated/wan-read-source-review.json",
+      "release_limitations": "Native DHCP/static/PPPoE read status and bounded default-route selection; no PPPoE secret returned. PPPoE profile creation and physical WAN acceptance pending.",
+      "candidate_review": "oem-wan-read-source-review.v1",
+      "source_review": "Exact staged WAN read method, invalid revision rejection, stale response suppression, native source and DHCP/static/PPPoE fixtures. WAN write acceptance remains blocked."
     },
     "get_wan_status": {
       "state": "SOURCE_COMPLETE",
