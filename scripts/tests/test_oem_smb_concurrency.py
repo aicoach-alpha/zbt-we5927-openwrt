@@ -1,4 +1,5 @@
 """Exercise the actual OEM tools handlers with deferred transport responses."""
+import fcntl
 import subprocess
 import unittest
 from pathlib import Path
@@ -52,3 +53,21 @@ const enabled = {ok:true,state:'enabled',service:'ksmbd',revision:'a'.repeat(64)
 })().catch(e=>{console.error(e);process.exitCode=1});
 """
         subprocess.run(['node', '-e', script, str(TOOLS)], check=True, timeout=5)
+
+    def test_native_lock_prevents_mutation_then_releases(self):
+        from test_oem_smb_startup import SmbStartup
+
+        fixture = SmbStartup()
+        fixture.setUp()
+        self.addCleanup(fixture.doCleanups)
+        fixture.install("samba4")
+        revision = fixture.revision()
+        with (fixture.d / "lock").open("w") as held:
+            fcntl.flock(held, fcntl.LOCK_EX)
+            denied = fixture.rpc("disableSmbStartup", REVISION=revision)
+            self.assertIn("busy", denied.stdout)
+            self.assertTrue((fixture.d / "enabled").exists())
+            self.assertFalse((fixture.d / "calls").exists())
+        result = fixture.rpc("disableSmbStartup", REVISION=revision)
+        self.assertIn("state=disabled", result.stdout)
+        self.assertEqual((fixture.d / "calls").read_text().splitlines(), ["disable"])

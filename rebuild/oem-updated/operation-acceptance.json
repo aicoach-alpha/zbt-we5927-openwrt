@@ -899,8 +899,8 @@
     "set_samba_status": {
       "state": "FIXTURE_PASS",
       "provider": "veci.v2.addon:disableSmbStartup",
-      "evidence": "scripts/tests/test_oem_smb_startup.py; scripts/tests/test_oem_smb_writes.py",
-      "limitations": "Disable-only installed single service, service identity and receipt validation, no share or runtime verification. Isolated fixture acceptance only; target and browser UAT pending."
+      "evidence": "scripts/tests/test_oem_smb_startup.py; scripts/tests/test_oem_smb_writes.py; scripts/tests/test_oem_smb_concurrency.py; docs/oem-source-acceptance/smb-startup-20261204/startup.log",
+      "limitations": "Confirmed disable-only startup control, single request and exclusion using the actual native lock. Stock CGI set_samba_status also accepts activation and applies a runtime service restart. Both stock paths have not been ported: only next-boot disable is implemented. Secure activation on an installed service and corresponding runtime/rollback policy remain open. Browser and physical UAT pending."
     },
     "set_static_dhcp": {
       "state": "SOURCE_COMPLETE",
