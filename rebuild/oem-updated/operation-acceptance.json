@@ -20,8 +20,9 @@
     },
     "change_password": {
       "state": "UNIMPLEMENTED",
-      "evidence": "scripts/tests/test_oem_password_lock.py; scripts/tests/test_oem_module_status.py#ModuleStatus.test_password_change_is_explicitly_locked_without_mutation; rebuild/oem-updated/stage_variant.py; rebuild/oem-updated/backend/webapi",
-      "limitations": "Explicit UI and backend refusal tested, stock password handler removed against exact vendor asset, dialog fields cleared and logout retained. Secure native current-password reauthentication, secret-safe password update and session invalidation not implemented. Browser and physical acceptance pending."
+      "evidence": "scripts/tests/test_oem_password_lock.py; scripts/tests/check_oem_password_provider.py; docs/oem-source-acceptance/password-integration-20261203/stage-delta.json; rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch",
+      "limitations": "UI and provider implemented. End-to-end receipt from the staged HTTPS endpoint through the restricted provider and re-login is still outstanding. Separate legacy CGI mutation route remains locked. Browser and device acceptance pending.",
+      "provider": "Stock masked dialog over authenticated HTTPS to rpc-sys.password_set with current-password validation and root session revocation"
     },
     "change_password_nocommit": {
       "state": "SOURCE_DISABLED_REVIEWED",

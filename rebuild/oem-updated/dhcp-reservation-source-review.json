@@ -8,14 +8,14 @@
     "set_static_dhcp": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json": "1517daff833844d1fd35b30009d421355861d7c77419562cd590ed7496205fec",
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "9668a65cdf10de7a0c79321d2b5a1de05031f61e7ec5957b00bc2cbfa9a11a2f",
+    "docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json": "299e92cd115a0d05e1b97da529b161c595441db6d9b139ab075e32a10f4c6bb5",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/dhcp-reservation-methods.js": "3ba0c7c3d92ed42a7278291587bbc8b57f6a4ed72cc7a18d2357a3bd432bfb5e",
-    "rebuild/oem-updated/stage_variant.py": "c49d3626fa304132afb18083788d07416f8d387ef01da219faa75e55765a8136",
+    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns": "bd260fa658cb7d7447681c5497f254536b91b0ddcf4f7682abf2b8da36499fc5",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",

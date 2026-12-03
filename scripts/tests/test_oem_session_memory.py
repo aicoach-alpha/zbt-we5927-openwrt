@@ -1,14 +1,13 @@
 """Exact vendor transport patch: memory-only token, no Vuex snapshot."""
-import ast,hashlib,json,os,subprocess,tempfile,unittest
+import sys,hashlib,json,os,subprocess,tempfile,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/"rebuild/oem-updated"
-def replacements():
- tree=ast.parse((BASE/"stage_variant.py").read_text())
- return next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="REPLACEMENTS" for t in n.targets))
+sys.path.insert(0,str(BASE))
+from stage_variant import REPLACEMENTS
 class SessionMemory(unittest.TestCase):
  def test_token_module_memory_only(self):
-  old,new=next((a,b) for a,b in replacements() if 'n="AC_TOKEN"' in a)
+  old,new=next((a,b) for a,b in REPLACEMENTS if 'n="AC_TOKEN"' in a)
   js=r"""
 const vm=require('vm'),assert=require('assert');
 let removes=0,sets=0,gets=0;
@@ -24,7 +23,7 @@ const fresh=vm.runInNewContext(source,{a});assert.equal(fresh.get(),undefined);a
 """
   subprocess.run(["node","-e",js,new],check=True,timeout=5)
  def test_snapshot_purge_without_hydration(self):
-  pairs=[(a,b) for a,b in replacements() if 'sessionStorage.getItem("store")' in a or 'sessionStorage.setItem("store"' in a]
+  pairs=[(a,b) for a,b in REPLACEMENTS if 'sessionStorage.getItem("store")' in a or 'sessionStorage.setItem("store"' in a]
   self.assertEqual(len(pairs),2)
   js=r"""
 const vm=require('vm'),assert=require('assert');
@@ -39,7 +38,7 @@ assert.equal(removed,2);
   ref=Path(os.environ["VECI_TEST_OEM_REFERENCE"])
   self.assertEqual(hashlib.sha256(ref.read_bytes()).hexdigest(),"80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9")
   code=subprocess.check_output(["unsquashfs","-cat","-offset","1184772",str(ref),"www/assets/js/app.d4300432.js"]).decode()
-  for a,b in replacements():
+  for a,b in REPLACEMENTS:
    self.assertEqual(code.count(a),1)
    code=code.replace(a,b)
   for banned in ('i.a.set(n,e)','i.a.get(n)','sessionStorage.getItem("store")','sessionStorage.setItem("store"','JSON.stringify(e.$store.state)'):
@@ -62,7 +61,7 @@ assert.equal(removed,2);
   self.assertEqual(sha(app),proof["changed_app_after"])
   self.assertEqual((p/"files/www/cgi-bin/webapi").read_bytes(),(BASE/"backend/webapi").read_bytes())
   code=app.read_text()
-  for old,new in replacements()[-3:]:
+  for old,new in REPLACEMENTS[-3:]:
    self.assertNotIn(old,code);self.assertEqual(code.count(new),2 if new=='sessionStorage.removeItem("store")' else 1)
   self.assertIn('e.headers["X-OEM-Session"]=t',code)
   self.assertIn('url:"/cgi-bin/webapi?op=logout",method:"post"',code)

@@ -14,7 +14,9 @@
     }
   },
   "modes_unchanged": true,
-  "manifest_sha256": "b2598c2d62f614642b7e71ea09e2d8f5869a4977fe05397d9fee49b415e999ad",
+  "manifest_sha256": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
   "full_restage": true,
-  "flash_allowed": false
+  "flash_allowed": false,
+  "password_restage_delta": "docs/oem-source-acceptance/password-integration-20261203/stage-delta.json",
+  "password_restage_delta_sha256": "e7d95109acdb3581f336d786066c0346ca9874664eff51f8ef62390eb3a3a31d"
 }

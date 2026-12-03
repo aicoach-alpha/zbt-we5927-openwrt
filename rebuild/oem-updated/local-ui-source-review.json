@@ -10,7 +10,7 @@
   "source_sha256": {
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "c49d3626fa304132afb18083788d07416f8d387ef01da219faa75e55765a8136",
+    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
     "scripts/tests/test_oem_language_view.py": "200cb8171bfe4b8041779737925a15fbd2a59894cae2c90f4fb2028bec86c065",
     "scripts/tests/test_oem_local_ui_source_review.py": "a5e76c6ae776e3d2c946f8a89b8a802678dbee6093f3cafffe0907453f62042d",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",

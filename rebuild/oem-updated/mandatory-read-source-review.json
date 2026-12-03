@@ -11,7 +11,7 @@
     "set_lan_config": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "9668a65cdf10de7a0c79321d2b5a1de05031f61e7ec5957b00bc2cbfa9a11a2f",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lan-pool-20261202/stage-delta.json": "7c0ab8b5944bc2550134ee6732208ea415509bc6742f571366b63163c1d7844e",
     "docs/oem-source-acceptance/network36-20261202/stage-delta.json": "ec18493703bb7a949a9ec5c45735158823e4ae0f6c91bda17631d1d936d25eb4",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
@@ -22,7 +22,7 @@
     "rebuild/oem-updated/frontend/dhcp-pool-save.js": "7c6e25781bae0b7d29af071ea45b4782b87bf1ebef2ed51914acfcdb292fa841",
     "rebuild/oem-updated/frontend/lan-read-method.js": "7eba0ac2be0ed46fb09ec87fd446f09b2496311aaee4e66c4c4189e9235b4673",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/stage_variant.py": "c49d3626fa304132afb18083788d07416f8d387ef01da219faa75e55765a8136",
+    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31",

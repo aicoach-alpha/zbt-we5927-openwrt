@@ -696,6 +696,7 @@ def watchdog_review_valid(op, row, reference, root=None):
 SESSION_OPS = {'login': 'SOURCE_COMPLETE', 'logout': 'SOURCE_COMPLETE', 'long_link': 'SOURCE_COMPLETE'}
 SESSION_SCHEMA = 'oem-memory-session-source-review.v1'
 SESSION_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'scripts/tests/test_oem_session_memory.py', 'scripts/tests/test_oem_session_diagnostic.py', 'scripts/tests/test_oem_password_lock.py', 'scripts/tests/test_oem_cgi_routes.py', 'docs/oem-session-candidate-20261202/full-stage-proof.json', 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'])
+SESSION_FILES.update(('rebuild/oem-updated/frontend/password-dialog-methods.js', 'docs/oem-source-acceptance/password-integration-20261203/stage-delta.json'))
 SESSION_LOGS = {'docs/oem-source-acceptance/session-20261202/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261202/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261202/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261202/cgi_routes.txt': 2}
 def session_review_valid(op, row, reference, root=None):
     if (op not in SESSION_OPS or row.get("state") != SESSION_OPS[op]

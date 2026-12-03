@@ -17,7 +17,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/menu_policy.py": "f0247cb896ca6061c6247a76216972c6c062b05c3fd7978d2461e1f4f0ba7d57",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "c49d3626fa304132afb18083788d07416f8d387ef01da219faa75e55765a8136",
+    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
     "scripts/tests/test_oem_menu_policy.py": "98c23a04c5a32a4bd17043c22cad1c0cc0431be1b68f3082a51400cc8bd0ee24",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_retired_actions.py": "8d2d8ff0a6200084bf812c9cc68d2818a2834e06ae832d8f98d22e15be41adb0",
@@ -27,7 +27,7 @@
     "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "7a609cbedf664b434bd72f30f25dac7932e704698b62c2ac09740688fa71e9b7",
     "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c",
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
-    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "646d8ac5a46a0ae144f719712f6fff5dcd4faac5dd3a1efa3cd37e112bb66727"
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "c94a28423e4af0ebad756447e8d43444684322e66b38b42952e5f3cab7dca5e8"
   },
   "scope": "source_disabled_only",
   "hardware_uat": "not_run",
