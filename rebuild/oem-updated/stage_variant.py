@@ -365,6 +365,12 @@ def stage(image, out):
             ('console.log(t),i.imei=t.imei,e||(i.set_imei=t.imei)', 'i.imei=t.imei'),
             ('beforeDestroyed:function()', 'beforeDestroy:function()'),
         ])
+        imei_source=(files / "www/assets/js" / name).read_text()
+        start=imei_source.index("getImeiState:function(")
+        end=imei_source.index("},created:function()",start)
+        edit_chunk(name, [(imei_source[start:end], (HERE / "frontend/imei-read-method.js").read_text().strip()),
+            ('created:function(){this.getImeiState(),this.timer=setInterval(this.getPollingState,2e3)},beforeDestroy:function(){clearInterval(this.timer)}',
+             'created:function(){this.startIdentityPolling()},activated:function(){this.startIdentityPolling()},deactivated:function(){this.stopIdentityPolling()},beforeDestroy:function(){this.stopIdentityPolling()}')])
         lan_name="chunk-2d22c110.8a7728fb.js"
         lan_source=(files / "www/assets/js" / lan_name).read_text()
         lan_start=lan_source.index("set_lan_config:function()")

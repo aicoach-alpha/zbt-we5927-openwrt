@@ -2,7 +2,7 @@ test_exact_vendor_anchors_and_patched_javascript (test_oem_retired_actions.Retir
 test_legacy_handlers_only_explain_unavailability (test_oem_retired_actions.RetiredActions.test_legacy_handlers_only_explain_unavailability) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.532s
+Ran 2 tests in 5.987s
 
 OK
 EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN

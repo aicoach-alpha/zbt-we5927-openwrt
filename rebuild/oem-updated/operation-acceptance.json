@@ -216,10 +216,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_gps_and_voice_require_session_and_refuse_hardware_calls"
     },
     "get_imei": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "we5927-lte status-fast",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity",
-      "limitations": "Masked cached identifier only; native modem status simulated. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_radio_lte_policy_and_masked_identity; rebuild/oem-updated/imei-source-review.json",
+      "release_limitations": "Masked cached identifier only; native modem status simulated. Isolated fixture acceptance only.",
+      "candidate_review": "oem-masked-identity-source-review.v1",
+      "source_review": "Exact staged masked-only read UI, single-flight and lifecycle invalidation, isolated backend and privileged-control denial fixtures. No physical modem or browser UAT."
     },
     "get_l2tp_msg": {
       "state": "FIXTURE_PASS",

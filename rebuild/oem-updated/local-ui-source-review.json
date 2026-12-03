@@ -10,14 +10,14 @@
   "source_sha256": {
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "cd776be88fb2be1534f89b7e0b3e9d59f86c608c55734152968da74754b12ab4",
+    "rebuild/oem-updated/stage_variant.py": "c49d3626fa304132afb18083788d07416f8d387ef01da219faa75e55765a8136",
     "scripts/tests/test_oem_language_view.py": "200cb8171bfe4b8041779737925a15fbd2a59894cae2c90f4fb2028bec86c065",
     "scripts/tests/test_oem_local_ui_source_review.py": "a5e76c6ae776e3d2c946f8a89b8a802678dbee6093f3cafffe0907453f62042d",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_smb_view.py": "314225da6495987c8df78a347c900c18a03314a06d458ae78dababa85183240b"
   },
   "logs": {
-    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "8fd2a9f5e01664d820f195c217182a2e83706f08d96f1a7a1bc2f731fc379c33",
+    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "7fee4b0d24447cf3c4e0673293c77b73289c7cd65a3cc55672a5223579695cd1",
     "docs/oem-source-acceptance/local-ui-20261201/language_view.txt": "027b0f54395be3ad28863acae9df0aa5655008d3544bde92b3145aac841f3872",
     "docs/oem-source-acceptance/local-ui-20261201/smb_view.txt": "c841b8eee3abb4016a44574faa33f53a17a46edb03b736cb02f80d3e23e3b2c3",
     "docs/oem-source-acceptance/local-ui-20261201/module_status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c"
@@ -26,5 +26,5 @@
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "source_base_commit": "fb7e1d5766708c59600fa600e8efdec9fea82283"
+  "source_base_commit": "05e9f33f06b703cdd3da1056b8b8979e54b47c12"
 }

@@ -796,6 +796,38 @@ def wan_read_review_valid(op, row, reference, root=None):
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
+IMEI_SCHEMA = 'oem-masked-identity-source-review.v1'
+IMEI_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/imei-20261203/stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/imei-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_oem_imei_guard.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte'])
+IMEI_LOGS = {'docs/source-acceptance/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261203/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261203/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261203/privileged.txt': 1}
+def imei_review_valid(op, row, reference, root=None):
+    if op!="get_imei" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=IMEI_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/imei-source-review.json").read_text())
+        if (r["schema"]!=IMEI_SCHEMA or r["reference_sha256"]!=reference or r["operations"]!={"get_imei":"SOURCE_COMPLETE"}
+            or r["scope"]!="masked_cached_identity_read_only_source" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
+            or set(r["source_sha256"])!=IMEI_FILES or set(r["logs"])!=set(IMEI_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        for name,count in IMEI_LOGS.items():
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        proof=json.loads((root/"docs/oem-source-acceptance/imei-20261203/stage-proof.json").read_text())
+        return (full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
+                and proof["full_restage"] is True and proof["flash_allowed"] is False and proof["unchanged_files"]==108
+                and proof["changed_file"]=="files/www/assets/js/chunk-2d0b2983.5d159001.js"
+                and proof["after"]==full["component_sha256"]["chunk-2d0b2983.5d159001.js"] and proof["before"]!=proof["after"]
+                and proof["manifest_sha256"]==full["manifest_sha256"]
+                and proof["source_stage_sha256"]==full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and full["imei_view_sha256"]==r["source_sha256"]["rebuild/oem-updated/frontend/imei-read-method.js"]
+                and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261203/ui.txt").read_text())
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -824,7 +856,8 @@ def check_candidate(manifest, acceptance):
                              or watchdog_review_valid(op, row, manifest["reference_sha256"])
                              or session_review_valid(op, row, manifest["reference_sha256"])
                              or survey_review_valid(op, row, manifest["reference_sha256"])
-                             or wan_read_review_valid(op, row, manifest["reference_sha256"])))):
+                             or wan_read_review_valid(op, row, manifest["reference_sha256"])
+                             or imei_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

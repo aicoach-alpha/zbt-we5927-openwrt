@@ -1,6 +1,6 @@
 test_reservation_read_and_guarded_delete (test_oem_dhcp_staged_transactions.StagedDhcpTransactions.test_reservation_read_and_guarded_delete) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.316s
+Ran 1 test in 0.477s
 
 OK

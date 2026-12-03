@@ -459,3 +459,21 @@ class PrebuildGate(unittest.TestCase):
             path=root/"rebuild/oem-updated/frontend/wan-read-method.js"
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(wan_read_review_valid("get_wan_config",row,self.a["reference_sha256"],root))
+
+    def test_masked_identity_receipt_keeps_modem_controls_and_release_locked(self):
+        import tempfile,shutil
+        from prebuild_gate import IMEI_FILES,IMEI_LOGS,imei_review_valid
+        self.assertNotIn("get_imei",check_candidate(self.m,self.a)[1])
+        self.assertIn("get_imei",check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in IMEI_FILES|set(IMEI_LOGS)|{"rebuild/oem-updated/imei-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["get_imei"]
+            self.assertTrue(imei_review_valid("get_imei",row,self.a["reference_sha256"],root))
+            self.assertFalse(imei_review_valid("set_imei",row,self.a["reference_sha256"],root))
+            self.assertFalse(imei_review_valid("get_imei",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/imei-read-method.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(imei_review_valid("get_imei",row,self.a["reference_sha256"],root))
