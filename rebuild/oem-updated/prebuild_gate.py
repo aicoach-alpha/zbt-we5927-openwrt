@@ -855,6 +855,43 @@ def smb_inventory_review_valid(op, row, reference, root=None):
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
+PASSWORD_PROOF = "docs/oem-source-acceptance/password-integration-20261203"
+PASSWORD_INPUTS = (
+    ".github/workflows/oem-updated-lab-image.yml",
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/frontend/password-dialog-methods.js",
+    "rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch",
+    "rebuild/veci-v2/packages/veci-v2-runtime/rpcsys-password-only.patch",
+    "scripts/tests/test_oem_password_lock.py",
+    f"{PASSWORD_PROOF}/stage-delta.json",
+    f"{PASSWORD_PROOF}/dialog.txt",
+    f"{PASSWORD_PROOF}/https-receipt.json",
+)
+
+
+def password_review_valid(op, row, reference, root=None):
+    if op != "change_password" or row.get("candidate_review") != "oem-password-https.v1":
+        return False
+    if row.get("state") != "SOURCE_COMPLETE" or not row.get("release_limitations"):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        hashes = json.loads((root / PASSWORD_PROOF / "inputs.json").read_text())
+        if set(hashes) != set(PASSWORD_INPUTS):
+            return False
+        for name in PASSWORD_INPUTS:
+            path = root / name
+            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != hashes[name]:
+                return False
+        delta = json.loads((root / PASSWORD_PROOF / "stage-delta.json").read_text())
+        return (delta["reference"] == reference and delta["full_restage"] is True
+                and delta["flash_allowed"] is False
+                and hashes[f"{PASSWORD_PROOF}/https-receipt.json"] ==
+                "f9056c08b21722cb97b93ec3262d5825e28fa9aac5baab9406176a344bc8b760")
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -885,6 +922,7 @@ def check_candidate(manifest, acceptance):
                              or survey_review_valid(op, row, manifest["reference_sha256"])
                              or wan_read_review_valid(op, row, manifest["reference_sha256"])
                              or imei_review_valid(op, row, manifest["reference_sha256"])
+                             or password_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})

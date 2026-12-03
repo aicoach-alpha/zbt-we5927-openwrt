@@ -19,10 +19,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "change_password": {
-      "state": "UNIMPLEMENTED",
-      "evidence": "scripts/tests/test_oem_password_lock.py; scripts/tests/check_oem_password_provider.py; docs/oem-source-acceptance/password-integration-20261203/stage-delta.json; rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch",
-      "limitations": "UI and provider implemented. End-to-end receipt from the staged HTTPS endpoint through the restricted provider and re-login is still outstanding. Separate legacy CGI mutation route remains locked. Browser and device acceptance pending.",
-      "provider": "Stock masked dialog over authenticated HTTPS to rpc-sys.password_set with current-password validation and root session revocation"
+      "state": "SOURCE_COMPLETE",
+      "evidence": "scripts/tests/test_oem_password_lock.py; scripts/tests/check_oem_password_provider.py; docs/oem-source-acceptance/password-integration-20261203/stage-delta.json; rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch; docs/oem-source-acceptance/password-integration-20261203/https-receipt.json",
+      "provider": "Stock masked dialog over authenticated HTTPS to rpc-sys.password_set with current-password validation and root session revocation",
+      "candidate_review": "oem-password-https.v1",
+      "source_review": "Masked stock dialog and TLS session matrix with the restricted native provider; 10 assertions passed on isolated host.",
+      "release_limitations": "Target MIPS/mbedTLS firmware, real browser, and physical unit acceptance pending."
     },
     "change_password_nocommit": {
       "state": "SOURCE_DISABLED_REVIEWED",

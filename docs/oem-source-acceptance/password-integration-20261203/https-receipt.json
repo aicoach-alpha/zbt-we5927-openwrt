@@ -1,0 +1,18 @@
+{
+  "scope": "isolated native host Linux, OpenSSL ustream, signed-lab MIPS firmware not executed",
+  "network": "none",
+  "uhttpd": "373145f72c884c36a2b16f7f47e74ffae06bd754",
+  "rpcd": "d99f703e4035d03fbcfbada3cb697db346c2b984",
+  "checks": [
+    "TLS login with existing disposable root credential",
+    "second independent HTTPS session",
+    "both live HTTPS sessions have password_set permission",
+    "anonymous request rejected",
+    "incorrect current credential rejected",
+    "restricted native provider rotated synthetic root over HTTPS",
+    "revoked caller token denied",
+    "revoked other token denied",
+    "old credential denied after rotation",
+    "new credential opens fresh HTTPS session"
+  ]
+}

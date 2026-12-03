@@ -406,13 +406,16 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("set_lan_config",check(self.m,self.a)[1])
         self.assertIn("set_wan_config",check_candidate(self.m,self.a)[1])
 
-    def test_memory_session_review_keeps_release_and_password_locked(self):
+    def test_memory_session_and_password_have_separate_source_evidence(self):
         import tempfile,shutil
         from prebuild_gate import SESSION_OPS,SESSION_FILES,SESSION_LOGS,session_review_valid
         ops=set(SESSION_OPS)
         self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
-        self.assertIn("change_password",check_candidate(self.m,self.a)[1])
+        self.assertNotIn("change_password",check_candidate(self.m,self.a)[1])
+        self.assertIn("change_password",check(self.m,self.a)[1])
+        from prebuild_gate import password_review_valid
+        self.assertFalse(password_review_valid("change_password", self.a["operations"]["change_password"], "other"))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in SESSION_FILES|set(SESSION_LOGS)|{"rebuild/oem-updated/session-source-review.json"}:
