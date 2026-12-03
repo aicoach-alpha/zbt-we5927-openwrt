@@ -5,7 +5,7 @@ from pathlib import Path
 REQUIRED = {
     "busybox", "firewall4", "nftables-json", "dnsmasq", "ip-tiny",
     "coreutils-timeout", "flock", "curl", "ca-bundle", "iw", "swconfig",
-    "ppp", "ppp-mod-pppoe", "pppoe-discovery", "rpcd", "jsonfilter",
+    "ppp", "ppp-mod-pppoe", "pppoe-discovery", "rpcd", "rpcd-mod-rpcsys", "jsonfilter",
     "uhttpd", "uhttpd-mod-ubus", "libubox", "fwtool", "ucert",
     "veci-v2-runtime", "veci-v2-sms", "veci-v2-ipv6",
     "veci-v2-package-manager", "veci-wifi-guardian", "we5927-lte",

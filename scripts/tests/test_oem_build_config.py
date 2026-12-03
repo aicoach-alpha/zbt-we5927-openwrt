@@ -21,9 +21,9 @@ class BuildConfig(unittest.TestCase):
    with self.assertRaises(ValueError):check(base+"\n"+line)
   self.assertEqual(check(base+"\n# CONFIG_PACKAGE_luci is not set"),([],[]))
 
- def test_required_radio_modem_and_ipv6_packages_are_builtin(self):
+ def test_required_device_and_runtime_packages_are_builtin(self):
   base="\n".join(sorted(k+"=y" for k in TARGET|{"CONFIG_PACKAGE_"+p for p in REQUIRED}))
-  for pkg in ("kmod-mt7603","wpad-basic-mbedtls","kmod-usb-net-rndis","kmod-usb-serial-option","odhcp6c","odhcpd-ipv6only","dropbear"):
+  for pkg in ("kmod-mt7603","wpad-basic-mbedtls","kmod-usb-net-rndis","kmod-usb-serial-option","odhcp6c","odhcpd-ipv6only","dropbear","rpcd-mod-rpcsys"):
    key="CONFIG_PACKAGE_"+pkg
    with self.subTest(package=pkg):
     self.assertIn(key,check(base.replace(key+"=y","# "+key+" is not set"))[0])

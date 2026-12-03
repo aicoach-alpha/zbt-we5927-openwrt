@@ -47,7 +47,7 @@ jobs:
           sh scripts/stage-veci-reliability-rc.sh "$root"
           sh rebuild/veci-v2/ci/stage-v2-source.sh "$root"
           # Reuse the restricted provider from shared source commit 7117370.
-          # Leave remote rotation disabled pending authenticated UI and end-to-end acceptance.
+          # The stock password UI stays locked pending authenticated end-to-end acceptance.
           rpcd="$root/package/system/rpcd"
           grep -Fxq 'PKG_SOURCE_VERSION:=d99f703e4035d03fbcfbada3cb697db346c2b984' "$rpcd/Makefile"
           patch_path="$rpcd/patches/990-veci-password-only.patch"
@@ -70,6 +70,10 @@ jobs:
           grep -Fxq 'REQUIRE_IMAGE_METADATA=1' "$platform"
           sed -i '/^REQUIRE_IMAGE_METADATA=1$/a REQUIRE_IMAGE_SIGNATURE=1' "$platform"
           cp source/openwrt-we5927.config "$root/.config"
+          # Enable the restricted provider only for the OEM variant. Keep the common
+          # seed intact and reject a stale or ambiguous package selection.
+          test "$(grep -Fxc '# CONFIG_PACKAGE_rpcd-mod-rpcsys is not set' "$root/.config")" = 1
+          sed -i 's/^# CONFIG_PACKAGE_rpcd-mod-rpcsys is not set$/CONFIG_PACKAGE_rpcd-mod-rpcsys=y/' "$root/.config"
           cat >> "$root/.config" <<'PKGS'
           CONFIG_PACKAGE_veci-v2-runtime=y
           CONFIG_PACKAGE_veci-v2-package-manager=y
@@ -180,6 +184,8 @@ jobs:
           PYCODE
           cmp "$rom/etc/oem-updated-release.json" "$root/files/etc/oem-updated-release.json"
           cmp "$rom/etc/opkg/keys/1d8759d36251c36c" rebuild/veci-v2/trust/1d8759d36251c36c
+          test -s "$rom/usr/lib/rpcd/rpcsys.so"
+          test "$(realpath "$rom/usr/lib/rpcd/rpcsys.so")" = "$rom/usr/lib/rpcd/rpcsys.so"
           test -x "$rom/usr/sbin/we5927-lte"
           test -s "$rom/etc/oem-updated-release.json"
           test ! -e "$rom/dev"
