@@ -1,0 +1,217 @@
+--- a/main.c
++++ b/main.c
+@@ -32,14 +32,15 @@
+ #include <rpcd/uci.h>
+ 
+ static struct ubus_context *ctx;
+-static bool respawn = false;
++static volatile sig_atomic_t respawn;
++static volatile sig_atomic_t freeze_requested;
+ 
+ int rpc_exec_timeout = RPC_EXEC_DEFAULT_TIMEOUT;
+ 
+ static void
+ handle_signal(int sig)
+ {
+-	rpc_session_freeze();
++	freeze_requested = 1;
+ 	uloop_cancelled = true;
+ 	respawn = (sig == SIGHUP);
+ }
+@@ -127,6 +128,8 @@
+ 		rpc_session_thaw();
+ 
+ 	uloop_run();
++	if (freeze_requested)
++		rpc_session_freeze();
+ 	ubus_free(ctx);
+ 	uloop_done();
+ 
+--- a/plugin.c
++++ b/plugin.c
+@@ -481,6 +481,8 @@
+ 	.session_destroy_cb = rpc_session_destroy_cb,
+ 	.exec               = rpc_exec,
+ 	.exec_timeout       = &rpc_exec_timeout,
++	.prepare_root_rotation = rpc_session_prepare_root_rotation,
++	.revoke_root_logins = rpc_session_revoke_root_logins,
+ };
+ 
+ static int
+--- a/include/rpcd/session.h
++++ b/include/rpcd/session.h
+@@ -52,6 +52,8 @@
+ 	struct avl_tree acls;
+ 
+ 	int timeout;
++	/* Set by successful login only; session data is client-mutable. */
++	bool independent_password;
+ };
+ 
+ struct rpc_session_data {
+@@ -71,6 +73,8 @@
+ 	int sort_len;
+ };
+ 
++bool rpc_session_prepare_root_rotation(void);
++void rpc_session_revoke_root_logins(void);
+ int rpc_session_api_init(struct ubus_context *ctx);
+ 
+ bool rpc_session_access(const char *sid, const char *scope,
+--- a/include/rpcd/plugin.h
++++ b/include/rpcd/plugin.h
+@@ -55,6 +55,8 @@
+                 void *priv, struct ubus_context *ctx,
+                 struct ubus_request_data *req);
+     int *exec_timeout;
++    bool (*prepare_root_rotation)(void);
++    void (*revoke_root_logins)(void);
+ };
+ 
+ struct rpc_plugin {
+--- a/session.c
++++ b/session.c
+@@ -23,6 +23,7 @@
+ #include <libubox/blobmsg.h>
+ #include <libubox/utils.h>
+ #include <libubus.h>
++#include <errno.h>
+ #include <fnmatch.h>
+ #include <glob.h>
+ #include <uci.h>
+@@ -700,6 +701,11 @@
+ 	if (!ses)
+ 		return UBUS_STATUS_NOT_FOUND;
+ 
++	/* The login name is used by reclaim/thaw to restore privileges. */
++	blobmsg_for_each_attr(attr, tb[RPC_SS_VALUES], rem)
++		if (!strcmp(blobmsg_name(attr), "username"))
++			return UBUS_STATUS_PERMISSION_DENIED;
++
+ 	blobmsg_for_each_attr(attr, tb[RPC_SS_VALUES], rem) {
+ 		if (!blobmsg_name(attr)[0])
+ 			continue;
+@@ -778,10 +784,19 @@
+ 		return UBUS_STATUS_NOT_FOUND;
+ 
+ 	if (!tb[RPC_SG_KEYS]) {
+-		avl_remove_all_elements(&ses->data, data, avl, ndata)
++		avl_for_each_element_safe(&ses->data, data, avl, ndata) {
++			if (!strcmp(data->avl.key, "username"))
++				continue;
++			avl_delete(&ses->data, &data->avl);
+ 			free(data);
++		}
+ 		return 0;
+ 	}
++
++	blobmsg_for_each_attr(attr, tb[RPC_SG_KEYS], rem)
++		if (blobmsg_type(attr) == BLOBMSG_TYPE_STRING &&
++		    !strcmp(blobmsg_get_string(attr), "username"))
++			return UBUS_STATUS_PERMISSION_DENIED;
+ 
+ 	blobmsg_for_each_attr(attr, tb[RPC_SG_KEYS], rem) {
+ 		if (blobmsg_type(attr) != BLOBMSG_TYPE_STRING)
+@@ -1157,6 +1172,16 @@
+ 	return ses;
+ }
+ 
++static void
++rpc_session_note_credentials(struct rpc_session *ses, bool reclaimed,
++                             const char *username, const char *password_source)
++{
++    /* A reclaimed session may still carry ACLs from its first login. */
++    ses->independent_password = (!reclaimed || ses->independent_password) &&
++        password_source && *password_source && strcmp(username, "root") &&
++        strncmp(password_source, "$p$", 3);
++}
++
+ static int
+ rpc_handle_login(struct ubus_context *ctx, struct ubus_object *obj,
+                  struct ubus_request_data *req, const char *method,
+@@ -1201,6 +1226,7 @@
+ 
+ 	ses = rpc_reclaim_apply_session(blobmsg_get_string(tb[RPC_L_USERNAME]));
+ 
++	bool reclaimed = ses != NULL;
+ 	if (!ses)
+ 		ses = rpc_session_create(timeout);
+ 
+@@ -1209,6 +1235,8 @@
+ 		goto out;
+ 	}
+ 
++	rpc_session_note_credentials(ses, reclaimed, blobmsg_get_string(tb[RPC_L_USERNAME]),
++	                             uci_lookup_option_string(uci, login, "password"));
+ 	rpc_login_setup_acls(ses, login);
+ 
+ 	rpc_session_set(ses, tb[RPC_L_USERNAME]);
+@@ -1446,6 +1474,43 @@
+ 		list_add(&cb->list, &destroy_callbacks);
+ }
+ 
++/* Frozen entries from a prior shutdown cannot reliably be attributed to a
++ * principal. Remove stale entries before changing credentials; live sessions
++ * with independently authenticated credentials retain their original access. */
++bool rpc_session_prepare_root_rotation(void)
++{
++	struct dirent *entry;
++	DIR *dir = opendir(RPC_SESSION_DIRECTORY);
++	bool ok = true;
++
++	if (!dir)
++		return errno == ENOENT;
++	for (;;) {
++		errno = 0;
++		entry = readdir(dir);
++		if (!entry) {
++			ok = errno == 0;
++			break;
++		}
++		if (rpc_validate_sid(entry->d_name) &&
++		    unlinkat(dirfd(dir), entry->d_name, 0) && errno != ENOENT) {
++			ok = false;
++			break;
++		}
++	}
++	return closedir(dir) == 0 && ok;
++}
++
++void rpc_session_revoke_root_logins(void)
++{
++	struct rpc_session *ses, *next;
++
++	avl_for_each_element_safe(&sessions, ses, avl, next) {
++		if (!ses->independent_password && strcmp(ses->id, RPC_DEFAULT_SESSION_ID))
++			rpc_session_destroy(ses);
++	}
++}
++
+ void rpc_session_freeze(void)
+ {
+ 	struct stat s;
+--- a/sys.c
++++ b/sys.c
+@@ -126,6 +126,9 @@
+ 	if (!match || strcmp(match, entry->sp_pwdp))
+ 		return UBUS_STATUS_PERMISSION_DENIED;
+ 
++	if (!ops->prepare_root_rotation())
++		return UBUS_STATUS_UNKNOWN_ERROR;
++
+ 	if (stat(passwd, &s))
+ 		return UBUS_STATUS_NOT_FOUND;
+ 
+@@ -182,8 +185,10 @@
+ 		int status = 0;
+ 		pid_t waited;
+ 		do { waited = waitpid(pid, &status, 0); } while (waited < 0 && errno == EINTR);
+-		return (sent && waited == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0)
+-		       ? 0 : UBUS_STATUS_UNKNOWN_ERROR;
++		if (waited != pid || !WIFEXITED(status) || WEXITSTATUS(status) != 0)
++			return UBUS_STATUS_UNKNOWN_ERROR;
++		ops->revoke_root_logins();
++		return sent ? 0 : UBUS_STATUS_UNKNOWN_ERROR;
+ 	}
+ }
+ 
