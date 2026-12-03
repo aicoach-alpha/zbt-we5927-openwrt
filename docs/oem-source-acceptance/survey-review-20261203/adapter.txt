@@ -1,0 +1,6 @@
+test_commands_and_guards (test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.846s
+
+OK

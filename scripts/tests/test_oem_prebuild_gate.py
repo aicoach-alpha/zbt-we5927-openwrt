@@ -424,3 +424,20 @@ class PrebuildGate(unittest.TestCase):
             path=root/"scripts/tests/test_oem_session_memory.py"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(session_review_valid("login",row,self.a["reference_sha256"],root))
+
+    def test_survey_scope_retains_release_gate(self):
+        import tempfile,shutil
+        from prebuild_gate import SURVEY_FILES,SURVEY_LOGS,survey_review_valid
+        self.assertNotIn("site_survey",check_candidate(self.m,self.a)[1])
+        self.assertIn("site_survey",check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in SURVEY_FILES|SURVEY_LOGS|{"rebuild/oem-updated/survey-source-review.json"}:
+                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=self.a["operations"]["site_survey"]
+            self.assertTrue(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))
+            self.assertFalse(survey_review_valid("site_survey",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/survey-method.js"
+            path.write_text(path.read_text()+"\n// drift\n")
+            self.assertFalse(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))

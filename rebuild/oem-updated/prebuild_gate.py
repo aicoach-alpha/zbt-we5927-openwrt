@@ -730,6 +730,40 @@ def session_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+SURVEY_SCHEMA = 'oem-survey-source-review.v1'
+SURVEY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/survey-review-20261203/exact-stage.json', 'docs/oem-source-acceptance/survey-view-20261202/stage-delta.json', 'rebuild/oem-updated/backend/diagnostics-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/survey-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_diagnostics_adapter.py', 'scripts/tests/test_oem_survey_view.cjs', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
+SURVEY_LOGS = set(['docs/oem-source-acceptance/survey-review-20261203/adapter.txt', 'docs/oem-source-acceptance/survey-review-20261203/ui.txt', 'docs/source-acceptance/wifi_survey_channel.txt'])
+def survey_review_valid(op, row, reference, root=None):
+    if op != "site_survey" or row.get("state") != "SOURCE_COMPLETE" or row.get("candidate_review") != SURVEY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/survey-source-review.json").read_text())
+        if (r["schema"]!=SURVEY_SCHEMA or r["reference_sha256"]!=reference or r["operations"]!={"site_survey":"SOURCE_COMPLETE"}
+            or r["scope"]!="bounded_2g_survey_source_only" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
+            or set(r["source_sha256"])!=SURVEY_FILES or set(r["logs"])!=SURVEY_LOGS):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in (("docs/source-acceptance/wifi_survey_channel.txt",4),("docs/oem-source-acceptance/survey-review-20261203/adapter.txt",1)):
+            log=(root/name).read_text()
+            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        ui=(root/"docs/oem-source-acceptance/survey-review-20261203/ui.txt").read_text().splitlines()
+        proof=json.loads((root/"docs/oem-source-acceptance/survey-review-20261203/exact-stage.json").read_text())
+        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        delta=json.loads((root/"docs/oem-source-acceptance/survey-view-20261202/stage-delta.json").read_text())
+        return (ui==["chunk-2d0a421e.a9021053.js PASS","chunk-74ad2fa9.83e873d7.js PASS"]
+                and proof["flash_allowed"] is False and proof["hardware_uat"]=="not_run" and proof["browser_uat"]=="not_run"
+                and full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
+                and proof["source_stage_sha256"]==full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and proof["manifest_sha256"]==full["manifest_sha256"]==delta["manifest_sha256"]
+                and proof["diagnostic_adapter_sha256"]==r["source_sha256"]["rebuild/oem-updated/backend/diagnostics-adapter.sh"]
+                and proof["components"]=={n:x["after"] for n,x in delta["changed"].items()})
+    except (OSError,ValueError,TypeError,KeyError):
+        return False
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -756,7 +790,8 @@ def check_candidate(manifest, acceptance):
                              or power_review_valid(op, row, manifest["reference_sha256"])
                              or restore_review_valid(op, row, manifest["reference_sha256"])
                              or watchdog_review_valid(op, row, manifest["reference_sha256"])
-                             or session_review_valid(op, row, manifest["reference_sha256"])))):
+                             or session_review_valid(op, row, manifest["reference_sha256"])
+                             or survey_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:

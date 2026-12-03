@@ -971,10 +971,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "site_survey": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:survey",
-      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; scripts/tests/test_oem_survey_view.cjs; docs/oem-source-acceptance/survey-view-20261202/stage-delta.json",
-      "limitations": "Native survey ACL, strict bounded whole-array validation, hidden SSIDs, nullable signal and 2.4GHz channel mapping. Both staged OEM methods exercised offline, including literal 0x-prefixed SSID, timeout, invalid response and refresh; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; scripts/tests/test_oem_survey_view.cjs; docs/oem-source-acceptance/survey-view-20261202/stage-delta.json; rebuild/oem-updated/survey-source-review.json",
+      "release_limitations": "Native survey ACL, strict bounded whole-array validation, hidden SSIDs, nullable signal and 2.4GHz channel mapping. Both staged OEM methods exercised offline, including literal 0x-prefixed SSID, timeout, invalid response and refresh; target applet/service, live networking and original OEM browser UAT pending.",
+      "candidate_review": "oem-survey-source-review.v1",
+      "source_review": "Exact staged two-view method and current diagnostics adapter; bounded native survey fixtures and native source receipt. No live RF/browser/target timeout acceptance."
     },
     "sysupgrade_backup": {
       "state": "SOURCE_COMPLETE",
