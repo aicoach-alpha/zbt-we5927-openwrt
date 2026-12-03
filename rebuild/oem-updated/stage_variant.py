@@ -665,7 +665,10 @@ def stage(image, out):
             "description": "Authenticated OEM read-only development API",
             "read": {"ubus": {"oem.updated": ["read"]}}},
             "oem-updated-write": {"description": "Authenticated OEM configuration API",
-                "write": {"ubus": {"oem.updated": ["write"]}}}}, indent=2)+"\n")
+                "write": {"ubus": {"oem.updated": ["write"]}}},
+            "oem-password-admin": {
+                "description": "Rotate root password after current credential verification",
+                "write": {"ubus": {"rpc-sys": ["password_set"]}}}}, indent=2)+"\n")
         defaults = files / "etc/uci-defaults/97-oem-updated-https"
         defaults.parent.mkdir(parents=True)
         shutil.copyfile(HERE / "backend/97-oem-updated-https", defaults)
