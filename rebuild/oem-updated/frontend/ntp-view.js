@@ -26,7 +26,13 @@
    return Promise.resolve().then(()=>{if(epoch!==this.epoch)return null;return this.$req.post('/webapi?op=set_ntp',body);}).then(r=>{
     if(epoch!==this.epoch)return;
     if(!r||r.code!=='1')throw Error('Unconfirmed');
-    this.message='Configuration accepted. Refresh to read back; synchronization not verified.';
+    return this.$req.get('/webapi?op=get_ntp').then(observed=>{
+     if(epoch!==this.epoch)return;
+     if(!observed||observed.code!=='1'||Object.keys(body).some(k=>observed[k]!==body[k]))throw Error('Readback mismatch');
+     this.snapshot={client:observed.enable_ntp_client,server:observed.enable_ntp_server,timezone:observed.timezone};
+     this.primary=observed.server_primary;this.secondary=observed.server_secondary;
+     this.message='Configuration saved and read back. Time synchronization not verified.';
+    });
    }).catch(()=>{if(epoch===this.epoch)this.message='Change not confirmed. Refresh before retrying.';}).finally(()=>{if(epoch===this.epoch)this.busy=false;});
   }
  },

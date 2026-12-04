@@ -1,0 +1,53 @@
+{
+  "base_commit": "fbf36b8a3ef92af14cea31f96648e85e7a5c9399",
+  "candidate_base": "ca12529b500259e7ce341809a9bab3631fb0e001",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+  "source_stage_sha256": "ef31b3878c8fb07cb3068872bd48d2b6f3578615ce22e43a1db99638009fa107",
+  "changes": {
+    "files/www/assets/js/chunk-2d21dbcb.d508d1ac.js": {
+      "before": "939c1e586e856586738bade68c2417a688a400d9c90815fcdfa418c0502c7b6b",
+      "after": "c6fdcdff51adf4d5595943f1b07af76f285430dc24939b9c23dc717d6248c1b5"
+    },
+    "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": {
+      "before": "964b33789500f960220b2539e789a7f9b8b501a67c4990edec15830f9ee2954a",
+      "after": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1"
+    },
+    "files/www/assets/js/chunk-2d22c110.8a7728fb.js": {
+      "before": "a611678e5bd19cffa30786010b7fd5ad751900df387f1693725759f56dedc6c4",
+      "after": "03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861"
+    },
+    "development-manifest.json": {
+      "before": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
+      "after": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4"
+    },
+    "files/www/assets/js/chunk-2d2266bc.9711a822.js": {
+      "before": "21898957aff60431a43733b84c946932e8862bfd94aaa639e08078d44f02eda5",
+      "after": "6916a11d0a4c11d57a33a4578849924db25efb2b597258ab8584bf79746e61a7"
+    },
+    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": {
+      "before": "db61ad4b57b067f4bc5d3365e7f38b7e985453f2fcc07b84ba96ac8ec52c8d81",
+      "after": "630560647f82787dbd311e46c5602419c07636b85968addfde2bd7705a3cd3f0"
+    }
+  },
+  "added": [],
+  "removed": [],
+  "full_restage": true,
+  "source_sha256": {
+    "rebuild/oem-updated/frontend/ntp-view.js": "c619430094bf81a6af1ed80430d0aedbaf61ffdf44931b3e4c62f7669060cc19",
+    "rebuild/oem-updated/frontend/firewall-defaults-view.js": "3f0b2bb7a2c4c78ecb6273c67c06b349a067ffe81fd45e2aa20c6200417daec8",
+    "rebuild/oem-updated/frontend/interface-status-methods.js": "42e11b02b929354b69f4df120c35885f943d56f1c1f1cbaf26b37f387a4f8ab8",
+    "scripts/tests/test_oem_ntp_view.py": "03bc62fbdc7110159949e1f45a4eff1642acbaca56939313063993ebca150ad7",
+    "scripts/tests/test_oem_firewall_defaults_view.py": "ba08f5092168148c6d5db9a61ebe06f228e847659f2c24fd4bf8ae198db1e621",
+    "scripts/tests/test_oem_interface_status_view.py": "c3816bd8af9bbc5de7ab6bddde2f633f538bb8217ab823a30cb37633b31d5fe3"
+  },
+  "logs": {
+    "docs/frontend-joint-20261204/interface_status_view.txt": "7fc8e2c85bcafcc070930021a66ae4effe2a69f1e90e59d4b71d38ec77800fb5",
+    "docs/frontend-joint-20261204/firewall_defaults_view.txt": "4bb9680e86bf496e66cef6206b6d3ae0f710bd1c1e344e5c2a2326d56803b006",
+    "docs/frontend-joint-20261204/ntp_view.txt": "38b774e406c342366d206d6e2983a62cc48dffc3f25c2e973d7f3186259b90a4"
+  },
+  "exact_components_syntax": 3,
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

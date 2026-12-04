@@ -25,13 +25,27 @@
     if(this.busy||!/^[0-9a-f]{64}$/.test(this.revision)||!(defaults?flag(this.drop)&&flag(this.syn):flag(this.offload)))return;
     if(!window.confirm(defaults?'Save supported firewall defaults?':'Change software flow offload? Native policy may reject conflicting rules.'))return;
     const revision=this.revision,body=defaults?{revision,confirmation:'SAVE_FIREWALL_DEFAULTS',drop_invalid:this.drop,syn_flood:this.syn}:{revision,confirmation:'SAVE_SOFTWARE_OFFLOAD',status:this.offload};
+    const previousWan=this.wan,previousHardware=this.hardware;
     this.invalidate();const epoch=this.epoch;this.busy=true;
     return Promise.resolve().then(()=>{
      if(epoch!==this.epoch)return;
      return this.$req.post('/webapi?op='+write,body);
     }).then(r=>{
      if(!r||r.code!=='1')throw Error('Unconfirmed');
-     if(epoch===this.epoch)this.message='Configuration accepted. Refresh to read back; runtime behavior not verified.';
+     if(epoch!==this.epoch)return;
+     return this.$req.get('/webapi?op='+read).then(observed=>{
+      if(epoch!==this.epoch)return;
+      const d=observed&&observed.data;
+      if(!observed||observed.code!=='1'||!/^[0-9a-f]{64}$/.test(observed.revision||'')||!d)throw Error('Readback unavailable');
+      if(defaults){
+       if(d.drop_invalid!==body.drop_invalid||d.syn_flood!==body.syn_flood||d.wan_input!==previousWan)throw Error('Readback mismatch');
+       this.drop=d.drop_invalid;this.syn=d.syn_flood;this.wan=d.wan_input;
+      }else{
+       if(d.status!==body.status||d.hardware_configured!==previousHardware)throw Error('Readback mismatch');
+       this.offload=d.status;this.hardware=d.hardware_configured;
+      }
+      this.revision=observed.revision;this.message='Configuration saved and read back. Runtime packet behavior not verified.';
+     });
     }).catch(()=>{if(epoch===this.epoch)this.message='Change not confirmed. Refresh before retrying.';}).finally(()=>{if(epoch===this.epoch)this.busy=false;});
    }
   },

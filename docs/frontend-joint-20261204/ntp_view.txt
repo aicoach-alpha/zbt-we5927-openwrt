@@ -1,0 +1,6 @@
+test_read_only_flags_and_guarded_server_update (test_oem_ntp_view.NtpView.test_read_only_flags_and_guarded_server_update) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.368s
+
+OK

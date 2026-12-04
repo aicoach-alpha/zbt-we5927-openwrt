@@ -1,0 +1,6 @@
+test_both_native_views_and_fail_closed (test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.368s
+
+OK
