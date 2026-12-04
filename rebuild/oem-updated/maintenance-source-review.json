@@ -1,6 +1,6 @@
 {
   "schema": "oem-maintenance-source-review.v1",
-  "source_base_commit": "05e9f33f06b703cdd3da1056b8b8979e54b47c12",
+  "source_base_commit": "a9c578df",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "sysupgrade_upload_file": "SOURCE_COMPLETE",
@@ -15,7 +15,7 @@
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/firmware-view.js": "cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/frontend/tools.js": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
+    "rebuild/oem-updated/frontend/tools.js": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
     "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
@@ -50,7 +50,7 @@
     "docs/oem-source-acceptance/maintenance-20261201/system.txt": "76ba834567221116c6d63d1ab33847056e8be50c327b18446b4650ba3bed7612",
     "docs/oem-source-acceptance/maintenance-20261201/reboot-ui.txt": "eca3ebc0d9dacab9e87cee6c8c7f3284386262c70d0d7ed4b96c121690323bcb",
     "docs/oem-source-acceptance/maintenance-20261201/reboot-native.txt": "47a14c11bf84dfdeed3db05854af79c424d08bb7f65071849c9d23580a8727ae",
-    "docs/oem-source-acceptance/maintenance-20261201/staged-current.txt": "12a5a780287c892b9baaacff2d4c68517b2bf955476d13d34e0d31f9061a5a5c"
+    "docs/oem-source-acceptance/maintenance-20261201/staged-current.txt": "cddd62eb5a3271e8a89b6de4af88909a4ed4e040fdb2e0ac241b68be7fc60022"
   },
   "scope": "verify_only_and_confirmed_maintenance_source_only",
   "browser_uat": "not_run",

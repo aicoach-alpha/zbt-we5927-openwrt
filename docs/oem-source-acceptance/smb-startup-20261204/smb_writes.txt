@@ -1,0 +1,6 @@
+test_disable_receipt (test_oem_smb_writes.SmbWrite.test_disable_receipt) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.256s
+
+OK
