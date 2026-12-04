@@ -27,8 +27,8 @@ function clearSession() {
   el('login').hidden = false;
   el('login').reset();
   for (const input of el('tools').querySelectorAll('input[type=file]')) input.value = '';
+  cancelFirmwareVerification();
   el('firmware-form').reset();
-  el('firmware-result').textContent = '';
   el('backup-restore-file').dispatchEvent(new Event('change'));
   el('backup-message').textContent = '';
   dhcpRevision = ''; el('dhcp-form').reset(); el('dhcp-save').disabled = true;
@@ -83,24 +83,38 @@ el('logout').onclick=async () => {
 };
 el('sms-refresh').onclick=()=>globalThis.VeciSmsCenter.refresh();
 el('dns-refresh').onclick=()=>globalThis.VeciDnsSettings.refresh();
+let firmwareRequest = null;
+function cancelFirmwareVerification() {
+  if (firmwareRequest) firmwareRequest.abort();
+  firmwareRequest = null;
+  el('firmware-result').textContent = '';
+  el('firmware-submit').disabled = false;
+}
+el('firmware-image').onchange = cancelFirmwareVerification;
+el('firmware-sha').oninput = cancelFirmwareVerification;
 el('firmware-form').onsubmit=async e=>{
   e.preventDefault();
   const token=sid, file=el('firmware-image').files[0], digest=el('firmware-sha').value.trim().toLowerCase(), button=el('firmware-submit');
   if (!token || button.disabled) return;
+  const request = new AbortController();
+  firmwareRequest = request;
+  const current = () => firmwareRequest === request && sid === token;
   button.disabled=true;
+  el('firmware-result').textContent='';
   try {
     if (!file || file.size<1 || file.size>7995392 || !/^[0-9a-f]{64}$/.test(digest)) throw Error('Select firmware and expected SHA-256');
     const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
-    if(actual!==digest || sid!==token)throw Error('Digest or session mismatch');
+    if (!current()) return;
+    if(actual!==digest)throw Error('Digest mismatch');
     el('firmware-result').textContent='Checking signature and board compatibility...';
     const response=await fetch('/cgi-bin/oem-verify',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',
-      body:new Blob([token,digest,file],{type:'application/octet-stream'})});
+      signal:request.signal, body:new Blob([token,digest,file],{type:'application/octet-stream'})});
     const result=await response.json();
-    if(sid!==token)return;
+    if (!current()) return;
     if(!response.ok || result.verified!==true || result.install_allowed!==false || result.sha256!==digest || Object.prototype.hasOwnProperty.call(result,'ticket'))throw Error(result.error || 'Firmware not verified');
-    el('firmware-result').textContent='Signature and compatibility checks passed. Installation remains disabled on this OEM development interface.';
-  } catch(err) { if(sid===token)el('firmware-result').textContent=err.message; }
-  finally {button.disabled=false;}
+    el('firmware-result').textContent='Signature and compatibility checks passed for SHA-256 ' + digest + '. Installation remains disabled on this OEM development interface.';
+  } catch(err) { if(current())el('firmware-result').textContent=err.message; }
+  finally {if(current()){firmwareRequest=null;button.disabled=false;}}
 };
 
 // OEM DHCP form reuses the native setPool RPC via the authenticated adapter.

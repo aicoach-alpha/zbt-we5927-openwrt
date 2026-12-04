@@ -22,11 +22,11 @@ class MaintenanceStage(unittest.TestCase):
   js="""
 const fs=require('fs'),assert=require('assert'),{webcrypto}=require('crypto');
 const source=fs.readFileSync(process.argv[1],'utf8');
-const block=source.slice(source.indexOf("el('firmware-form').onsubmit="),source.indexOf('// OEM DHCP form'));
+const block=source.slice(source.indexOf("let firmwareRequest = null;"),source.indexOf('// OEM DHCP form'));
 const nodes={},el=id=>nodes[id]||=( {disabled:false,textContent:'',value:'',files:[]} );
-let sid='fixture-session',calls=0,receipt,answer;
+let sid='fixture-session',calls=0,receipt,onUpload;
 const crypto=webcrypto;
-const fetch=async(url,options)=>{calls++;assert.equal(url,'/cgi-bin/oem-verify');assert.equal(options.method,'POST');assert.equal(options.redirect,'error');assert.equal(options.body.type,'application/octet-stream');return {ok:true,json:async()=>receipt};};
+const fetch=async(url,options)=>{calls++;assert.equal(url,'/cgi-bin/oem-verify');assert.equal(options.method,'POST');assert.equal(options.redirect,'error');assert.equal(options.body.type,'application/octet-stream');if(onUpload)return onUpload(options);return {ok:true,json:async()=>receipt};};
 eval(block);
 (async()=>{
  const file=new Blob(['test fixture']);const hash=Buffer.from(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())).toString('hex');
@@ -34,12 +34,28 @@ eval(block);
  const submit=()=>el('firmware-form').onsubmit({preventDefault(){}});
  receipt={verified:true,install_allowed:false,sha256:hash};
  await submit();assert(el('firmware-result').textContent.includes('Installation remains disabled'));assert.equal(calls,1);
+ el('firmware-sha').oninput();assert.equal(el('firmware-result').textContent,'');
+ const original=el('firmware-image').files[0];
+ let finish;
+ el('firmware-image').files=[{size:original.size,arrayBuffer:()=>new Promise(resolve=>{finish=resolve;})}];
+ const pending=submit();
+ el('firmware-image').files=[original];el('firmware-image').onchange();
+ finish(await original.arrayBuffer());await pending;
+ assert.equal(calls,1);assert.equal(el('firmware-result').textContent,'');
  for(const bad of [{install_allowed:true},{verified:false},{ticket:'unexpected'},{sha256:'bad'}]){
   receipt={verified:true,install_allowed:false,sha256:hash,...bad};
   await submit();assert(!el('firmware-result').textContent.includes('checks passed'));
  }
  el('firmware-sha').value='0'.repeat(64);await submit();assert.equal(calls,5);
- el('firmware-sha').value=hash;sid='';await submit();assert.equal(calls,5);
+ el('firmware-sha').value=hash;
+ let arrived,resolveResponse,signal;
+ const started=new Promise(resolve=>{arrived=resolve;});
+ onUpload=options=>new Promise(resolve=>{signal=options.signal;resolveResponse=resolve;arrived();});
+ const old=submit();await started;el('firmware-sha').oninput();
+ assert.equal(signal.aborted,true);
+ resolveResponse({ok:true,json:async()=>({verified:true,install_allowed:false,sha256:hash})});
+ await old;assert.equal(el('firmware-result').textContent,'');
+ sid='';await submit();assert.equal(calls,6);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(tools)],check=True,timeout=8)
