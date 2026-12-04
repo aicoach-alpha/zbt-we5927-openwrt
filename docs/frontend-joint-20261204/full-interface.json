@@ -1,0 +1,18 @@
+{
+  "base_commit": "2dfe38ebb92a4626121cfc18f64d7609bfbf6b07",
+  "source_sha256": {
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "fb0e8b5bc41a70dad017c0bdb99206992f0a6516d023f35d8ac832b01393b1f7",
+    "scripts/tests/test_full_interface_ui_guard.py": "4b5900ed2dfc8e035155bc2878d72cf459e6e26e1df12f9cd4ec6d134e816b0a"
+  },
+  "native_receipt": {
+    "kind": "executed_source_tests",
+    "exit_code": 0,
+    "hardware_uat": "not_run",
+    "log_file": "docs/source-acceptance/interface_wan_lan.txt",
+    "log_sha256": "7aaa5cf672b57a0bcf496bae3cfdac7c319d86f3b5f38f2b6ada4902b54352a7"
+  },
+  "ui_log_sha256": "7549585f632896b89ff780d62c5d59e4e365a2935938c366489e101852cf2d62",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

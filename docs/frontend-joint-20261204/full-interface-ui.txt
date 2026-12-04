@@ -1,0 +1,6 @@
+test_pppoe_preservation_readback_and_session (test_full_interface_ui_guard.InterfaceUiGuard.test_pppoe_preservation_readback_and_session) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.366s
+
+OK

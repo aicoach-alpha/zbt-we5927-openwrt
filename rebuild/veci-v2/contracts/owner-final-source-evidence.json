@@ -433,7 +433,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/interface_wan_lan.txt",
-        "log_sha256": "526418e67bb5e35fff257ff1f7f2c0a35f13a9b7f36f809c8192b35eb8c83204"
+        "log_sha256": "7aaa5cf672b57a0bcf496bae3cfdac7c319d86f3b5f38f2b6ada4902b54352a7"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -442,7 +442,7 @@
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
         "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "7230ce010af67228f013df149df3324ce9b15b3a32b7f39cc27711af64544369",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "541709f9314fea9bfbf70783b41a4334d5269fd6f17b2f853a02eaa3c7063510",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "fb0e8b5bc41a70dad017c0bdb99206992f0a6516d023f35d8ac832b01393b1f7",
         "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
         "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42"
       },
