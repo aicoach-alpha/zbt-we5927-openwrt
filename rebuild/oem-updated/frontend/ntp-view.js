@@ -19,8 +19,9 @@
   },
   save(){
    const valid=s=>typeof s==='string'&&s.length<=253&&s.split('.').every(x=>/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(x));
-   if(this.busy||!this.snapshot||!valid(this.primary)||(this.secondary&&!valid(this.secondary)))return;
-   if(!window.confirm('Save NTP servers and enable the native time client?'))return;
+   if(this.busy||!this.snapshot)return;
+   if(!valid(this.primary)||(this.secondary&&(!valid(this.secondary)||this.primary.toLowerCase()===this.secondary.toLowerCase()))){this.message='Enter distinct valid NTP hostnames.';return;}
+   if(!window.confirm('Replace the configured NTP server list with these entries and enable the native time client?'))return;
    const body={server_primary:this.primary,server_secondary:this.secondary,enable_ntp_client:'1',enable_ntp_server:this.snapshot.server,timezone:this.snapshot.timezone};
    this.invalidate();const epoch=this.epoch;this.busy=true;
    return Promise.resolve().then(()=>{if(epoch!==this.epoch)return null;return this.$req.post('/webapi?op=set_ntp',body);}).then(r=>{

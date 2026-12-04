@@ -13,7 +13,7 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
  response=row;await v.refresh();assert.equal(v.snapshot.timezone,'WIB-7');
  await v.save();assert.equal(posts.length,0);
  consent=true;v.primary='invalid host';await v.save();assert.equal(posts.length,0);
- v.primary='time.example.com';const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
+ v.primary='time.example.com';v.secondary='TIME.example.com';await v.save();assert.equal(posts.length,0);assert(v.message.includes('distinct'));v.secondary='';const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
  assert.equal(posts[0][0],'/webapi?op=set_ntp');assert.equal(posts[0][1].timezone,'WIB-7');assert.equal(posts[0][1].enable_ntp_server,'0');assert.equal(posts[0][1].enable_ntp_client,'1');
  resolve({code:'-4'});await p;assert.equal(v.snapshot,null);
  await v.refresh();const canceled=v.save();v.invalidate();await canceled;assert.equal(posts.length,1);
