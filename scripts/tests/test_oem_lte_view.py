@@ -19,7 +19,7 @@ const calls=[],fixture={
 };
 const v={...c.data(),...c.methods,$req:{get:async url=>{calls.push([url]);return readError?{code:'-4'}:fixture[url.split('=')[1]];},post:(url,body)=>{calls.push([url,body]);return new Promise(r=>pending=r);}}};
 (async()=>{
- await v.refresh();assert(v.loaded);assert.equal(v.policy.slot,'SIM1');assert.equal(v.netSignal[0].module_sim,'SIM2');assert.equal(v.netStatus[0].rxall,'0');
+ v.startPolling=()=>{};let initial=v.refresh();c.activated.call(v);await initial;assert.equal(calls.length,4);assert(v.loaded);assert.equal(v.policy.slot,'SIM1');assert.equal(v.netSignal[0].module_sim,'SIM2');assert.equal(v.netStatus[0].rxall,'0');
  await v.change('apn','other.example');assert.equal(calls.length,4);
  consent=true;await v.change('apn','bad space');await v.change('sim','1');assert.equal(calls.length,4);
  let p=v.change('apn','other.example');assert.equal(calls.length,5);assert.deepEqual(JSON.parse(JSON.stringify(calls.at(-1))),['/webapi?op=set_4g',{action:'SET_APN',apn:'other.example'}]);

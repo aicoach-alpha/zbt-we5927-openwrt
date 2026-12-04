@@ -1,10 +1,10 @@
 ({
  props:['id','type','options'],
- data(){return {busy:false,loaded:false,generation:0,refreshOnReturn:false,policy:null,netSignal:[],netStatus:[],pollTimer:null,logs:'',apn:'',message:''};},
+ data(){return {busy:false,loaded:false,generation:0,wasDeactivated:false,refreshOnReturn:false,policy:null,netSignal:[],netStatus:[],pollTimer:null,logs:'',apn:'',message:''};},
  created(){this.refresh();},
  mounted(){this.startPolling();},
- activated(){this.startPolling();if(!this.loaded){if(this.busy)this.refreshOnReturn=true;else this.refresh();}},
- deactivated(){this.stopPolling();this.refreshOnReturn=false;this.invalidate();},
+ activated(){this.startPolling();if(!this.wasDeactivated)return;this.wasDeactivated=false;if(!this.loaded){if(this.busy)this.refreshOnReturn=true;else this.refresh();}},
+ deactivated(){this.wasDeactivated=true;this.stopPolling();this.refreshOnReturn=false;this.invalidate();},
  beforeDestroy(){this.stopPolling();this.refreshOnReturn=false;this.invalidate();},
  methods:{
   /*__LTE_POLL_METHODS__*/
