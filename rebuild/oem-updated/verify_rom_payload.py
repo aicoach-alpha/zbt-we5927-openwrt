@@ -2,11 +2,29 @@
 import argparse
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 
 def fingerprint(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def mips_executable(data):
+    if len(data) < 52 or data[:7] != b"\x7fELF\x01\x01\x01":
+        return False
+    kind, machine, version, entry, phoff = struct.unpack_from("<HHIII", data, 16)
+    ehsize, phsize, count = struct.unpack_from("<HHH", data, 40)
+    if (kind not in (2, 3) or machine != 8 or version != 1 or ehsize != 52
+            or phsize != 32 or phoff < ehsize or phoff + count * phsize > len(data)):
+        return False
+    for index in range(count):
+        typ, offset, vaddr, _, size, memsize, flags, _ = struct.unpack_from(
+            "<8I", data, phoff + index * phsize)
+        if (typ == 1 and flags & 1 and 0 < size <= memsize and offset + size <= len(data)
+                and vaddr <= entry < vaddr + size):
+            return True
+    return False
 
 
 def timeout_provider(rom):
@@ -41,9 +59,7 @@ def timeout_provider(rom):
         else:
             target = rom.joinpath(*resolved)
             if target.is_file() and target.stat().st_mode & 0o111:
-                with target.open("rb") as stream:
-                    header = stream.read(20)
-                if header[:6] != b"\x7fELF\x01\x01" or header[18:20] != b"\x08\x00":
+                if not mips_executable(target.read_bytes()):
                     raise ValueError("timeout provider is not a little-endian 32-bit MIPS ELF")
                 return {"entry": entry, "provider": "/".join(resolved), "sha256": fingerprint(target)}
     raise ValueError("timeout executable missing from OEM ROM")
