@@ -1,0 +1,20 @@
+{
+  "base_commit": "5a4e03f8",
+  "base_manifest_sha256": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
+  "source_stage_sha256": "25fdeccfca1a8d525aee013386580528d72f82e78ec006a8cd7dc4b876c74f05",
+  "changed": {
+    "home.5db31f8c.js": {
+      "before": "c35f558d39957233c8139e98e0b0de42792d9f8c3e93d2796ad7b4ad21fb7d03",
+      "after": "c02fffee687ff43413923f9deee523ee13fd6729b4c0fe8340795d0a0ce1f2d9"
+    },
+    "chunk-2d21dbcb.d508d1ac.js": {
+      "before": "939c1e586e856586738bade68c2417a688a400d9c90815fcdfa418c0502c7b6b",
+      "after": "325c537166f2845bd3213477cba63bf7a4f7de4c38a809404b9ef1e077e198da"
+    }
+  },
+  "scope": "isolated_component_validation",
+  "full_restage": false,
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
