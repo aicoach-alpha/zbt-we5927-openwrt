@@ -19,7 +19,16 @@ const v={...methods,add_value:row,isCompatibleIP:()=>true,corporation:'SL',$mess
  assert.equal(posts.length,1);assert.equal(posts[0][1].revision,response.revision);
  response={code:'1',revision:'c'.repeat(64),data:[],arp_mac_list:[]};resolve({code:'1'});await p;
  assert.equal(v.exists_list.length,0);assert.equal(v.check_list.length,0);assert.equal(v._reservationRevision,response.revision);
- const add=v.put_static();await Promise.resolve();assert.equal(posts.length,2);resolve({code:'-4'});await add;
+ const staleAdd=v.put_static();await Promise.resolve();
+ const before=reads;await v.get_static_dhcp();assert.equal(reads,before);
+ resolve({code:'1'});await staleAdd;assert.equal(v._reservationRevision,'');
+ await v.get_static_dhcp();const goodAdd=v.put_static();await Promise.resolve();
+ response={...response,data:[{...row,mac:row.mac.toUpperCase()}]};resolve({code:'1'});await goodAdd;
+ assert.equal(v._reservationRevision,response.revision);
+ const staleDelete=v.removeBatch(row);await Promise.resolve();resolve({code:'1'});await staleDelete;
+ assert.equal(v._reservationRevision,'');
+ await v.get_static_dhcp();
+ const add=v.put_static();await Promise.resolve();assert.equal(posts.length,5);resolve({code:'-4'});await add;
  assert.equal(v._reservationRevision,'');assert.equal(v._reservationBusy,false);
  v.$req.get=async()=>{throw Error('offline')};await v.get_static_dhcp();assert.equal(v._reservationRevision,'');
 })().catch(e=>{console.error(e);process.exit(1)});

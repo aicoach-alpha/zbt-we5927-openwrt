@@ -16,10 +16,24 @@ reservationWrite:function(op,body){
   this._reservationBusy=true;this._reservationRevision='';
   return Promise.resolve().then(()=>this.$req.post('/webapi?op='+op,body)).then(r=>{
     if(!r||r.code!=='1')throw Error('Write rejected');
-    return this.get_static_dhcp();
+    return this.readReservationList().then(rows=>{
+      if(!rows)throw Error('Reservation list unavailable');
+      const deleting=op==='delete_static_dhcp';
+      const mac=(deleting?body.maclist[0]:body.mac).toLowerCase();
+      const matches=rows.filter(row=>row.mac.toLowerCase().split(/\s+/).includes(mac));
+      if(deleting){
+        if(matches.length||rows.length>=256)throw Error('Deletion not confirmed');
+      }else if(matches.length!==1||matches[0].ip!==body.ip||matches[0].name!==body.name){
+        throw Error('Addition not confirmed');
+      }
+    });
   }).catch(()=>{this._reservationRevision='';this.$message.error('Reservation change not confirmed; refresh before retrying.');}).finally(()=>{this._reservationBusy=false;});
 },
 get_static_dhcp:function(){
+  if(this._reservationBusy)return;
+  return this.readReservationList();
+},
+readReservationList:function(){
   if(this._reservationReading)return this._reservationReading;
   this._reservationRevision='';this.exists_list=[];this.check_list=[];this.host_options=[];this.switch_all=false;
   const request=Promise.resolve().then(()=>this.$req.get('/webapi?op=get_static_dhcp')).then(r=>{
@@ -27,7 +41,7 @@ get_static_dhcp:function(){
     if(!r.data.every(x=>x&&typeof x.mac==='string'&&typeof x.ip==='string')||!r.arp_mac_list.every(x=>typeof x==='string'))throw Error('Invalid list');
     this.exists_list=r.data;this.check_list=r.data.map(()=>false);
     this.host_options=r.arp_mac_list.map(x=>this.corporation==='SL'?x.split('(')[0].toUpperCase():x);
-    this._reservationRevision=r.revision;
+    this._reservationRevision=r.revision;return r.data;
   }).catch(()=>{this.$message.error('Reservation list unavailable. Refresh before changes.');}).finally(()=>{this._reservationReading=null;});
   this._reservationReading=request;return request;
 }
