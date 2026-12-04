@@ -1,0 +1,16 @@
+{
+  "base_oem": "fbf36b8a3ef92af14cea31f96648e85e7a5c9399",
+  "batch_base": "4cce08ff",
+  "canonical_full": "2dfe38ebb92a4626121cfc18f64d7609bfbf6b07",
+  "shared_files": 78,
+  "before_identical": 77,
+  "after_identical": 78,
+  "changed_file": "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
+  "before": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+  "after": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+  "scope": "source_byte_parity_only",
+  "native_receipts_pending": 15,
+  "oem_receipts_pending": 10,
+  "candidate_gate_not_claimed": true,
+  "flash_allowed": false
+}
