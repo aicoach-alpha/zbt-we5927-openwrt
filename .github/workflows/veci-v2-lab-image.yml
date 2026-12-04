@@ -3,6 +3,8 @@ name: VeCI v2 WE5927-DSIM laboratory full image (NEVER FLASH)
 on:
   push:
     branches-ignore:
+      - 'review/full-veci-**'
+      - 'review/oem-**'
       - feat/veci-v2-native-gui-refresh-20261126
       - build/zbt-we2825-oem-veci-20261119
     paths:
