@@ -1,17 +1,21 @@
 ({
  props:['id','type','options'],
- data(){return {busy:false,loaded:false,generation:0,policy:null,netSignal:[],netStatus:[],pollTimer:null,logs:'',apn:'',message:''};},
+ data(){return {busy:false,loaded:false,generation:0,wasDeactivated:false,refreshOnReturn:false,policy:null,netSignal:[],netStatus:[],pollTimer:null,logs:'',apn:'',message:''};},
  created(){this.refresh();},
  mounted(){this.startPolling();},
- activated(){this.startPolling();if(!this.loaded)this.refresh();},
- deactivated(){this.stopPolling();this.invalidate();},
- beforeDestroy(){this.stopPolling();this.invalidate();},
+ activated(){this.startPolling();if(!this.wasDeactivated)return;this.wasDeactivated=false;if(!this.loaded){if(this.busy)this.refreshOnReturn=true;else this.refresh();}},
+ deactivated(){this.wasDeactivated=true;this.stopPolling();this.refreshOnReturn=false;this.invalidate();},
+ beforeDestroy(){this.stopPolling();this.refreshOnReturn=false;this.invalidate();},
  methods:{
   /*__LTE_POLL_METHODS__*/
   startPolling(){if(this.pollTimer===null)this.pollTimer=setInterval(()=>{if(this.loaded&&!this.busy){this.get_signal();this.get_status();}},5000);},
   stopPolling(){if(this.pollTimer!==null)clearInterval(this.pollTimer);this.pollTimer=null;},
   transferSignal(x){return x;},formatByte(x){return x;},formatDuration(x){return x;},
   invalidate(){this.generation++;this.loaded=false;this.policy=null;this.invalidateLtePoll();this.logs='';this.apn='';},
+  finishRequest(){
+   this.busy=false;
+   if(this.refreshOnReturn){this.refreshOnReturn=false;return this.refresh();}
+  },
   refresh(){
    if(this.busy)return;
    this.invalidate();const epoch=this.generation;this.busy=true;this.message='';
@@ -26,7 +30,7 @@
     this.policy={apn:policy.apn,slot:policy.sim_set,failover:policy.switch_sim_enabled==='1'};
     this.netSignal=[{module_sim:signal.module_sim,signal:signal.signal,operator:signal.operator,net_type:signal.net_type}];
     this.netStatus=[{host:'usb0/'+link.host,rxall:link.rxall,txall:link.txall}];this.logs=g.content;this.apn=policy.apn;this.loaded=true;
-   }).catch(()=>{if(epoch===this.generation)this.message='LTE status unavailable. Refresh before changing settings.';}).finally(()=>{this.busy=false;});
+   }).catch(()=>{if(epoch===this.generation)this.message='LTE status unavailable. Refresh before changing settings.';}).finally(()=>this.finishRequest());
   },
   change(kind,value){
    if(!this.loaded||this.busy||!this.policy)return;
@@ -45,7 +49,7 @@
    return this.$req.post('/webapi?op='+op,body).then(r=>{
     if(!r||r.code!=='1')throw Error('Change unconfirmed');
     if(epoch===this.generation)this.message='Native change accepted. Refresh and verify LTE connectivity; Internet access not proven.';
-   }).catch(()=>{if(epoch===this.generation)this.message='Change unconfirmed. Refresh before retrying.';}).finally(()=>{this.busy=false;});
+   }).catch(()=>{if(epoch===this.generation)this.message='Change unconfirmed. Refresh before retrying.';}).finally(()=>this.finishRequest());
   }
  },
  render(h){

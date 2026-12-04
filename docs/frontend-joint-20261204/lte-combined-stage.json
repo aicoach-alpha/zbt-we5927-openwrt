@@ -1,0 +1,27 @@
+{
+  "base_candidate": "73dceaae89cad7d08062d75598f9aed31df71208",
+  "lte_upstream": "2f20cda69b65d8b085f5e28508ac75190ca71dd6",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+  "source_stage_sha256": "ef31b3878c8fb07cb3068872bd48d2b6f3578615ce22e43a1db99638009fa107",
+  "changes": {
+    "files/www/assets/js/chunk-1ef12905.aa3de63a.js": {
+      "before": "c1df48c222226bd806f9cc7992f43e34140e5b3b3a617dd53a7a9a45f06b41ca",
+      "after": "4652c1fe0b8bcca4dd3dcfb6c2b80b3535e2c0502445515fc8276e26506bfa75"
+    },
+    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": {
+      "before": "55157aa0a3acc609a9f5fdcb4daef3c6b6b598217f4bf972c47247686d551610",
+      "after": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a"
+    }
+  },
+  "unchanged_files": 107,
+  "full_restage": true,
+  "source_sha256": {
+    "rebuild/oem-updated/frontend/lte-view.js": "55eab7505611b0bd03a56db02db4a4e5ed48e772c65087017177a5c592748a46",
+    "scripts/tests/test_oem_lte_view.py": "cd73ca0130b631189d31c12f218ce43c4919c1dea33e179fb1cb46cf168340e9"
+  },
+  "log_sha256": "ea90f381b7eae270058d147f165f8fc25761939e17bcb7d166273f866f0e9558",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
