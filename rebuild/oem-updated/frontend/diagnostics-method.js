@@ -1,0 +1,28 @@
+handle_submit:function(){
+  if(this._diagnosticRequest)return;
+  const tool=this.selected.net_tool;
+  if(!['ping','traceroute','nslookup','wget'].includes(tool))return;
+  let url='/webapi?op=test_'+tool;
+  if(tool!=='wget'){
+    const host=this.enterHost.trim(),version=this.selected.protocol_type;
+    if(!/^[a-zA-Z0-9:][a-zA-Z0-9.:\-]{0,252}$/.test(host)||!['4','6'].includes(version)){
+      this.log_info=['Enter a hostname or IP address.'];return;
+    }
+    url+='&host='+host+'&ipversion='+version;
+  }
+  const request={};
+  this._diagnosticRequest=request;
+  this.log_info=['Running diagnostic…'];
+  return Promise.resolve().then(()=>this.$req.get(url)).then(result=>{
+    if(this._diagnosticRequest!==request)return;
+    if(!result||result.code!=='1'||typeof result.data!=='string')throw Error();
+    if(tool==='wget'){
+      if(result.source!=='usb0_https'||typeof result.verified!=='boolean'||result.arbitrary_url_supported!==false)throw Error();
+      this.log_info=[result.verified?'LTE HTTPS verified.':'LTE HTTPS unverified.',result.data];
+    }else{
+      if(!Number.isInteger(result.exit_code)||result.exit_code<0||result.exit_code>255)throw Error();
+      this.log_info=['Exit code: '+result.exit_code,...result.data.split('\n')];
+    }
+  }).catch(()=>{if(this._diagnosticRequest===request)this.log_info=['Diagnostic unavailable.'];})
+    .finally(()=>{if(this._diagnosticRequest===request)this._diagnosticRequest=null;});
+}
