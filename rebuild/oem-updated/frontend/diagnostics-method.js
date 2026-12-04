@@ -13,7 +13,9 @@ handle_submit:function(){
   const request={};
   this._diagnosticRequest=request;
   this.log_info=['Running diagnostic…'];
-  return Promise.resolve().then(()=>this.$req.get(url)).then(result=>{
+  return Promise.resolve().then(()=>{
+    if(this._diagnosticRequest===request)return this.$req.get(url);
+  }).then(result=>{
     if(this._diagnosticRequest!==request)return;
     if(!result||result.code!=='1'||typeof result.data!=='string')throw Error();
     if(tool==='wget'){

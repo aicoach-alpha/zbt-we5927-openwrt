@@ -45,3 +45,14 @@ test('invalid input, duplicate clicks, late replies and permission errors', asyn
   await pending;assert.equal(v.log_info.length,0);
   v.$req.get=async()=>({code:'-1'});await v.handle_submit();assert.equal(v.log_info[0],'Diagnostic unavailable.');
 });
+test('leaving the view before dispatch drops the queued diagnostic', async () => {
+  let sent = 0;
+  const v = view(() => { sent++; });
+  v.enterHost = 'example.org';
+  v.selected.net_tool = 'ping';
+  const pending = v.handle_submit();
+  component.deactivated.call(v);
+  await pending;
+  assert.equal(sent, 0);
+  assert.equal(v.log_info.length, 0);
+});
