@@ -7,7 +7,10 @@ set_dhcp_config:function(){
  if(!window.confirm('Apply DHCP pool settings? Client service may briefly restart.'))return;
  const body={dhcp_enabled:enabled,dhcp_start:String(start),dhcp_end:String(end),dhcp_lease:String(seconds),dhcp_option:option,revision:this._dhcpRevision,confirmation:'SAVE_DHCP_POOL'};
  this._dhcpRevision='';this._dhcpBusy=true;const epoch=this._dhcpEpoch||0;
- return Promise.resolve().then(()=>this.$req.post('/webapi?op=set_dhcp_config',body)).then(r=>{
+ return Promise.resolve().then(()=>{
+  if((this._dhcpEpoch||0)===epoch)return this.$req.post('/webapi?op=set_dhcp_config',body);
+ }).then(r=>{
+  if((this._dhcpEpoch||0)!==epoch)return;
   if(!r||r.code!=='1')throw Error('DHCP rejected');
   if((this._dhcpEpoch||0)===epoch)return this.get_dhcp_config();
  }).catch(()=>{if((this._dhcpEpoch||0)===epoch)this.$message.error('DHCP save not confirmed; refresh.');}).finally(()=>{this._dhcpBusy=false;});

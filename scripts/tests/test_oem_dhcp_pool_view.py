@@ -17,6 +17,9 @@ const v={...m,$message:{error:()=>errors++},duration_err_alert:()=>errors++,$req
  v.dhcp_state[3]='169';v.set_dhcp_config();assert.equal(posts.length,0);
  v.dhcp_state[3]='168';const p=v.set_dhcp_config();v.set_dhcp_config();await Promise.resolve();assert.equal(posts.length,1);assert.equal(posts[0][1].dhcp_lease,'604800');assert.equal(posts[0][1].confirmation,'SAVE_DHCP_POOL');
  response={code:'1',revision:'b'.repeat(64),data:{...d,dhcp_lease:'7d'}};resolve({code:'1'});await p;assert.equal(v._dhcpRevision,response.revision);
+ const queued=v.set_dhcp_config();v.invalidateDhcpConfig();await queued;assert.equal(posts.length,1);
+ let reads=0;v.$req.get=async()=>{reads++;return response;};
+ const abandoned=v.get_dhcp_config();v.invalidateDhcpConfig();await abandoned;assert.equal(reads,0);
  v.$req.get=()=>new Promise(r=>resolve=r);const q=v.get_dhcp_config();assert.equal(v._dhcpRevision,'');await Promise.resolve();v.invalidateDhcpConfig();resolve(response);await q;assert.equal(v._dhcpRevision,'');
 })().catch(e=>{console.error(e);process.exit(1)});
 """

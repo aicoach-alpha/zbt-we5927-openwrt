@@ -2,7 +2,10 @@ get_dhcp_config:function(){
  if(this._dhcpRead)return this._dhcpRead;
  this._dhcpRevision='';
  const epoch=this._dhcpEpoch||0;
- const p=Promise.resolve().then(()=>this.$req.get('/webapi?op=get_dhcp_config')).then(r=>{
+ const p=Promise.resolve().then(()=>{
+  if((this._dhcpEpoch||0)===epoch)return this.$req.get('/webapi?op=get_dhcp_config');
+ }).then(r=>{
+  if((this._dhcpEpoch||0)!==epoch)return;
   const d=r&&r.data;
   if(!r||r.code!=='1'||!/^[0-9a-f]{64}$/.test(r.revision||'')||!d||!['0','1'].includes(d.dhcp_enabled)||!['dhcp_start','dhcp_end'].every(k=>typeof d[k]==='string'&&/^[1-9][0-9]{0,4}$/.test(d[k]))||Number(d.dhcp_end)<=Number(d.dhcp_start)||typeof d.dhcp_head!=='string'||typeof d.dhcp_option!=='string')throw Error('DHCP unavailable');
   const m=/^([1-9][0-9]{0,6})([smhd]?)$/.exec(String(d.dhcp_lease));
