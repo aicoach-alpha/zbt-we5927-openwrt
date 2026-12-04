@@ -98,6 +98,49 @@ print(data.get("epoch_s",""))
         self.assertEqual(self.call("status")["sample"]["state"],"unknown")
         self.assertFalse(any(k in json.dumps(third) for k in ("internet_ok","internet_ready","root_cause")))
         self.assertEqual(self.call("status")["hardware_uat"],"not_run")
+    def test_traffic_history_gap_and_counter_reset(self):
+        import time
+        self.path.mkdir()
+        now=int(time.time())
+        records=[(now-120,100,100,200,10,20),(now-90,130,130,240,20,30),
+                 (now-60,160,5,6,30,40),(now-30,190,15,16,40,50)]
+        log=self.path/"traffic.tsv"
+        log.write_text("".join("\t".join(map(str,r))+"\n" for r in records))
+        result=self.call("traffic-history")
+        self.assertEqual(result["lte_rx_bytes"],40)
+        self.assertEqual(result["lte_tx_bytes"],50)
+        self.assertEqual(result["lte_gaps"],1)
+        self.assertEqual(result["lan_observed_seconds"],90)
+        self.assertFalse(result["persistent"])
+        # A malformed intervening record must not be bridged.
+        lines=log.read_text().splitlines()
+        log.write_text("\n".join(lines[:1]+["bad record"]+lines[1:])+"\n")
+        result=self.call("traffic-history")
+        self.assertEqual(result["lte_rx_bytes"],10)
+        self.assertEqual(result["lte_gaps"],2)
+        self.assertEqual(result["lan_gaps"],1)
+        log.unlink()
+        self.assertEqual(self.call("traffic-history")["state"],"unavailable")
+
+    def test_native_view_keeps_unknown_traffic_and_health_separate(self):
+        script = """
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+let click,health={ok:true,telemetry:'collected',sample:{state:'healthy',usb0_carrier:1,lte_default_route:1,memory_available_kib:100,alert:'none'}};
+let traffic={ok:true,source:'kernel_sampled_bytes',persistent:false,state:'observed_partial',window_seconds:86400,lte_rx_bytes:0,lte_tx_bytes:23,lte_observed_seconds:60,lan_rx_bytes:null,lan_tx_bytes:null,lan_observed_seconds:0};
+const button={disabled:false,addEventListener:(name,cb)=>{click=cb;}},output={textContent:''};
+const ctx={sid:'fixture',document:{getElementById:id=>id==='obs-24x7-read'?button:output},rpc:async(o,m)=>{const r=m==='status'?health:traffic;if(!r)throw Error('unavailable');return r;}};
+vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),ctx);
+(async()=>{
+ await click();assert(output.textContent.includes('LTE RX 0 B'));assert(output.textContent.includes('LAN RX —'));assert(output.textContent.includes('healthy'));
+ traffic=null;await click();assert(output.textContent.includes('healthy'));assert(output.textContent.includes('tidak tersedia'));
+ health=null;traffic={ok:true,source:'kernel_sampled_bytes',persistent:false,state:'observed_partial',window_seconds:86400,lte_rx_bytes:12};await click();assert(output.textContent.includes('belum terkonfirmasi'));assert(output.textContent.includes('LTE RX 12 B'));
+ assert.equal(button.disabled,false);
+})().catch(e=>{console.error(e);process.exit(1);});
+"""
+        view = RUNTIME.parent / "veci-v2-ui/files/www/veci2/observability.js"
+        r=subprocess.run(["node","-e",script,str(view)],capture_output=True,text=True,timeout=5)
+        self.assertEqual(r.returncode,0,r.stderr)
+
     def test_privacy_bounded_tmpfs_and_root_only_permissions(self):
         self.call("once")
         data=(self.path/"samples.jsonl")
@@ -136,10 +179,11 @@ print(data.get("epoch_s",""))
         self.assertIn("/usr/libexec/veci2-observe daemon",init)
         self.assertIn("START=85",init)
         acl=json.loads(ACL.read_text())["veci-v2-observability"]
-        self.assertEqual(acl["read"]["ubus"]["veci.v2.observability"],["status"])
+        self.assertEqual(acl["read"]["ubus"]["veci.v2.observability"],["status","trafficHistory"])
         self.assertEqual(acl["write"]["ubus"],{})
         rpc=RPC.read_text()
-        self.assertIn("timeout 3 /usr/libexec/veci2-observe status",rpc)
+        self.assertIn('timeout 3 /usr/libexec/veci2-observe "$action"',rpc)
+        self.assertIn("call:trafficHistory) action=traffic-history",rpc)
         pkg=(RUNTIME/"Makefile").read_text()
         for fragment in ("veci2-observe-rpc", "veci2-observe-acl.json",
                          "files/etc/init.d/veci2-observe", "/usr/libexec/veci2-observe",

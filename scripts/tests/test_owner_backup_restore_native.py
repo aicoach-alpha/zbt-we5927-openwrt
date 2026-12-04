@@ -2,7 +2,7 @@
 
 Never invokes real sysupgrade -r: the fake records would-be restores only.
 """
-import hashlib,io,json,os,subprocess,tarfile,tempfile,unittest
+import hashlib,io,json,os,shutil,subprocess,tarfile,tempfile,unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -27,6 +27,9 @@ class RestoreSourceAcceptance(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         t=Path(temp.name)
         self.t=t
+        native_uci=os.environ.get("VECI_HOST_UCI") or shutil.which("uci")
+        self.assertTrue(native_uci and Path(native_uci).is_file(), "native UCI required")
+        (t/"uci").symlink_to(Path(native_uci).resolve())
         self.board=t/"board";self.board.write_text("zbtlink,zbt-we5927\n")
         self.receipt=t/"receipt"
         self.restored=t/"restored.log"
@@ -116,6 +119,11 @@ esac
     def test_rejects_wrong_board_traversal_symlinks_and_unknown_entries(self):
         candidates=[
            self.pack([("etc/config/we5927_lte",LTE.replace(b"05c6",b"1234")),("etc/config/network",NETWORK)]),
+           self.pack([("etc/config/we5927_lte",LTE+b" option sim_gpio '99'\n"),("etc/config/network",NETWORK)]),
+           self.pack([("etc/config/we5927_lte",LTE.replace(b"'main'",b"'other'")),("etc/config/network",NETWORK)]),
+           self.pack([("etc/config/we5927_lte",LTE.replace(b"config modem",b"config other")),("etc/config/network",NETWORK)]),
+           self.pack([("etc/config/we5927_lte",LTE+b" list usb_vid 'ffff'\n"),("etc/config/network",NETWORK)]),
+
            self.pack([("etc/config/we5927_lte",LTE),("../etc/passwd",b"bad")]),
            self.pack([("etc/config/we5927_lte",LTE),("/etc/config/network",NETWORK)]),
            self.pack([("etc/config/we5927_lte",LTE),("etc/config/network",("link","../../etc/shadow"))]),
@@ -168,5 +176,44 @@ esac
         for path in (CGI,CHECK):
             subprocess.run(["busybox","ash","-n",str(path)],check=True,capture_output=True)
         subprocess.run(["node","--check",str(UI/"files/www/veci2/backup.js")],check=True,capture_output=True)
+
+    def test_restore_ui_receipt_and_single_flight(self):
+        js=r"""
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),{webcrypto}=require('crypto');
+const nodes={},el=id=>nodes[id]||=({disabled:false,textContent:'',files:[]});
+const input=el('backup-restore-file'), inspect=el('backup-restore-check'), apply=el('backup-restore-apply'), message=el('backup-restore-message');
+let calls=[],pending,approve=false;
+const ctx=vm.createContext({el,sid:'a'.repeat(32),crypto:webcrypto,Uint8Array,TextEncoder,
+window:{confirm:()=>approve},fetch:(url,opts)=>{assert.equal(opts.redirect,'error');assert.equal(opts.credentials,'omit');calls.push({url,body:opts.body});return new Promise(r=>pending=r);}});
+vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),ctx);
+const valid={ok:true,archive_checked:true,requires_confirmation:true,ticket:'b'.repeat(64)};
+const ack={ok:true,restore_applied:true,reboot_required:true};
+const select=f=>{input.files=[f];input.onchange();};
+const normal=()=>new Blob(['synthetic config']);
+const until=async n=>{for(let i=0;i<100&&calls.length<n;i++)await new Promise(r=>setTimeout(r,2));assert.equal(calls.length,n);};
+const reply=x=>pending({ok:true,json:async()=>x});
+(async()=>{
+ select(normal());let n=0;
+ for(const x of [{...valid,ticket:'wrong'},{...valid,archive_checked:false},{...valid,requires_confirmation:'true'},{...valid,ok:'true'}]){
+  const p=inspect.onclick();await until(++n);reply(x);await p;assert(apply.disabled);assert(message.textContent.includes('ditolak'));
+ }
+ let p=inspect.onclick();await until(++n);select(normal());reply(valid);await p;assert(apply.disabled);
+ p=inspect.onclick();await until(++n);reply(valid);await p;assert(!apply.disabled);
+ await apply.onclick();assert.equal(calls.length,n);
+ approve=true;p=apply.onclick();await until(++n);
+ assert.equal(calls.at(-1).url,'/cgi-bin/veci2-restore?apply');
+ assert.equal(new TextDecoder().decode(calls.at(-1).body.slice(96,160)),valid.ticket);
+ await apply.onclick();await inspect.onclick();assert.equal(calls.length,n);
+ reply({...ack,restore_applied:false});await p;assert(apply.disabled);assert(message.textContent.includes('belum terkonfirmasi'));
+ p=inspect.onclick();await until(++n);reply(valid);await p;
+ p=apply.onclick();await until(++n);reply(ack);await p;assert(apply.disabled);assert(message.textContent.includes('Reboot manual'));
+ let finish;const delayed={arrayBuffer:()=>new Promise(r=>finish=r)};
+ select(delayed);p=inspect.onclick();ctx.sid='c'.repeat(32);finish(new TextEncoder().encode('changed session').buffer);await p;assert.equal(calls.length,n);assert(apply.disabled);
+ select(normal());p=inspect.onclick();await until(++n);reply(valid);await p;ctx.sid='d'.repeat(32);await apply.onclick();assert.equal(calls.length,n);
+ select(normal());p=inspect.onclick();await until(++n);reply(valid);await p;assert(!apply.disabled);
+ p=apply.onclick();await until(++n);select(normal());reply(ack);await p;assert(apply.disabled);assert(!message.textContent.includes('dipulihkan'));
+})().catch(e=>{console.error(e);process.exit(1)});
+"""
+        subprocess.run(["node","-e",js,str(UI/"files/www/veci2/backup.js")],check=True,timeout=8)
 
 if __name__=="__main__":unittest.main()

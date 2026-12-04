@@ -11,8 +11,33 @@ radio_paths() {
 }
 permitted_channels() {
   local info
-  info=$(timeout 4 iw phy "$phy" info 9<&-) || return 1
+  info=$(timeout 4 iw phy "$phy" info 9<&- 6<&-) || return 1
   printf '%s\n' "$info" | awk '$1=="*" && $2>=2412 && $2<=2484 && $3=="MHz" && $4 ~ /^\[[0-9]+\]$/ && $0 !~ /disabled|no IR|radar detection/ { n=substr($4,2,length($4)-2)+0; if(n>=1 && n<=14) print n }'
+}
+# Use the most restrictive permitted 2.4 GHz channel, even for auto channel.
+# The kernel/driver remains responsible for actual regulatory enforcement.
+power_cap() {
+  local raw
+  radio_paths || return 1
+  raw=$(LC_ALL=C timeout 4 iw phy "$phy" info 9<&- 6<&-) || return 1
+  printf '%s\n' "$raw" | awk '
+    $1=="*" && $2>=2412 && $2<=2484 && $3=="MHz" && $4~/^\[[0-9]+\]$/ && $0!~/disabled|no IR|radar detection/ {
+      if($5!~/^\([0-9]+(\.[0-9]+)?$/ || $6!="dBm)") {bad=1;next}
+      v=substr($5,2)+0; if(!n++||v<min)min=v
+    }
+    END{if(!bad&&n&&min>=1){if(min>20)min=20;printf "%d",int(min)}else exit 1}'
+}
+power_status() {
+  local value cap
+  value=$(uci -q get wireless.radio0.txpower || :)
+  case "$value" in '') value=auto;; *[!0-9]*) fail invalid_configured_power;; esac
+  cap=$(power_cap || :)
+  set +u
+  . /usr/share/libubox/jshn.sh
+  json_init; json_add_boolean ok 1
+  json_add_string configured "$value"; json_add_string safe_max_dbm "$cap"
+  json_add_boolean live_power_verified 0
+  json_dump
 }
 valid_mac() {
   case "$1" in 00:00:00:00:00:00) return 1 ;; esac
@@ -20,11 +45,32 @@ valid_mac() {
 }
 advanced_write() (
   local tmp channel wanted mode mac macs list seen count secret pair rest pass
-  tmp=$(mktemp -d /tmp/veci2-wifi.XXXXXX) || fail save_failed
-  trap 'rm -rf "$tmp"' EXIT
-  trap 'exit 1' HUP INT TERM
+  wifi_stage
   change() { uci -q -t "$tmp" "$@"; }
   case "$2" in
+    setPower)
+      local expected current cap dbm confirm
+      dbm=$(jsonfilter -s "$request" -e '@.dbm') || fail invalid_power
+      expected=$(jsonfilter -s "$request" -e '@.expected') || fail stale_configuration
+      confirm=$(jsonfilter -s "$request" -e '@.confirmation') || fail confirmation_required
+      [ "$confirm" = SAVE_TXPOWER_NEXT_BOOT ] || fail confirmation_required
+      current=$(uci -q get wireless.radio0.txpower || :)
+      [ -n "$current" ] || current=auto
+      [ "$current" = "$expected" ] || fail stale_configuration
+      if [ "$dbm" = auto ]; then
+        if change get wireless.radio0.txpower >/dev/null; then change delete wireless.radio0.txpower || fail save_failed; fi
+      else
+        case "$dbm" in [1-9]|1[0-9]|20) ;; *) fail invalid_power;; esac
+        cap=$(power_cap) || fail regulatory_cap_unavailable
+        [ "$dbm" -le "$cap" ] || fail regulatory_limit
+        change set "wireless.radio0.txpower=$dbm" || fail save_failed
+      fi
+      wifi_commit
+      current=$(uci -q get wireless.radio0.txpower || :)
+      [ -n "$current" ] || current=auto
+      [ "$current" = "$dbm" ] || wifi_rollback
+      printf '{"ok":true,"saved":true,"configured":"%s","reboot_required":true,"live_power_verified":false}\n' "$current"
+      exit 0 ;;
     setChannel)
       channel=$(jsonfilter -s "$request" -e '@.channel') || fail invalid_channel
       case "$channel" in [1-9]|1[0-4]) ;; *) fail invalid_channel ;; esac
@@ -63,11 +109,42 @@ advanced_write() (
       done
       change set "$ap.encryption=$mode" && change set "$ap.key=$pass" || fail save_failed ;;
   esac
-  change commit wireless || fail save_failed
-  printf '{"ok":true,"saved":true}\n'
+  wifi_commit
+  case "$2" in
+    setChannel)
+      [ "$(uci -q get wireless.radio0.channel || :)" = "$channel" ] || wifi_rollback
+      printf '{"ok":true,"saved":true,"configured_channel":"%s"}\n' "$channel";;
+    setAccess)
+      [ "$(uci -q get "$ap.macfilter" || :)" = "$mode" ] || wifi_rollback
+      actual=$(uci -q get "$ap.maclist" || :)
+      # The normalized staged list has exactly one space between entries.
+      [ "$actual" = "${seen# }" ] || [ "$actual " = "${seen# }" ] || wifi_rollback
+      printf '{"ok":true,"saved":true,"configured_access":"%s"}\n' "$mode";;
+    setAuth)
+      [ "$(uci -q get "$ap.encryption" || :)" = "$mode" ] &&
+      [ "$(uci -q get "$ap.key" || :)" = "$pass" ] || wifi_rollback
+      unset pass secret
+      printf '{"ok":true,"saved":true,"configured_encryption":"%s"}\n' "$mode";;
+  esac
+)
+hostapd_station_count() (
+  # Parse in a subshell so jshn json_load cannot destroy response JSON.
+  # Emit only a number, not client MAC addresses.
+  local keys kind
+  set +u
+  set -f
+  . /usr/share/libubox/jshn.sh || exit 1
+  json_load "$1" || exit 1
+  json_get_type kind clients || exit 1
+  [ "$kind" = object ] || exit 1
+  json_select clients || exit 1
+  json_get_keys keys || exit 1
+  set -- $keys
+  printf '%s\n' "$#"
 )
 advanced_info() {
-  local mode mac list enc channel chans stations
+  local mode mac list enc channel chans stations iw_count hp_count hp_data client_state ap_mac field count
+  iw_count=unknown; hp_count=unknown; client_state=unavailable
   set +u # jshn reads unset dynamic JSON variables.
   . /usr/share/libubox/jshn.sh
   json_init
@@ -88,20 +165,55 @@ advanced_info() {
       for channel in $chans; do json_add_int '' "$channel"; done
       json_close_array
     fi
-    if stations=$(timeout 4 iw dev "$wlan" station dump); then
+    if stations=$(timeout 4 iw dev "$wlan" station dump 9<&- 6<&- 2>/dev/null); then
+      iw_count=$(printf '%s\n' "$stations" | awk '$1=="Station" {c++} END {print c+0}')
       json_add_array clients
       for mac in $(printf '%s\n' "$stations" | awk '$1=="Station" {print $2}'); do
         valid_mac "$mac" && json_add_string '' "$mac"
       done
       json_close_array
     fi
+    if hp_data=$(timeout 4 ubus -S -t 3 call "hostapd.$wlan" get_clients '{}' 9<&- 6<&- 2>/dev/null); then
+      hp_count=$(hostapd_station_count "$hp_data" 2>/dev/null) || hp_count=unknown
+    fi
+  fi
+  case "$iw_count:$hp_count" in
+    unknown:*|*:unknown) client_state=unavailable ;;
+    *)
+      if [ "$iw_count" = "$hp_count" ]; then
+        if [ "$iw_count" -eq 0 ]; then
+          client_state=zero_observed
+        else
+          client_state=observed
+        fi
+      else
+        client_state=mismatch
+      fi ;;
+  esac
+  json_add_object client_observation
+  json_add_string state "$client_state"
+  case "$iw_count" in unknown) ;; *) json_add_int iw_count "$iw_count" ;; esac
+  case "$hp_count" in unknown) ;; *) json_add_int hostapd_count "$hp_count" ;; esac
+  json_close_object
+  # Operational snapshot: read-only sysfs counters, NOT a client-traffic test.
+  if [ -n "$wlan" ]; then
+    json_add_object ap_snapshot
+    json_add_string interface "$wlan"
+    ap_mac=$(cat "/sys/class/net/$wlan/address" 2>/dev/null || :)
+    if valid_mac "$ap_mac"; then json_add_string bssid "$ap_mac"; fi
+    for field in rx_bytes tx_bytes; do
+      count=$(cat "/sys/class/net/$wlan/statistics/$field" 2>/dev/null || :)
+      case "$count" in ''|*[!0-9]*) ;; *) json_add_string "$field" "$count" ;; esac
+    done
+    json_add_string attribution "interface_totals_not_proof_of_associated_client"
+    json_close_object
   fi
   json_dump
 }
 survey() {
   local raw
   radio_paths || fail radio_unavailable
-  raw=$(timeout 12 iw dev "$wlan" scan passive 9<&-) || fail scan_unavailable
+  raw=$(timeout 12 iw dev "$wlan" scan passive 9<&- 6<&-) || fail scan_unavailable
   LC_ALL=C printf '%s\n' "$raw" | LC_ALL=C awk '
   function emit() {
     if(mac=="" || freq<2412 || freq>2484 || count>=100) return

@@ -27,10 +27,10 @@ class NativeOwnerControlsIntegration(unittest.TestCase):
         runtime=(RUNTIME/"Makefile").read_text()
         acl=json.loads((RUNTIME/"veci2-status-acl.json").read_text())
         providers={
-            "veci2-static-leases":("veci.v2.dhcp","veci-v2-dhcp",["status"],["add","delete"]),
+            "veci2-static-leases":("veci.v2.dhcp","veci-v2-dhcp",["status"],["add","delete","setPool"]),
             "veci2-sim-manual":("veci.v2.sim","veci-v2-sim",["status"],["switchSim"]),
-            "veci2-firewall":("veci.v2.firewall","veci-v2-firewall",["status"],["addForward","deleteForward","setDmz"]),
-            "veci2-system-admin":("veci.v2.system","veci-v2-system",["ntp","logs","leds","observability","diagnostics"],["setNtp"])
+            "veci2-firewall":("veci.v2.firewall","veci-v2-firewall",["status","ttlStatus","aclStatus","parentStatus"],["addForward","deleteForward","setDmz","setDefaults","setOffload","setMacBlock","setTtl","saveAcl","saveParent"]),
+            "veci2-system-admin":("veci.v2.system","veci-v2-system",["ntp","logs","leds","observability","diagnostics","rebootStatus","resetReadiness"],["setNtp","rebootNow"])
         }
         for filename,(rpc,key,reads,writes) in providers.items():
             with self.subTest(provider=filename):
@@ -39,6 +39,9 @@ class NativeOwnerControlsIntegration(unittest.TestCase):
                 self.assertIn(f"./{filename} $(1)/usr/libexec/rpcd/{rpc}",runtime)
                 self.assertEqual(acl[key]["read"]["ubus"][rpc],reads)
                 self.assertEqual(acl[key]["write"]["ubus"][rpc],writes)
+                self.assertFalse(set(reads)&set(writes))
+                listed=json.loads(subprocess.check_output(["busybox","ash",str(file),"list"],text=True))
+                self.assertEqual(set(listed),set(reads)|set(writes))
                 p=subprocess.run(["sh","-n",str(file)],capture_output=True,text=True)
                 self.assertEqual(p.returncode,0,p.stderr)
         self.assertIn("veci2-status-acl.json",runtime)
@@ -70,7 +73,8 @@ class NativeOwnerControlsIntegration(unittest.TestCase):
 
     def test_firewall_shows_owner_named_rules(self):
         fw=(RUNTIME/"veci2-firewall").read_text()
-        self.assertIn("veci_port_(tcp|udp)",fw)
+        self.assertIn("veci_port_tcp_*|veci_port_udp_*",fw)
+        self.assertIn("redirect_owned \"$name\" || fail not_owner_redirect",fw)
         self.assertIn("dmz_destination",fw)
         self.assertIn("firewall.veci_owner_dmz.dest_ip",fw)
 

@@ -5,8 +5,10 @@ test_procd_startup_bounded_rpc_acl_and_installed_files (test_owner_24x7_observab
 test_bad_telemetry_cannot_inflate_72h_coverage (test_veci_link_monitor.Tests.test_bad_telemetry_cannot_inflate_72h_coverage) ... ok
 test_no_false_root_cause_from_ping (test_veci_link_monitor.Tests.test_no_false_root_cause_from_ping) ... ok
 test_uat_coverage_uses_full_requested_72h_not_only_success_span (test_veci_link_monitor.Tests.test_uat_coverage_uses_full_requested_72h_not_only_success_span) ... ok
+test_traffic_history_gap_and_counter_reset (test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset) ... ok
+test_native_view_keeps_unknown_traffic_and_health_separate (test_owner_24x7_observability_native.Native24x7Observability.test_native_view_keeps_unknown_traffic_and_health_separate) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 2.549s
+Ran 9 tests in 1.525s
 
 OK

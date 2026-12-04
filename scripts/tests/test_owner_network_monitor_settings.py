@@ -14,6 +14,9 @@ class NetworkMonitor(unittest.TestCase):
         self.assertIn('stale_interval',text)
         self.assertIn('monitor_interval',text)
         self.assertIn('uci -q -t "$tmp" commit we5927_lte',text)
+        guard='[ ! -e /var/run/veci2-reboot-requested ] || fail reboot_pending'
+        self.assertEqual(text.count(guard),1)
+        text=text.replace(guard,"")
         for value in ("modprobe", "AT+CFUN", "gpio", "ifdown", "wifi reload", "reboot"):
             self.assertNotIn(value,text)
         subprocess.run(['sh','-n',str(p)],check=True)
