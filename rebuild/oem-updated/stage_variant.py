@@ -159,6 +159,11 @@ def stage(image, out):
             ('t.get_home_info()}),3e3)', 't.get_home_info()}),1e4)'),
             ('n=Number(t.traffic.tx),o=Number(t.traffic.rx)', 'n=t.traffic.tx===""||t.traffic.tx==null?null:Number(t.traffic.tx),o=t.traffic.rx===""||t.traffic.rx==null?null:Number(t.traffic.rx)'),
             ('console.log("shirt",i);',''),
+            ('get_system_status:function(){var t=this;this.$req.get("/webapi?op=get_system_status").then((function(e){if(e.cpu_usage>80){var i=Math.random(100);i<80&&(e.cpu_usage=Math.floor(e.cpu_usage/(1.5+Math.random())))}t.resp.device=e,console.log("系统信息",e)}))}',
+             'get_system_status:function(){var t=this;if(t._systemReading)return;t._systemReading=true;t.resp.device="";return this.$req.get("/webapi?op=get_system_status").then(function(e){if(e&&e.code==="1")t.resp.device=e}).catch(function(){t.resp.device=""}).finally(function(){t._systemReading=false})}'),
+            ('return this.resp.device&&e.forEach((function(e,n){e.value=0==n||1==n?t.resp.device[i[n]]+"%":t.resp.device[i[n]]})),e',
+             'return e.forEach(function(e,n){var d=t.resp.device,v=d&&d.code==="1"?d[i[n]]:"";e.value=typeof v!=="string"||!(n<2?/^(?:[0-9]|[1-9][0-9]|100)$/.test(v):n===2?/^[0-9]+[.][0-9]+ [0-9]+[.][0-9]+ [0-9]+[.][0-9]+$/.test(v):/^[0-9]+$/.test(v))?"--":v+(n<2?"%":"")}),e'),
+
         )
         for old,new in edits:
             if dashboard.count(old) != 1:
