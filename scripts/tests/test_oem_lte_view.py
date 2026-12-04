@@ -27,6 +27,16 @@ const v={...c.data(),...c.methods,$req:{get:async url=>{calls.push([url]);return
  pending({code:'-4'});await p;assert(!v.loaded);assert(v.message.includes('unconfirmed'));await v.change('apn','other.example');assert.equal(calls.length,5);
  await v.refresh();p=v.change('failover',true);assert.equal(calls.at(-1)[1].action,'ENABLE_FAILOVER');pending({code:'1'});await p;assert(v.message.includes('Internet access not proven'));
  await v.refresh();p=v.change('sim','2');assert.equal(calls.at(-1)[0],'/webapi?op=set_4g_sim');assert.equal(calls.at(-1)[1].confirmation,'SWITCH_SIM_2');v.invalidate();pending({code:'1'});await p;assert(!v.loaded);assert.equal(v.message,'');
+ await v.refresh();p=v.change('sim','2');
+ const count=calls.length;
+ v.startPolling=()=>{};v.stopPolling=()=>{};
+ c.deactivated.call(v);c.activated.call(v);c.activated.call(v);
+ assert(v.busy);assert.equal(calls.length,count);
+ pending({code:'1'});await p;
+ assert(v.loaded);assert(!v.busy);assert.equal(calls.length,count+4);
+ p=v.change('sim','2');c.deactivated.call(v);c.activated.call(v);c.deactivated.call(v);
+ const hiddenCount=calls.length;pending({code:'1'});await p;
+ assert(!v.loaded);assert.equal(calls.length,hiddenCount);
  readError=true;await v.refresh();assert(!v.loaded);assert.equal(v.policy,null);
  readError=false;fixture.get_module_signal.data[0].imei='fixture-secret';await v.refresh();assert(!v.loaded);
  fixture.get_module_signal.data[0].imei='';fixture.get_module_status.data[0].rxall='1:2';await v.refresh();assert(!v.loaded);

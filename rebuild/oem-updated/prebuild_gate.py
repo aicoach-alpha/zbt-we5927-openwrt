@@ -334,7 +334,8 @@ LTE_VIEW_SCHEMA = 'oem-lte-view-source-review.v1'
 LTE_VIEW_FILES = set(['docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
 LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261201/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261201/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1, 'docs/source-acceptance/lte_apn_pin_puk.txt': 4, 'docs/source-acceptance/lte_dual_sim_manual.txt': 7, 'docs/source-acceptance/lte_rndis_data.txt': 8}
 FULL_DHCP_ROUTE_STAGE = 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'
-LTE_VIEW_FILES.add(FULL_DHCP_ROUTE_STAGE)
+LTE_RESUME_DELTA = "docs/oem-source-acceptance/lte-resume-20261204/stage-delta.json"
+LTE_VIEW_FILES.update((FULL_DHCP_ROUTE_STAGE, LTE_RESUME_DELTA))
 def lte_view_review_valid(op, row, reference, root=None):
     if (op not in LTE_VIEW_OPS or row.get("state") != LTE_VIEW_OPS[op]
             or row.get("candidate_review") != LTE_VIEW_SCHEMA
@@ -360,13 +361,21 @@ def lte_view_review_valid(op, row, reference, root=None):
         stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
         log=(root/"docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt").read_text()
         full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
+        delta = json.loads((root/LTE_RESUME_DELTA).read_text())
+        bundles = ("chunk-1ef12905.aa3de63a.js", "chunk-bcfb963a.0b89faf7.js")
+        if (delta["reference"] != reference or delta["base_manifest"] != full["manifest_sha256"]
+                or set(delta["changes"]) != {"www/assets/js/" + bundle for bundle in bundles}
+                or any(delta["changes"]["www/assets/js/" + bundle]["before"] != full["component_sha256"][bundle]
+                       for bundle in bundles)):
+            return False
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
                 and full.get("full_restage") is True and full.get("backend_exact") is True
                 and full.get("flash_allowed") is False and full.get("reference_sha256")==reference
                 and full.get("browser_uat")=="not_run" and full.get("hardware_uat")=="not_run"
                 and full.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and full.get("view_sha256")==stage.get("view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
+                and full.get("view_sha256")==stage.get("view_sha256")==delta["before_view"]
+                and delta["after_view"]==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
                 and full.get("poll_sha256")==stage.get("poll_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-poll-methods.js"]
                 and "EXACT_LTE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in log
                 and "STAGED_LTE_COMPONENTS=2/2; SHARED_POLL_HELPER=PASS; BROWSER_UAT=NOT_RUN" in log)
