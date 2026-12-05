@@ -1,0 +1,68 @@
+name: OEM scoped native receipt repair (no firmware build)
+on:
+  push:
+    branches: [review/oem-scoped-receipts-20261205]
+    paths:
+      - '.github/workflows/oem-scoped-receipts.yml'
+      - 'scripts/ci/renew-source-acceptance.py'
+      - 'scripts/tests/test_scoped_receipt_export.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oem-scoped-receipts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exporter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_scoped_receipt_export.py' -v
+  native-receipts:
+    needs: exporter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - shard: network
+            modules: dhcp_dns_static_leases interface_wan_lan firewall_zones_nat port_forward_dmz static_routes_policy
+          - shard: system
+            modules: dashboard_status firmware_24x7_observability firmware_gpio_hardware_watchdog system_access_ssh_https system_backup_restore
+          - shard: radio
+            modules: system_cron_scheduler system_logs_diagnostics wifi_ap_2g wifi_clients_access_control wifi_survey_channel
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provision native host test tools (existing pinned script)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake pkg-config libjson-c-dev
+          bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/veci-host-test-tools"
+      - name: Run only declared module scopes
+        shell: bash
+        env:
+          SELECTED_MODULES: ${{ matrix.modules }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          read -r -a modules <<< "$SELECTED_MODULES"
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/ci/renew-source-acceptance.py --output "$RUNNER_TEMP/scoped-proof" --only "${modules[@]}"
+          test -f "$RUNNER_TEMP/scoped-proof/scoped-source-evidence.json"
+          test ! -e "$RUNNER_TEMP/scoped-proof/owner-final-source-evidence.json"
+          git rev-parse HEAD > "$RUNNER_TEMP/scoped-proof/source-commit.txt"
+      - name: Retain evidence per shard, never publish firmware
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipt-${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/scoped-proof/
+          if-no-files-found: warn
+          retention-days: 30
