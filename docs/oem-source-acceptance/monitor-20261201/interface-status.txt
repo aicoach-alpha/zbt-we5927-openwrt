@@ -1,0 +1,6 @@
+test_lan_and_wan_unknown_zero_and_late_replies (test_oem_interface_status_view.InterfaceStatusView.test_lan_and_wan_unknown_zero_and_late_replies) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.824s
+
+OK

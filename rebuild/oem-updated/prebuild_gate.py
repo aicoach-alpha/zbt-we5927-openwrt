@@ -157,6 +157,8 @@ MONITOR_OPS = {'get_port': 'SOURCE_COMPLETE', 'get_network_topology': 'SOURCE_CO
 MONITOR_SCHEMA = "oem-monitor-source-review.v1"
 MONITOR_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/home-adapter.sh', 'scripts/tests/test_oem_topology_reads.py', 'scripts/tests/test_oem_monitor_reads.py', 'scripts/tests/test_oem_monitor_source_review.py', 'scripts/tests/test_oem_home_parallel.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json'])
 MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261201/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261201/home.txt': 1}
+MONITOR_FILES.update({'scripts/tests/test_oem_interface_status_view.py', 'rebuild/oem-updated/frontend/interface-status-methods.js', 'scripts/tests/test_oem_monitor_staged.py'})
+MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261201/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/staged-status.txt': 1})
 def monitor_review_valid(op, row, reference, root=None):
     if (op not in MONITOR_OPS or row.get("state") != MONITOR_OPS[op]
             or row.get("candidate_review") != MONITOR_SCHEMA
@@ -179,7 +181,8 @@ def monitor_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        return "EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/source.txt").read_text()
+        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/source.txt").read_text()
+                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/staged-status.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
