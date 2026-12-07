@@ -1,11 +1,23 @@
 {
-  "base_stage": "5a4e03f8 exact recovered staging",
-  "base_manifest_sha256": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
+  "base_stage": "7bd85318 combined diagnostic stage",
+  "base_manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
   "changed_file": "files/www/oem-tools/tools.js",
-  "before": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
-  "after": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
+  "before": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
+  "after": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
   "file_count": 109,
   "all_other_files_identical": true,
   "full_restage": false,
-  "flash_allowed": false
+  "flash_allowed": false,
+  "prior_delta": {
+    "base_stage": "5a4e03f8 exact recovered staging",
+    "base_manifest_sha256": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
+    "changed_file": "files/www/oem-tools/tools.js",
+    "before": "e919f9f6b985e665a0717528453cbf723163181407b741307c2a3a90638030ac",
+    "after": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
+    "file_count": 109,
+    "all_other_files_identical": true,
+    "full_restage": false,
+    "flash_allowed": false
+  },
+  "final_stage_manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4"
 }

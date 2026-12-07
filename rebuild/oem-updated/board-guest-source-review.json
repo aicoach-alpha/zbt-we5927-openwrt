@@ -1,6 +1,6 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "a9c578df",
+  "source_base_commit": "9d2c8010df212705749828a5e76f733aa399fff4",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
@@ -10,8 +10,8 @@
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
-    "rebuild/oem-updated/frontend/tools.js": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
-    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
+    "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
+    "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
     "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",
@@ -25,7 +25,7 @@
     "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "fd74f038a09f45ed541679fc841bb308d510c5847e80c67a7223e7c045a6c1cc",
     "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "1680bbc6f487933c36f0fbcd9cad24a7aafaebffc78d5625f4548457860cd9ac",
     "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "c3342b1933452bb0edf40c747cb3f3254b4552d59cf1675a6a97965b06994f1c",
-    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "255ec5c79ecee7fff2af1a459444abef7fc5dc6e28b277ecf898a2a6d4eadfa8"
+    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "8d9df65d896601fdc6b8df5b777c6c58c76615d6e8cef262cd6ed155acc78344"
   },
   "scope": "board_identity_and_guest_observation_source_only",
   "browser_uat": "not_run",

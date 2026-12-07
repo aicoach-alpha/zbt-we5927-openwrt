@@ -1,0 +1,17 @@
+{
+  "source_commit": "9d2c8010df212705749828a5e76f733aa399fff4",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "stage_manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+  "stage_source_sha256": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+  "tools_sha256": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
+  "delta_sha256": "804e062850ca0e58f84329a66ea018b1da0934fa758486fa03ca78a53205278d",
+  "groups": [
+    "board-guest",
+    "optional",
+    "optional-write"
+  ],
+  "scope": "source-only board guest and optional controls; prior native fixtures unchanged",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

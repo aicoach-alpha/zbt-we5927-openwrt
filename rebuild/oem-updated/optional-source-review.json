@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-source-review.v1",
-  "source_base_commit": "a9c578df",
+  "source_base_commit": "9d2c8010df212705749828a5e76f733aa399fff4",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_ddns": "SOURCE_COMPLETE",
@@ -16,8 +16,8 @@
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
     "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
-    "rebuild/oem-updated/frontend/tools.js": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
-    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
+    "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
+    "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
@@ -32,7 +32,7 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "a18515a1028f2274128371fa2ba8bd91f9a3c3956319735d087bde9349b5750d",
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "57c020386ed22a1cbf108c4ede23e342b8b9564436d56b66bf84132243dc0611",
     "docs/oem-source-acceptance/optional-20261201/ddns.txt": "5002215f4c1bd24c8d2c6cf180fb089cdc726ec37d558a40458ca2a5fce7b0dd",
     "docs/oem-source-acceptance/optional-20261201/sqm.txt": "5b996cbb68a2a5a847b3584dc73497ad9673ea2af362c3e4ea4abe3733846c57",
     "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "02d1cc43d8864cb6f838c7326441d494684b2138edeadbdd7d5a84ecac9d77e2",
