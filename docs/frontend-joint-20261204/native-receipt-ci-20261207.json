@@ -1,0 +1,30 @@
+{
+  "run_id": 47475303197,
+  "tested_commit": "7415a67947ffd71abd02736f52b1e1d1599eaee4",
+  "artifacts": [
+    15914320552,
+    15914176286,
+    15912943574
+  ],
+  "modules": [
+    "dashboard_status",
+    "dhcp_dns_static_leases",
+    "firewall_zones_nat",
+    "firmware_24x7_observability",
+    "firmware_gpio_hardware_watchdog",
+    "interface_wan_lan",
+    "port_forward_dmz",
+    "static_routes_policy",
+    "system_access_ssh_https",
+    "system_backup_restore",
+    "system_cron_scheduler",
+    "system_logs_diagnostics",
+    "wifi_ap_2g",
+    "wifi_clients_access_control",
+    "wifi_survey_channel"
+  ],
+  "tests": 65,
+  "scope": "native source only",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
