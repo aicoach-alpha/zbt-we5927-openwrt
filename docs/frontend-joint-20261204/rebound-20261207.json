@@ -1,0 +1,62 @@
+{
+  "source_commit": "85b562eb1c261a7946e28f704c7d2fcf5791e4e5",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "current_stage_manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+  "source_stage_sha256": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+  "changes_from_prior_staging": {
+    "development-manifest.json": {
+      "before": "1033d4aececf9f5fceca55f49488eb367935730ccd3f46d36ea9d4ab6dff1734",
+      "after": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4"
+    },
+    "files/www/oem-tools/tools.js": {
+      "before": "c375e322a5f26600817a04a54db3a3311b75476523a0dd785dadb417eea8f317",
+      "after": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a"
+    },
+    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": {
+      "before": "db61ad4b57b067f4bc5d3365e7f38b7e985453f2fcc07b84ba96ac8ec52c8d81",
+      "after": "630560647f82787dbd311e46c5602419c07636b85968addfde2bd7705a3cd3f0"
+    },
+    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": {
+      "before": "55157aa0a3acc609a9f5fdcb4daef3c6b6b598217f4bf972c47247686d551610",
+      "after": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a"
+    },
+    "files/www/assets/js/chunk-2d22c110.8a7728fb.js": {
+      "before": "a611678e5bd19cffa30786010b7fd5ad751900df387f1693725759f56dedc6c4",
+      "after": "03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861"
+    },
+    "files/www/assets/js/chunk-2d0c4a94.805a5d25.js": {
+      "before": "479c5740022d5bc75d162f15c28f76dd4f7609c82190d775f8e144ded1713991",
+      "after": "3a79348791ec7d971a39321c1bce62945674e630fbfc007c710f60ab22304c56"
+    },
+    "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": {
+      "before": "964b33789500f960220b2539e789a7f9b8b501a67c4990edec15830f9ee2954a",
+      "after": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1"
+    },
+    "files/www/assets/js/chunk-1ef12905.aa3de63a.js": {
+      "before": "c1df48c222226bd806f9cc7992f43e34140e5b3b3a617dd53a7a9a45f06b41ca",
+      "after": "4652c1fe0b8bcca4dd3dcfb6c2b80b3535e2c0502445515fc8276e26506bfa75"
+    },
+    "files/www/assets/js/chunk-003dfc75.536cfc93.js": {
+      "before": "7063e9a5c820d58d0c610c22c07ffe5ed86e167d33382fe03d5ae33e859e39a9",
+      "after": "aa61125ecf647b1bc71214be76c946826eb45516dfc1ca0cce2e6a383b93e595"
+    },
+    "files/www/assets/js/chunk-2d2266bc.9711a822.js": {
+      "before": "21898957aff60431a43733b84c946932e8862bfd94aaa639e08078d44f02eda5",
+      "after": "6916a11d0a4c11d57a33a4578849924db25efb2b597258ab8584bf79746e61a7"
+    },
+    "files/www/assets/js/chunk-2d21dbcb.d508d1ac.js": {
+      "before": "939c1e586e856586738bade68c2417a688a400d9c90815fcdfa418c0502c7b6b",
+      "after": "c6fdcdff51adf4d5595943f1b07af76f285430dc24939b9c23dc717d6248c1b5"
+    }
+  },
+  "unchanged_files": 98,
+  "rebound_groups": [
+    "retired-actions",
+    "local-ui",
+    "firmware-traffic"
+  ],
+  "scope": "source only; independent prior receipts retained only when hashes match",
+  "flash_allowed": false,
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run"
+}
