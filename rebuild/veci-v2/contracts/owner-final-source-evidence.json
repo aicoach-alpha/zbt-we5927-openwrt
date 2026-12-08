@@ -375,7 +375,12 @@
         "test_safe_refusals_and_spontaneous_recovery",
         "test_scoped_restart_requires_public_readback",
         "test_only_acknowledged_failed_renew_enables_second_tier",
-        "test_selector_changed_after_renew_is_uncertain_not_success"
+        "test_selector_changed_after_renew_is_uncertain_not_success",
+        "test_missing_directory_created_and_pdp_sanitized",
+        "test_failed_or_conflicting_at_is_unknown",
+        "test_fallback_without_usable_ram_directory",
+        "test_ram_history_bounded",
+        "test_https_success_does_not_require_modem_probe"
       ],
       "test_source_files": [
         "scripts/tests/test_lte_dhcp_recovery_cooldown.py",
@@ -383,7 +388,8 @@
         "scripts/tests/test_owner_network_monitor_settings.py",
         "scripts/tests/test_veci_link_monitor.py",
         "scripts/tests/test_lte_attached_egress_recovery.py",
-        "scripts/tests/test_lte_attached_interface_recovery.py"
+        "scripts/tests/test_lte_attached_interface_recovery.py",
+        "scripts/tests/test_lte_wan_diag_ram.py"
       ]
     },
     "guest_wifi_isolation": {

@@ -459,36 +459,71 @@ https_ok() {
  [ "$code" = 200 ]
 }
 
-# VeCI PDP diagnostic on real degraded WAN events only.
-# Read-only AT, shared lock, no SIM identity, no modem control.
+# Bounded, read-only PDP diagnostics. Never depend on a flash directory.
+# Only exact successful AT responses are reduced to 0/1/unknown.
+wan_pdp_value() {
+ awk -v kind="$1" '
+ { sub(/\r$/, ""); gsub(/[[:space:]]/, "", $0)
+   if (kind=="attach" && $0 ~ /^\+CGATT:[01]$/) v=substr($0,8)
+   else if (kind=="cid1" && $0 ~ /^\+CGACT:1,[01]$/) v=substr($0,10)
+   else next
+   if (seen && value!=v) conflict=1
+   value=v; seen=1
+ }
+ END { if (seen && !conflict) print value; else print "unknown" }'
+}
+
 wan_pdp_diag() {
-  [ "$2" = icmp_and_https_failed ] || return 0
-  local att pdp a c file
-  att="$(at 'AT+CGATT?' 1500 2>/dev/null || true)"
-  pdp="$(at 'AT+CGACT?' 1500 2>/dev/null || true)"
-  case "$att" in *'+CGATT: 1'*) a=1;; *'+CGATT: 0'*) a=0;; *) a=unknown;; esac
-  case "$pdp" in *'+CGACT: 1,1'*) c=1;; *'+CGACT: 1,0'*) c=0;; *) c=unknown;; esac
-  file="/overlay/veci-reliability/wan-pdp-$(date +%Y%m%d).csv"
-  [ -s "$file" ] || printf 'epoch,attached,cid1_active\n' >> "$file"
-  printf '%s,%s,%s\n' "$1" "$a" "$c" >> "$file"
+ local att pdp a c
+ a=unknown; c=unknown
+ if att="$(at 'AT+CGATT?' 1500 2>/dev/null)"; then
+   a="$(printf '%s\n' "$att" | wan_pdp_value attach)"
+ fi
+ if pdp="$(at 'AT+CGACT?' 1500 2>/dev/null)"; then
+   c="$(printf '%s\n' "$pdp" | wan_pdp_value cid1)"
+ fi
+ printf '%s,%s\n' "$a" "$c"
 }
 
 wan_diag_event() {
- # Write on degraded events, never on healthy ten-second polls.
- # No IP, SIM, MAC, location, APN, or SMS identifiers.
- local directory file free now
- directory=/overlay/veci-reliability
- [ -d "$directory" ] || return 0
- free="$(df -k /overlay 2>/dev/null | awk 'NR==2{print $4}')"
- case "$free" in ''|*[!0-9]*) return 0;; esac
- [ "$free" -ge 300 ] || return 0
- now="$(date +%s)"
- file="$directory/wan-health-$(date +%Y%m%d).csv"
- if [ ! -s "$file" ]; then
-   printf 'epoch,classification,action\n' >> "$file"
+ # One sanitized syslog entry per degraded event, independent of storage.
+ # RAM file retains only last 128 events across UTC date changes.
+ local now mono vals attached cid classification action directory file
+ classification="$1"; action="$2"
+ case "$classification" in icmp_and_https_failed|icmp_failed_https_ok|local_gateway_failure|gateway_recovered) ;; *) return 0;; esac
+ case "$action" in observe_local_path|attached_egress_verified|attached_renew_unverified|attached_renew_held|attached_interface_verified|attached_interface_unverified|dhcp_renew_recovered|hold) ;; *) return 0;; esac
+ now="$(date +%s)"; mono="$(cut -d. -f1 /proc/uptime 2>/dev/null)"
+ case "$now" in ''|*[!0-9]*) now=0;; esac
+ case "$mono" in ''|*[!0-9]*) mono=0;; esac
+ vals=unknown,unknown
+ [ "$classification" != icmp_and_https_failed ] || vals="$(wan_pdp_diag)"
+ attached="${vals%%,*}"; cid="${vals#*,}"
+ case "$attached" in 0|1) ;; *) attached=unknown;; esac
+ case "$cid" in 0|1) ;; *) cid=unknown;; esac
+ logger -t "$TAG" "WAN_DIAG epoch=$now monotonic=$mono class=$classification action=$action attached=$attached cid1_active=$cid" || :
+ directory=/tmp/veci-wan-diag
+ if ! (
+   umask 077
+   [ ! -L "$directory" ] || exit 1
+   if [ ! -d "$directory" ]; then mkdir -m 700 "$directory" || exit 1; fi
+   [ "$(stat -c '%u:%a' "$directory" 2>/dev/null)" = 0:700 ] || exit 1
+   file="$directory/events.csv"
+   [ ! -L "$file" ] || exit 1
+   # Avoid reading a corrupted oversized file, special file or symlink.
+   if [ -e "$file" ]; then
+     [ -f "$file" ] && [ "$(stat -c %s "$file")" -le 32768 ] || exit 1
+   fi
+   tmp="$(mktemp "$directory/.events.XXXXXX")" || exit 1
+   trap 'rm -f "$tmp"' EXIT
+   {
+     printf 'epoch,monotonic,classification,action,attached,cid1_active\n'
+     if [ -f "$file" ]; then tail -n 127 "$file" | sed '/^epoch,monotonic,/d'; fi
+     printf '%s,%s,%s,%s,%s,%s\n' "$now" "$mono" "$classification" "$action" "$attached" "$cid"
+   } > "$tmp" && mv -f "$tmp" "$file"
+ ); then
+   logger -t "$TAG" 'WAN_DIAG RAM history unavailable; event retained in system log if available' || :
  fi
- printf '%s,%s,%s\n' "$now" "$1" "$2" >> "$file"
-  wan_pdp_diag "$now" "$1"
+ return 0
 }
 
 gateway_ok() {
