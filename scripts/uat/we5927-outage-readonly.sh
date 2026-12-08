@@ -9,7 +9,7 @@ printf 'board=%s\n' "$board"
 printf 'utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 printf 'kernel=%s\n' "$(uname -r)"
 grep -E '^DISTRIB_(RELEASE|REVISION)=' /etc/openwrt_release 2>/dev/null || :
-flag() { if "$@" >/dev/null 2>&1; then echo pass; else echo failed; fi; }
+flag() { if ! command -v "$1" >/dev/null 2>&1; then echo unsupported; elif "$@" >/dev/null 2>&1; then echo pass; else echo failed; fi; }
 num() { case "$1" in ''|*[!0-9]*) echo unknown;; *) printf '%s\n' "$1";; esac; }
 printf 'uptime_s=%s\n' "$(num "$(cut -d. -f1 /proc/uptime 2>/dev/null)")"
 printf 'netifd_count=%s\n' "$(if command -v pidof >/dev/null 2>&1; then pidof netifd 2>/dev/null | awk '{print NF} END{if(NR==0)print 0}'; else echo unknown; fi)"
@@ -26,6 +26,28 @@ printf 'public_route_selection=%s\n' "$route"
 printf 'lan_bridge=%s\n' "$(if [ -d /sys/class/net/br-lan ]; then echo present; else echo absent; fi)"
 for k in count max; do printf 'conntrack_%s=%s\n' "$k" "$(num "$(cat /proc/sys/net/netfilter/nf_conntrack_$k 2>/dev/null)")"; done
 printf 'memory_available_kib=%s\n' "$(num "$(awk '/^MemAvailable:/ {print $2;exit}' /proc/meminfo 2>/dev/null)")"
+bool_value() { case "$1" in 0|1) printf '%s\n' "$1";; *) echo unknown;; esac; }
+printf 'ipv4_forwarding=%s\n' "$(bool_value "$(cat /proc/sys/net/ipv4/ip_forward 2>/dev/null)")"
+printf 'dnsmasq_count=%s\n' "$(if command -v pidof >/dev/null 2>&1; then pidof dnsmasq 2>/dev/null | awk '{print NF} END{if(NR==0)print 0}'; else echo unknown; fi)"
+if command -v uci >/dev/null 2>&1; then
+ printf 'lte_peerdns=%s\n' "$(bool_value "$(uci -q get network.lte.peerdns 2>/dev/null)")"
+ printf 'configured_software_offload=%s\n' "$(bool_value "$(uci -q get 'firewall.@defaults[0].flow_offloading' 2>/dev/null)")"
+ printf 'configured_hardware_offload=%s\n' "$(bool_value "$(uci -q get 'firewall.@defaults[0].flow_offloading_hw' 2>/dev/null)")"
+else
+ echo lte_peerdns=unknown
+ echo configured_software_offload=unknown
+ echo configured_hardware_offload=unknown
+fi
+# Count only matching messages, never print raw logs or client identifiers.
+if command -v logread >/dev/null 2>&1; then
+ events=$(logread 2>/dev/null | tail -n 200 | awk 'BEGIN{a=b=c=0} /nf_conntrack.*table full/{a++} /out of memory|Out of memory|oom-kill/{b++} /usb.*disconnect|USB disconnect|rndis.*error/{c++} END{printf "%d %d %d",a,b,c}')
+ set -- $events
+ printf 'recent_conntrack_full_messages=%s\nrecent_oom_messages=%s\nrecent_usb_error_messages=%s\n' "$(num "${1:-}")" "$(num "${2:-}")" "$(num "${3:-}")"
+else
+ echo recent_conntrack_full_messages=unknown
+ echo recent_oom_messages=unknown
+ echo recent_usb_error_messages=unknown
+fi
 for k in rx_errors tx_errors rx_dropped tx_dropped; do printf 'usb_%s=%s\n' "$k" "$(num "$(cat /sys/class/net/usb0/statistics/$k 2>/dev/null)")"; done
 if [ -n "$gw" ]; then printf 'gateway_icmp=%s\n' "$(flag ping -I usb0 -c 1 -W 2 "$gw")"; else echo gateway_icmp=unknown; fi
 printf 'lte_public_icmp_1=%s\n' "$(flag ping -I usb0 -c 1 -W 2 1.1.1.1)"
