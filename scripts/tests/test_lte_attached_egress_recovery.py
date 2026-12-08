@@ -7,21 +7,26 @@ def fn(name):
     return re.search(r"(?ms)^"+name+r"\(\) \{\n.*?^\}\n", SOURCE.read_text()).group()
 
 class AttachedEgressRecovery(unittest.TestCase):
-    def invoke(self, pre=0, post=0, phase="packet_attached", lock=1, owner=1, renew=1):
+    def invoke(self, pre=0, post=0, phase="packet_attached", lock=1, owner=1, renew=1, selected=1, pending="false", enabled=1, changed=0):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             script=f"""
 flock() {{ [ {lock} = 1 ]; }}
 network_manager_safe() {{ [ {owner} = 1 ]; }}
 ensure_network() {{ :; }}
+enabled() {{ [ {enabled} = 1 ]; }}
+lan_bridge_present() {{ :; }}
+cfg() {{ case "$1" in sim) echo 1;; data_if) echo usb0;; esac; }}
+selector_slot() {{ if [ -e '{root}/renewed' ] && [ {changed} = 1 ]; then echo 2; else echo {selected}; fi; }}
+jsonfilter() {{ cat >/dev/null; case "$2" in @.up) echo true;; @.pending) echo {pending};; @.l3_device) echo usb0;; esac; }}
 gateway_ok() {{ :; }}
 modem_readiness_phase() {{ echo {phase}; }}
 data_ok() {{ if [ -e '{root}/renewed' ]; then [ {post} = 1 ]; else [ {pre} = 1 ]; fi; }}
 https_ok() {{ return 1; }}
 log() {{ :; }}
 sleep() {{ :; }}
-ubus() {{ printf '%s\n' "$*" >> '{root}/calls'; touch '{root}/renewed'; [ {renew} = 1 ]; }}
-""" + fn("recover_attached_egress").replace("/var/lock/veci2-lte-policy.lock",str(root/"lock")) + "\nrecover_attached_egress; echo rc=$?\n"
+ubus() {{ case "$*" in *" status "*) echo fixture; return 0;; esac; printf '%s\n' "$*" >> '{root}/calls'; touch '{root}/renewed'; [ {renew} = 1 ]; }}
+""" + fn("recover_attached_egress").replace("/var/lock/veci2-lte-policy.lock",str(root/"lock")).replace("/var/run/veci2-reboot-requested",str(root/"reboot")) + "\nrecover_attached_egress; echo rc=$?\n"
             r=subprocess.run(["sh","-c",script],text=True,capture_output=True,check=True,timeout=5)
             calls=(root/"calls").read_text().splitlines() if (root/"calls").exists() else []
             return r.stdout.strip(),calls
@@ -33,9 +38,12 @@ ubus() {{ printf '%s\n' "$*" >> '{root}/calls'; touch '{root}/renewed'; [ {renew
 
     def test_recovered_before_action_or_guard_refusal(self):
         self.assertEqual(self.invoke(pre=1),("rc=0",[]))
-        for kwargs in ({"phase":"packet_detached"},{"phase":"at_busy_or_unavailable"},{"owner":0},{"lock":0}):
+        for kwargs in ({"phase":"packet_detached"},{"phase":"at_busy_or_unavailable"},{"owner":0},{"lock":0},{"selected":2},{"pending":"true"},{"enabled":0}):
             with self.subTest(kwargs=kwargs):
                 self.assertEqual(self.invoke(**kwargs),("rc=3",[]))
+
+    def test_selector_changed_after_renew_is_uncertain_not_success(self):
+        self.assertEqual(self.invoke(post=1,changed=1),("rc=4",["-S -t 8 call network.interface.lte renew {}"]))
 
     def test_persistent_three_observations_once_per_outage_and_cooldown(self):
         script="""

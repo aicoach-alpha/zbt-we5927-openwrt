@@ -640,17 +640,33 @@ renew_lte() {
 recover_attached_egress() {
  (
    # Share the existing policy/manual SIM RPC lock; fail closed on contention.
+   local expected observed dev status
    flock -n 9 || return 3
-   network_manager_safe && ensure_network && gateway_ok || return 3
+   [ ! -e /var/run/veci2-reboot-requested ] || return 3
+   enabled && network_manager_safe && ensure_network && lan_bridge_present && gateway_ok || return 3
+   expected="$(cfg sim)"
+   observed="$(selector_slot)" || return 3
+   case "$expected:$observed" in 1:1|2:2) ;; *) return 3;; esac
+   dev="$(cfg data_if)"
+   [ -n "$dev" ] || dev=usb0
+   status="$(ubus -S -t 3 call network.interface.lte status '{}' 2>/dev/null)" || return 3
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.up')" = true ] &&
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.pending')" = false ] &&
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.l3_device')" = "$dev" ] || return 3
    [ "$(modem_readiness_phase)" = packet_attached ] || return 3
    if data_ok || https_ok; then return 0; fi
-   network_manager_safe || return 3
+   enabled && network_manager_safe && [ "$(selector_slot)" = "$expected" ] &&
+   [ "$(cfg sim)" = "$expected" ] || return 3
    log "LTE attached egress recovery: one scoped DHCP renew"
    ubus -S -t 8 call network.interface.lte renew '{}' >/dev/null 2>&1 || return 4
-   sleep 5
-   if data_ok || https_ok; then return 0; fi
-   sleep 5
-   if data_ok || https_ok; then return 0; fi
+   local n=0
+   while [ "$n" -lt 2 ]; do
+     sleep 5
+     enabled && network_manager_safe && [ "$(selector_slot)" = "$expected" ] &&
+       [ "$(cfg sim)" = "$expected" ] || return 4
+     if data_ok || https_ok; then return 0; fi
+     n=$((n+1))
+   done
    return 1
  ) 9>/var/lock/veci2-lte-policy.lock
 }
@@ -712,6 +728,9 @@ upstream_recovery_step() {
      rc=$?
      # Only an acknowledged renew with failed post-probes permits tier two.
      [ "$rc" = 1 ] && upstream_attempted=1
+     # A pre-action guard refusal has not consumed the recovery trial.
+     # The existing cooldown still bounds how often it can be reconsidered.
+     [ "$rc" = 3 ] && upstream_attempted=0
      upstream_failures=0
      case "$rc" in
        0) upstream_attempted=0; stage=healthy; wan_diag_event icmp_and_https_failed attached_egress_verified ;;
@@ -724,6 +743,7 @@ upstream_recovery_step() {
      last_attached_renew="$mono"
      recover_attached_interface
      rc=$?
+     [ "$rc" = 3 ] && upstream_attempted=1
      upstream_failures=0
      case "$rc" in
        0) upstream_attempted=0; stage=healthy; wan_diag_event icmp_and_https_failed attached_interface_verified ;;

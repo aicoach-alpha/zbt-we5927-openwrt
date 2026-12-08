@@ -65,4 +65,4 @@ for i in 1 2 3 4; do upstream_recovery_step; done
 echo done
 """
                 r=subprocess.run(["sh","-c",script],capture_output=True,text=True,check=True,timeout=5)
-                self.assertEqual(r.stdout.splitlines(),["renew","restart","done"] if first==1 else ["renew","done"])
+                self.assertEqual(r.stdout.splitlines(),["renew","restart","done"] if first==1 else (["renew","renew","renew","done"] if first==3 else ["renew","done"]))

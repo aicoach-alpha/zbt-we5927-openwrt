@@ -374,7 +374,8 @@
         "test_dispatch_does_not_escalate_attached_egress",
         "test_safe_refusals_and_spontaneous_recovery",
         "test_scoped_restart_requires_public_readback",
-        "test_only_acknowledged_failed_renew_enables_second_tier"
+        "test_only_acknowledged_failed_renew_enables_second_tier",
+        "test_selector_changed_after_renew_is_uncertain_not_success"
       ],
       "test_source_files": [
         "scripts/tests/test_lte_dhcp_recovery_cooldown.py",
