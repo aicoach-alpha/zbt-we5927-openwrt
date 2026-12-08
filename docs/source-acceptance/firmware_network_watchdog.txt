@@ -5,8 +5,15 @@ test_manual_reconnect_skips_healthy_gateway_even_if_public_ping_fails (test_lte_
 test_monitor_reuses_existing_modem_and_validates (test_owner_network_monitor_settings.NetworkMonitor.test_monitor_reuses_existing_modem_and_validates) ... ok
 test_bad_telemetry_cannot_inflate_72h_coverage (test_veci_link_monitor.Tests.test_bad_telemetry_cannot_inflate_72h_coverage) ... ok
 test_no_false_root_cause_from_ping (test_veci_link_monitor.Tests.test_no_false_root_cause_from_ping) ... ok
+test_same_sim_renew_verified_only_after_public_probe (test_lte_attached_egress_recovery.AttachedEgressRecovery.test_same_sim_renew_verified_only_after_public_probe) ... ok
+test_recovered_before_action_or_guard_refusal (test_lte_attached_egress_recovery.AttachedEgressRecovery.test_recovered_before_action_or_guard_refusal) ... ok
+test_persistent_three_observations_once_per_outage_and_cooldown (test_lte_attached_egress_recovery.AttachedEgressRecovery.test_persistent_three_observations_once_per_outage_and_cooldown) ... ok
+test_dispatch_does_not_escalate_attached_egress (test_lte_attached_egress_recovery.AttachedEgressRecovery.test_dispatch_does_not_escalate_attached_egress) ... ok
+test_safe_refusals_and_spontaneous_recovery (test_lte_attached_interface_recovery.InterfaceRecovery.test_safe_refusals_and_spontaneous_recovery) ... ok
+test_scoped_restart_requires_public_readback (test_lte_attached_interface_recovery.InterfaceRecovery.test_scoped_restart_requires_public_readback) ... ok
+test_only_acknowledged_failed_renew_enables_second_tier (test_lte_attached_interface_recovery.InterfaceRecovery.test_only_acknowledged_failed_renew_enables_second_tier) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.068s
+Ran 14 tests in 0.465s
 
 OK
