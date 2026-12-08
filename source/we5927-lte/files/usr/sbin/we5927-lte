@@ -634,6 +634,52 @@ renew_lte() {
  return 1
 }
 
+# Attached modem plus a local route does not prove public egress.
+# Only one lease-renew trial per persistent outage; never tear down the
+# interface, change SIM or power-cycle from this branch.
+recover_attached_egress() {
+ (
+   # Share the existing policy/manual SIM RPC lock; fail closed on contention.
+   flock -n 9 || return 3
+   network_manager_safe && ensure_network && gateway_ok || return 3
+   [ "$(modem_readiness_phase)" = packet_attached ] || return 3
+   if data_ok || https_ok; then return 0; fi
+   network_manager_safe || return 3
+   log "LTE attached egress recovery: one scoped DHCP renew"
+   ubus -S -t 8 call network.interface.lte renew '{}' >/dev/null 2>&1 || return 1
+   sleep 5
+   if data_ok || https_ok; then return 0; fi
+   sleep 5
+   if data_ok || https_ok; then return 0; fi
+   return 1
+ ) 9>/var/lock/veci2-lte-policy.lock
+}
+
+upstream_recovery_step() {
+ local mono rc
+ # Called only after both public ICMP and bound HTTPS failed.
+ # Three scheduled observations, at least 90 seconds apart, are required.
+ [ "$upstream_failures" -lt 3 ] && upstream_failures=$((upstream_failures+1))
+ [ "$upstream_failures" -ge 3 ] || return 3
+ [ "$upstream_attempted" = 0 ] || return 3
+ [ "$radio_phase" = packet_attached ] || return 3
+ mono="$(cut -d. -f1 /proc/uptime 2>/dev/null)"
+ case "$mono" in ''|*[!0-9]*) return 3;; esac
+ if [ "$last_attached_renew" -ge 0 ] && [ $((mono-last_attached_renew)) -lt 300 ]; then
+   return 3
+ fi
+ upstream_attempted=1
+ last_attached_renew="$mono"
+ recover_attached_egress
+ rc=$?
+ case "$rc" in
+   0) upstream_failures=0; upstream_attempted=0; stage=healthy; radio_phase=packet_attached; wan_diag_event icmp_and_https_failed attached_egress_verified ;;
+   1) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_unverified ;;
+   *) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_held ;;
+ esac
+ return "$rc"
+}
+
 repair_lte_interface() {
  local now previous
  # A flapping modem must not lose its LTE route every 30-60 seconds.
@@ -1077,6 +1123,10 @@ daemon() {
  local failures recoveries threshold interval hard_after sim_after sim next
  local last_hard last_sim last_upstream_check now gap stage classification radio_phase
  local last_renew_attempt last_repair_attempt renew_rc repair_rc
+ local upstream_failures upstream_attempted last_attached_renew
+ upstream_failures=0
+ upstream_attempted=0
+ last_attached_renew=-1
  radio_phase=unknown
  last_upstream_check=0
  last_renew_attempt=0
@@ -1137,6 +1187,7 @@ daemon() {
        log "Duplicate/unowned netifd detected: holding all LTE recovery (no network reload, modem reset, or SIM switch)"
      fi
      last_network_anomaly=1
+     upstream_failures=0
      performance_state
      sleep "$interval"
      continue
@@ -1152,6 +1203,8 @@ daemon() {
      failures=0
      recoveries=0
      stage=healthy
+     upstream_failures=0
+     upstream_attempted=0
      radio_phase=internet_verified
    else
      failures=$((failures + 1))
@@ -1166,20 +1219,29 @@ daemon() {
          now="$(date +%s)"
          case "$now" in ''|*[!0-9]*) now=0;; esac
          gap=$((now-last_upstream_check))
-         if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -ge 90 ]; then
+         if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -gt 360 ]; then
+           upstream_failures=0
+         fi
+         if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -ge 90 ]; then
            last_upstream_check="$now"
            if https_ok; then
              classification=icmp_failed_https_ok
              stage=icmp_degraded_https_ok
              radio_phase=internet_verified_https
+             upstream_failures=0
+             upstream_attempted=0
            else
              classification=icmp_and_https_failed
              radio_phase="$(modem_readiness_phase)"
            fi
-           log "LTE RNDIS link/IP/route present; $classification; modem_phase=$radio_phase; no DHCP renew or radio reset"
-           wan_diag_event "$classification" "hold_gateway_healthy"
+           log "LTE RNDIS link/IP/route present; $classification; modem_phase=$radio_phase"
+           wan_diag_event "$classification" "observe_local_path"
+           if [ "$classification" = icmp_and_https_failed ]; then
+             upstream_recovery_step || :
+           fi
          fi
        else
+         upstream_failures=0
          recoveries=$((recoveries + 1))
          stage=dhcp_renew
          # Only missing gateway/local LTE IP justifies DHCP renew.
