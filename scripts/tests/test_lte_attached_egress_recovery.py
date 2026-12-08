@@ -29,7 +29,7 @@ ubus() {{ printf '%s\n' "$*" >> '{root}/calls'; touch '{root}/renewed'; [ {renew
     def test_same_sim_renew_verified_only_after_public_probe(self):
         self.assertEqual(self.invoke(post=1),("rc=0",["-S -t 8 call network.interface.lte renew {}"]))
         self.assertEqual(self.invoke(post=0),("rc=1",["-S -t 8 call network.interface.lte renew {}"]))
-        self.assertEqual(self.invoke(renew=0),("rc=1",["-S -t 8 call network.interface.lte renew {}"]))
+        self.assertEqual(self.invoke(renew=0),("rc=4",["-S -t 8 call network.interface.lte renew {}"]))
 
     def test_recovered_before_action_or_guard_refusal(self):
         self.assertEqual(self.invoke(pre=1),("rc=0",[]))

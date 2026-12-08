@@ -646,7 +646,7 @@ recover_attached_egress() {
    if data_ok || https_ok; then return 0; fi
    network_manager_safe || return 3
    log "LTE attached egress recovery: one scoped DHCP renew"
-   ubus -S -t 8 call network.interface.lte renew '{}' >/dev/null 2>&1 || return 1
+   ubus -S -t 8 call network.interface.lte renew '{}' >/dev/null 2>&1 || return 4
    sleep 5
    if data_ok || https_ok; then return 0; fi
    sleep 5
@@ -655,27 +655,81 @@ recover_attached_egress() {
  ) 9>/var/lock/veci2-lte-policy.lock
 }
 
+# Experimental second tier: explicitly opted in, only after a successful
+# renew RPC followed by persistent public probe failures. No USB or SIM reset.
+recover_attached_interface() {
+ (
+   local expected observed dev status
+   flock -n 9 || return 3
+   [ "$(cfg attached_interface_recovery)" = 1 ] || return 3
+   [ ! -e /var/run/veci2-reboot-requested ] || return 3
+   enabled && network_manager_safe && ensure_network && lan_bridge_present && gateway_ok || return 3
+   expected="$(cfg sim)"
+   observed="$(selector_slot)" || return 3
+   case "$expected:$observed" in 1:1|2:2) ;; *) return 3;; esac
+   dev="$(cfg data_if)"
+   [ -n "$dev" ] || dev=usb0
+   status="$(ubus -S -t 3 call network.interface.lte status '{}' 2>/dev/null)" || return 3
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.up')" = true ] &&
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.pending')" = false ] &&
+   [ "$(printf '%s' "$status" | jsonfilter -e '@.l3_device')" = "$dev" ] || return 3
+   [ "$(modem_readiness_phase)" = packet_attached ] || return 3
+   if data_ok || https_ok; then return 0; fi
+   network_manager_safe && [ "$(selector_slot)" = "$expected" ] &&
+   [ "$(cfg sim)" = "$expected" ] || return 3
+   log "LTE attached egress recovery: one LTE-only interface restart"
+   lte_netifd_call down || { log "LTE down result uncertain; no further escalation"; return 4; }
+   sleep 2
+   # An acknowledged down must be followed by a bounded up attempt if the
+   # same netifd owner is still safe. Never run a global network reload.
+   lte_netifd_call up || { log "LTE up not acknowledged; manual inspection required"; return 4; }
+   local n=0
+   while [ "$n" -lt 6 ]; do
+     sleep 5
+     [ "$(selector_slot)" = "$expected" ] && [ "$(cfg sim)" = "$expected" ] || return 4
+     if data_ok || https_ok; then return 0; fi
+     n=$((n+1))
+   done
+   return 1
+ ) 9>/var/lock/veci2-lte-policy.lock
+}
+
 upstream_recovery_step() {
  local mono rc
- # Called only after both public ICMP and bound HTTPS failed.
- # Three scheduled observations, at least 90 seconds apart, are required.
+ [ "$radio_phase" = packet_attached ] || { upstream_failures=0; return 3; }
  [ "$upstream_failures" -lt 3 ] && upstream_failures=$((upstream_failures+1))
  [ "$upstream_failures" -ge 3 ] || return 3
- [ "$upstream_attempted" = 0 ] || return 3
- [ "$radio_phase" = packet_attached ] || return 3
  mono="$(cut -d. -f1 /proc/uptime 2>/dev/null)"
  case "$mono" in ''|*[!0-9]*) return 3;; esac
  if [ "$last_attached_renew" -ge 0 ] && [ $((mono-last_attached_renew)) -lt 300 ]; then
    return 3
  fi
- upstream_attempted=1
- last_attached_renew="$mono"
- recover_attached_egress
- rc=$?
- case "$rc" in
-   0) upstream_failures=0; upstream_attempted=0; stage=healthy; radio_phase=packet_attached; wan_diag_event icmp_and_https_failed attached_egress_verified ;;
-   1) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_unverified ;;
-   *) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_held ;;
+ case "$upstream_attempted" in
+   0)
+     upstream_attempted=2
+     last_attached_renew="$mono"
+     recover_attached_egress
+     rc=$?
+     # Only an acknowledged renew with failed post-probes permits tier two.
+     [ "$rc" = 1 ] && upstream_attempted=1
+     upstream_failures=0
+     case "$rc" in
+       0) upstream_attempted=0; stage=healthy; wan_diag_event icmp_and_https_failed attached_egress_verified ;;
+       1) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_unverified ;;
+       *) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_renew_held ;;
+     esac ;;
+   1)
+     [ "$(cfg attached_interface_recovery)" = 1 ] || return 3
+     upstream_attempted=2
+     last_attached_renew="$mono"
+     recover_attached_interface
+     rc=$?
+     upstream_failures=0
+     case "$rc" in
+       0) upstream_attempted=0; stage=healthy; wan_diag_event icmp_and_https_failed attached_interface_verified ;;
+       *) stage=upstream_degraded; wan_diag_event icmp_and_https_failed attached_interface_unverified ;;
+     esac ;;
+   *) return 3 ;;
  esac
  return "$rc"
 }
@@ -1216,13 +1270,13 @@ daemon() {
        if gateway_ok; then
          stage=upstream_degraded
          recoveries=0
-         now="$(date +%s)"
-         case "$now" in ''|*[!0-9]*) now=0;; esac
+         now="$(cut -d. -f1 /proc/uptime 2>/dev/null)"
+         case "$now" in ''|*[!0-9]*) now=0; upstream_failures=0;; esac
          gap=$((now-last_upstream_check))
          if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -gt 360 ]; then
            upstream_failures=0
          fi
-         if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -ge 90 ]; then
+         if [ "$now" -gt 0 ] && { [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -ge 90 ]; }; then
            last_upstream_check="$now"
            if https_ok; then
              classification=icmp_failed_https_ok
