@@ -12,7 +12,7 @@ class OutageSnapshot(unittest.TestCase):
             source=SCRIPT.read_text().replace("/tmp/sysinfo/board_name",str(t/"board"))
             (t/"board").write_text(board+"\n")
             # Stub all network calls; filesystem reads are confined to the fixture.
-            for path,val in (("/sys/class/net/usb0/carrier","1"),("/proc/uptime","123.45 0.00"),("/proc/meminfo","MemAvailable: 12345 kB"),("/proc/sys/net/netfilter/nf_conntrack_count","5"),("/proc/sys/net/netfilter/nf_conntrack_max","100"),("/etc/openwrt_release","DISTRIB_RELEASE=fixture")):
+            for path,val in (("/sys/class/net/usb0/carrier","1"),("/proc/uptime","123.45 0.00"),("/proc/meminfo","MemAvailable: 12345 kB"),("/proc/sys/net/netfilter/nf_conntrack_count","5"),("/proc/sys/net/netfilter/nf_conntrack_max","100"),("/etc/openwrt_release","DISTRIB_RELEASE=fixture"),("/proc/sys/net/ipv4/ip_forward","1")):
                 f=t/path.lstrip("/");f.parent.mkdir(parents=True,exist_ok=True);f.write_text(val+"\n");source=source.replace(path,str(f))
             # Replace remaining dynamic sysfs paths with private empty fixture paths.
             source=source.replace("/sys/class/net/usb0/statistics/",str(t/"statistics")+"/")
@@ -44,6 +44,12 @@ printf 'Server: 192.0.2.1\nName: example.com\nAddress 1: 192.0.2.5\n'
 """,
               "pidof":"""#!/bin/sh
 echo 123
+""",
+              "uci":"""#!/bin/sh
+case "$*" in *network.lte.peerdns) echo 0;; *flow_offloading_hw) echo 0;; *flow_offloading) echo 1;; *) exit 1;; esac
+""",
+              "logread":"""#!/bin/sh
+printf 'nf_conntrack: table full, dropping packet\nOut of memory\nusb 1-1: USB disconnect\nprivate test marker\n'
 """
             }
             for n,s in commands.items():
@@ -62,6 +68,13 @@ echo 123
         self.assertEqual(d["modem_gateway_dns"],"resolved")
         self.assertEqual(d["client_forwarding"],"not_tested")
         self.assertEqual(d["configuration_modified"],"no")
+        self.assertEqual(d["ipv4_forwarding"],"1")
+        self.assertEqual(d["configured_software_offload"],"1")
+        self.assertEqual(d["configured_hardware_offload"],"0")
+        self.assertEqual(d["lte_peerdns"],"0")
+        self.assertEqual(d["recent_conntrack_full_messages"],"1")
+        self.assertEqual(d["recent_oom_messages"],"1")
+        self.assertEqual(d["recent_usb_error_messages"],"1")
     def test_egress_and_gateway_not_inferred_from_carrier(self):
         rc,d=self.run_case("egress_fail")
         self.assertEqual(rc,0)
