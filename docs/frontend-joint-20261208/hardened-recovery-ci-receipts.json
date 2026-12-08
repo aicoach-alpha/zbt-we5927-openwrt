@@ -1,0 +1,18 @@
+{
+  "tested_commit": "a1a6fa35f2cf8ad4f1c7b78d20e34907337b2d82",
+  "run_id": 48004075867,
+  "artifacts": [
+    16142212234,
+    16142209650
+  ],
+  "modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "tests": 34,
+  "source_sha256": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}
