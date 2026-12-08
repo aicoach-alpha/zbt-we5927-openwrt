@@ -340,11 +340,11 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/firmware_network_watchdog.txt",
-        "log_sha256": "6fcaea11e53f04c4a63528bbbf2a8436dfea833c31885575280449a58ae8b1cc"
+        "log_sha256": "3662cb1a1c47488b2032786f7006883fa14bad2cd24007c3f6e449f4a1438976"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
         "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
@@ -354,8 +354,8 @@
         "scripts/tests/test_lte_recovery_guard.py": "5abfb104ad72e615c0e03a966b2d2bfd49c875e957dd494746c61fecb3957d0f",
         "scripts/tests/test_owner_network_monitor_settings.py": "3fa9ee61db3182ec1bf457785370f0e4f5229bcb9ea1e8daf40de0bb1046b10f",
         "scripts/tests/test_veci_link_monitor.py": "2d22e825a9dc44a58c187034bfde7d59d37bd978cda0dae962f2d4b5c1910257",
-        "scripts/tests/test_lte_attached_egress_recovery.py": "7bf389df4d010a3c376f0f68625b6036093078bbd80ca95118ccceb768a60b65",
-        "scripts/tests/test_lte_attached_interface_recovery.py": "760849e22e565228074f1b433b7a6b03c5fb84ca4b034d0986471da6dbe02478"
+        "scripts/tests/test_lte_attached_egress_recovery.py": "9bbdd54e1d2115427928f5a9e58e2219d9aa04fbf3e30d4bad46d8d638d77f6f",
+        "scripts/tests/test_lte_attached_interface_recovery.py": "b6ede82ee5f45d83de54bd838f4a7128db025345d1e8146b7062952f28d8d67b"
       },
       "status": "pass",
       "test_ids": [
@@ -372,7 +372,8 @@
         "test_dispatch_does_not_escalate_attached_egress",
         "test_safe_refusals_and_spontaneous_recovery",
         "test_scoped_restart_requires_public_readback",
-        "test_only_acknowledged_failed_renew_enables_second_tier"
+        "test_only_acknowledged_failed_renew_enables_second_tier",
+        "test_selector_changed_after_renew_is_uncertain_not_success"
       ],
       "test_source_files": [
         "scripts/tests/test_lte_dhcp_recovery_cooldown.py",
@@ -524,13 +525,13 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_apn_pin_puk.txt",
-        "log_sha256": "fbf1118fee6fca08594fddeac7678cbcbf2bd121ebcb34777037080ac83eec7f"
+        "log_sha256": "26b9ce2d6a04ac135f93089fb25ea51fcebb0cd335a467c84c337dddb691676f"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
         "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js": "4cca0ead3b84a747a3c0c542371207f2a2a88a879a000ec57c3f7b435c678469",
         "scripts/tests/test_owner_apn_acceptance.py": "99fa5e9454efb36943a6b0e4eddb1b7a424991d85ba3970cbec921a26f992266",
@@ -561,13 +562,13 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_dual_sim_manual.txt",
-        "log_sha256": "ff151699a6a2a07abd12d67588f4b0d7a9a4f23d3a001aacfd4deaca50bb0f28"
+        "log_sha256": "cc7b600c1f77dd380c584d6b7c97613569b100fb4945235c41b0df15d7252667"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js": "c5572c2fb4b7175ecdb29f49dda59a28f4282532a7856ffe2639b7795456e465",
         "scripts/tests/test_owner_manual_sim_native_acceptance.py": "a0a0ab4cb507165392e8f4d2297fd34e498af045a5729b9920db76edafd99e09",
@@ -601,11 +602,11 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_rndis_data.txt",
-        "log_sha256": "133ba75ee58ae4573546c6fb97a01f8749b5b1d535c618e5649b14e1856f7cf3"
+        "log_sha256": "dfc12d960cf89e831d897d20e8b8e687c379f31d389ff76cb2c083ca4b17d8bb"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
         "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
         "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",

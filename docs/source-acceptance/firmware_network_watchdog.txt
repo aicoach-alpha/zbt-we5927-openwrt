@@ -12,8 +12,9 @@ test_dispatch_does_not_escalate_attached_egress (test_lte_attached_egress_recove
 test_safe_refusals_and_spontaneous_recovery (test_lte_attached_interface_recovery.InterfaceRecovery.test_safe_refusals_and_spontaneous_recovery) ... ok
 test_scoped_restart_requires_public_readback (test_lte_attached_interface_recovery.InterfaceRecovery.test_scoped_restart_requires_public_readback) ... ok
 test_only_acknowledged_failed_renew_enables_second_tier (test_lte_attached_interface_recovery.InterfaceRecovery.test_only_acknowledged_failed_renew_enables_second_tier) ... ok
+test_selector_changed_after_renew_is_uncertain_not_success (test_lte_attached_egress_recovery.AttachedEgressRecovery.test_selector_changed_after_renew_is_uncertain_not_success) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.465s
+Ran 15 tests in 0.100s
 
 OK

@@ -1,0 +1,16 @@
+{
+  "upstream_commit": "a45abd27193c97dc1fde25949f32bcb1e03726dd",
+  "base_oem": "97e22c1b5e08f727a6d3360540955bf4cad89977",
+  "ci_run": 48004075867,
+  "modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "tests_reused": 34,
+  "exact_scope_verified": true,
+  "watchdog_sha256": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

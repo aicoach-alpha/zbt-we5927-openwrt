@@ -76,7 +76,7 @@
     "source/we5927-lte/files/etc/init.d/we5927-lte": "9130da97ea4800123bbf94035d51ab0eba3e472ef525d43b42aa821022697d79",
     "source/we5927-lte/files/etc/uci-defaults/98-we5927-websafe": "3eada4ead94e5b21807b646e10863dabb2422be1687a26beea0ce7a61561f387",
     "source/we5927-lte/files/etc/uci-defaults/99-we5927-lte": "2a68fd13c7364ba7213850426facf574586f730cab3d73da13b3e85f3c05dcaa",
-    "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "6c77f1af9183405f730530c6814dbf4c2f99808d0b87c8a189c95cfcd5a52350",
     "source/we5927-lte/src/veci-sms-cmgs.c": "8c07b048602904291d15d77c4089c977b9c976c8edb982278ce4cf1cf3ffda1d",
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
@@ -89,6 +89,6 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "94362a24689a2161a6bd940944e57688bb696343",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "4fe6c6d436e68732e3c35d1199e839048e129ce9",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "2dfe38ebb92a4626121cfc18f64d7609bfbf6b07",
-    "source/we5927-lte/files/usr/sbin/we5927-lte": "62697d3b546f6493251a66daa61a67f23efd5a38"
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "a45abd27193c97dc1fde25949f32bcb1e03726dd"
   }
 }
