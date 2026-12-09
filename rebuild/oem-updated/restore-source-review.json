@@ -11,8 +11,8 @@
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/restore-20261202/stage-delta.json": "bc5dad9bb1d567b05780818674999a32d3606b471d98c168e94d630ff75991e1",
     "rebuild/oem-updated/frontend/backup-view.js": "5e27ce6c94c4df5af7d529d7323bb14f7297caf38347b22a47247de0b5706412",
-    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
-    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "e32524cac2873ac4864cf6fba57cec3b22cfcb73e18fe0b46de8ad8a50f63a9f",
+    "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "e47273983ae8bb1a6764632c606afd1197b3120a659322c3ae26deeb50941a25",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
@@ -23,14 +23,17 @@
     "scripts/tests/test_oem_backup_staged_export.py": "9ec6a4661915530940131763224f5fbf9afe48853a87269eb3b4e5cede0569a7",
     "scripts/tests/test_oem_restore_staged.py": "a1eaf2e61bf0cb92732fd8222649ec8c0230cd6b666c83301c6cd1d07431f0df",
     "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
-    "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
+    "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e56893ef47df28549b1dcbf8abd1b8ef6508a4fdbe327a226261af86f88c74b0",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/source-acceptance/system_backup_restore.txt": "6aa85448cdad6b47317ef91d83a45e363206cd40d143b97796023269bc5619db",
-    "docs/oem-source-acceptance/restore-20261202/staged.txt": "2179c250db62644b199b23ff58349c5378dbe1eb281c1eb3912faa5fdc3b79d8"
+    "docs/source-acceptance/system_backup_restore.txt": "e4e9c9c5fb693fcfef55a10b300b107b28c83f5869d9d6a5c23ed3c47ee2721a",
+    "docs/oem-source-acceptance/restore-20261202/staged.txt": "67b9ff17c9bf302a2d11bec206db42b75511430758cae3b5a91e0ecf31b51d11"
   },
   "scope": "two_phase_restore_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
-  "flash_allowed": false
+  "flash_allowed": false,
+  "current_stage_source_commit": "7dfefafd907b211b8bfa96c53e849564fd007743"
 }

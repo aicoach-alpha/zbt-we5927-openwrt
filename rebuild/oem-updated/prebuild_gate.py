@@ -552,6 +552,7 @@ BACKUP_EXPORT_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-
 BACKUP_EXPORT_LOGS = {'docs/source-acceptance/system_backup_restore.txt': 5, 'docs/oem-source-acceptance/backup-export-20261201/export.txt': 1, 'docs/oem-source-acceptance/backup-export-20261201/staged.txt': 1}
 BACKUP_EXPORT_FILES.add('docs/oem-source-acceptance/restore-20261202/stage-delta.json')
 BACKUP_EXPORT_LOGS['docs/source-acceptance/system_backup_restore.txt'] = 6
+BACKUP_EXPORT_FILES.update(CURRENT_STAGE_FILES)
 def backup_export_review_valid(op, row, reference, root=None):
     if (op not in BACKUP_EXPORT_OPS or row.get("state") != BACKUP_EXPORT_OPS[op]
             or row.get("candidate_review") != BACKUP_EXPORT_SCHEMA
@@ -576,14 +577,8 @@ def backup_export_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
-            return False
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and 'EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/backup-export-20261201/staged.txt").read_text())
+        return (current_stage_valid(root,r,reference,('files/www/oem-tools/backup.js', 'files/www/oem-tools/index.html', 'files/www/cgi-bin/veci2-backup', 'files/usr/libexec/oem-updated/shared-backup', 'files/www/assets/js/chunk-153df413.d4aab695.js'))
+                and 'EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/backup-export-20261201/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -630,6 +625,7 @@ RESTORE_OPS = {'sysupgrade_backup_upload': 'SOURCE_COMPLETE', 'sysupgrade_backup
 RESTORE_SCHEMA = 'oem-restore-source-review.v1'
 RESTORE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/restore-20261202/stage-delta.json', 'rebuild/oem-updated/frontend/backup-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_backup_staged_export.py', 'scripts/tests/test_oem_restore_staged.py', 'scripts/tests/test_owner_backup_restore_native.py', 'scripts/tests/test_veci_backup_export.py'])
 RESTORE_LOGS = {'docs/source-acceptance/system_backup_restore.txt': 6, 'docs/oem-source-acceptance/restore-20261202/staged.txt': 1}
+RESTORE_FILES.update(CURRENT_STAGE_FILES)
 def restore_review_valid(op, row, reference, root=None):
     if (op not in RESTORE_OPS or row.get("state") != RESTORE_OPS[op]
             or row.get("candidate_review") != RESTORE_SCHEMA
@@ -654,14 +650,8 @@ def restore_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        delta=json.loads((root/'docs/oem-source-acceptance/restore-20261202/stage-delta.json').read_text())
-        if (delta.get("base_manifest_sha256")!=stage.get("restore_delta_base_manifest_sha256",stage.get("manifest_sha256")) or (stage.get("restore_delta_base_manifest_sha256") is not None and stage.get("backup_js_sha256")!=delta.get("after")) or delta.get("changed_file")!="files/www/oem-tools/backup.js" or delta.get("after")!=r["source_sha256"]["rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js"] or delta.get("full_restage") is not False or delta.get("flash_allowed") is not False or delta.get("unchanged_files")!=108):
-            return False
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and 'EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/restore-20261202/staged.txt").read_text())
+        return (current_stage_valid(root,r,reference,('files/www/oem-tools/backup.js', 'files/www/oem-tools/index.html', 'files/www/cgi-bin/veci2-restore'))
+                and 'EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/restore-20261202/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
