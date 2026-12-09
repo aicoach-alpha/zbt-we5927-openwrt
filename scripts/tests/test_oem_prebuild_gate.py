@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_diagnostics_exact_source_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import DIAGNOSTIC_OPS,DIAGNOSTIC_FILES,DIAGNOSTIC_LOGS,diagnostic_review_valid
+        ops=set(DIAGNOSTIC_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in DIAGNOSTIC_FILES|set(DIAGNOSTIC_LOGS)|{"rebuild/oem-updated/diagnostics-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            for op in ops:
+                row=self.a["operations"][op]
+                self.assertTrue(diagnostic_review_valid(op,row,self.a["reference_sha256"],root))
+                self.assertFalse(diagnostic_review_valid(op,row,"wrong-reference",root))
+            path=root/"rebuild/oem-updated/backend/diagnostics-adapter.sh"
+            path.write_text(path.read_text()+"\\n# drift\\n")
+            self.assertFalse(diagnostic_review_valid("test_ping",self.a["operations"]["test_ping"],self.a["reference_sha256"],root))
+
     def test_inventory_drift_rejected(self):
         self.m["operations"].pop("get_module_status")
         with self.assertRaises(ValueError):

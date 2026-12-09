@@ -1028,28 +1028,36 @@
       "source_review": "Exact full staged UI, isolated native and adapter regression, real cryptographic verification of signed 3746640; sysupgrade -T mocked. No live reboot, scheduled execution, installation or release approval."
     },
     "test_nslookup": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt nslookup",
-      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py",
-      "limitations": "Bounded hostname DNS diagnostic command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; rebuild/oem-updated/diagnostics-source-review.json; scripts/tests/test_oem_diagnostics_staged.py",
+      "release_limitations": "Bounded hostname DNS diagnostic command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending. Actual target applets, original browser and network UAT remain pending.",
+      "source_review": "Exact package gateway routing and authorization, bounded command and output fixtures, staged UI request handling, and fixed native HTTPS status fixture verified. Source-only, no hardware claim.",
+      "candidate_review": "oem-diagnostic-source-review.v1"
     },
     "test_ping": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt ping/ping6",
-      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py",
-      "limitations": "Bounded IPv4/IPv6 ping command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; rebuild/oem-updated/diagnostics-source-review.json; scripts/tests/test_oem_diagnostics_staged.py",
+      "release_limitations": "Bounded IPv4/IPv6 ping command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending. Actual target applets, original browser and network UAT remain pending.",
+      "source_review": "Exact package gateway routing and authorization, bounded command and output fixtures, staged UI request handling, and fixed native HTTPS status fixture verified. Source-only, no hardware claim.",
+      "candidate_review": "oem-diagnostic-source-review.v1"
     },
     "test_traceroute": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt traceroute/traceroute6",
-      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py",
-      "limitations": "Bounded IPv4/IPv6 five-hop traceroute command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_diagnostics_adapter.py; rebuild/oem-updated/diagnostics-source-review.json; scripts/tests/test_oem_diagnostics_staged.py",
+      "release_limitations": "Bounded IPv4/IPv6 five-hop traceroute command contract. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending. Actual target applets, original browser and network UAT remain pending.",
+      "source_review": "Exact package gateway routing and authorization, bounded command and output fixtures, staged UI request handling, and fixed native HTTPS status fixture verified. Source-only, no hardware claim.",
+      "candidate_review": "oem-diagnostic-source-review.v1"
     },
     "test_wget": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2:internetCheck",
-      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl; rebuild/oem-updated/backend/webapi",
-      "limitations": "Host CGI fixture verifies native diagnostic ACL, fixed endpoint, positive DNS/HTTPS evidence, failure reason and contention lock. Original browser form, modem connection and target UAT pending."
+      "evidence": "scripts/tests/test_oem_session_diagnostic.py#GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl; rebuild/oem-updated/backend/webapi; rebuild/oem-updated/diagnostics-source-review.json; scripts/tests/test_oem_diagnostics_staged.py",
+      "release_limitations": "Host CGI fixture verifies native diagnostic ACL, fixed endpoint, positive DNS/HTTPS evidence, failure reason and contention lock. Original browser form, modem connection and target UAT pending. Actual target applets, original browser and network UAT remain pending.",
+      "source_review": "Exact package gateway routing and authorization, bounded command and output fixtures, staged UI request handling, and fixed native HTTPS status fixture verified. Source-only, no hardware claim.",
+      "candidate_review": "oem-diagnostic-source-review.v1"
     },
     "url_upgrade": {
       "state": "SOURCE_DISABLED_REVIEWED",

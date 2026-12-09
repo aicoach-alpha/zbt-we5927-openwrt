@@ -1,0 +1,12 @@
+test_gui_distinguishes_modem_registration_from_data_plan (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_gui_distinguishes_modem_registration_from_data_plan) ... ok
+test_modem_down_is_not_labelled_quota (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_modem_down_is_not_labelled_quota) ... ok
+test_no_interface_shortcircuits_without_probes (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_no_interface_shortcircuits_without_probes) ... ok
+test_public_https_without_dns_keeps_dns_unverified (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_public_https_without_dns_keeps_dns_unverified) ... ok
+test_quota_exhaustion_pattern_does_not_claim_quota_is_certain (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_quota_exhaustion_pattern_does_not_claim_quota_is_certain) ... ok
+test_read_only_bounded_probes_preserve_tls_verification (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_read_only_bounded_probes_preserve_tls_verification) ... ok
+test_verified_public_dns_and_https_pass (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_verified_public_dns_and_https_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.496s
+
+OK

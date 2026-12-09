@@ -898,6 +898,64 @@ def password_review_valid(op, row, reference, root=None):
         return False
 
 
+DIAGNOSTIC_OPS = dict.fromkeys(("test_ping","test_nslookup","test_traceroute","test_wget"), "SOURCE_COMPLETE")
+DIAGNOSTIC_SCHEMA = "oem-diagnostic-source-review.v1"
+DIAGNOSTIC_COMPONENTS = ("files/www/cgi-bin/webapi",
+    "files/usr/libexec/oem-updated/diagnostics-adapter",
+    "files/www/assets/js/chunk-2d0c4a94.805a5d25.js")
+DIAGNOSTIC_FILES = CURRENT_STAGE_FILES | {
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/check_build_config.py",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/diagnostics-adapter.sh",
+    "rebuild/oem-updated/frontend/diagnostics-method.js",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js",
+    "scripts/tests/test_oem_diagnostics_adapter.py",
+    "scripts/tests/test_oem_diagnostics_staged.py",
+    "scripts/tests/test_oem_session_diagnostic.py",
+    "scripts/tests/test_oem_diagnostics_view.js",
+    "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py",
+}
+DIAGNOSTIC_LOGS = {
+    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt":3,
+    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt":7,
+    "docs/oem-source-acceptance/diagnostics-20261209/ui.txt":6,
+}
+def diagnostic_review_valid(op, row, reference, root=None):
+    if (op not in DIAGNOSTIC_OPS or row.get("state") != DIAGNOSTIC_OPS[op]
+            or row.get("candidate_review") != DIAGNOSTIC_SCHEMA
+            or not row.get("source_review") or not row.get("release_limitations")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/diagnostics-source-review.json").read_text())
+        if (r["schema"]!=DIAGNOSTIC_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=DIAGNOSTIC_OPS or r["scope"]!="bounded_diagnostic_source_only"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=DIAGNOSTIC_FILES or set(r["logs"])!=set(DIAGNOSTIC_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in DIAGNOSTIC_LOGS.items():
+            log=(root/name).read_text()
+            if name.endswith("/ui.txt"):
+                lines=log.splitlines()
+                if not {f"# tests {count}",f"# pass {count}","# fail 0","# skipped 0","# cancelled 0"}.issubset(lines):
+                    return False
+            elif f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return current_stage_valid(root,r,reference,DIAGNOSTIC_COMPONENTS)
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -929,6 +987,7 @@ def check_candidate(manifest, acceptance):
                              or wan_read_review_valid(op, row, manifest["reference_sha256"])
                              or imei_review_valid(op, row, manifest["reference_sha256"])
                              or password_review_valid(op, row, manifest["reference_sha256"])
+                             or diagnostic_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -946,7 +1005,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
