@@ -315,6 +315,7 @@ jobs:
           ! grep -Fiq 'veci.v2.ussd' "$rom/usr/share/rpcd/acl.d/veci-v2-runtime.json" || { echo 'RETIRED_USSD_ACL_RESURRECTED' >&2; exit 1; }
           grep -Fq '/veci2/' "$rom/www/index.html"
           sha256sum "$image"
+          python3 "$GITHUB_WORKSPACE/rebuild/veci-v2/ci/check-mt7603-rom.py" "$GITHUB_WORKSPACE" "$PWD" "$compiled_rom" "$rom" "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json"
           echo "LAB_IMAGE_BYTES=$bytes"
           echo "FIRMWARE_PARTITION_BYTES=$max"
           echo "RAW_IMAGE_HEADROOM_BYTES=$((max-bytes))"
@@ -327,7 +328,7 @@ jobs:
       # branch. Only manual explicit export or a marked build commit exports; ordinary pushes/PR runs cannot.
       - name: Prepare verified unsigned VeCI v2 image for offline signing
         id: prepare_candidate
-        if: ${{ (github.ref == 'refs/heads/feat/we5927-39module-reconcile-20261124' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.ref == 'refs/heads/development/we2825-all13-integration-20261123' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (((github.ref == 'refs/heads/build/veci-v2-we5927-2sim-rc-20261117' && ((github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[export-unsigned-veci-v2]')))) || (github.ref == 'refs/heads/build/zbt-we2825-oem-veci-20261119' && ((github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[export-unsigned-veci-v2]')))))) || (github.ref == 'refs/heads/feat/veci-v2-native-gui-refresh-20261126' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) }}
+        if: ${{ (github.ref == 'refs/heads/review/full-veci-sim-coldstart-20261209' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.ref == 'refs/heads/feat/we5927-39module-reconcile-20261124' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.ref == 'refs/heads/development/we2825-all13-integration-20261123' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (((github.ref == 'refs/heads/build/veci-v2-we5927-2sim-rc-20261117' && ((github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[export-unsigned-veci-v2]')))) || (github.ref == 'refs/heads/build/zbt-we2825-oem-veci-20261119' && ((github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[export-unsigned-veci-v2]')))))) || (github.ref == 'refs/heads/feat/veci-v2-native-gui-refresh-20261126' && github.event_name == 'workflow_dispatch' && inputs.export_unsigned_candidate == true) }}
         shell: bash
         run: |
           set -euo pipefail
@@ -353,6 +354,7 @@ jobs:
           cp "$image" "$out/openwrt-25.12.6-veci-v2-WE5927-2SIM-UNSIGNED.bin"
           cp "$meta" "$out/OPENWRT_METADATA.json"
           cp "$RUNNER_TEMP/ROM_PAYLOADS.json" "$out/ROM_PAYLOADS.json"
+          cp "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json" "$out/MT7603_ROM_PROVENANCE.json"
           cp source/openwrt-source-commit.txt "$out/OPENWRT_PIN.txt"
           # Exported checksum paths must be portable and verifiable off-runner.
           # Keep all release evidence explicitly UNSIGNED; no signing keys in CI.
@@ -396,6 +398,7 @@ jobs:
               "image_filename": image_name,
               "image_sha256": image_sha256,
               "rom_payload_manifest_sha256": hashlib.sha256((out / "ROM_PAYLOADS.json").read_bytes()).hexdigest(),
+              "mt7603_rom_provenance_sha256": hashlib.sha256((out / "MT7603_ROM_PROVENANCE.json").read_bytes()).hexdigest(),
               "image_bytes": image_bytes,
               "firmware_partition_bytes": 7995392,
               "minimum_free_partition_reserve_bytes": 1048576,
