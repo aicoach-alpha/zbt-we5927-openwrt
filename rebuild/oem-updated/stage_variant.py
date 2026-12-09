@@ -158,6 +158,8 @@ def stage(image, out):
              'e.wifi5=c})).catch(function(){e.resp.device="";e.traffic={rx:"",tx:""};e.topology={port:[],internet:"unknown"};e.status4g=""}).finally(function(){e._oemPolling=false})}'),
             ('t.get_home_info()}),3e3)', 't.get_home_info()}),1e4)'),
             ('n=Number(t.traffic.tx),o=Number(t.traffic.rx)', 'n=t.traffic.tx===""||t.traffic.tx==null?null:Number(t.traffic.tx),o=t.traffic.rx===""||t.traffic.rx==null?null:Number(t.traffic.rx)'),
+            ('if(e.cpu_usage>80){var i=Math.random(100);i<80&&(e.cpu_usage=Math.floor(e.cpu_usage/(1.5+Math.random())))}t.resp.device=e,console.log("系统信息",e)',
+             't.resp.device=e'),
             ('console.log("shirt",i);',''),
         )
         for old,new in edits:
