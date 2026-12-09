@@ -106,6 +106,40 @@ jsonfilter() { echo true; }
             script = "RESET=" + native + "\n"
             self.assertEqual(self.shell(script, "rx_pse_resets", "rx_pse_resets"), "2")
 
+    def test_missing_config_starts_observer_but_explicit_disable_is_respected(self):
+        init = SOURCE.parent / "files/etc/init.d/veci-wifi-guardian"
+        mocks = """
+uci() { [ "$MODE" != missing ] && printf '%s\n' "$MODE"; }
+procd_open_instance() { echo started; }
+procd_set_param() { :; }
+procd_close_instance() { :; }
+logger() { :; }
+"""
+        for value, expected in (("missing","started"),("1","started"),("0",""),("false",""),("invalid","")):
+            r = subprocess.run([str(SH), "-c", mocks + func(init.read_text(), "start_service") + "\nstart_service"],
+                               env=dict(os.environ, MODE=value), capture_output=True, text=True, timeout=5, check=True)
+            self.assertEqual(r.stdout.strip(), expected)
+
+    def test_driver_reset_counters_and_delta(self):
+        with tempfile.TemporaryDirectory() as root:
+            path=Path(root)/"reset"
+            path.write_text("TX hang: 4\nTX DMA busy stuck: 0\nRX DMA busy stuck: 0\nBeacon stuck: 440\nRX PSE busy stuck: 18\nMCU hang: 2\nPSE reset failed: 0\n")
+            setup="RESET='"+path.as_posix()+"'\n"
+            values=self.shell(setup,"driver_reset_counters","driver_reset_counters")
+            self.assertEqual(dict(row.split("=") for row in values.splitlines()),
+                {"tx_hang":"4","tx_dma":"0","rx_dma":"0","beacon":"440","rx_pse":"18","mcu":"2","pse_failed":"0"})
+            for before,after,expected in (
+                ("beacon=439\nmcu=1","beacon=440\nmcu=2","beacon mcu"),
+                ("beacon=440","beacon=0",""),
+                ("mcu=unknown","mcu=2",""),
+                ("","mcu=2","")):
+                actual=self.shell("", "driver_reset_delta", 'driver_reset_delta "$BEFORE" "$AFTER"', dict(os.environ, BEFORE=before, AFTER=after))
+                self.assertEqual(actual,expected)
+            path.write_text("MCU hang: 2\nMCU hang: 3\nBeacon stuck: malformed\n")
+            vals=dict(row.split("=") for row in self.shell(setup,"driver_reset_counters","driver_reset_counters").splitlines())
+            self.assertEqual(vals["mcu"],"unknown")
+            self.assertEqual(vals["beacon"],"unknown")
+
     def test_state_cannot_claim_beacon_verified(self):
         self.assertIn("beacon_verified=0", func(self.source, "write_state"))
         self.assertIn("auto_recover=0", func(self.source, "write_state"))

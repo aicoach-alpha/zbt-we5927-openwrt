@@ -86,6 +86,34 @@ rx_pse_resets() {
  awk '/RX PSE busy stuck:/ {print $NF;found=1;exit}
       END {if (!found) print "unknown"}' "$RESET" 2>/dev/null
 }
+# Exact fixed labels from mt7603 debugfs; absent or malformed is unknown.
+driver_reset_counters() {
+ [ -r "$RESET" ] || return 1
+ awk -F: '
+ BEGIN { names["TX hang"]="tx_hang"; names["TX DMA busy stuck"]="tx_dma";
+ names["RX DMA busy stuck"]="rx_dma"; names["Beacon stuck"]="beacon";
+ names["RX PSE busy stuck"]="rx_pse"; names["MCU hang"]="mcu";
+ names["PSE reset failed"]="pse_failed" }
+ { key=$1; gsub(/^[[:space:]]+|[[:space:]]+$/, "", key);
+   value=$2; gsub(/^[[:space:]]+|[[:space:]]+$/, "", value);
+   if (key in names && value ~ /^[0-9]+$/ && length(value)<=10) {
+     if (key in seen && seen[key]!=value) invalid[key]=1;
+     seen[key]=value
+   }
+ }
+ END { for (key in names) printf "%s=%s\n", names[key], (key in seen && !(key in invalid)) ? seen[key] : "unknown" }' "$RESET" 2>/dev/null
+}
+
+driver_reset_delta() {
+ # Compare only known matching counters; resets/wraps establish a baseline.
+ printf '%s\n--\n%s\n' "$1" "$2" | awk -F= '
+ $0=="--" { second=1; next }
+ $1 ~ /^(tx_hang|tx_dma|rx_dma|beacon|rx_pse|mcu|pse_failed)$/ && $2 ~ /^[0-9]+$/ {
+   if (!second) old[$1]=$2;
+   else if ($1 in old && $2+0>old[$1]+0) printf "%s ", $1
+ }'
+}
+
 # Preserve the first observable AP failure in tmpfs before circular logread wraps.
 # Classify syslog and kernel events instead of copying raw lines: no SSID, MAC,
 # IP address, password, SIM ID or payload is written. At most once per boot.
@@ -93,10 +121,10 @@ capture_first_fault() {
  local why="$1" stage="$2" tmp="$FIRST_FAULT.tmp"
  [ ! -e "$FIRST_FAULT" ] || return 0
  case "$why" in
-   phy_missing|radio_not_up|wifi_netdev_missing|hostapd_rpc_missing|hostapd_not_enabled|unknown) ;;
+   phy_missing|radio_not_up|wifi_netdev_missing|hostapd_rpc_missing|hostapd_not_enabled|driver_counter_advanced|unknown) ;;
    *) why=unknown ;;
  esac
- case "$stage" in lost_after_ready|startup_unavailable) ;; *) stage=unknown ;; esac
+ case "$stage" in lost_after_ready|startup_unavailable|driver_fault_observed) ;; *) stage=unknown ;; esac
  umask 077
  {
    printf 'schema=veci_wifi_first_fault_v1\n'
@@ -118,6 +146,8 @@ capture_first_fault() {
    else
      echo 'hostapd_rpc=missing_or_timeout'
    fi
+   echo '===== DRIVER_RESET_COUNTERS ====='
+   printf '%s\n' "$counters"
    echo '===== RECENT_SYSLOG_EVENT_CLASSES ====='
    logread 2>/dev/null | tail -n 320 | awk '
      {
@@ -157,6 +187,7 @@ write_state() {
  # Volatile evidence only. 'ready' is control-plane, NEVER external beacon proof.
  printf 'wifi=%s failures=%s reason=%s auto_recover=0 beacon_verified=0 rx_pse_resets=%s timestamp=%s\n' \
    "$phase" "$failures" "$reason" "$rxpse" "$(date +%s)" > "$STATE"
+ printf '%s\n' "$counters" >> "$STATE"
 }
 check_once() {
  local wanted=0
@@ -170,12 +201,14 @@ check_once() {
  return 1
 }
 daemon() {
- local wanted failures interval threshold phase rxpse last_rxpse reason last_alert ever_ready boot_age
+ local wanted failures interval threshold phase rxpse last_rxpse reason last_alert ever_ready boot_age counters previous_counters advanced
  failures=0
  ever_ready=0
  phase=starting
  reason=none
  last_rxpse=unknown
+ previous_counters=
+ counters=
  last_alert=none
  interval="$(number "$(cfg interval)" 30 15 300)"
  threshold="$(number "$(cfg fail_threshold)" 3 2 20)"
@@ -229,18 +262,16 @@ daemon() {
        fi
      fi
    fi
-   rxpse="$(rx_pse_resets)"
+   counters="$(driver_reset_counters)" || counters=
+   rxpse="$(printf '%s\n' "$counters" | awk -F= '$1=="rx_pse" {print $2}')"
    case "$rxpse" in ''|*[!0-9]*) rxpse=unknown ;; esac
-   case "$last_rxpse:$rxpse" in
-     *[!0-9:]*|'unknown:'*|*':unknown') : ;;
-     *)
-       if [ "$rxpse" -gt "$last_rxpse" ]; then
-         logger -t "$TAG" "mt76 RX PSE watchdog reset counter advanced; beacon externally unverified"
-         [ "$phase" != ready ] || phase=driver_reset_observed
-       fi
-       ;;
-   esac
-   [ "$rxpse" = unknown ] || last_rxpse="$rxpse"
+   advanced="$(driver_reset_delta "$previous_counters" "$counters")"
+   if [ -n "$advanced" ] && [ "$wanted" = 0 ]; then
+     logger -t "$TAG" "mt76 watchdog counters advanced: $advanced; beacon externally unverified"
+     [ "$phase" != ready ] || phase=driver_reset_observed
+     capture_first_fault driver_counter_advanced driver_fault_observed
+   fi
+   previous_counters="$counters"
    write_state
    sleep "$interval"
  done
