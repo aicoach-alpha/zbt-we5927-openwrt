@@ -146,6 +146,7 @@ data_ok() {{ return 1; }}
 gateway_ok() {{ return 1; }}
 https_ok() {{ return 1; }}
 acquire_modem_action_lock() {{ :; }}
+acquire_sim_at_lock() {{ :; }}
 release_modem_action_lock() {{ :; }}
 network_manager_safe() {{ :; }}
 set_sim() {{ echo selector >&3; [ {int(selector_ok)} -eq 1 ]; }}

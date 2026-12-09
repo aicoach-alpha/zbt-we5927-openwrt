@@ -393,7 +393,9 @@
         "test_source_has_hardware_and_policy_guards",
         "test_busy_action_lock_prevents_all_legacy_recovery",
         "test_action_lock_release_allows_next_holder",
-        "test_active_sms_lock_refuses_legacy_power_cycle"
+        "test_active_sms_lock_refuses_legacy_power_cycle",
+        "test_sim_transaction_reuses_lock_and_excludes_other_processes",
+        "test_active_sms_lock_refuses_manual_and_auto_selector_change"
       ],
       "test_source_files": [
         "scripts/tests/test_lte_dhcp_recovery_cooldown.py",

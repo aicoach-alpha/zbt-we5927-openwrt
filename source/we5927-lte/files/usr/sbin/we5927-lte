@@ -5,6 +5,8 @@ STATE=/tmp/we5927-lte.state
 STATUS_CACHE=/tmp/we5927-lte.status.json
 STATUS_CACHE_TS=/tmp/we5927-lte.status.ts
 STATUS_CACHE_LOCK=/tmp/we5927-lte.status.lock
+# Internal only; never inherit a caller-supplied transaction flag.
+SIM_AT_TRANSACTION=0
 
 log() {
 	logger -t "$TAG" "$*"
@@ -100,6 +102,11 @@ at() {
 	[ -n "$timeout" ] || timeout=2500
 	[ -c "$p" ] || return 1
 
+	# SIM transactions already own the same AT lock in their enclosing process.
+	if [ "$SIM_AT_TRANSACTION" = 1 ]; then
+		/usr/sbin/we5927-at "$p" "$1" "$timeout"
+		return $?
+	fi
 	# Serialize AT access between the watchdog daemon and LuCI status/actions.
 	# util-linux flock is part of the selected LuCI/OpenWrt image.
 	(
@@ -326,6 +333,15 @@ power_on() {
 	gpio_set "$n" "$active"
 }
 
+# Called only inside the scoped SIM subshells below. Nested calls reuse
+# the existing descriptor; the parent process never inherits the flag.
+acquire_sim_at_lock() {
+ [ "$SIM_AT_TRANSACTION" = 1 ] && return 0
+ exec 6>/var/lock/we5927-at.lock || return 3
+ flock -n -x 6 || { exec 6>&-; return 3; }
+ SIM_AT_TRANSACTION=1
+}
+
 cycle_modem_power() {
 	local n active off
 
@@ -341,7 +357,7 @@ cycle_modem_power() {
 	fi
 
  (
-   flock -n -x 8 || return 3
+   [ "$SIM_AT_TRANSACTION" = 1 ] || flock -n -x 8 || return 3
    log "Hard power-cycle modem on GPIO$n"
    trap 'gpio_set "$n" "$active" >/dev/null 2>&1 || :; exit 1' HUP INT TERM
    gpio_set "$n" "$off" || { gpio_set "$n" "$active" || :; return 1; }
@@ -1334,7 +1350,9 @@ status_json() {
 }
 
 auto_switch_sim() {
+ (
 	local old="$1" new="$2" i
+	acquire_sim_at_lock || return 3
 
 	log "automatic dual-SIM failover trial: SIM$old -> SIM$new"
 	set_sim "$new" || return 1
@@ -1354,6 +1372,7 @@ auto_switch_sim() {
 	set_sim "$old" || { log "SIM selector restore failed; stopping failover recovery"; return 1; }
 	start_selected_sim restore || log "Previous SIM selected but reconnect failed"
 	return 1
+ )
 }
 
 daemon() {
@@ -1394,6 +1413,8 @@ daemon() {
    if data_ok || https_ok || gateway_ok; then
      log "LTE cold-start deferred: connectivity changed while acquiring lock"
    else
+   (
+   acquire_sim_at_lock || { log "LTE cold-start held: active AT transaction"; exit 3; }
    # Apply the requested selector before asserting modem power. An already
    # powered modem may still need a separately guarded same-slot recovery.
    if set_sim "$sim" >/dev/null 2>&1; then
@@ -1416,6 +1437,7 @@ daemon() {
    else
      log "AT port not ready; netifd continues RNDIS DHCP"
    fi
+   ) || :
    fi
    release_modem_action_lock
    radio_phase="$(modem_readiness_phase)"
@@ -1638,6 +1660,8 @@ case "$1" in
             log "SIM$old_slot already selected; LTE left untouched"
             exit 0
         fi
+		(
+		acquire_sim_at_lock || exit 3
 		set_sim "$2" || exit $?
         # Before applying APN/PDP, verify that the new SIM is readable.
         # Previously an absent SIM surfaced as a misleading APN error.
@@ -1662,6 +1686,7 @@ case "$1" in
 			fi
 			exit "$switch_rc"
 		fi
+		)
 		;;
 	usb-repair)
 		acquire_modem_action_lock || exit 3
