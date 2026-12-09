@@ -131,6 +131,18 @@ gpio_set() { echo "gpio $2"; [ "$2" != "$failed" ]; }
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout.splitlines(), expected)
 
+    def test_active_sms_lock_refuses_manual_and_auto_selector_change(self):
+        stubs = """
+flock() { return 1; }
+set_sim() { echo ILLEGAL_SELECTOR; }
+start_selected_sim() { echo ILLEGAL_POWER; }
+log() { :; }
+"""
+        for command, args in (('case "$1" in' + DISPATCH, ('sim','2')),
+                              ('auto_switch_sim 1 2', ())):
+            result = simulate(stubs, command, *args)
+            self.assertEqual((result.returncode, result.stdout, result.stderr), (3,"",""))
+
     def test_active_sms_lock_refuses_legacy_power_cycle(self):
         stubs = """
 cfg() { :; }

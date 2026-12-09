@@ -130,6 +130,22 @@ release_modem_action_lock
 """
         self.assertEqual(self.run_mock(script), ["next:0"])
 
+    def test_sim_transaction_reuses_lock_and_excludes_other_processes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = tmp + "/at.lock"
+            script = fn("acquire_sim_at_lock").replace("/var/lock/we5927-at.lock", lock)
+            script += "\nSIM_AT_TRANSACTION=0\nacquire_sim_at_lock || exit 1\nacquire_sim_at_lock || exit 1\necho ready\nread hold\n"
+            holder = subprocess.Popen(["sh", "-c", script], stdin=subprocess.PIPE,
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                self.assertEqual(holder.stdout.readline().strip(), "ready")
+                contender = subprocess.run(["flock", "-n", lock, "true"], timeout=3)
+                self.assertNotEqual(contender.returncode, 0)
+            finally:
+                holder.communicate("release\n", timeout=3)
+            self.assertEqual(holder.returncode, 0)
+            self.assertEqual(subprocess.run(["flock", "-n", lock, "true"], timeout=3).returncode,0)
+
     def test_all_mutating_cli_dispatches_hold_action_lock(self):
         source = SOURCE.read_text()
         for command in ("reconnect", "power-cycle", "sim", "usb-repair", "restart"):

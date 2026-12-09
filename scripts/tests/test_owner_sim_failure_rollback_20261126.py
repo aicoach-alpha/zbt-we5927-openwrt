@@ -5,7 +5,7 @@ import subprocess, unittest
 root=Path(__file__).resolve().parents[2]
 source=(root/"source/we5927-lte/files/usr/sbin/we5927-lte").read_text()
 base,dispatch=source.rsplit('\ncase "$1" in',1)
-base += "\nacquire_modem_action_lock() { :; }\n"
+base += "\nacquire_modem_action_lock() { :; }\nacquire_sim_at_lock() { :; }\n"
 class Rollback(unittest.TestCase):
  def test_manual_sim2_apn_failure_restores_sim1(self):
   overrides="""slot=1
