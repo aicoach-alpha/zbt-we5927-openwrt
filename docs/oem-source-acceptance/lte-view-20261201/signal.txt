@@ -1,6 +1,6 @@
 test_signal_native_and_no_subscriber_id (test_oem_network_reads.NetworkReads.test_signal_native_and_no_subscriber_id) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.960s
+Ran 1 test in 1.041s
 
 OK
