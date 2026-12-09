@@ -749,6 +749,111 @@ recover_attached_interface() {
  ) 9>/var/lock/veci2-lte-policy.lock
 }
 
+# Laboratory opt-in only. Never switch to the other SIM, and never
+# power-cycle on gateway-only failure, unknown AT, PIN/PUK or denial.
+# Independent of the RPC policy lock (which the SIM RPC already holds).
+# Same-SIM recovery and direct mutating CLI commands share this lock.
+acquire_modem_action_lock() {
+ exec 7>/var/lock/we5927-modem-action.lock || return 1
+ flock -n -x 7
+}
+
+same_sim_guard() {
+ local slot="$1" pending
+ [ "$(cfg same_sim_recovery)" = 1 ] || return 1
+ [ "$(cat /tmp/sysinfo/board_name 2>/dev/null)" = zbtlink,zbt-we5927 ] || return 1
+ [ ! -e /var/run/veci2-reboot-requested ] || return 1
+ enabled && network_manager_safe && ensure_network && lan_bridge_present && gateway_ok || return 1
+ case "$slot" in 1|2) ;; *) return 1;; esac
+ [ "$(cfg sim)" = "$slot" ] && [ "$(selector_slot)" = "$slot" ] || return 1
+ [ "$(cfg modem_gpio)" = 1 ] && [ "$(cfg modem_active)" = 1 ] &&
+ [ "$(cfg sim_gpio)" = 46 ] && [ "$(cfg sim1_value)" = 1 ] &&
+ [ "$(cfg sim2_value)" = 0 ] || return 1
+ [ -w /sys/class/gpio/modem_power/value ] && [ -w /sys/class/gpio/sim_select/value ] || return 1
+ pending="$(uci -q changes we5927_lte)" || return 1
+ [ -z "$pending" ]
+}
+
+# Both policy and AT locks must be held by the caller.
+# Reserve the attempt before the first GPIO write; an uncertain result must
+# never allow a repeated power-cycle within this boot.
+same_sim_power_sequence() {
+ local slot="$1" level=1 rc=0
+ [ "$slot" = 1 ] || level=0
+ ( umask 077; mkdir /tmp/we5927-same-sim-attempted ) 2>/dev/null || return 3
+ gpio_set 1 0 || { gpio_set 1 1 || :; return 4; }
+ # Best-effort restore on termination during the powered-off interval.
+ trap 'gpio_set 1 1 >/dev/null 2>&1 || :; exit 4' HUP INT TERM
+ sleep 3
+ gpio_set 46 "$level" || rc=4
+ sleep 2
+ # Restore modem power even if selector write failed.
+ gpio_set 1 1 || return 4
+ trap - HUP INT TERM
+ [ "$rc" = 0 ] || return "$rc"
+ sleep 10
+}
+
+recover_missing_same_sim() {
+ (
+   local slot p response rc i
+   flock -n 9 || return 3
+   acquire_modem_action_lock || return 3
+   slot="$(cfg sim)"
+   same_sim_guard "$slot" || return 3
+   if data_ok || https_ok; then return 0; fi
+   (
+     # Exclude active SMS transactions across the actual power sequence.
+     flock -n -x 8 || return 3
+     p="$(at_port)" || return 3
+     [ -c "$p" ] || return 3
+     # Two independent concrete CME replies; empty/error/lock busy is not evidence.
+     for i in 1 2; do
+       response="$(/usr/sbin/we5927-at "$p" 'AT+CPIN?' 3000 2>/dev/null)" || :
+       printf '%s\n' "$response" | grep -Eiq '^[[:space:]]*\+CME ERROR:[[:space:]]*(10|SIM not inserted)[[:space:]]*$' || return 3
+       [ "$i" = 2 ] || sleep 2
+     done
+     same_sim_guard "$slot" || return 3
+     if data_ok || https_ok; then return 0; fi
+     same_sim_power_sequence "$slot"
+   ) 8>/var/lock/we5927-at.lock
+   rc=$?
+   [ "$rc" = 0 ] || return "$rc"
+   if data_ok || https_ok; then return 0; fi
+   [ "$(cfg sim)" = "$slot" ] && [ "$(selector_slot)" = "$slot" ] &&
+     enabled && network_manager_safe || return 4
+   wait_at || return 4
+   sim_ready_at_port || return 4
+   apply_apn_at_ready || return 4
+   lte_netifd_call up || return 4
+   i=0
+   while [ "$i" -lt 6 ]; do
+     [ "$(cfg sim)" = "$slot" ] && [ "$(selector_slot)" = "$slot" ] || return 4
+     if data_ok || https_ok; then return 0; fi
+     sleep 5
+     i=$((i+1))
+   done
+   return 4
+ ) 9>/var/lock/veci2-lte-policy.lock
+}
+
+same_sim_recovery_step() {
+ local rc
+ [ "$(cfg same_sim_recovery)" = 1 ] && [ "$radio_phase" = sim_missing ] ||
+   { same_sim_failures=0; return 3; }
+ [ "$same_sim_failures" -lt 3 ] && same_sim_failures=$((same_sim_failures+1))
+ [ "$same_sim_failures" -ge 3 ] || return 3
+ [ ! -e /tmp/we5927-same-sim-attempted ] || return 3
+ recover_missing_same_sim
+ rc=$?
+ same_sim_failures=0
+ case "$rc" in
+   0) stage=healthy; radio_phase=internet_verified; wan_diag_event sim_missing same_sim_internet_verified ;;
+   4) stage=same_sim_recovery_unverified; wan_diag_event sim_missing same_sim_attempt_unverified ;;
+ esac
+ return "$rc"
+}
+
 upstream_recovery_step() {
  local mono rc
  [ "$radio_phase" = packet_attached ] || { upstream_failures=0; return 3; }
@@ -1244,7 +1349,8 @@ daemon() {
  local failures recoveries threshold interval hard_after sim_after sim next
  local last_hard last_sim last_upstream_check now gap stage classification radio_phase
  local last_renew_attempt last_repair_attempt renew_rc repair_rc
- local upstream_failures upstream_attempted last_attached_renew
+ local upstream_failures upstream_attempted last_attached_renew same_sim_failures
+ same_sim_failures=0
  upstream_failures=0
  upstream_attempted=0
  last_attached_renew=-1
@@ -1314,6 +1420,7 @@ daemon() {
        log "Duplicate/unowned netifd detected: holding all LTE recovery (no network reload, modem reset, or SIM switch)"
      fi
      last_network_anomaly=1
+     same_sim_failures=0
      upstream_failures=0
      performance_state
      sleep "$interval"
@@ -1330,6 +1437,7 @@ daemon() {
      failures=0
      recoveries=0
      stage=healthy
+     same_sim_failures=0
      upstream_failures=0
      upstream_attempted=0
      radio_phase=internet_verified
@@ -1347,6 +1455,7 @@ daemon() {
          case "$now" in ''|*[!0-9]*) now=0; upstream_failures=0;; esac
          gap=$((now-last_upstream_check))
          if [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -gt 360 ]; then
+           same_sim_failures=0
            upstream_failures=0
          fi
          if [ "$now" -gt 0 ] && { [ "$last_upstream_check" -eq 0 ] || [ "$gap" -lt 0 ] || [ "$gap" -ge 90 ]; }; then
@@ -1355,6 +1464,7 @@ daemon() {
              classification=icmp_failed_https_ok
              stage=icmp_degraded_https_ok
              radio_phase=internet_verified_https
+             same_sim_failures=0
              upstream_failures=0
              upstream_attempted=0
            else
@@ -1365,9 +1475,11 @@ daemon() {
            wan_diag_event "$classification" "observe_local_path"
            if [ "$classification" = icmp_and_https_failed ]; then
              upstream_recovery_step || :
+             same_sim_recovery_step || :
            fi
          fi
        else
+         same_sim_failures=0
          upstream_failures=0
          recoveries=$((recoveries + 1))
          stage=dhcp_renew
@@ -1467,12 +1579,15 @@ case "$1" in
 		refresh_status_cache
 		;;
 	reconnect)
+		acquire_modem_action_lock || exit 3
 		manual_reconnect
 		;;
 	power-cycle)
+		acquire_modem_action_lock || exit 3
 		power_cycle
 		;;
 	sim)
+		acquire_modem_action_lock || exit 3
 		# A selected SIM must not be left stranded when modem start/APN fails.
 		# Roll back the verified prior selector exactly once, and always
 		# report the original failure (even if the old SIM also lacks service).
@@ -1513,10 +1628,12 @@ case "$1" in
 		fi
 		;;
 	usb-repair)
+		acquire_modem_action_lock || exit 3
 		usb_repair
 		lte_netifd_call up || true
 		;;
 	restart)
+		acquire_modem_action_lock || exit 3
 		/etc/init.d/we5927-lte restart
 		;;
 	*)
