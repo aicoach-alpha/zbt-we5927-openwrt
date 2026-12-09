@@ -742,6 +742,7 @@ def session_review_valid(op, row, reference, root=None):
 SURVEY_SCHEMA = 'oem-survey-source-review.v1'
 SURVEY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/survey-review-20261203/exact-stage.json', 'docs/oem-source-acceptance/survey-view-20261202/stage-delta.json', 'rebuild/oem-updated/backend/diagnostics-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/survey-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_diagnostics_adapter.py', 'scripts/tests/test_oem_survey_view.cjs', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
 SURVEY_LOGS = set(['docs/oem-source-acceptance/survey-review-20261203/adapter.txt', 'docs/oem-source-acceptance/survey-review-20261203/ui.txt', 'docs/source-acceptance/wifi_survey_channel.txt'])
+SURVEY_FILES.update(CURRENT_STAGE_FILES)
 def survey_review_valid(op, row, reference, root=None):
     if op != "site_survey" or row.get("state") != "SOURCE_COMPLETE" or row.get("candidate_review") != SURVEY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
         return False
@@ -760,16 +761,12 @@ def survey_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
         ui=(root/"docs/oem-source-acceptance/survey-review-20261203/ui.txt").read_text().splitlines()
-        proof=json.loads((root/"docs/oem-source-acceptance/survey-review-20261203/exact-stage.json").read_text())
-        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        delta=json.loads((root/"docs/oem-source-acceptance/survey-view-20261202/stage-delta.json").read_text())
         return (ui==["chunk-2d0a421e.a9021053.js PASS","chunk-74ad2fa9.83e873d7.js PASS"]
-                and proof["flash_allowed"] is False and proof["hardware_uat"]=="not_run" and proof["browser_uat"]=="not_run"
-                and full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
-                and proof["source_stage_sha256"]==full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof["manifest_sha256"]==full["manifest_sha256"]==delta["manifest_sha256"]
-                and proof["diagnostic_adapter_sha256"]==r["source_sha256"]["rebuild/oem-updated/backend/diagnostics-adapter.sh"]
-                and proof["components"]=={n:x["after"] for n,x in delta["changed"].items()})
+                and current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/chunk-2d0a421e.a9021053.js",
+                    "files/www/assets/js/chunk-74ad2fa9.83e873d7.js",
+                    "files/www/cgi-bin/webapi",
+                    "files/usr/libexec/oem-updated/diagnostics-adapter")))
     except (OSError,ValueError,TypeError,KeyError):
         return False
 
