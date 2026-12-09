@@ -9,7 +9,7 @@ FUNCTIONS, DISPATCH = SOURCE.rsplit('\ncase "$1" in', 1)
 
 
 def simulate(stubs, command, *args):
-    safe = "network_manager_safe() { :; }\n"
+    safe = "network_manager_safe() { :; }\nacquire_modem_action_lock() { :; }\n"
     if command.startswith('case "$1" in'):
         safe += 'cfg() { [ "$1" = sim ] && echo 1; }\nselector_slot() { echo 1; }\n'
     return subprocess.run(["sh", "-c", FUNCTIONS + "\n" + safe + stubs + "\n" + command,
