@@ -1,0 +1,6 @@
+test_ntp_and_disabled_schedule_receipts (test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 11.695s
+
+OK

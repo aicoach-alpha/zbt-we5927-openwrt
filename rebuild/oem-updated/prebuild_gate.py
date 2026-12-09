@@ -956,6 +956,58 @@ def diagnostic_review_valid(op, row, reference, root=None):
         return False
 
 
+NTP_OPS = dict.fromkeys(("get_ntp","set_ntp"), "SOURCE_COMPLETE")
+NTP_SCHEMA = "oem-ntp-exact-source-review.v1"
+NTP_COMPONENTS = ("files/www/assets/js/chunk-2d21dbcb.d508d1ac.js",
+    "files/www/cgi-bin/webapi",
+    "files/usr/libexec/oem-updated/read-only-adapter",
+    "files/usr/libexec/oem-updated/write-adapter")
+NTP_FILES = CURRENT_STAGE_FILES | {
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/read-only-adapter.sh",
+    "rebuild/oem-updated/backend/write-adapter.sh",
+    "rebuild/oem-updated/frontend/ntp-view.js",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "scripts/tests/test_oem_ntp_view.py",
+    "scripts/tests/test_oem_native_reuse.py",
+    "scripts/tests/test_oem_system_writes.py",
+    "scripts/tests/test_owner_ntp_acceptance.py",
+}
+NTP_LOGS = {
+    "docs/oem-source-acceptance/ntp-20261209/ui.txt":2,
+    "docs/oem-source-acceptance/ntp-20261209/read.txt":4,
+    "docs/oem-source-acceptance/ntp-20261209/write.txt":1,
+    "docs/oem-source-acceptance/ntp-20261209/native.txt":2,
+}
+def ntp_review_valid(op,row,reference,root=None):
+    if (op not in NTP_OPS or row.get("state")!=NTP_OPS[op]
+            or row.get("candidate_review")!=NTP_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/ntp-source-review.json").read_text())
+        if (r["schema"]!=NTP_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=NTP_OPS or r["scope"]!="guarded_ntp_client_source_only"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=NTP_FILES or set(r["logs"])!=set(NTP_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in NTP_LOGS.items():
+            log=(root/name).read_text()
+            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return current_stage_valid(root,r,reference,NTP_COMPONENTS)
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -988,6 +1040,7 @@ def check_candidate(manifest, acceptance):
                              or imei_review_valid(op, row, manifest["reference_sha256"])
                              or password_review_valid(op, row, manifest["reference_sha256"])
                              or diagnostic_review_valid(op, row, manifest["reference_sha256"])
+                             or ntp_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1005,7 +1058,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

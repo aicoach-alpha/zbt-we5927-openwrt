@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_ntp_exact_source_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import NTP_OPS,NTP_FILES,NTP_LOGS,ntp_review_valid
+        ops=set(NTP_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in NTP_FILES|set(NTP_LOGS)|{"rebuild/oem-updated/ntp-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            for op in ops:
+                row=self.a["operations"][op]
+                self.assertTrue(ntp_review_valid(op,row,self.a["reference_sha256"],root))
+                self.assertFalse(ntp_review_valid(op,row,"wrong-reference",root))
+            path=root/"rebuild/oem-updated/frontend/ntp-view.js"
+            path.write_text(path.read_text()+"\\n// drift\\n")
+            self.assertFalse(ntp_review_valid("set_ntp",self.a["operations"]["set_ntp"],self.a["reference_sha256"],root))
+
     def test_diagnostics_exact_source_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import DIAGNOSTIC_OPS,DIAGNOSTIC_FILES,DIAGNOSTIC_LOGS,diagnostic_review_valid

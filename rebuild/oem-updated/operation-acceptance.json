@@ -333,10 +333,12 @@
       "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_ntp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:ntp",
-      "evidence": "scripts/tests/test_oem_native_reuse.py",
-      "limitations": "Configured timezone only; full picker mapping pending."
+      "evidence": "scripts/tests/test_oem_native_reuse.py; rebuild/oem-updated/ntp-source-review.json; scripts/tests/test_oem_ntp_view.py",
+      "release_limitations": "Configured timezone only; full picker mapping pending. Timezone and server-mode changes remain unsupported and read-only; live NTP synchronization, browser and target service UAT pending.",
+      "source_review": "Exact staged component, native RPC read/write translation, isolated native UCI rollback, authorization, response readback and stale request guards tested. Source-only.",
+      "candidate_review": "oem-ntp-exact-source-review.v1"
     },
     "get_openvpn_msg": {
       "state": "SOURCE_COMPLETE",
@@ -830,10 +832,12 @@
       "candidate_review": "oem-watchdog-source-review.v1"
     },
     "set_ntp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:setNtp",
-      "evidence": "scripts/tests/test_owner_ntp_acceptance.py; scripts/tests/test_oem_system_writes.py",
-      "limitations": "Existing NTP client server list, validated hostname and readback; restart and rollback mocked. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_owner_ntp_acceptance.py; scripts/tests/test_oem_system_writes.py; rebuild/oem-updated/ntp-source-review.json; scripts/tests/test_oem_ntp_view.py",
+      "release_limitations": "Existing NTP client server list, validated hostname and readback; restart and rollback mocked. Isolated fixture only; target applet/service, live networking and original OEM browser UAT pending. Timezone and server-mode changes remain unsupported and read-only; live NTP synchronization, browser and target service UAT pending.",
+      "source_review": "Exact staged component, native RPC read/write translation, isolated native UCI rollback, authorization, response readback and stale request guards tested. Source-only.",
+      "candidate_review": "oem-ntp-exact-source-review.v1"
     },
     "set_openvpn": {
       "state": "SOURCE_COMPLETE",

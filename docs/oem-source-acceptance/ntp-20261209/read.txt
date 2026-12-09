@@ -1,0 +1,9 @@
+test_dmz_native_translation (test_oem_native_reuse.NativeReuse.test_dmz_native_translation) ... ok
+test_ntp_native_translation (test_oem_native_reuse.NativeReuse.test_ntp_native_translation) ... ok
+test_provider_failure_and_invalid_array (test_oem_native_reuse.NativeReuse.test_provider_failure_and_invalid_array) ... ok
+test_static_dhcp_native_translation (test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.468s
+
+OK

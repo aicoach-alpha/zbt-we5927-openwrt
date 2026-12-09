@@ -1,0 +1,7 @@
+test_exact_staged_component (test_oem_ntp_view.NtpView.test_exact_staged_component) ... ok
+test_read_only_flags_and_guarded_server_update (test_oem_ntp_view.NtpView.test_read_only_flags_and_guarded_server_update) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.785s
+
+OK
