@@ -208,10 +208,12 @@
       "limitations": "Canonical full-port managed DMZ only; arbitrary OEM ranges unsupported."
     },
     "get_fw_setting": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:status + firewall4 UCI",
-      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
-      "limitations": "Native revision and default flags, unknown ICMP-specific filtering, unsupported options not inferred. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_firewall_inventory.py; rebuild/oem-updated/firewall-defaults-source-review.json; scripts/tests/test_oem_firewall_defaults_view.py",
+      "release_limitations": "Native revision and default flags, unknown ICMP-specific filtering, unsupported options not inferred. Isolated fixture acceptance only; original OEM browser UAT pending. Actual packet enforcement, offload acceleration, browser and target hardware UAT remain pending.",
+      "source_review": "Exact staged defaults/offload components, native UCI rollback and restricted WAN policy, revision and confirmation guards, adapter readback and stale response fixtures passed. Source-only.",
+      "candidate_review": "oem-firewall-defaults-exact-source-review.v1"
     },
     "get_gps": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -312,9 +314,11 @@
       "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
     },
     "get_nat_acceleration": {
-      "state": "FIXTURE_PASS",
-      "evidence": "scripts/tests/test_oem_policy_reads.py",
-      "limitations": "Native snapshot software/hardware flags and revision, no actual acceleration proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "state": "SOURCE_COMPLETE",
+      "evidence": "scripts/tests/test_oem_policy_reads.py; rebuild/oem-updated/firewall-defaults-source-review.json; scripts/tests/test_oem_firewall_defaults_view.py",
+      "release_limitations": "Native snapshot software/hardware flags and revision, no actual acceleration proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Actual packet enforcement, offload acceleration, browser and target hardware UAT remain pending.",
+      "source_review": "Exact staged defaults/offload components, native UCI rollback and restricted WAN policy, revision and confirmation guards, adapter readback and stale response fixtures passed. Source-only.",
+      "candidate_review": "oem-firewall-defaults-exact-source-review.v1"
     },
     "get_netwatchdog": {
       "state": "SOURCE_COMPLETE",
@@ -781,10 +785,12 @@
       "limitations": "Explicit full-port canonical DMZ add/delete of owned rule only. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
     },
     "set_fw_setting": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:setDefaults",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks",
-      "limitations": "Drop-invalid and SYN flood only; WAN input remains REJECT. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
+      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks; rebuild/oem-updated/firewall-defaults-source-review.json; scripts/tests/test_oem_firewall_defaults_view.py",
+      "release_limitations": "Drop-invalid and SYN flood only; WAN input remains REJECT. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Actual packet enforcement, offload acceleration, browser and target hardware UAT remain pending.",
+      "source_review": "Exact staged defaults/offload components, native UCI rollback and restricted WAN policy, revision and confirmation guards, adapter readback and stale response fixtures passed. Source-only.",
+      "candidate_review": "oem-firewall-defaults-exact-source-review.v1"
     },
     "set_imei": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -818,10 +824,12 @@
       "limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented."
     },
     "set_nat_acceleration": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:setOffload",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks",
-      "limitations": "Software offload only, hardware disabled; conflict with MAC rules rejected. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
+      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks; rebuild/oem-updated/firewall-defaults-source-review.json; scripts/tests/test_oem_firewall_defaults_view.py",
+      "release_limitations": "Software offload only, hardware disabled; conflict with MAC rules rejected. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Actual packet enforcement, offload acceleration, browser and target hardware UAT remain pending.",
+      "source_review": "Exact staged defaults/offload components, native UCI rollback and restricted WAN policy, revision and confirmation guards, adapter readback and stale response fixtures passed. Source-only.",
+      "candidate_review": "oem-firewall-defaults-exact-source-review.v1"
     },
     "set_netwatchdog": {
       "state": "SOURCE_COMPLETE",

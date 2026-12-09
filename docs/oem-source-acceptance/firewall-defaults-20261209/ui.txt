@@ -1,0 +1,7 @@
+test_both_native_views_and_fail_closed (test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed) ... ok
+test_exact_staged_firewall_components (test_oem_firewall_defaults_view.FirewallDefaultsView.test_exact_staged_firewall_components) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.767s
+
+OK

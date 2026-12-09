@@ -1,0 +1,6 @@
+test_firewall_writes_and_response_checks (test_oem_firewall_writes.FirewallWrites.test_firewall_writes_and_response_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 58.008s
+
+OK

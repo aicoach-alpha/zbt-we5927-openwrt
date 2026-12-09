@@ -1,8 +1,8 @@
-import subprocess,unittest
+import subprocess,unittest,os,tempfile,hashlib,json
 from pathlib import Path
 P=Path(__file__).resolve().parents[2]/'rebuild/oem-updated/frontend/firewall-defaults-view.js'
 class FirewallDefaultsView(unittest.TestCase):
- def test_both_native_views_and_fail_closed(self):
+ def run_component(self,path,route):
   js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 let consent=false;
@@ -15,7 +15,7 @@ const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window
   await v.refresh();assert.equal(v.revision,response.revision);consent=false;await v.save();assert.equal(posts.length,0);
   consent=true;const stale=v.save();v.invalidate();await stale;assert.equal(posts.length,0);await v.refresh();
   const p=v.save();await v.save();await Promise.resolve();assert.equal(posts.length,1);
-  assert.equal(posts[0][0],'/webapi?op='+(kind==='defaults'?'set_fw_setting':'set_nat_acceleration'));
+  assert.equal(posts[0][0],process.argv[2]+'?op='+(kind==='defaults'?'set_fw_setting':'set_nat_acceleration'));
   assert.equal(posts[0][1].confirmation,kind==='defaults'?'SAVE_FIREWALL_DEFAULTS':'SAVE_SOFTWARE_OFFLOAD');
   assert(!('wan_input' in posts[0][1]));assert(!('hardware_configured' in posts[0][1]));
   resolve({code:'-4'});await p;assert.equal(v.revision,'');await v.save();assert.equal(posts.length,1);
@@ -29,4 +29,26 @@ const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window
  }
 })().catch(e=>{console.error(e);process.exit(1)});
 """
-  subprocess.run(['node','-e',js,str(P)],check=True,timeout=5)
+  subprocess.run(['node','-e',js,str(path),route],check=True,timeout=5)
+
+ def test_both_native_views_and_fail_closed(self):
+  self.run_component(P,'/webapi')
+
+ @unittest.skipUnless(os.environ.get('VECI_TEST_OEM_STAGED'),'exact stage required')
+ def test_exact_staged_firewall_components(self):
+  root=P.parents[3]
+  pkg=Path(os.environ['VECI_TEST_OEM_STAGED'])
+  proof=json.loads((root/'docs/oem-source-acceptance/combined-20261209/exact-stage.json').read_text())
+  sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+  self.assertFalse(any(p.is_symlink() for p in pkg.rglob('*')))
+  self.assertEqual({p.relative_to(pkg).as_posix():sha(p) for p in pkg.rglob('*') if p.is_file()},proof['files'])
+  self.assertEqual(sha(root/'rebuild/oem-updated/stage_variant.py'),proof['source_stage_sha256'])
+  for path,src in [('files/www/cgi-bin/webapi','webapi'),('files/usr/libexec/oem-updated/read-only-adapter','read-only-adapter.sh'),('files/usr/libexec/oem-updated/write-adapter','write-adapter.sh')]:
+   self.assertEqual((pkg/path).read_bytes(),(root/'rebuild/oem-updated/backend'/src).read_bytes())
+  component=P.read_text().strip().replace('/webapi?','/cgi-bin/webapi?')
+  for name,kind,prefix,suffix in [('chunk-f69e95a2.1b05a45e.js','defaults','var l=',',i=l.render,s=[]'),('chunk-2d2266bc.9711a822.js','offload','var c=',',n=c.render,i=[]')]:
+   chunk=(pkg/'files/www/assets/js'/name).read_text()
+   self.assertEqual(chunk.count(prefix+component+'('+json.dumps(kind)+')'+suffix),1)
+  with tempfile.TemporaryDirectory() as tmp:
+   f=Path(tmp)/'actual-component.js';f.write_text(component)
+   self.run_component(f,'/cgi-bin/webapi')

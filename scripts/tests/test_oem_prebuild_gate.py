@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_firewall_defaults_exact_source_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import FIREWALL_DEFAULTS_OPS,FIREWALL_DEFAULTS_FILES,FIREWALL_DEFAULTS_LOGS,firewall_defaults_review_valid
+        ops=set(FIREWALL_DEFAULTS_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in FIREWALL_DEFAULTS_FILES|set(FIREWALL_DEFAULTS_LOGS)|{"rebuild/oem-updated/firewall-defaults-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            for op in ops:
+                row=self.a["operations"][op]
+                self.assertTrue(firewall_defaults_review_valid(op,row,self.a["reference_sha256"],root))
+                self.assertFalse(firewall_defaults_review_valid(op,row,"wrong-reference",root))
+            path=root/"rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall"
+            path.write_text(path.read_text()+"\\n# drift\\n")
+            self.assertFalse(firewall_defaults_review_valid("set_fw_setting",self.a["operations"]["set_fw_setting"],self.a["reference_sha256"],root))
+
     def test_ntp_exact_source_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import NTP_OPS,NTP_FILES,NTP_LOGS,ntp_review_valid
