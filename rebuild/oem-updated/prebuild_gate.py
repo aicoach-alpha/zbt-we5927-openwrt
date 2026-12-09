@@ -231,6 +231,7 @@ MANDATORY_READ_FILES.update({"rebuild/oem-updated/frontend/dhcp-pool-methods.js"
 MANDATORY_READ_LOGS.update({"docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt":1,"docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt":1})
 MANDATORY_READ_FILES.update({"scripts/tests/test_oem_lan_write_stage_proof.py","scripts/tests/test_oem_lan_staged_write.py","scripts/tests/test_oem_lan_write_boundary.py","scripts/tests/test_oem_interface_writes.py"})
 MANDATORY_READ_LOGS.update({"docs/oem-source-acceptance/lan-write-20261202/adapter.txt":1,"docs/oem-source-acceptance/lan-write-20261202/ui.txt":1,"docs/oem-source-acceptance/lan-write-20261202/staged.txt":1})
+MANDATORY_READ_FILES.update({"docs/oem-source-acceptance/combined-20261209/exact-stage.json","rebuild/oem-updated/exact_stage_receipt.py"})
 def mandatory_read_review_valid(op, row, reference, root=None):
     if (op not in MANDATORY_READ_OPS or row.get("state") != MANDATORY_READ_OPS[op]
             or row.get("candidate_review") != MANDATORY_READ_SCHEMA
@@ -255,13 +256,7 @@ def mandatory_read_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/"docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json").read_text())
-        return (stage.get("flash_allowed") is False and stage.get("reference_sha256")==reference
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and stage.get("lan_read_method_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lan-read-method.js"]
-                and stage.get("dhcp_lease_method_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/dhcp-lease-method.js"]
-                and stage.get("dhcp_pool_methods_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/dhcp-pool-methods.js"]
-                and stage.get("dhcp_pool_save_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/dhcp-pool-save.js"]
+        return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-2d22c110.8a7728fb.js', 'files/www/assets/js/chunk-003dfc75.536cfc93.js', 'files/www/assets/js/chunk-2d228ff9.2e04f036.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter', 'files/usr/libexec/oem-updated/write-adapter'))
                 and "EXACT_MANDATORY_READ_COMPONENTS=3/3; NATIVE_RECEIPTS_REUSED=3/3; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt").read_text()
                 and "EXACT_LEASE_STATUS_AND_LAN_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/network36-20261202/staged.txt").read_text()
                 and "EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/lan-write-20261202/staged.txt").read_text())
