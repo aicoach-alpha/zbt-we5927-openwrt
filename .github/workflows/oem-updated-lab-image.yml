@@ -168,6 +168,7 @@ jobs:
           python3 rebuild/oem-updated/image_identity.py check "$RUNNER_TEMP/OEM_FW_METADATA.json" "$GITHUB_SHA"
           rom="$RUNNER_TEMP/rom"
           python3 rebuild/oem-updated/verify_rom_payload.py "$root/package/oem-updated-ui-dev/files" "$rom" > "$RUNNER_TEMP/OEM_ROM_SHA256.json"
+          python3 rebuild/veci-v2/ci/check-mt7603-rom.py "$GITHUB_WORKSPACE" "$root" "$root/build_dir/target-mipsel_24kc_musl/root-ramips" "$rom" "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json"
           PYTHONPATH=rebuild/oem-updated python3 - "$rom" > "$RUNNER_TEMP/TIMEOUT_PROVIDER.json" <<'PYCODE'
           from pathlib import Path
           import json, subprocess, sys
@@ -205,6 +206,7 @@ jobs:
           out="$RUNNER_TEMP/oem-lab-artifact"
           mkdir -p "$out"
           install -m 0644 "$RUNNER_TEMP/OEM_ROM_SHA256.json" "$out/OEM_ROM_SHA256.json"
+          install -m 0644 "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json" "$out/MT7603_ROM_PROVENANCE.json"
           install -m 0644 "$RUNNER_TEMP/TIMEOUT_PROVIDER.json" "$out/TIMEOUT_PROVIDER.json"
           install -m 0644 "$RUNNER_TEMP/OEM_FW_METADATA.json" "$out/OEM_FW_METADATA.json"
           mapfile -t images < <(find "$root/bin/targets/ramips/mt76x8" -maxdepth 1 -name '*zbt-we5927*squashfs-sysupgrade.bin' -type f -print)
@@ -232,6 +234,7 @@ jobs:
                         run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
                         openwrt_commit=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip(),
                         rom_payload_manifest_sha256=hashlib.sha256((out/"OEM_ROM_SHA256.json").read_bytes()).hexdigest(),
+                        mt7603_rom_provenance_sha256=hashlib.sha256((out/"MT7603_ROM_PROVENANCE.json").read_bytes()).hexdigest(),
                         rom_inspection="PASS",backend_ready=False,lte_policy_parity="NOT_VERIFIED",
                         release_signature_verified=False,flash_allowed=False)
           (out/"build-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")

@@ -69,6 +69,7 @@ jobs:
           test -f "$root/package/veci-wifi-guardian/Makefile"
           test -f "$root/package/kernel/mt76/patches/950-mt7603-defer-watchdog-on-channel-failure.patch"
           test -f "$root/package/kernel/mt76/patches/951-mt7603-free-beacon-skb-on-error.patch"
+          test -f "$root/package/kernel/mt76/patches/952-mt7603-preserve-active-beacon-interval.patch"
           echo 'INTEGRATED_WE5927_25_12_6_SOURCE=PASS'
       - name: Reject incorrect mt76 driver revision before staging
         shell: bash
