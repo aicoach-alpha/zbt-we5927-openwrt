@@ -6,10 +6,10 @@ ROOT=Path(__file__).resolve().parents[2]
 class StagedDhcpAdd(unittest.TestCase):
  def test_add_confirmation_single_flight_and_failed_refresh(self):
   p=Path(os.environ['VECI_TEST_OEM_STAGED'])
-  proof=json.loads((ROOT/'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json').read_text())
+  proof=json.loads((ROOT/'docs/oem-source-acceptance/combined-20261209/exact-stage.json').read_text())
   sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
   name='chunk-003dfc75.536cfc93.js';a=p/'files/www/assets/js'/name
-  self.assertEqual(sha(a),proof['component_sha256'][name])
+  self.assertEqual(sha(a),proof['files']['files/www/assets/js/'+name])
   self.assertEqual(sha(p/'development-manifest.json'),proof['manifest_sha256'])
   js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');

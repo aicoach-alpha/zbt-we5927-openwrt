@@ -1,6 +1,6 @@
 test_revision_and_ownership_and_refresh_failure (test_oem_route_view.RouteView.test_revision_and_ownership_and_refresh_failure) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.265s
+Ran 1 test in 0.115s
 
 OK

@@ -392,6 +392,7 @@ DHCP_RESERVATION_FILES.update({FULL_DHCP_ROUTE_STAGE, "rebuild/oem-updated/front
 DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt"]=2
 DHCP_RESERVATION_FILES.add("scripts/tests/test_oem_dhcp_staged_add.py")
 DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt"]=1
+DHCP_RESERVATION_FILES.update(CURRENT_STAGE_FILES)
 def dhcp_reservation_review_valid(op, row, reference, root=None):
     if (op not in DHCP_RESERVATION_OPS or row.get("state") != DHCP_RESERVATION_OPS[op]
             or row.get("candidate_review") != DHCP_RESERVATION_SCHEMA
@@ -416,17 +417,8 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        proof=json.loads((root/"docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json").read_text())
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("dhcp_methods_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/dhcp-reservation-methods.js"]
-                and proof.get("component_sha256")==stage.get("component_sha256",{}).get("chunk-003dfc75.536cfc93.js")
-                and proof.get("backend_exact") is True and proof.get("flash_allowed") is False
-                and proof.get("browser_uat")=="not_run"
-                and proof.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
-                and "EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt").read_text())
+        return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-003dfc75.536cfc93.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter', 'files/usr/libexec/oem-updated/write-adapter'))
+                and 'EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -435,6 +427,7 @@ ROUTE_READ_OPS = {'get_static_route': 'SOURCE_COMPLETE'}
 ROUTE_READ_SCHEMA = 'oem-route-read-source-review.v1'
 ROUTE_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/route-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js', 'scripts/tests/test_oem_policy_reads.py', 'scripts/tests/test_oem_route_staged_read.py', 'scripts/tests/test_owner_routes_acceptance.py', 'scripts/uat/test-routes-host.py'])
 ROUTE_READ_LOGS = {'docs/oem-source-acceptance/route-read-20261201/staged.txt': 1, 'docs/oem-source-acceptance/route-read-20261201/adapter.txt': 1, 'docs/source-acceptance/static_routes_policy.txt': 2}
+ROUTE_READ_FILES.update(CURRENT_STAGE_FILES)
 def route_read_review_valid(op, row, reference, root=None):
     if (op not in ROUTE_READ_OPS or row.get("state") != ROUTE_READ_OPS[op]
             or row.get("candidate_review") != ROUTE_READ_SCHEMA
@@ -459,12 +452,8 @@ def route_read_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and stage.get("route_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/route-view.js"]
-                and "EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/route-read-20261201/staged.txt").read_text())
+        return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-f4abe284.0366174d.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter'))
+                and 'EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-read-20261201/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -513,6 +502,7 @@ ROUTE_WRITE_OPS = {'set_static_route': 'SOURCE_COMPLETE'}
 ROUTE_WRITE_SCHEMA = 'oem-route-write-source-review.v1'
 ROUTE_WRITE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/route-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js', 'scripts/tests/test_oem_policy_reads.py', 'scripts/tests/test_oem_route_staged_read.py', 'scripts/tests/test_oem_route_staged_write.py', 'scripts/tests/test_oem_route_ttl_writes.py', 'scripts/tests/test_oem_route_view.py', 'scripts/tests/test_owner_routes_acceptance.py', 'scripts/uat/test-routes-host.py'])
 ROUTE_WRITE_LOGS = {'docs/source-acceptance/static_routes_policy.txt': 2, 'docs/oem-source-acceptance/route-write-20261201/staged.txt': 1, 'docs/oem-source-acceptance/route-write-20261201/route-adapter.txt': 2, 'docs/oem-source-acceptance/route-write-20261201/route-ui.txt': 1}
+ROUTE_WRITE_FILES.update(CURRENT_STAGE_FILES)
 def route_write_review_valid(op, row, reference, root=None):
     if (op not in ROUTE_WRITE_OPS or row.get("state") != ROUTE_WRITE_OPS[op]
             or row.get("candidate_review") != ROUTE_WRITE_SCHEMA
@@ -537,12 +527,8 @@ def route_write_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and stage.get("route_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/route-view.js"]
-                and "EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/route-write-20261201/staged.txt").read_text())
+        return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-f4abe284.0366174d.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter', 'files/usr/libexec/oem-updated/write-adapter'))
+                and 'EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-write-20261201/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
