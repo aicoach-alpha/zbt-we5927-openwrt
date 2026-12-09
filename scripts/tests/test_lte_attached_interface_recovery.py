@@ -4,11 +4,12 @@ from pathlib import Path
 from test_lte_attached_egress_recovery import fn
 
 class InterfaceRecovery(unittest.TestCase):
-    def invoke(self,opt=1,pending="false",selected=1,owner=1,pre=0,post=0,down=0,up=0):
+    def invoke(self,opt=1,pending="false",selected=1,owner=1,pre=0,post=0,down=0,up=0,action=1):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             stubs=f"""
 flock() {{ :; }}
+acquire_modem_action_lock() {{ [ {action} = 1 ]; }}
 cfg() {{ case "$1" in attached_interface_recovery) echo {opt};; sim) echo 1;; data_if) echo usb0;; esac; }}
 enabled() {{ :; }}
 network_manager_safe() {{ [ {owner} = 1 ]; }}
@@ -31,7 +32,7 @@ lte_netifd_call() {{ echo "$1" >> '{root}/calls'; case "$1" in down) return {dow
             return r.stdout.strip(),calls
 
     def test_safe_refusals_and_spontaneous_recovery(self):
-        for kw in ({"opt":0},{"pending":"true"},{"selected":2},{"owner":0}):
+        for kw in ({"opt":0},{"pending":"true"},{"selected":2},{"owner":0},{"action":0}):
             with self.subTest(kw=kw):
                 self.assertEqual(self.invoke(**kw),("rc=3",[]))
         self.assertEqual(self.invoke(pre=1),("rc=0",[]))

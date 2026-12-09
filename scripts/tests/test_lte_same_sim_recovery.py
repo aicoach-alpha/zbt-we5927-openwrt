@@ -122,6 +122,14 @@ acquire_modem_action_lock || exit 1
 """
         self.assertEqual(self.run_mock(script), ["second:1"])
 
+    def test_action_lock_release_allows_next_holder(self):
+        script = fn("acquire_modem_action_lock") + fn("release_modem_action_lock") + """
+acquire_modem_action_lock || exit 1
+release_modem_action_lock
+( acquire_modem_action_lock; echo "next:$?" )
+"""
+        self.assertEqual(self.run_mock(script), ["next:0"])
+
     def test_all_mutating_cli_dispatches_hold_action_lock(self):
         source = SOURCE.read_text()
         for command in ("reconnect", "power-cycle", "sim", "usb-repair", "restart"):

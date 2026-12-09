@@ -74,7 +74,7 @@ echo "first=$first cooldown=$cooldown after=$after ifdown=$down ifup=$up"
         radio = source.index('stage=modem_soft_reconnect')
         self.assertLess(marker, radio)
 
-    def daemon_harness(self, renew_exit, repair_exit):
+    def daemon_harness(self, renew_exit, repair_exit, lock_ok=1):
         stubs = """
 calls=0
 enabled() { calls=$((calls+1)); [ "$calls" -le 3 ]; }
@@ -82,6 +82,9 @@ cfg() { [ "$1" = sim ] && echo 1 || echo 0; }
 clamped_number() { echo 2; }
 data_ok() { return 1; }
 gateway_ok() { return 1; }
+https_ok() { return 1; }
+acquire_modem_action_lock() { [ LOCK_OK = 1 ]; }
+release_modem_action_lock() { echo LOCK_RELEASE; }
 ensure_network() { :; }
 power_on() { :; }
 set_sim() { :; }
@@ -102,7 +105,7 @@ soft_reconnect() { echo MODEM_CFUN_RESET; }
 renew_lte() { echo DHCP_RENEW; return RENEW_EXIT; }
 repair_lte_interface() { echo LTE_IFDOWN; return REPAIR_EXIT; }
 """
-        stubs=stubs.replace("RENEW_EXIT",str(renew_exit)).replace(
+        stubs=stubs.replace("LOCK_OK",str(lock_ok)).replace("RENEW_EXIT",str(renew_exit)).replace(
             "REPAIR_EXIT",str(repair_exit))
         return shell_run(stubs,"daemon","\ndaemon\necho ENDED\n")
 
@@ -119,6 +122,12 @@ repair_lte_interface() { echo LTE_IFDOWN; return REPAIR_EXIT; }
         self.assertIn("LTE_IFDOWN",result)
         self.assertNotIn("MODEM_CFUN_RESET",result)
         self.assertNotIn("PHYSICAL_MODEM_RESET",result)
+
+    def test_busy_action_lock_prevents_all_legacy_recovery(self):
+        result=self.daemon_harness(1,1,lock_ok=0)
+        self.assertIn("STATE:modem_action_busy",result)
+        for action in ("DHCP_RENEW","LTE_IFDOWN","MODEM_CFUN_RESET","PHYSICAL_MODEM_RESET"):
+            self.assertNotIn(action,result)
 
     def test_same_script_staged_into_both_lte_sources(self):
         mirror = Path(__file__).resolve().parents[2] / "files/usr/sbin/we5927-lte"

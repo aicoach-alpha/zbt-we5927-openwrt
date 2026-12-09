@@ -7,11 +7,12 @@ def fn(name):
     return re.search(r"(?ms)^"+name+r"\(\) \{\n.*?^\}\n", SOURCE.read_text()).group()
 
 class AttachedEgressRecovery(unittest.TestCase):
-    def invoke(self, pre=0, post=0, phase="packet_attached", lock=1, owner=1, renew=1, selected=1, pending="false", enabled=1, changed=0):
+    def invoke(self, pre=0, post=0, phase="packet_attached", lock=1, owner=1, renew=1, selected=1, pending="false", enabled=1, changed=0, action=1):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             script=f"""
 flock() {{ [ {lock} = 1 ]; }}
+acquire_modem_action_lock() {{ [ {action} = 1 ]; }}
 network_manager_safe() {{ [ {owner} = 1 ]; }}
 ensure_network() {{ :; }}
 enabled() {{ [ {enabled} = 1 ]; }}
@@ -38,7 +39,7 @@ ubus() {{ case "$*" in *" status "*) echo fixture; return 0;; esac; printf '%s\n
 
     def test_recovered_before_action_or_guard_refusal(self):
         self.assertEqual(self.invoke(pre=1),("rc=0",[]))
-        for kwargs in ({"phase":"packet_detached"},{"phase":"at_busy_or_unavailable"},{"owner":0},{"lock":0},{"selected":2},{"pending":"true"},{"enabled":0}):
+        for kwargs in ({"phase":"packet_detached"},{"phase":"at_busy_or_unavailable"},{"owner":0},{"lock":0},{"action":0},{"selected":2},{"pending":"true"},{"enabled":0}):
             with self.subTest(kwargs=kwargs):
                 self.assertEqual(self.invoke(**kwargs),("rc=3",[]))
 
