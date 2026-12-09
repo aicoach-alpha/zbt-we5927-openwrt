@@ -851,11 +851,45 @@ def password_review_valid(op, row, reference, root=None):
         hashes = json.loads((root / PASSWORD_PROOF / "inputs.json").read_text())
         if set(hashes) != set(PASSWORD_INPUTS):
             return False
-        for name in PASSWORD_INPUTS:
+        current = json.loads((root / PASSWORD_PROOF / "current-inputs.json").read_text())
+        expected = set(PASSWORD_INPUTS) | CURRENT_STAGE_FILES | {
+            f"{PASSWORD_PROOF}/inputs.json", f"{PASSWORD_PROOF}/current-dialog.txt"}
+        if (current["schema"] != "oem-password-current-stage.v1"
+                or current["historical_https_reused"] is not True
+                or current["hardware_uat"] != "not_run" or current["flash_allowed"] is not False
+                or set(current["source_sha256"]) != expected):
+            return False
+        for name in expected:
             path = root / name
-            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != hashes[name]:
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != current["source_sha256"][name]:
                 return False
+        workflow = ".github/workflows/oem-updated-lab-image.yml"
+        stage_source = "rebuild/oem-updated/stage_variant.py"
+        for name in set(PASSWORD_INPUTS) - {workflow, stage_source}:
+            if current["source_sha256"][name] != hashes[name]:
+                return False
+        # Keep the historical native HTTPS proof bound to the exact provider,
+        # frontend and original workflow, rather than fabricating a new TLS run.
+        code = (root/workflow).read_bytes()
+        radio_additions = (
+            b'          python3 rebuild/veci-v2/ci/check-mt7603-rom.py "$GITHUB_WORKSPACE" "$root" "$root/build_dir/target-mipsel_24kc_musl/root-ramips" "$rom" "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json"\n',
+            b'          install -m 0644 "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json" "$out/MT7603_ROM_PROVENANCE.json"\n',
+            b'                        mt7603_rom_provenance_sha256=hashlib.sha256((out/"MT7603_ROM_PROVENANCE.json").read_bytes()).hexdigest(),\n',
+        )
+        for line in radio_additions:
+            if code.count(line) != 1:
+                return False
+            code = code.replace(line, b"")
+        if hashlib.sha256(code).hexdigest() != hashes[workflow]:
+            return False
         delta = json.loads((root / PASSWORD_PROOF / "stage-delta.json").read_text())
+        components = ("files/usr/share/rpcd/acl.d/oem-updated.json", "files/www/assets/js/app.d4300432.js")
+        stage = json.loads((root/CURRENT_STAGE).read_text())
+        log = (root/PASSWORD_PROOF/"current-dialog.txt").read_text()
+        if (not current_stage_valid(root, current, reference, components)
+                or any(stage["files"][f] != delta["changed"][f]["after"] for f in components)
+                or "Ran 2 tests" not in log or "\nOK\n" not in log or "skipped" in log):
+            return False
         return (delta["reference"] == reference and delta["full_restage"] is True
                 and delta["flash_allowed"] is False
                 and hashes[f"{PASSWORD_PROOF}/https-receipt.json"] ==

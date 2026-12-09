@@ -1,0 +1,7 @@
+test_native_dialog (test_oem_password_lock.PasswordLock.test_native_dialog) ... ok
+test_original_vendor_password_form_replaced (test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 9.854s
+
+OK
