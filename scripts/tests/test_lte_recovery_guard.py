@@ -51,10 +51,17 @@ class TestRecovery(unittest.TestCase):
 
 
 
-def invoke_manual(data_up, gateway_up, renew_ok, repair_ok, detached):
+def invoke_manual(data_up, gateway_up, renew_ok, repair_ok, detached, https_up=False, verify_after=False):
     script = f"""
 renew_calls=0; repair_calls=0; radio_calls=0; cfun_calls=0
-data_ok() {{ [ {int(data_up)} -eq 1 ]; }}
+data_ok() {{
+ [ {int(data_up)} -eq 1 ] && return 0
+ [ {int(verify_after)} -eq 1 ] || return 1
+ if [ "$renew_calls" -gt 0 ] && [ {int(renew_ok)} -eq 1 ]; then return 0; fi
+ if [ "$repair_calls" -gt 0 ] && [ {int(repair_ok)} -eq 1 ]; then return 0; fi
+ [ "$cfun_calls" -gt 0 ]
+}}
+https_ok() {{ [ {int(https_up)} -eq 1 ]; }}
 gateway_ok() {{ [ {int(gateway_up)} -eq 1 ]; }}
 renew_lte() {{ renew_calls=$((renew_calls+1)); [ {int(renew_ok)} -eq 1 ]; }}
 repair_lte_interface() {{ repair_calls=$((repair_calls+1)); [ {int(repair_ok)} -eq 1 ]; }}
@@ -97,16 +104,16 @@ class TestLowDowntimeReconnect(unittest.TestCase):
         self.assertEqual(invoke_manual(True, False, False, False, True),
                          "rc=0 renew=0 repair=0 radio=0 cfun=0")
 
-    def test_manual_reconnect_skips_healthy_gateway_even_if_public_ping_fails(self):
+    def test_manual_reconnect_gateway_only_is_unverified(self):
         self.assertEqual(invoke_manual(False, True, False, False, True),
-                         "rc=0 renew=0 repair=0 radio=0 cfun=0")
+                         "rc=1 renew=0 repair=0 radio=0 cfun=0")
 
     def test_manual_reconnect_renews_missing_local_gateway_first(self):
-        self.assertEqual(invoke_manual(False, False, True, False, True),
+        self.assertEqual(invoke_manual(False, False, True, False, True, verify_after=True),
                          "rc=0 renew=1 repair=0 radio=0 cfun=0")
 
     def test_manual_reconnect_repair_can_recover_without_modem_reset(self):
-        self.assertEqual(invoke_manual(False, False, False, True, True),
+        self.assertEqual(invoke_manual(False, False, False, True, True, verify_after=True),
                          "rc=0 renew=1 repair=1 radio=0 cfun=0")
 
     def test_manual_reconnect_does_not_cfun_attached_modem(self):
@@ -114,8 +121,16 @@ class TestLowDowntimeReconnect(unittest.TestCase):
                          "rc=1 renew=1 repair=1 radio=1 cfun=0")
 
     def test_manual_reconnect_cfun_only_with_detached_modem(self):
-        self.assertEqual(invoke_manual(False, False, False, False, True),
+        self.assertEqual(invoke_manual(False, False, False, False, True, verify_after=True),
                          "rc=0 renew=1 repair=1 radio=1 cfun=1")
+
+    def test_https_success_with_filtered_icmp_is_not_failure(self):
+        self.assertEqual(invoke_manual(False, True, False, False, True, https_up=True),
+                         "rc=0 renew=0 repair=0 radio=0 cfun=0")
+
+    def test_soft_reconnect_without_public_readback_is_failure(self):
+        self.assertEqual(invoke_manual(False, False, False, False, True),
+                         "rc=1 renew=1 repair=1 radio=1 cfun=1")
 
     def test_missing_dhcp_ip_with_attached_modem_does_not_trigger_radio_reset(self):
         self.assertEqual(invoke_radio(1, 1, ip_exists=False), "radio_loss=1")
