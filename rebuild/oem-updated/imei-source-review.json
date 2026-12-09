@@ -14,7 +14,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/imei-read-method.js": "44a7beed79653f62e96a26d7a5ad592b54e683d80a017f902210dcba98539bfa",
     "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
-    "scripts/tests/test_lte_coldboot_phase.py": "cfee3d87b9cd92b20fe9db7d3c7f167fd4112e3f4d5df61540884c581cf86030",
+    "scripts/tests/test_lte_coldboot_phase.py": "e7b4de05de04b417602b3249463441e33b396d6ddf56fb544e2e13dff2eecf00",
     "scripts/tests/test_lte_recovery_guard.py": "2b12601f2252821afe193bebe98858600ff4ceed365f11cedcfcd4fc7fb2038d",
     "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
     "scripts/tests/test_oem_imei_guard.py": "ba92e7d81d568d3e920103d3755dd11d63b382d75cfdd0b18cd27521705efa9d",
@@ -22,13 +22,13 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
     "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
     "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
-    "source/we5927-lte/files/usr/sbin/we5927-lte": "acb29f39da24675480fd713d03464504123934b7a245b7f01dbcbe10a4f633c4"
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "7b2475bfb0d38ad64f34add28a1e58b2ebd628414b633914f3164069c270a96e"
   },
   "logs": {
-    "docs/oem-source-acceptance/imei-20261203/masked.txt": "1843cec48a345d62a8a57a9d3fc44cb33f894353a1ea24cdc4e26b0689a0599b",
-    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "7feb9a5d1019660c6cd52caea94f3feb560a33a435a2bb6cc2bcbb4d77cac090",
-    "docs/oem-source-acceptance/imei-20261203/ui.txt": "2820f7913cba0e569cdfcd12589ae52c6b35b3827394c10c4888aceea6073d8e",
-    "docs/source-acceptance/lte_rndis_data.txt": "9a8a75483ebc3d5563864eb9520f65c8ef9a0a991d7ed069d048790944c5c964"
+    "docs/oem-source-acceptance/imei-20261203/masked.txt": "1e1fe098f25e37d7ade8b2986e7082c749d3cafc1a7b8595f5cf268f0943cdca",
+    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "7b39e949f1cfc6a429bb84cbdbf6672b684503cdd39562f7b81cedea663eb288",
+    "docs/oem-source-acceptance/imei-20261203/ui.txt": "960c7e59c3c806442ad7dc7f540d7960f0e9562cc28e816db34e90aeb7c0e5dd",
+    "docs/source-acceptance/lte_rndis_data.txt": "5d92d9a51e14f3ec228a66a24eae92e0c10d04cb3e14eb187f34c6be2e0dfd37"
   },
   "scope": "masked_cached_identity_read_only_source",
   "browser_uat": "not_run",

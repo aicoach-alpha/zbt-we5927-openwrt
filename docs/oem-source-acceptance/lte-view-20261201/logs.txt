@@ -1,6 +1,6 @@
 test_client_logs (test_oem_client_logs.ClientLogs.test_client_logs) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.641s
+Ran 1 test in 3.136s
 
 OK
