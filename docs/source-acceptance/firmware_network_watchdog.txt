@@ -27,8 +27,11 @@ test_power_sequence_preserves_slot_and_is_once_per_boot (test_lte_same_sim_recov
 test_selector_failure_restores_modem_power_and_does_not_retry (test_lte_same_sim_recovery.SameSimRecovery.test_selector_failure_restores_modem_power_and_does_not_retry) ... ok
 test_all_mutating_cli_dispatches_hold_action_lock (test_lte_same_sim_recovery.SameSimRecovery.test_all_mutating_cli_dispatches_hold_action_lock) ... ok
 test_source_has_hardware_and_policy_guards (test_lte_same_sim_recovery.SameSimRecovery.test_source_has_hardware_and_policy_guards) ... ok
+test_busy_action_lock_prevents_all_legacy_recovery (test_lte_dhcp_recovery_cooldown.LteCooldownTests.test_busy_action_lock_prevents_all_legacy_recovery) ... ok
+test_action_lock_release_allows_next_holder (test_lte_same_sim_recovery.SameSimRecovery.test_action_lock_release_allows_next_holder) ... ok
+test_active_sms_lock_refuses_legacy_power_cycle (test_lte_sim_switch_failure.SimSwitchFailureTests.test_active_sms_lock_refuses_legacy_power_cycle) ... ok
 
 ----------------------------------------------------------------------
-Ran 29 tests in 2.935s
+Ran 32 tests in 2.245s
 
 OK

@@ -1,6 +1,7 @@
 """SIM selector failures must stop the manual and fallback paths."""
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 SOURCE = (Path(__file__).resolve().parents[2] /
@@ -12,8 +13,10 @@ def simulate(stubs, command, *args):
     safe = "network_manager_safe() { :; }\nacquire_modem_action_lock() { :; }\n"
     if command.startswith('case "$1" in'):
         safe += 'cfg() { [ "$1" = sim ] && echo 1; }\nselector_slot() { echo 1; }\n'
-    return subprocess.run(["sh", "-c", FUNCTIONS + "\n" + safe + stubs + "\n" + command,
-                           "we5927-lte", *args], capture_output=True, text=True, timeout=5)
+    with tempfile.TemporaryDirectory() as tmp:
+        functions = FUNCTIONS.replace("/var/lock/we5927-at.lock", tmp+"/at.lock")
+        return subprocess.run(["sh", "-c", functions + "\n" + safe + stubs + "\n" + command,
+                               "we5927-lte", *args], capture_output=True, text=True, timeout=5)
 
 
 class SimSwitchFailureTests(unittest.TestCase):
@@ -114,7 +117,7 @@ exec 3>&1
             self.assertEqual(result.stdout.splitlines(), expected)
 
     def test_gpio_failure_stops_before_sim_reconnect(self):
-        for failed, expected in (('0', ['gpio 0']), ('1', ['gpio 0', 'gpio 1'])):
+        for failed, expected in (('0', ['gpio 0', 'gpio 1']), ('1', ['gpio 0', 'gpio 1'])):
             stubs = """
 cfg() { :; }
 log() { :; }
@@ -127,6 +130,19 @@ gpio_set() { echo "gpio $2"; [ "$2" != "$failed" ]; }
             result = simulate(stubs + 'failed=' + failed, 'power_cycle')
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout.splitlines(), expected)
+
+    def test_active_sms_lock_refuses_legacy_power_cycle(self):
+        stubs = """
+cfg() { :; }
+log() { :; }
+sleep() { :; }
+gpio_set() { echo ILLEGAL_GPIO; }
+wait_at() { echo ILLEGAL_AT; }
+lte_netifd_call() { echo ILLEGAL_NETIFD; }
+flock() { return 1; }
+"""
+        result = simulate(stubs, "power_cycle")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (3, "", ""))
 
     def test_failed_new_apn_restores_old_slot_once(self):
         stubs = """
