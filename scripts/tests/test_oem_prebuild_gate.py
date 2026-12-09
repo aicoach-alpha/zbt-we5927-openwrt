@@ -338,7 +338,7 @@ class PrebuildGate(unittest.TestCase):
             row=self.a["operations"]["sysupgrade_upload_file"]
             self.assertTrue(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))
             self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
-            path=root/"docs/oem-source-acceptance/maintenance-20261201/real-upload.txt"
+            path=root/"docs/oem-source-acceptance/maintenance-20261209/real-upload.txt"
             path.write_text(path.read_text()+"\n# drift\n")
             self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))
 

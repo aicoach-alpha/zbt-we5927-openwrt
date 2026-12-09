@@ -1,0 +1,6 @@
+test_receipt_and_session_boundary (test_oem_reboot_ui.RebootUI.test_receipt_and_session_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.340s
+
+OK

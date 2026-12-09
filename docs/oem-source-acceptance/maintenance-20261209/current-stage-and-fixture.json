@@ -1,0 +1,14 @@
+{
+  "schema": "oem-maintenance-current-stage.v1",
+  "signed_sha256": "c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b",
+  "signed_source_commit": "f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd",
+  "fixture_report_sha256": "b2e1a54dbc2100b76fa90dc376eb8c1e22b4e0a04461f7a05931aea51104a3c4",
+  "fixture_role": "withdrawn_historical_test_only",
+  "signature_verified": true,
+  "sysupgrade_T": "mock_only",
+  "physical_recovery": "not_tested",
+  "flash_allowed": false,
+  "full_restage": true,
+  "source_stage_sha256": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+  "manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4"
+}

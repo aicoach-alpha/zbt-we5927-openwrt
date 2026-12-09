@@ -455,7 +455,12 @@ def route_read_review_valid(op, row, reference, root=None):
 MAINTENANCE_OPS = {'sysupgrade_upload_file': 'SOURCE_COMPLETE', 'setAutoreboot': 'SOURCE_COMPLETE', 'reboot': 'SOURCE_COMPLETE'}
 MAINTENANCE_SCHEMA = 'oem-maintenance-source-review.v1'
 MAINTENANCE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/schedule-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron.awk', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/cron.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_maintenance_staged.py', 'scripts/tests/test_oem_manual_reboot.py', 'scripts/tests/test_oem_reboot_ui.py', 'scripts/tests/test_oem_schedule_transaction_view.py', 'scripts/tests/test_oem_signed_upload.py', 'scripts/tests/test_oem_system_writes.py', 'scripts/tests/test_owner_cron_acceptance.py', 'scripts/tests/test_veci_single_firmware_update_ui.py', 'scripts/tests/test_veci_update_policy.py', 'scripts/tests/test_verify_veci_image.py', 'scripts/uat/test-cron-host.py'])
-MAINTENANCE_LOGS = {'docs/source-acceptance/system_cron_scheduler.txt': 3, 'docs/source-acceptance/system_manual_sysupgrade.txt': 7, 'docs/oem-source-acceptance/maintenance-20261201/real-upload.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/schedule.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/system.txt': 2, 'docs/oem-source-acceptance/maintenance-20261201/reboot-ui.txt': 1, 'docs/oem-source-acceptance/maintenance-20261201/reboot-native.txt': 3, 'docs/oem-source-acceptance/maintenance-20261201/staged-current.txt': 1}
+MAINTENANCE_LOGS = {'docs/source-acceptance/system_cron_scheduler.txt': 3, 'docs/source-acceptance/system_manual_sysupgrade.txt': 7, 'docs/oem-source-acceptance/maintenance-20261209/real-upload.txt': 1, 'docs/oem-source-acceptance/maintenance-20261209/schedule.txt': 1, 'docs/oem-source-acceptance/maintenance-20261209/system.txt': 2, 'docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt': 1, 'docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt': 3, 'docs/oem-source-acceptance/maintenance-20261209/staged-current.txt': 1}
+MAINTENANCE_FILES.update(CURRENT_STAGE_FILES | {
+    "docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json",
+    "docs/oem-source-acceptance/maintenance-20261209/historical-fixture-report.json",
+    "rebuild/veci-v2/trust/1d8759d36251c36c",
+})
 def maintenance_review_valid(op, row, reference, root=None):
     if (op not in MAINTENANCE_OPS or row.get("state") != MAINTENANCE_OPS[op]
             or row.get("candidate_review") != MAINTENANCE_SCHEMA
@@ -480,16 +485,32 @@ def maintenance_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        proof=json.loads((root/"docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json").read_text())
-        stage=json.loads((root/"docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json").read_text())
-        return (proof.get("flash_allowed") is False and proof.get("full_restage") is True
-                and proof.get("sysupgrade_T")=="mock_only" and proof.get("physical_recovery")=="not_tested"
-                and proof.get("signed_sha256")=="0bd59f6f45172fcf5d5defbbfde9c3be605fa3bcf601b20b0bd475263220af81"
-                and proof.get("signed_source_commit")=="37466405e192088b1b1d1f0d2884f72c5209e0d9"
-                and proof.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
-                and 'REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT=37466405e192088b1b1d1f0d2884f72c5209e0d9; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT' in (root/"docs/oem-source-acceptance/maintenance-20261201/real-upload.txt").read_text()
-                and 'EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/maintenance-20261201/staged-current.txt").read_text())
+        proof=json.loads((root/"docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json").read_text())
+        report_path=root/"docs/oem-source-acceptance/maintenance-20261209/historical-fixture-report.json"
+        report=json.loads(report_path.read_text())
+        stage=json.loads((root/CURRENT_STAGE).read_text())
+        digest="c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b"
+        commit="f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd"
+        return (proof["schema"]=="oem-maintenance-current-stage.v1"
+                and proof["fixture_role"]=="withdrawn_historical_test_only"
+                and proof["fixture_report_sha256"]==hashlib.sha256(report_path.read_bytes()).hexdigest()
+                and proof["signature_verified"] is True
+                and proof["flash_allowed"] is False and proof["full_restage"] is True
+                and proof["sysupgrade_T"]=="mock_only" and proof["physical_recovery"]=="not_tested"
+                and proof["signed_sha256"]==report["signed_sha256"]==digest
+                and proof["signed_source_commit"]==report["source_commit"]==commit
+                and report["flash_authorized"] is False
+                and report["image_signature_verified"] is True
+                and report["signing_pubkey_fingerprint"]=="1d8759d36251c36c"
+                and proof["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+                and proof["manifest_sha256"]==stage["manifest_sha256"]
+                and current_stage_valid(root,r,reference,(
+                    "files/www/cgi-bin/oem-verify","files/www/cgi-bin/webapi",
+                    "files/www/oem-tools/tools.js","files/www/oem-tools/index.html",
+                    "files/usr/libexec/oem-updated/write-adapter",
+                    "files/www/assets/js/chunk-2d228ff9.2e04f036.js"))
+                and ("REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT="+commit+"; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT") in (root/"docs/oem-source-acceptance/maintenance-20261209/real-upload.txt").read_text()
+                and "EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/maintenance-20261209/staged-current.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1058,7 +1079,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

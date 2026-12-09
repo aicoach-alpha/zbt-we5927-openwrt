@@ -1,0 +1,38 @@
+{
+  "schema": "veci-v2-signed-offline-rc.v1",
+  "source_commit": "f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd",
+  "image_name": "VeCI-v2-WE5927-2SIM-f62bed7b-SIGNED-CANDIDATE-DO-NOT-FLASH.bin",
+  "unsigned_sha256": "87377ad6d46e8c8d6fa651cb329c2df6fd69f9749b231282fcf5d74669fea83d",
+  "signed_sha256": "c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b",
+  "signed_image_bytes": 5899090,
+  "firmware_partition_bytes": 7995392,
+  "remaining_partition_bytes": 2096302,
+  "signing_pubkey_fingerprint": "1d8759d36251c36c",
+  "embedded_trust_anchor_matches_signer": true,
+  "image_signature_verified": true,
+  "signed_message_matches_unsigned_byte_for_byte": true,
+  "altered_image_rejected": true,
+  "missing_trust_key_rejected": true,
+  "meta": {
+    "metadata_version": "1.1",
+    "compat_version": "1.0",
+    "supported_devices": [
+      "zbtlink,zbt-we5927",
+      "zbt-we5927"
+    ],
+    "version": {
+      "dist": "OpenWrt",
+      "version": "25.12.6",
+      "revision": "r33311-981c978eff",
+      "target": "ramips/mt76x8",
+      "board": "zbtlink_zbt-we5927"
+    }
+  },
+  "ci_squashfs_and_rom_checks": "pass_from_ci_manifest",
+  "router_sysupgrade_T": "NOT_RUN_ON_OWNER_HARDWARE",
+  "router_installed_trust_anchor": "NOT_VERIFIED",
+  "physical_wifi_sms_lte_uat": "NOT_RUN_ON_NEW_IMAGE",
+  "hardware_72h": "NOT_RUN",
+  "flash_authorized": false,
+  "reason": "Obtain owner's physical sysupgrade -T and trust-anchor evidence before any installation"
+}
