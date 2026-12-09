@@ -10,7 +10,7 @@ BASE=ROOT/'rebuild/oem-updated'
 class NetworkStage(unittest.TestCase):
  def test_watchdog_and_lease_contracts(self):
   p=Path(os.environ['VECI_TEST_OEM_STAGED'])
-  proof=json.loads((ROOT/'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json').read_text())
+  proof=json.loads((ROOT/'docs/oem-source-acceptance/combined-20261209/exact-stage.json').read_text())
   sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
   self.assertIs(proof['flash_allowed'],False)
   self.assertEqual(sha(p/'development-manifest.json'),proof['manifest_sha256'])
@@ -21,7 +21,7 @@ class NetworkStage(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    for mod,name,chunk,test in [(wd,'watchdog-view.js','chunk-cf453918.561907ef.js',wd.WatchdogView('test_monitor_transaction_and_stale_read')),(lease,'dhcp-lease-method.js','chunk-003dfc75.536cfc93.js',lease.LeaseView('test_stale_and_failed_poll'))]:
     asset=p/'files/www/assets/js'/chunk
-    self.assertEqual(sha(asset),proof['component_sha256'][chunk])
+    self.assertEqual(sha(asset),proof['files']['files/www/assets/js/'+chunk])
     source=(BASE/'frontend'/name).read_text().strip().replace('/webapi?','/cgi-bin/webapi?')
     self.assertEqual(asset.read_text().count(source),1)
     f=Path(tmp)/name;f.write_text(source)

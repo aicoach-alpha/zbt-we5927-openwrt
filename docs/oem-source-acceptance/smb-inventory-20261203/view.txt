@@ -1,6 +1,6 @@
 test_view_is_inventory_navigation_only (test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.285s
+Ran 1 test in 0.270s
 
 OK

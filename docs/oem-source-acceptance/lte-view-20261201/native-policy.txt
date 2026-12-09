@@ -1,6 +1,6 @@
 test_native_policy_lifecycle_and_shared_lock (test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_native_policy_lifecycle_and_shared_lock) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.195s
+Ran 1 test in 4.587s
 
 OK

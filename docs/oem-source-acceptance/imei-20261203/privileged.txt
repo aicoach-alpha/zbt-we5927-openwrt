@@ -1,6 +1,6 @@
 test_privileged_modem_controls_are_disabled (test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.185s
+Ran 1 test in 0.147s
 
 OK

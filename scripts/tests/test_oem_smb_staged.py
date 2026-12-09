@@ -7,7 +7,7 @@ BASE=ROOT/"rebuild/oem-updated"
 class SmbStage(unittest.TestCase):
  def test_inventory_and_disable_only(self):
   p=Path(os.environ["VECI_TEST_OEM_STAGED"])
-  proof=json.loads((ROOT/"docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json").read_text())
+  proof=json.loads((ROOT/"docs/oem-source-acceptance/combined-20261209/exact-stage.json").read_text())
   sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
   self.assertEqual(sha(p/"development-manifest.json"),proof["manifest_sha256"])
   self.assertEqual(sha(BASE/"stage_variant.py"),proof["source_stage_sha256"])

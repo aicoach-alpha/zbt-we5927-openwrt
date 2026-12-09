@@ -6,30 +6,33 @@
     "get_imei": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e56893ef47df28549b1dcbf8abd1b8ef6508a4fdbe327a226261af86f88c74b0",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/imei-20261203/stage-proof.json": "c8fd74b9abc620317c79e23984e2a5c455ad36aa9c74031c4e173d1dcb41601e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/imei-read-method.js": "44a7beed79653f62e96a26d7a5ad592b54e683d80a017f902210dcba98539bfa",
-    "rebuild/oem-updated/stage_variant.py": "4ca9f00513f8b33c2a05e530f8881308e851d31178f487c6f0da6970ef9137ae",
-    "scripts/tests/test_lte_coldboot_phase.py": "865014bbeff043ea5f15e6aef1163bb766da8dd31e94f9fd1ea52e43238a70e0",
-    "scripts/tests/test_lte_recovery_guard.py": "5abfb104ad72e615c0e03a966b2d2bfd49c875e957dd494746c61fecb3957d0f",
+    "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+    "scripts/tests/test_lte_coldboot_phase.py": "6e88b086d8d1b902030d5a0bb70eb2bcf91c08527d3d5103a7838b411a303375",
+    "scripts/tests/test_lte_recovery_guard.py": "2b12601f2252821afe193bebe98858600ff4ceed365f11cedcfcd4fc7fb2038d",
     "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
     "scripts/tests/test_oem_imei_guard.py": "ba92e7d81d568d3e920103d3755dd11d63b382d75cfdd0b18cd27521705efa9d",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
     "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
     "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
-    "source/we5927-lte/files/usr/sbin/we5927-lte": "bcca58415d00777d3f15a5ecf18426777d126e3ec7e891b447e890f7d7c611b4"
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "bd68d79d0924f8e3f5486a79acbd377e956d409130503c04d9ad85dd291b5c75"
   },
   "logs": {
-    "docs/source-acceptance/lte_rndis_data.txt": "85a88c8e7c314646494b664be33a19484f5372633a72dcb64223f485a4e0d8e2",
-    "docs/oem-source-acceptance/imei-20261203/ui.txt": "98b1a80ba0984f5b2b7d9998f13f2bdbc6ee399d4619b9e96a20b157b0c156da",
-    "docs/oem-source-acceptance/imei-20261203/masked.txt": "19c5fdf503225d563e827a7ed41d9bea49a702180b35e96fb3701a58254dbf84",
-    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "ebea5a63b0519065a6a1dd29bf244c822a66bc9cc1a8bb3b73ce607c02a492fb"
+    "docs/oem-source-acceptance/imei-20261203/masked.txt": "be1e6bd765f030449a7a0d94f34e61e23059aa574991a4d35c99a790869c2ea4",
+    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "d1a85cefe41c38ac2ad7cda1f6b88d8bebbc9917ab5c3e0ea432b524242572c7",
+    "docs/oem-source-acceptance/imei-20261203/ui.txt": "5544a1a31da221072dc1405bc8c9a03099746bac36d6f691d7f1923d39cae9c7",
+    "docs/source-acceptance/lte_rndis_data.txt": "d89ee0dd844915af44a79848236ae48652f292da5dc52a11e1a579fe1efebb19"
   },
   "scope": "masked_cached_identity_read_only_source",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
-  "flash_allowed": false
+  "flash_allowed": false,
+  "current_stage_source_commit": "66447f58c263db9db42adc7c19a5c228dac1f6da"
 }

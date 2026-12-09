@@ -4,6 +4,7 @@ import collections
 import hashlib
 import json
 from pathlib import Path
+from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_valid, matches_package
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -338,6 +339,17 @@ LTE_VIEW_FILES = set(['docs/oem-source-acceptance/lte-view-20261201/incremental-
 LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261201/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261201/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1, 'docs/source-acceptance/lte_apn_pin_puk.txt': 4, 'docs/source-acceptance/lte_dual_sim_manual.txt': 7, 'docs/source-acceptance/lte_rndis_data.txt': 8}
 FULL_DHCP_ROUTE_STAGE = 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'
 LTE_VIEW_FILES.add(FULL_DHCP_ROUTE_STAGE)
+# Historical incremental proofs remain pinned in their receipts. A combined
+# restage is independently bound to every actual package byte, not represented
+# as a fictional one-file delta against an old package.
+CURRENT_STAGE_FILES = {CURRENT_STAGE, "rebuild/oem-updated/exact_stage_receipt.py"}
+
+def current_stage_valid(root, receipt, reference, components):
+    proof = json.loads((root/CURRENT_STAGE).read_text())
+    return exact_stage_valid(proof, receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"],
+                             reference, components)
+
+LTE_VIEW_FILES.update(CURRENT_STAGE_FILES)
 def lte_view_review_valid(op, row, reference, root=None):
     if (op not in LTE_VIEW_OPS or row.get("state") != LTE_VIEW_OPS[op]
             or row.get("candidate_review") != LTE_VIEW_SCHEMA
@@ -360,17 +372,13 @@ def lte_view_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/"docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json").read_text())
         log=(root/"docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt").read_text()
-        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
-                and stage.get("flash_allowed") is False
-                and full.get("full_restage") is True and full.get("backend_exact") is True
-                and full.get("flash_allowed") is False and full.get("reference_sha256")==reference
-                and full.get("browser_uat")=="not_run" and full.get("hardware_uat")=="not_run"
-                and full.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and full.get("view_sha256")==stage.get("view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-view.js"]
-                and full.get("poll_sha256")==stage.get("poll_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/lte-poll-methods.js"]
+        return (current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js",
+                    "files/www/assets/js/chunk-1ef12905.aa3de63a.js",
+                    "files/www/cgi-bin/webapi",
+                    "files/usr/libexec/oem-updated/read-only-adapter",
+                    "files/usr/libexec/oem-updated/write-adapter"))
                 and "EXACT_LTE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in log
                 and "STAGED_LTE_COMPONENTS=2/2; SHARED_POLL_HELPER=PASS; BROWSER_UAT=NOT_RUN" in log)
     except (OSError, ValueError, KeyError, TypeError):
@@ -663,6 +671,7 @@ WATCHDOG_OPS = {'get_netwatchdog': 'SOURCE_COMPLETE', 'set_netwatchdog': 'SOURCE
 WATCHDOG_SCHEMA = 'oem-watchdog-source-review.v1'
 WATCHDOG_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'docs/oem-source-acceptance/network35-20261202/stage-delta.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/dhcp-lease-method.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/frontend/watchdog-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_dhcp_lease_view.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network35_staged.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_watchdog_view.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
 WATCHDOG_LOGS = {'docs/oem-source-acceptance/network35-20261202/staged.txt': 1, 'docs/oem-source-acceptance/network35-20261202/read.txt': 2, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1}
+WATCHDOG_FILES.update(CURRENT_STAGE_FILES)
 def watchdog_review_valid(op, row, reference, root=None):
     if (op not in WATCHDOG_OPS or row.get("state") != WATCHDOG_OPS[op]
             or row.get("candidate_review") != WATCHDOG_SCHEMA
@@ -687,11 +696,12 @@ def watchdog_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (stage.get("full_restage") is True and stage.get("reference_sha256")==reference
-                and stage.get("backend_exact") is True and stage.get("flash_allowed") is False
-                and stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and stage.get("watchdog_view_sha256")==r["source_sha256"]["rebuild/oem-updated/frontend/watchdog-view.js"]
+        return (current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/chunk-cf453918.561907ef.js",
+                    "files/www/assets/js/chunk-003dfc75.536cfc93.js",
+                    "files/www/cgi-bin/webapi",
+                    "files/usr/libexec/oem-updated/read-only-adapter",
+                    "files/usr/libexec/oem-updated/write-adapter"))
                 and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/network35-20261202/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -701,6 +711,7 @@ SESSION_SCHEMA = 'oem-memory-session-source-review.v1'
 SESSION_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'scripts/tests/test_oem_session_memory.py', 'scripts/tests/test_oem_session_diagnostic.py', 'scripts/tests/test_oem_password_lock.py', 'scripts/tests/test_oem_cgi_routes.py', 'docs/oem-session-candidate-20261202/full-stage-proof.json', 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'])
 SESSION_FILES.update(('rebuild/oem-updated/frontend/password-dialog-methods.js', 'docs/oem-source-acceptance/password-integration-20261203/stage-delta.json'))
 SESSION_LOGS = {'docs/oem-source-acceptance/session-20261202/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261202/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261202/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261202/cgi_routes.txt': 2}
+SESSION_FILES.update(CURRENT_STAGE_FILES)
 def session_review_valid(op, row, reference, root=None):
     if (op not in SESSION_OPS or row.get("state") != SESSION_OPS[op]
             or row.get("candidate_review") != SESSION_SCHEMA or not row.get("release_limitations") or not row.get("source_review")):
@@ -721,15 +732,9 @@ def session_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
-        proof=json.loads((root/"docs/oem-session-candidate-20261202/full-stage-proof.json").read_text())
-        stage=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (proof.get("full_restage") is True and proof.get("flash_allowed") is False
-                and proof.get("unchanged_files")==107 and proof.get("changed_app_before")!=proof.get("changed_app_after")
-                and stage.get("full_restage") is True and stage.get("flash_allowed") is False
-                and stage.get("reference_sha256")==reference and stage.get("backend_exact") is True
-                and proof.get("source_stage_sha256")==stage.get("source_stage_sha256")==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof.get("manifest_sha256")==stage.get("manifest_sha256")
-                and proof.get("changed_app_after")==stage.get("app_sha256")
+        return (current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/app.d4300432.js",
+                    "files/www/cgi-bin/webapi"))
                 and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261202/session-final.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -803,6 +808,7 @@ def wan_read_review_valid(op, row, reference, root=None):
 IMEI_SCHEMA = 'oem-masked-identity-source-review.v1'
 IMEI_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/imei-20261203/stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/imei-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_oem_imei_guard.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte'])
 IMEI_LOGS = {'docs/source-acceptance/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261203/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261203/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261203/privileged.txt': 1}
+IMEI_FILES.update(CURRENT_STAGE_FILES)
 def imei_review_valid(op, row, reference, root=None):
     if op!="get_imei" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=IMEI_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
         return False
@@ -819,15 +825,10 @@ def imei_review_valid(op, row, reference, root=None):
         for name,count in IMEI_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
-        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        proof=json.loads((root/"docs/oem-source-acceptance/imei-20261203/stage-proof.json").read_text())
-        return (full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
-                and proof["full_restage"] is True and proof["flash_allowed"] is False and proof["unchanged_files"]==108
-                and proof["changed_file"]=="files/www/assets/js/chunk-2d0b2983.5d159001.js"
-                and proof["after"]==full["component_sha256"]["chunk-2d0b2983.5d159001.js"] and proof["before"]!=proof["after"]
-                and proof["manifest_sha256"]==full["manifest_sha256"]
-                and proof["source_stage_sha256"]==full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and full["imei_view_sha256"]==r["source_sha256"]["rebuild/oem-updated/frontend/imei-read-method.js"]
+        return (current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/chunk-2d0b2983.5d159001.js",
+                    "files/www/cgi-bin/webapi",
+                    "files/usr/libexec/oem-updated/read-only-adapter"))
                 and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261203/ui.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
@@ -835,6 +836,7 @@ def imei_review_valid(op, row, reference, root=None):
 SMB_INVENTORY_SCHEMA = 'oem-smb-inventory-source-review.v1'
 SMB_INVENTORY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_smb_staged.py', 'scripts/tests/test_oem_smb_startup.py', 'scripts/tests/test_oem_smb_view.py'])
 SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261203/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/staged.txt': 1}
+SMB_INVENTORY_FILES.update(CURRENT_STAGE_FILES)
 def smb_inventory_review_valid(op, row, reference, root=None):
     if op!="get_samba_info" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=SMB_INVENTORY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
         return False
@@ -851,10 +853,13 @@ def smb_inventory_review_valid(op, row, reference, root=None):
         for name,count in SMB_INVENTORY_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
-        full=json.loads((root/FULL_DHCP_ROUTE_STAGE).read_text())
-        return (full["reference_sha256"]==reference and full["full_restage"] is True and full["flash_allowed"] is False
-                and full["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and 'SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN' in (root/"docs/oem-source-acceptance/smb-inventory-20261203/staged.txt").read_text())
+        return (current_stage_valid(root,r,reference,(
+                    "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js",
+                    "files/www/assets/js/chunk-2d213e1f.23b815a9.js",
+                    "files/www/oem-tools/tools.js",
+                    "files/www/oem-tools/index.html",
+                    "files/www/cgi-bin/webapi"))
+                and "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/smb-inventory-20261203/staged.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
@@ -942,6 +947,16 @@ def main():
     a = p.parse_args()
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
+    if a.candidate:
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}
+        if current_ops-set(blocked):
+            try:
+                proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
+                package_ok=matches_package(a.manifest.parent,proof)
+            except (OSError,ValueError,KeyError,TypeError):
+                package_ok=False
+            if not package_ok:
+                blocked=sorted(set(blocked)|current_ops)
     print(json.dumps({"operation_states":counts,"blocked_operations":blocked,
                       "blocked_gates":missing},indent=2))
     if blocked or missing:

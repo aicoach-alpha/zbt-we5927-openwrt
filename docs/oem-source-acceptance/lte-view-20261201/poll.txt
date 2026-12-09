@@ -1,6 +1,6 @@
 test_invalid_failed_duplicate_and_late_responses (test_oem_lte_poll_view.LTEPoll.test_invalid_failed_duplicate_and_late_responses) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.316s
+Ran 1 test in 0.168s
 
 OK

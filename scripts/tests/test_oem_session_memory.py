@@ -51,14 +51,14 @@ assert.equal(removed,2);
  @unittest.skipUnless(os.environ.get("VECI_TEST_OEM_STAGED"),"exact staged package required")
  def test_exact_staged_session_and_gateway(self):
   p=Path(os.environ["VECI_TEST_OEM_STAGED"]);sha=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
-  proof=json.loads((ROOT/"docs/oem-session-candidate-20261202/full-stage-proof.json").read_text())
+  proof=json.loads((ROOT/"docs/oem-source-acceptance/combined-20261209/exact-stage.json").read_text())
   manifest=json.loads((p/"development-manifest.json").read_text())
   self.assertEqual(manifest["reference_sha256"],"80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9")
   self.assertIs(manifest["flash_allowed"],False)
   self.assertEqual(sha(p/"development-manifest.json"),proof["manifest_sha256"])
   self.assertEqual(sha(BASE/"stage_variant.py"),proof["source_stage_sha256"])
   app=p/"files/www/assets/js/app.d4300432.js"
-  self.assertEqual(sha(app),proof["changed_app_after"])
+  self.assertEqual(sha(app),proof["files"]["files/www/assets/js/app.d4300432.js"])
   self.assertEqual((p/"files/www/cgi-bin/webapi").read_bytes(),(BASE/"backend/webapi").read_bytes())
   code=app.read_text()
   for old,new in REPLACEMENTS[-3:]:
