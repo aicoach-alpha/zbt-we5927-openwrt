@@ -3,6 +3,6 @@ test_wan_down_does_not_return_stale_dhcp_address (test_oem_network_reads.Network
 test_wan_failure_closed (test_oem_network_reads.NetworkReads.test_wan_failure_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 3.514s
+Ran 3 tests in 7.498s
 
 OK

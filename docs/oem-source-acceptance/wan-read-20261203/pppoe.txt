@@ -1,6 +1,6 @@
 test_pppoe_uses_only_main_unicast_default_gateway (test_oem_network_reads.NetworkReads.test_pppoe_uses_only_main_unicast_default_gateway) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.159s
+Ran 1 test in 3.209s
 
 OK

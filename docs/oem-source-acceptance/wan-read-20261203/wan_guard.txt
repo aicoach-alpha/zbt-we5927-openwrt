@@ -1,7 +1,7 @@
 test_wan_refresh_and_save_guards (test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.676s
+Ran 1 test in 0.517s
 
 OK
 WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN

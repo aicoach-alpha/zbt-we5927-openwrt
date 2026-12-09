@@ -1,10 +1,19 @@
 """Exercise exact staged WAN methods with mock transport, never live network."""
-import os,subprocess,unittest
+import hashlib,json,os,subprocess,unittest
 from pathlib import Path
 @unittest.skipUnless(os.environ.get("VECI_TEST_OEM_STAGED"),"exact staged package required")
 class WanGuard(unittest.TestCase):
  def test_wan_refresh_and_save_guards(self):
   p=Path(os.environ["VECI_TEST_OEM_STAGED"])/"files/www/assets/js/chunk-4f3e33ae.e79f6535.js"
+  root=Path(__file__).resolve().parents[2]
+  pkg=Path(os.environ["VECI_TEST_OEM_STAGED"])
+  proof=json.loads((root/"docs/oem-source-acceptance/combined-20261209/exact-stage.json").read_text())
+  sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
+  self.assertEqual(sha(pkg/"development-manifest.json"),proof["manifest_sha256"])
+  self.assertEqual(sha(root/"rebuild/oem-updated/stage_variant.py"),proof["source_stage_sha256"])
+  self.assertEqual(sha(p),proof["files"]["files/www/assets/js/"+p.name])
+  for rel,src in (("files/www/cgi-bin/webapi","webapi"),("files/usr/libexec/oem-updated/read-only-adapter","read-only-adapter.sh")):
+   self.assertEqual((pkg/rel).read_bytes(),(root/"rebuild/oem-updated/backend"/src).read_bytes())
   js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const s=fs.readFileSync(process.argv[1],'utf8'),a=s.indexOf('get_wan_config:function()'),b=s.indexOf('get_wan_status:function()',a),c=s.indexOf('handleSave:function()'),d=s.indexOf(',create_pppoe_interval:function()',c);
