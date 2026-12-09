@@ -26,6 +26,11 @@ class RadioProvenance(unittest.TestCase):
             (self.checkout/"source/mt76-patches"/patch).write_text(data)
             (base/"patches"/patch).write_text(data)
             (self.src/"mt7603"/name).write_text("patched\n")
+        patch = mod.PATCHES[2]
+        data = "--- a/mt7603/beacon.c\n+++ b/mt7603/beacon.c\n@@ -2 +2 @@\n-old timer\n+patched timer\n"
+        (self.checkout/"source/mt76-patches"/patch).write_text(data)
+        (base/"patches"/patch).write_text(data)
+        (self.src/"mt7603/beacon.c").write_text("patched\npatched timer\n")
         self.rel = Path("lib/modules")/mod.KERNEL/"mt7603e.ko"
         for rom in (self.compiled, self.rom):
             f=rom/self.rel

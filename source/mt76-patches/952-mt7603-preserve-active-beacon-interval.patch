@@ -1,0 +1,18 @@
+Subject: [PATCH] wifi: mt76: mt7603: preserve beacon interval when another AP remains
+
+Removing or disabling one interface passes intval=0. If beacon_mask still
+contains another interface, the timer must keep the cached beacon interval
+rather than programming TBTT_PERIOD=0. The all-disabled and explicit global
+stop paths are unchanged. Source-level fix; requires physical multi-BSS UAT.
+
+--- a/mt7603/beacon.c
++++ b/mt7603/beacon.c
+@@ -199,6 +199,8 @@
+ 
+ 	if (intval)
+ 		dev->mt76.beacon_int = intval;
++	else
++		intval = dev->mt76.beacon_int;
+ 	mt76_wr(dev, MT_TBTT,
+ 		FIELD_PREP(MT_TBTT_PERIOD, intval) | MT_TBTT_CAL_ENABLE);
+ 

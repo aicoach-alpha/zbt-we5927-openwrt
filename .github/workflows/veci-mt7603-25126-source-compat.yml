@@ -35,9 +35,9 @@ jobs:
           git -C "$src" apply --check "$GITHUB_WORKSPACE/source/openwrt-zbt-we5927-current.patch"
           git -C "$src" apply "$GITHUB_WORKSPACE/source/openwrt-zbt-we5927-current.patch"
           sh scripts/stage-mt7603-deadlock-fix.sh "$src"
-          test "$(find "$src/package/kernel/mt76/patches" -maxdepth 1 -name '95?-mt7603-*' | wc -l)" -eq 2
+          test "$(find "$src/package/kernel/mt76/patches" -maxdepth 1 -name '95?-mt7603-*' | wc -l)" -eq 3
           echo 'BOARD_PATCH_AND_MT7603_STAGE_25126=PASS'
-      - name: Independently verify both patches against pinned mt76
+      - name: Independently verify all three patches against pinned mt76
         shell: bash
         run: |
           set -euo pipefail
@@ -50,6 +50,9 @@ jobs:
           git -C "$src" apply "$GITHUB_WORKSPACE/source/mt76-patches/950-mt7603-defer-watchdog-on-channel-failure.patch"
           git -C "$src" apply --check "$GITHUB_WORKSPACE/source/mt76-patches/951-mt7603-free-beacon-skb-on-error.patch"
           git -C "$src" apply "$GITHUB_WORKSPACE/source/mt76-patches/951-mt7603-free-beacon-skb-on-error.patch"
+          git -C "$src" apply --check "$GITHUB_WORKSPACE/source/mt76-patches/952-mt7603-preserve-active-beacon-interval.patch"
+          git -C "$src" apply "$GITHUB_WORKSPACE/source/mt76-patches/952-mt7603-preserve-active-beacon-interval.patch"
+          python3 scripts/tests/check_mt7603_beacon_timer_native.py "$src/mt7603/beacon.c"
           echo 'MT7603_PATCHES_25126_SOURCE_COMPATIBLE=PASS'
       - name: Safety notice
         if: always()

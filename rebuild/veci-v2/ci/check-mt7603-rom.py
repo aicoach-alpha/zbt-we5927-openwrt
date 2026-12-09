@@ -11,6 +11,7 @@ KERNEL = "6.12.112"
 PATCHES = (
     "950-mt7603-defer-watchdog-on-channel-failure.patch",
     "951-mt7603-free-beacon-skb-on-error.patch",
+    "952-mt7603-preserve-active-beacon-interval.patch",
 )
 
 
