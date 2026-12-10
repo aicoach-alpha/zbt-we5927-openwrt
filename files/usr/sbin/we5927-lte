@@ -299,7 +299,7 @@ selector_slot() {
 }
 
 set_sim() {
-	local slot n v first previous changes
+	local slot n v first previous changes before observed persisted restore
 	slot="$1"
 	case "$slot" in 1|2) ;; *) return 2 ;; esac
 	changes="$(uci -q changes we5927_lte)" || return 1
@@ -309,6 +309,7 @@ set_sim() {
 	first="$(sim1_level)" || { log "Invalid SIM selector levels"; return 1; }
 	if [ "$slot" = 1 ]; then v="$first"; else v=$((1 - first)); fi
 	previous="$(cfg sim)"
+	before="$(selector_slot 2>/dev/null)" || before=
 	gpio_set "$n" "$v" || return 1
 	if [ "$previous" != "$slot" ]; then
 		(
@@ -318,7 +319,32 @@ set_sim() {
 			trap 'exit 1' HUP INT TERM
 			uci -q -t "$tmp" set "$CFG.sim=$slot" &&
 				uci -q -t "$tmp" commit we5927_lte
-		) || { log "SIM selector moved but configuration save failed"; return 1; }
+		 ) || {
+            log "SIM selector moved but configuration save failed"
+            persisted="$(cfg sim 2>/dev/null)" || persisted=
+            observed="$(selector_slot 2>/dev/null)" || observed=
+            # Restore only a previously observed, matching slot when the
+            # persisted configuration is still unchanged. Never guess polarity
+            # or initiate a modem restart on an ambiguous failure.
+            case "$n:$previous:$before:$persisted" in
+                46:1:1:1|46:2:2:2)
+                    if [ "$observed" = "$previous" ]; then
+                        log "Original SIM selector still observed; modem service unverified"
+                    elif [ "$observed" = "$slot" ]; then
+                        if [ "$previous" = 1 ]; then restore="$first"; else restore=$((1 - first)); fi
+                        if gpio_set "$n" "$restore" && [ "$(selector_slot 2>/dev/null)" = "$previous" ]; then
+                            log "SIM selector restored after configuration failure; modem service unverified"
+                        else
+                            log "SIM selector restore not confirmed; manual inspection required"
+                        fi
+                    else
+                        log "SIM selector state unknown; manual inspection required"
+                    fi
+                    ;;
+                *) log "SIM selector/config history ambiguous; manual inspection required" ;;
+            esac
+            return 1
+        }
 	fi
 	echo "sim=$slot" > "$STATE"
 	log "SIM selector changed to SIM$slot (GPIO$n value=$v)"
