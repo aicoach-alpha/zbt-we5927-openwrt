@@ -29,7 +29,7 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
 ''')
    rows=[dict(slot="1",mac="02:00:00:00:00:01",enabled="1"),dict(slot="4",mac="02:00:00:00:00:04",enabled="0")]
    rules=dict(ok=True,revision="a"*64,rules=rows)
-   ttl=dict(ok=True,enabled="1",ttl="64",revision="b"*64,runtime="rule_present")
+   ttl=dict(ok=True,enabled="1",ttl="64",revision="b"*64,runtime="rule_present",scope="lan_to_wan_ipv4_forward",packet_verified=False)
    env=dict(os.environ,PATH=str(d)+":"+str(Path(PREFIX,"bin"))+":"+os.environ["PATH"],LD_LIBRARY_PATH=str(Path(PREFIX,"lib")),RULES=json.dumps(rules),TTL=json.dumps(ttl))
    def call(op,**kw):
     r=subprocess.run(["bash",str(p),op],env=env|kw,text=True,capture_output=True,timeout=6)
@@ -44,3 +44,13 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
    self.assertEqual(call("get_ttl")["ttl_cnt"],"64")
    self.assertEqual(call("get_ttl",TTL=json.dumps(ttl|dict(enabled="0",ttl="64")))["ttl_cnt"],"")
    self.assertEqual(call("get_ttl",TTL=json.dumps(ttl|dict(ttl="256")))["code"],"-4")
+
+   for patch in (dict(scope="local"),dict(runtime="invalid"),dict(revision="a"*63),
+                 dict(packet_verified=True),dict(packet_verified="false")):
+    with self.subTest(patch=patch):
+     self.assertEqual(call("get_ttl",TTL=json.dumps(ttl|patch))["code"],"-4")
+   for key in ("scope","runtime","revision","packet_verified"):
+    with self.subTest(missing=key):
+     self.assertEqual(call("get_ttl",TTL=json.dumps({k:v for k,v in ttl.items() if k!=key}))["code"],"-4")
+   (d/"ttl").write_text("256\n")
+   self.assertEqual(call("get_ttl")["code"],"-4")
