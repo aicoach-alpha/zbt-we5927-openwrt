@@ -309,6 +309,16 @@ def stage(image, out):
             if sha(old.encode()) != digest:
                 raise ValueError("OEM retired action anchor changed: " + name)
             edit_chunk(name, [(old, replacement)])
+        # Retire the incompatible topology graph, including its debug fixture
+        # and graph-module telemetry. Preserve the original webpack export ID.
+        mesh_name = "chunk-35f2fde8.10293474.js"
+        mesh_stock = (files / "www/assets/js" / mesh_name).read_text()
+        mesh_start = mesh_stock.index(",bae9:function(t,e,n){") + 1
+        mesh_end = mesh_stock.index("},c6eb:function",mesh_start) + 1
+        mesh_module = mesh_stock[mesh_start:mesh_end]
+        if sha(mesh_module.encode()) != "a6fc7166a08a9f4d3bd4a240aef536596f779596432eb53bd4da638a506ac0f9":
+            raise ValueError("OEM mesh module changed")
+        edit_chunk(mesh_name, [(mesh_module,'bae9:function(t,e,n){"use strict";n.r(e);e["default"]='+(HERE/"frontend/mesh-view.js").read_text().strip()+'}')])
         # Preserve native disk inventory only; reject stale/malformed replies.
         disk_name = "chunk-054410f4.4ba087eb.js"
         disk_old = (files / "www/assets/js" / disk_name).read_text()
