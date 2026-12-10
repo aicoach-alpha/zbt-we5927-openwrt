@@ -58,6 +58,21 @@ jobs:
           test -f "$RUNNER_TEMP/scoped-proof/scoped-source-evidence.json"
           test ! -e "$RUNNER_TEMP/scoped-proof/owner-final-source-evidence.json"
           git rev-parse HEAD > "$RUNNER_TEMP/scoped-proof/source-commit.txt"
+      - name: Verify PPPoE adapter and native interface scope
+        if: matrix.shard == 'network'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          export PYTHONPATH="$GITHUB_WORKSPACE/scripts/tests:$GITHUB_WORKSPACE"
+          python3 -B -m unittest -v \
+            test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts \
+            test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt \
+            test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state \
+            test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 \
+            test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation 2>&1 | tee "$RUNNER_TEMP/scoped-proof/pppoe-tests.txt"
+          grep -Eq '^Ran 5 tests in [0-9.]+s$' "$RUNNER_TEMP/scoped-proof/pppoe-tests.txt"
+          grep -Fx OK "$RUNNER_TEMP/scoped-proof/pppoe-tests.txt"
       - name: Retain evidence per shard, never publish firmware
         if: always()
         uses: actions/upload-artifact@v4
