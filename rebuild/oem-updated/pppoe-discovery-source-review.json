@@ -10,12 +10,12 @@
   "flash_allowed": false,
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
-    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
+    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
@@ -36,9 +36,9 @@
   "logs": {
     "docs/oem-source-acceptance/pppoe-20261210/ci-run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
     "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt": "ed45ac110ed55788dde16ba7ccd64ac3cfc02dbae95c08bcb555c10d0f134958",
-    "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt": "e19b5afbcf9d9ee1643545efb906bb09f0258fb5fd9413d1f310b3d6aac485d6",
+    "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt": "9a2e59f65887f57b8afc177168a95ba1f9da002b59f07439d04a560daed0b4c8",
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.json": "4c32745e5987bc7620351db367a232273da4c548ec7a88b61bf20c926e56ee27",
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": "66a107071e4f7e3838dbffd5f1fe823319ca0d4ee4327bc00330ddfd988a84d6",
-    "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": "94d48b5bd17f8b5c0edb734fc6aa1fddd9065aecf88fe82e6e7fb2bd71b26d22"
+    "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": "2ecc0a5c7ad624a77d8d095ac1b8da99591a7e97e83cdd9ffcecb0f76921e697"
   }
 }

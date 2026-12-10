@@ -1,0 +1,346 @@
+{
+  "schema": "oem-scoped-stage-replay.v1",
+  "base_commit": "6bf6ef542b832c398a549c75e9535b522e0cca04",
+  "candidate": "a6aaaa7302cef80f4582570249fdbd0b9334a2a1",
+  "scope_logs": {
+    "rebuild/oem-updated/backup-export-source-review.json": [
+      "docs/oem-source-acceptance/backup-export-20261201/staged.txt"
+    ],
+    "rebuild/oem-updated/board-guest-source-review.json": [
+      "docs/oem-source-acceptance/board-guest-20261201/staged.txt"
+    ],
+    "rebuild/oem-updated/dashboard-current-source-review.json": [
+      "docs/oem-source-acceptance/monitor-current-20261210/ui.txt"
+    ],
+    "rebuild/oem-updated/dhcp-reservation-source-review.json": [
+      "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt",
+      "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt"
+    ],
+    "rebuild/oem-updated/diagnostics-source-review.json": [
+      "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
+      "docs/oem-source-acceptance/diagnostics-20261209/staged.txt",
+      "docs/oem-source-acceptance/diagnostics-20261209/ui.txt"
+    ],
+    "rebuild/oem-updated/disk-read-source-review.json": [
+      "docs/oem-source-acceptance/disk-view-20261210/ui.txt"
+    ],
+    "rebuild/oem-updated/firewall-defaults-source-review.json": [
+      "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt"
+    ],
+    "rebuild/oem-updated/firmware-traffic-source-review.json": [
+      "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt"
+    ],
+    "rebuild/oem-updated/imei-source-review.json": [
+      "docs/oem-source-acceptance/imei-20261203/ui.txt"
+    ],
+    "rebuild/oem-updated/local-ui-source-review.json": [
+      "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt",
+      "docs/oem-source-acceptance/local-ui-20261201/language_view.txt"
+    ],
+    "rebuild/oem-updated/lte-view-source-review.json": [
+      "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt"
+    ],
+    "rebuild/oem-updated/maintenance-source-review.json": [
+      "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt"
+    ],
+    "rebuild/oem-updated/mandatory-read-source-review.json": [
+      "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
+      "docs/oem-source-acceptance/network36-20261202/staged.txt",
+      "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
+      "docs/oem-source-acceptance/lan-write-20261202/staged.txt"
+    ],
+    "rebuild/oem-updated/mesh-read-source-review.json": [
+      "docs/oem-source-acceptance/mesh-view-20261210/ui.txt"
+    ],
+    "rebuild/oem-updated/monitor-source-review.json": [
+      "docs/oem-source-acceptance/monitor-20261201/source.txt",
+      "docs/oem-source-acceptance/monitor-20261201/staged-status.txt"
+    ],
+    "rebuild/oem-updated/ntp-source-review.json": [
+      "docs/oem-source-acceptance/ntp-20261209/ui.txt"
+    ],
+    "rebuild/oem-updated/optional-source-review.json": [
+      "docs/oem-source-acceptance/optional-20261201/optional.txt"
+    ],
+    "rebuild/oem-updated/optional-write-source-review.json": [
+      "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt"
+    ],
+    "rebuild/oem-updated/power-source-review.json": [
+      "docs/oem-source-acceptance/power-20261201/staged.txt"
+    ],
+    "rebuild/oem-updated/pppoe-action-source-review.json": [
+      "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt"
+    ],
+    "rebuild/oem-updated/pppoe-discovery-source-review.json": [
+      "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt"
+    ],
+    "rebuild/oem-updated/restore-source-review.json": [
+      "docs/oem-source-acceptance/restore-20261202/staged.txt"
+    ],
+    "rebuild/oem-updated/retired-actions-source-review.json": [
+      "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt",
+      "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt"
+    ],
+    "rebuild/oem-updated/route-read-source-review.json": [
+      "docs/oem-source-acceptance/route-read-20261201/staged.txt"
+    ],
+    "rebuild/oem-updated/route-write-source-review.json": [
+      "docs/oem-source-acceptance/route-write-20261201/staged.txt"
+    ],
+    "rebuild/oem-updated/session-source-review.json": [
+      "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
+      "docs/oem-source-acceptance/session-20261202/password_lock.txt",
+      "docs/oem-source-acceptance/session-20261202/session-final.txt",
+      "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt"
+    ],
+    "rebuild/oem-updated/smb-disable-source-review.json": [
+      "docs/oem-source-acceptance/smb-disable-20261210/smb.txt"
+    ],
+    "rebuild/oem-updated/smb-inventory-source-review.json": [
+      "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt"
+    ],
+    "rebuild/oem-updated/survey-source-review.json": [
+      "docs/oem-source-acceptance/survey-review-20261203/ui.txt"
+    ],
+    "rebuild/oem-updated/wan-read-source-review.json": [
+      "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt"
+    ],
+    "rebuild/oem-updated/wan-write-source-review.json": [
+      "docs/oem-source-acceptance/wan-write-20261210/staged.txt"
+    ],
+    "rebuild/oem-updated/watchdog-source-review.json": [
+      "docs/oem-source-acceptance/network35-20261202/staged.txt"
+    ]
+  },
+  "executed": [
+    {
+      "log": "docs/oem-source-acceptance/backup-export-20261201/staged.txt",
+      "count": 1,
+      "sha256": "94078090a5095f7a7f81108f02147a4c4c8b5850d33d5a22296bae92f0c80fd9"
+    },
+    {
+      "log": "docs/oem-source-acceptance/board-guest-20261201/staged.txt",
+      "count": 1,
+      "sha256": "db1a31bf1e75776faee7a0c4e43ffb75255fc71634c8da80fb0758dbd69b8e2d"
+    },
+    {
+      "log": "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt",
+      "count": 1,
+      "sha256": "af1a0ebe7d40a72cd4c530fb09509c5517c4c150e2b0448aadebfc54c45238b5"
+    },
+    {
+      "log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt",
+      "count": 1,
+      "sha256": "5390cf691716279d7441b15221a472bff52408c9bb59dea14d9bbf20d80bfd0c"
+    },
+    {
+      "log": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
+      "count": 3,
+      "sha256": "b7b4ec0196e665ba19ee4639dfa5fd2536eb799ef57b2ff5a677d35e994137ac"
+    },
+    {
+      "log": "docs/oem-source-acceptance/diagnostics-20261209/staged.txt",
+      "count": 1,
+      "sha256": "529e9fc6936548eae8455895718a5d4649d35a037186e6cbd5ff6105e5b3fced"
+    },
+    {
+      "log": "docs/oem-source-acceptance/diagnostics-20261209/ui.txt",
+      "count": 6,
+      "sha256": "a7131a72609cde64aa06ff651e20168534229ed109c3a5d8b324fcf9d144d2d7"
+    },
+    {
+      "log": "docs/oem-source-acceptance/disk-view-20261210/ui.txt",
+      "count": 2,
+      "sha256": "10f3fb31238f836bb3ca91222fb7267a12350d3437d1120e842278ad01bb44aa"
+    },
+    {
+      "log": "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt",
+      "count": 2,
+      "sha256": "c2d1e92d27b2d5ce3c6fca9a9357636d08e1b0436e6bacb7711a2fb7be8c2c84"
+    },
+    {
+      "log": "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt",
+      "count": 2,
+      "sha256": "a505745d2640fea4fb5a08ce7d0f37a373ee12b20f4254d40a5de89e657b3312"
+    },
+    {
+      "log": "docs/oem-source-acceptance/imei-20261203/ui.txt",
+      "count": 1,
+      "sha256": "b4b4e05cfe8439038e9eecd36e59728fc7b4900800809ae2577f9307a511affe"
+    },
+    {
+      "log": "docs/oem-source-acceptance/lan-write-20261202/staged.txt",
+      "count": 1,
+      "sha256": "fc42724990cd90f702586319805da4163248ecd11f6302bafae03a5780c69478"
+    },
+    {
+      "log": "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
+      "count": 1,
+      "sha256": "dd9856a3024102cbc4db36892762794f661fbbc4c6727cda69b3b0ca1a69a869"
+    },
+    {
+      "log": "docs/oem-source-acceptance/local-ui-20261201/language_view.txt",
+      "count": 1,
+      "sha256": "3e5c10bbbe8a58b4946ed272ab73601c78cedec581ecc56cf2991af2d4820a82"
+    },
+    {
+      "log": "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt",
+      "count": 1,
+      "sha256": "edb590d3e6d6f8e705aaee58bf4fa6f8358470459dc6e71d36cfa1402c2a881b"
+    },
+    {
+      "log": "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      "count": 3,
+      "sha256": "761b770a75963a934a3f2dd59afe6c0e96f0584bf115b67100fc387d9070addd"
+    },
+    {
+      "log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt",
+      "count": 1,
+      "sha256": "58fe1b46aa3183b98a6ce94ee8de106ef2cdcc5e02ae638c52fa0bd2501d25ff"
+    },
+    {
+      "log": "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
+      "count": 1,
+      "sha256": "336e416149dad010d297f8aa6ff2de1ff9aa9d136901dfce61354a22a7248aa9"
+    },
+    {
+      "log": "docs/oem-source-acceptance/mesh-view-20261210/ui.txt",
+      "count": 2,
+      "sha256": "e38629572c593414a4293f89b1928b4812fcacecc3f25288721ea611f9eb2016"
+    },
+    {
+      "log": "docs/oem-source-acceptance/monitor-20261201/source.txt",
+      "count": 2,
+      "sha256": "2a655a2e1e9095d9b48c21e2d34fcf8df8d5a7b79b299cc794bc04c9e4caa08e"
+    },
+    {
+      "log": "docs/oem-source-acceptance/monitor-20261201/staged-status.txt",
+      "count": 1,
+      "sha256": "3584e0d68e03d58c088790194cd61ffc8348d7fb26dfc3c7e38204b0f66a704d"
+    },
+    {
+      "log": "docs/oem-source-acceptance/monitor-current-20261210/ui.txt",
+      "count": 4,
+      "sha256": "29dd69558a6c856ba75c87afb4aafc42a4d880ccc948c6736cf4da994b77ffda"
+    },
+    {
+      "log": "docs/oem-source-acceptance/network35-20261202/staged.txt",
+      "count": 1,
+      "sha256": "7c4d43576bf1a21bdf22ec507b1471432b33eb99be5c16f67860860a3fc48f1e"
+    },
+    {
+      "log": "docs/oem-source-acceptance/network36-20261202/staged.txt",
+      "count": 1,
+      "sha256": "591cf3cdc3b8ad281109126f5baa3716f8bb32483e1df796ba834f9e1d44cd31"
+    },
+    {
+      "log": "docs/oem-source-acceptance/ntp-20261209/ui.txt",
+      "count": 2,
+      "sha256": "6edc3206db506c94507273fa5ec5335ca545981be876fd9e3c30b6685b05e4f4"
+    },
+    {
+      "log": "docs/oem-source-acceptance/optional-20261201/optional.txt",
+      "count": 3,
+      "sha256": "420b0913f870aa33a2a421ad39c7d8eed8221d18770939b907de6a44dbca11da"
+    },
+    {
+      "log": "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt",
+      "count": 2,
+      "sha256": "fd0a817ba107321b97ed1007ea491958bb4646ee77a2d9551866a3391d349c04"
+    },
+    {
+      "log": "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt",
+      "count": 2,
+      "sha256": "0f0749d2a33d8b4724eff8f54e460410afe7eb0948f95cc538893d34b777d769"
+    },
+    {
+      "log": "docs/oem-source-acceptance/power-20261201/staged.txt",
+      "count": 2,
+      "sha256": "e622d1f3dda214b024aeb569e4728e7421eaf24d963e5cf609aa9f57f46f1883"
+    },
+    {
+      "log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "count": 1,
+      "sha256": "9a2e59f65887f57b8afc177168a95ba1f9da002b59f07439d04a560daed0b4c8"
+    },
+    {
+      "log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "count": 1,
+      "sha256": "2ecc0a5c7ad624a77d8d095ac1b8da99591a7e97e83cdd9ffcecb0f76921e697"
+    },
+    {
+      "log": "docs/oem-source-acceptance/restore-20261202/staged.txt",
+      "count": 1,
+      "sha256": "c6f1ae09f148b75464c4152de75f9f1e768a88bd6135d2f9a2f436a665e42c7a"
+    },
+    {
+      "log": "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt",
+      "count": 2,
+      "sha256": "cfb74b9885442503a19441581279f66d42798320de4f91ec761677601dcb1ce8"
+    },
+    {
+      "log": "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt",
+      "count": 1,
+      "sha256": "baf3fd049fe639e923702b0d76006e84d260feacfdbf5c2b0b02856e03dc3b7e"
+    },
+    {
+      "log": "docs/oem-source-acceptance/route-read-20261201/staged.txt",
+      "count": 1,
+      "sha256": "9bc154f956e52b32a7ef97caa96df7a4e45c6a40dbcd008dca7e8b4c5eb55db1"
+    },
+    {
+      "log": "docs/oem-source-acceptance/route-write-20261201/staged.txt",
+      "count": 1,
+      "sha256": "6ea2774ae2b954e5e90d6aaac8209bf10a69b56ed55800021751a358c839435f"
+    },
+    {
+      "log": "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
+      "count": 2,
+      "sha256": "5dcc13fa661278903109b98e02debc29102c1a8121faab2a57a40276a85b4ca0"
+    },
+    {
+      "log": "docs/oem-source-acceptance/session-20261202/password_lock.txt",
+      "count": 2,
+      "sha256": "0f0749d2a33d8b4724eff8f54e460410afe7eb0948f95cc538893d34b777d769"
+    },
+    {
+      "log": "docs/oem-source-acceptance/session-20261202/session-final.txt",
+      "count": 4,
+      "sha256": "cac9b775fff46075b20006e59f5ccf06317eb75d40d2a916d647d2ea7b1243ed"
+    },
+    {
+      "log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
+      "count": 3,
+      "sha256": "b7b4ec0196e665ba19ee4639dfa5fd2536eb799ef57b2ff5a677d35e994137ac"
+    },
+    {
+      "log": "docs/oem-source-acceptance/smb-disable-20261210/smb.txt",
+      "count": 7,
+      "sha256": "26f18add45b268ed426f00eeed492b193458e8f71288ad0c30a9027ffeec97ac"
+    },
+    {
+      "log": "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt",
+      "count": 1,
+      "sha256": "213cfdb7bbdcac46e84a6ee61fdd3ad2e13e2e72aa8db00e949370257a682ff1"
+    },
+    {
+      "log": "docs/oem-source-acceptance/survey-review-20261203/ui.txt",
+      "count": 2,
+      "sha256": "75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224"
+    },
+    {
+      "log": "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt",
+      "count": 1,
+      "sha256": "79ef80149635603c0671617df48e02cf6932d1a1a2bad9277a35d5c3d3ff1390"
+    },
+    {
+      "log": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      "count": 2,
+      "sha256": "bdbba24931cc9c9291f72eadf94dbc2be9f98dbb41c5708eb483eed6ba812acf"
+    }
+  ],
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

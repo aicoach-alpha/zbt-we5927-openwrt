@@ -1,7 +1,7 @@
 test_exact_staged_lan_write_and_native_evidence (test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.041s
+Ran 1 test in 0.011s
 
 OK
 EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN

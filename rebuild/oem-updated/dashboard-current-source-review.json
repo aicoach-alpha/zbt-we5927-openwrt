@@ -12,13 +12,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/system-log-method.js": "b2e2c717e37386cfa4644b87c1b77f01b3e49484bac4b7d9fa356e091976dfa0",
-    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
+    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0",
@@ -33,6 +33,6 @@
   },
   "logs": {
     "docs/oem-source-acceptance/monitor-current-20261210/native.txt": "9b2fd75bb104ca1e061ba6c24a70859117cb6173debcc549c6c266b90b59af34",
-    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt": "3961dd5e7d45b1df629c60c4c3579997c63884dfe5e159c2b6f9d31c9918bd19"
+    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt": "29dd69558a6c856ba75c87afb4aafc42a4d880ccc948c6736cf4da994b77ffda"
   }
 }

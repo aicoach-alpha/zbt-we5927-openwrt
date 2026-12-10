@@ -1,7 +1,7 @@
 test_add_confirmation_single_flight_and_failed_refresh (test_oem_dhcp_staged_add.StagedDhcpAdd.test_add_confirmation_single_flight_and_failed_refresh) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.701s
+Ran 1 test in 1.346s
 
 OK
 EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN

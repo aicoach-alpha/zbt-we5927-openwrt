@@ -9,12 +9,12 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/disk-view.js": "876b4ead7e3a1148b76087f5e3857bf6ccb3d1dc2c4547fbe1a589b9ac597f66",
-    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
+    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
     "scripts/tests/test_oem_disk_exact_scope.py": "c0c1917be60f13f7b8a55d6382b05569ef311547ee09b76132ca3dbd31290e1e",
     "scripts/tests/test_oem_disk_view_staged.py": "1cee2c9e39929f8e85adc89529ac96dca56218080800200c541240d001fd3241",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
@@ -22,6 +22,6 @@
   },
   "logs": {
     "docs/oem-source-acceptance/disk-view-20261210/native.txt": "ba81b0ecfb8e022276edc1f437311bd9b8ee9a2fe871f249d58506dbf4665946",
-    "docs/oem-source-acceptance/disk-view-20261210/ui.txt": "acbe03a2dd8aecc8de736267c12c65507a64d5cb869b7bd8be7eccc8302383ff"
+    "docs/oem-source-acceptance/disk-view-20261210/ui.txt": "10f3fb31238f836bb3ca91222fb7267a12350d3437d1120e842278ad01bb44aa"
   }
 }

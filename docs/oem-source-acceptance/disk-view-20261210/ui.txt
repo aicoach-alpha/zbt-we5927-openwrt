@@ -2,6 +2,6 @@ test_stage_and_gateway (test_oem_disk_exact_scope.DiskScope.test_stage_and_gatew
 test_exact_disk_read_validation (test_oem_disk_view_staged.DiskView.test_exact_disk_read_validation) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 3.934s
+Ran 2 tests in 0.876s
 
 OK

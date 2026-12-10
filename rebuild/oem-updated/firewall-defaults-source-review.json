@@ -12,13 +12,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/firewall-defaults-view.js": "3f0b2bb7a2c4c78ecb6273c67c06b349a067ffe81fd45e2aa20c6200417daec8",
-    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
+    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
@@ -32,7 +32,7 @@
   "logs": {
     "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "ebaf1d80b98aabbcc690a86e71ad3ac3ef5dc4f0b589f43e25b357efb95cc6ff",
     "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "9a1801fbd6814ab0332237dbfae5bc742dd2b9978bd410d4e807bbd2cb45d420",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "0c31962fa20479575553e7a108077e1f9d903034bfe0c9e8b71bd12ed2c48fa7",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "c2d1e92d27b2d5ce3c6fca9a9357636d08e1b0436e6bacb7711a2fb7be8c2c84",
     "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "fa60e24b4b7251c60820c53373876639480be9fcfa560f9b05a9d6c9150ffab6"
   }
 }

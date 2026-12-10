@@ -16,7 +16,7 @@ class WanGuard(unittest.TestCase):
    self.assertEqual((pkg/rel).read_bytes(),(root/"rebuild/oem-updated/backend"/src).read_bytes())
   js=r"""
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
-const s=fs.readFileSync(process.argv[1],'utf8'),a=s.indexOf('get_wan_config:function()'),b=s.indexOf('get_wan_status:function()',a),c=s.indexOf('handleSave:function()'),d=s.indexOf(',create_pppoe_interval:function()',c);
+const s=fs.readFileSync(process.argv[1],'utf8'),a=s.indexOf('get_wan_config:function()'),b=s.indexOf('get_wan_status:function()',a),c=s.indexOf('handleSave:function()'),d=s.indexOf(',refreshPppoeStatus:function()',c);
 assert(a>=0&&b>a&&c>=0&&d>c);
 assert(!s.includes('setInterval((function(){t.get_wan_config()}),3e3'));
 assert(s.includes('clearInterval(this.traffic_timer),this.invalidateWanRead()'));
