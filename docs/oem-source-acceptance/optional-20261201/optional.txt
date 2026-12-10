@@ -3,7 +3,7 @@ test_native_contract_and_no_legacy_write (test_oem_optional_view.OptionalView.te
 test_staged_optional_views_and_native_targets (test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 3.653s
+Ran 3 tests in 2.430s
 
 OK
 EXACT_OPTIONAL_COMPONENTS=3/3; BROWSER_UAT=NOT_RUN

@@ -2,6 +2,6 @@ test_stage_and_gateway (test_oem_mesh_exact_scope.MeshScope.test_stage_and_gatew
 test_native_mesh_export_and_fail_closed (test_oem_mesh_view_staged.MeshView.test_native_mesh_export_and_fail_closed) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.756s
+Ran 2 tests in 1.940s
 
 OK

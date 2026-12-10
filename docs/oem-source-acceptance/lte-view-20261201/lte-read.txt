@@ -1,6 +1,6 @@
 test_radio_lte_policy_and_masked_identity (test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 6.150s
+Ran 1 test in 10.403s
 
 OK

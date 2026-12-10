@@ -1,7 +1,7 @@
 test_language_and_smb_original_assets (test_oem_local_ui_source_review.ExactLocalUI.test_language_and_smb_original_assets) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 2.608s
+Ran 1 test in 4.406s
 
 OK
 EXACT_LOCAL_UI_SOURCE=PASS; LANGUAGE=2; SMB_EDITORS=2; BROWSER_UAT=NOT_RUN

@@ -10,13 +10,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "1fae8e01b8aed386710ff63d660287d02715d468ca1ffb89bb1d79d518e8cbf7",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/ntp-view.js": "c619430094bf81a6af1ed80430d0aedbaf61ffdf44931b3e4c62f7669060cc19",
-    "rebuild/oem-updated/stage_variant.py": "6aa58604840593d8dacbb98cf4ae1db4a95b97cebc4cf95a5f709c1e02b5eea1",
+    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0",
     "scripts/tests/test_oem_native_reuse.py": "7b5777388ed14275ffe8cc44337ee79a07c7c742d55ad4d5cdecef88f1efcb35",
@@ -27,7 +27,7 @@
   "logs": {
     "docs/oem-source-acceptance/ntp-20261209/native.txt": "abe2f48518ff8d48492390dbf8396be65d2f1eff48a3e5cbfdf6500b7718011f",
     "docs/oem-source-acceptance/ntp-20261209/read.txt": "3859f03cb2429bdd40062edc4e5cbb45dcdc8887976b5a4f9c3986876c3b6b2a",
-    "docs/oem-source-acceptance/ntp-20261209/ui.txt": "16a4adb1a47b68c054bd46812215e281826e401fb760ac10d2cad55a75df6c44",
+    "docs/oem-source-acceptance/ntp-20261209/ui.txt": "c50d28a0e0c61d1f04bd947eca917667c4baf25e9b0f74f88c0481e93719d479",
     "docs/oem-source-acceptance/ntp-20261209/write.txt": "11bf470ac64751540c4a7db49470f5b240c802ecd5bf1735d76ef137e18184a3"
   }
 }

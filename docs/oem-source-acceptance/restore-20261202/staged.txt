@@ -1,7 +1,7 @@
 test_exact_shared_restore_stage (test_oem_restore_staged.RestoreStage.test_exact_shared_restore_stage) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.010s
+Ran 1 test in 0.022s
 
 OK
 EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN

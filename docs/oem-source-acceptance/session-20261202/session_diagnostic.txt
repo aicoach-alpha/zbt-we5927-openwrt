@@ -3,6 +3,6 @@ test_session_keepalive_and_logout_boundaries (test_oem_session_diagnostic.Gatewa
 test_native_login_transport_accepts_only_valid_nonanonymous_session (test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 25.333s
+Ran 3 tests in 38.249s
 
 OK

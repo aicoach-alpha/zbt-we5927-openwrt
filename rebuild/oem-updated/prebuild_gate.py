@@ -1164,6 +1164,7 @@ SMB_DISABLE_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_smb_concurrency.py",
 }
 SMB_DISABLE_LOG = "docs/oem-source-acceptance/smb-disable-20261210/smb.txt"
+SMB_DISABLE_WRITE_LOG = "docs/oem-source-acceptance/smb-disable-20261210/smb-write.txt"
 def smb_disable_review_valid(op,row,reference,root=None):
     if (op not in SMB_DISABLE_OPS or row.get("state")!=SMB_DISABLE_OPS[op]
             or row.get("candidate_review")!=SMB_DISABLE_SCHEMA
@@ -1176,14 +1177,27 @@ def smb_disable_review_valid(op,row,reference,root=None):
                 or r["operations"]!=SMB_DISABLE_OPS or r["scope"]!="disable_next_boot_only_no_share_activation"
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
                 or r["flash_allowed"] is not False
-                or set(r["source_sha256"])!=SMB_DISABLE_FILES or set(r["logs"])!={SMB_DISABLE_LOG}):
+                or set(r["source_sha256"])!=SMB_DISABLE_FILES or set(r["logs"])!={SMB_DISABLE_LOG,SMB_DISABLE_WRITE_LOG}):
             return False
         for name,digest in (r["source_sha256"]|r["logs"]).items():
             path=root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 return False
         log=(root/SMB_DISABLE_LOG).read_text()
-        if ("Ran 8 tests" not in log or "\nOK\n" not in log or "skipped" in log
+        write=(root/SMB_DISABLE_WRITE_LOG).read_text()
+        expected=(
+            "test_inventory_and_disable_only (test_oem_smb_staged.SmbStage.test_inventory_and_disable_only) ... ok",
+            "test_view_is_inventory_navigation_only (test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only) ... ok",
+            "test_disable_only_and_revision (test_oem_smb_startup.SmbStartup.test_disable_only_and_revision) ... ok",
+            "test_failed_disable (test_oem_smb_startup.SmbStartup.test_failed_disable) ... ok",
+            "test_status_absent_and_ambiguous (test_oem_smb_startup.SmbStartup.test_status_absent_and_ambiguous) ... ok",
+            "test_native_lock_prevents_mutation_then_releases (test_oem_smb_concurrency.SmbConcurrency.test_native_lock_prevents_mutation_then_releases) ... ok",
+            "test_overlapping_requests_and_session_replacement (test_oem_smb_concurrency.SmbConcurrency.test_overlapping_requests_and_session_replacement) ... ok")
+        if (set(x for x in log.splitlines() if x.startswith("test_"))!=set(expected)
+                or [x for x in write.splitlines() if x.startswith("test_")]!=["test_disable_receipt (test_oem_smb_writes.SmbWrite.test_disable_receipt) ... ok"]
+                or "Ran 1 test" not in write or "\nOK\n" not in write or "skipped" in write):
+            return False
+        if ("Ran 7 tests" not in log or "\nOK\n" not in log or "skipped" in log
                 or "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" not in log):
             return False
         return current_stage_valid(root,r,reference,SMB_DISABLE_COMPONENTS)

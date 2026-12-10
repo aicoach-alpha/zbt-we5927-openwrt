@@ -1,6 +1,6 @@
 test_confirmation_single_flight_and_readback (test_oem_lan_staged_write.LanWriteStage.test_confirmation_single_flight_and_readback) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.227s
+Ran 1 test in 0.795s
 
 OK

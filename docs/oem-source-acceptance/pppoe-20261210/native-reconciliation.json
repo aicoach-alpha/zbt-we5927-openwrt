@@ -1,0 +1,13 @@
+{
+  "old_commit": "89044210bf2f2d0628a1170d7898e39057d3fef1",
+  "new_upstream": "aa287b3d3e660aeb4838a8dc5fe6ac49bcd1c3a8",
+  "changed_modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "wan_module_unchanged": true,
+  "wan_module_sha256": "78f02adae120f4d8949d399261d5737274283114ab0e1314281afedfa4c1cea1",
+  "flash_allowed": false
+}

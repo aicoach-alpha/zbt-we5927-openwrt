@@ -6,14 +6,14 @@
     "get_samba_info": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "1fae8e01b8aed386710ff63d660287d02715d468ca1ffb89bb1d79d518e8cbf7",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e2321e2d241818acb2523ab291c5aa101a72484a2b13a56a7c911f803c034a0d",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
     "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
-    "rebuild/oem-updated/stage_variant.py": "6aa58604840593d8dacbb98cf4ae1db4a95b97cebc4cf95a5f709c1e02b5eea1",
+    "rebuild/oem-updated/stage_variant.py": "a98f889cf0427add9129db7f739f05aaae3a3b9ce41fb2cdfcd35fe9d78c19a1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
@@ -23,7 +23,7 @@
   },
   "logs": {
     "docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt": "276ecac4404dd9b9cf640678cc9c5b8bef9156f914a3bbb7064cd47b4543f6fb",
-    "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt": "a934b7461c1d162508299b0d06c17ec2514b4a8bf16a0cccc3608985457ab23a",
+    "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt": "f22ea2a4b2336cc883439f7b53e3872b3712dca167da4fbf9a1ceb13e07f9b6c",
     "docs/oem-source-acceptance/smb-inventory-20261203/startup.txt": "1263013c46d480a43fd62fd181c7a7440c5575497e8404d7ce6e1209f39f0cfe",
     "docs/oem-source-acceptance/smb-inventory-20261203/view.txt": "0991bb0169424dc7d9f1534123ddb070b5a0bb55f1c36c1a8b9c6b7cdeab633e"
   },

@@ -79,14 +79,14 @@ class PrebuildGate(unittest.TestCase):
 
     def test_smb_disable_scope_and_drift(self):
         import tempfile,shutil
-        from prebuild_gate import SMB_DISABLE_FILES,SMB_DISABLE_LOG,smb_disable_review_valid
+        from prebuild_gate import SMB_DISABLE_FILES,SMB_DISABLE_LOG,SMB_DISABLE_WRITE_LOG,smb_disable_review_valid
         op="set_samba_status"
         self.assertNotIn(op,check_candidate(self.m,self.a)[1])
         self.assertIn(op,check(self.m,self.a)[1])
         row=self.a["operations"][op]
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in SMB_DISABLE_FILES|{SMB_DISABLE_LOG,"rebuild/oem-updated/smb-disable-source-review.json"}:
+            for name in SMB_DISABLE_FILES|{SMB_DISABLE_LOG,SMB_DISABLE_WRITE_LOG,"rebuild/oem-updated/smb-disable-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(BASE.parents[1]/name,dest)
             self.assertTrue(smb_disable_review_valid(op,row,self.a["reference_sha256"],root))
