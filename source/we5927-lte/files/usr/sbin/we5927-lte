@@ -1418,7 +1418,7 @@ daemon() {
    # Apply the requested selector before asserting modem power. An already
    # powered modem may still need a separately guarded same-slot recovery.
    if set_sim "$sim" >/dev/null 2>&1; then
-     power_on || log "LTE cold-start modem power-on failed"
+     power_on || { log "LTE cold-start modem power-on failed; deferring USB, DHCP and APN changes"; exit 1; }
    else
      log "LTE cold-start SIM selector failed; deferring USB, DHCP and APN changes"
      exit 1
