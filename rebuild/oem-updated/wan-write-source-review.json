@@ -1,0 +1,44 @@
+{
+  "schema": "oem-wan-manual-activation-exact-source-review.v1",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "set_wan_config": "SOURCE_COMPLETE"
+  },
+  "scope": "manual_activation_only",
+  "ci_commit": "ce776e38b832fce9a2ce428850aa50a81641550f",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false,
+  "source_sha256": {
+    ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "16106150506f207264897b31cf708f69172838fa04391d89a326ce7305653707",
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
+    "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
+    "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/interface-status-methods.js": "42e11b02b929354b69f4df120c35885f943d56f1c1f1cbaf26b37f387a4f8ab8",
+    "rebuild/oem-updated/frontend/wan-read-method.js": "096fde661b62bf565b2c22a7968c9d6c5a6de31f36b6c057fcf137f9b53bfdc3",
+    "rebuild/oem-updated/stage_variant.py": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+    "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "32e240d26ac49213f6f23eb91f10011741e64b3b2c4cdc740a4978bb00605c0e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "3a19f2584757ba44a4ce3313b5e94c01936145d2018247be1cccc87575dbfeca",
+    "scripts/tests/test_oem_interface_writes.py": "f91357fcc4692613c73d6d961fb1a652f5fd3e4b17c591affd9ff7f507b5ddad",
+    "scripts/tests/test_oem_lan_write_stage_proof.py": "d149d18dddbc490ecc3af1114288b5092362f73c48c4f4b8cc51daef9f047210",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_wan_guard.py": "eec73db43d089d1924a13f20ceb82032c98771e840f89d24aac05de4dfca202f",
+    "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
+    "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt": "94753c6f8664614e5ab21d2331b5f48a7c85693f7c0750f1487cc728ec8e60eb",
+    "docs/oem-source-acceptance/wan-write-20261210/run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
+    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "bdbba24931cc9c9291f72eadf94dbc2be9f98dbb41c5708eb483eed6ba812acf"
+  }
+}

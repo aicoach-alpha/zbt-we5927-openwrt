@@ -1,0 +1,3 @@
+v2-contract	Validate source and regressions	2026-12-10T03:53:22.7042674Z test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok
+v2-contract	Validate source and regressions	2026-12-10T03:54:37.8842585Z test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok
+v2-contract	Validate source and regressions	2026-12-10T03:54:37.9065484Z test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok

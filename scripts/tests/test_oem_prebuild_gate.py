@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_wan_write_exact_ci_and_stage_scope(self):
+        import tempfile,shutil
+        from prebuild_gate import WAN_WRITE_FILES,WAN_WRITE_LOGS,wan_write_review_valid
+        op="set_wan_config"
+        row=self.a["operations"][op]
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in WAN_WRITE_FILES|WAN_WRITE_LOGS|{"rebuild/oem-updated/wan-write-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(wan_write_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(wan_write_review_valid(op,row,"wrong-reference",root))
+            self.assertFalse(wan_write_review_valid("get_wan_config",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/backend/write-adapter.sh"
+            path.write_text(path.read_text()+"\\n# drift\\n")
+            self.assertFalse(wan_write_review_valid(op,row,self.a["reference_sha256"],root))
+
     def test_smb_disable_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import SMB_DISABLE_FILES,SMB_DISABLE_LOG,smb_disable_review_valid
@@ -499,7 +518,12 @@ class PrebuildGate(unittest.TestCase):
         self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
         self.assertNotIn("set_lan_config",check_candidate(self.m,self.a)[1])
         self.assertIn("set_lan_config",check(self.m,self.a)[1])
-        self.assertIn("set_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertNotIn("set_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_wan_config",check(self.m,self.a)[1])
+        import copy
+        read_only=copy.deepcopy(self.a)
+        read_only["operations"]["set_wan_config"].pop("candidate_review")
+        self.assertIn("set_wan_config",check_candidate(self.m,read_only)[1])
 
     def test_memory_session_and_password_have_separate_source_evidence(self):
         import tempfile,shutil
@@ -544,7 +568,12 @@ class PrebuildGate(unittest.TestCase):
         import tempfile,shutil
         from prebuild_gate import WAN_READ_FILES,WAN_READ_LOGS,wan_read_review_valid
         self.assertNotIn("get_wan_config",check_candidate(self.m,self.a)[1])
-        self.assertIn("set_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertNotIn("set_wan_config",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_wan_config",check(self.m,self.a)[1])
+        import copy
+        read_only=copy.deepcopy(self.a)
+        read_only["operations"]["set_wan_config"].pop("candidate_review")
+        self.assertIn("set_wan_config",check_candidate(self.m,read_only)[1])
         self.assertIn("get_wan_config",check(self.m,self.a)[1])
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

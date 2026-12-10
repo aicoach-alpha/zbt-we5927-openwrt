@@ -1191,6 +1191,66 @@ def smb_disable_review_valid(op,row,reference,root=None):
         return False
 
 
+WAN_WRITE_OPS = {"set_wan_config":"SOURCE_COMPLETE"}
+WAN_WRITE_SCHEMA = "oem-wan-manual-activation-exact-source-review.v1"
+WAN_WRITE_CI_COMMIT = "ce776e38b832fce9a2ce428850aa50a81641550f"
+WAN_WRITE_FILES = WAN_READ_FILES | {
+    "rebuild/oem-updated/backend/write-adapter.sh",
+    "rebuild/oem-updated/frontend/interface-status-methods.js",
+    "scripts/tests/test_oem_interface_writes.py",
+    "scripts/tests/test_oem_lan_write_stage_proof.py",
+    "rebuild/veci-v2/contracts/owner-final-source-evidence.json",
+    "docs/source-acceptance/interface_wan_lan.txt",
+    ".github/workflows/veci-v2-rebuild-source.yml",
+}
+WAN_WRITE_DIR = "docs/oem-source-acceptance/wan-write-20261210/"
+WAN_WRITE_LOGS = {WAN_WRITE_DIR+n for n in ("run.json","ci-wan-excerpt.txt","staged.txt")}
+WAN_WRITE_TESTS = (
+    "test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok",
+    "test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok",
+    "test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok",
+)
+def wan_write_review_valid(op,row,reference,root=None):
+    if (op not in WAN_WRITE_OPS or row.get("state")!=WAN_WRITE_OPS[op]
+            or row.get("candidate_review")!=WAN_WRITE_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/wan-write-source-review.json").read_text())
+        if (r["schema"]!=WAN_WRITE_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=WAN_WRITE_OPS or r["scope"]!="manual_activation_only"
+                or r["ci_commit"]!=WAN_WRITE_CI_COMMIT or r["browser_uat"]!="not_run"
+                or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=WAN_WRITE_FILES or set(r["logs"])!=WAN_WRITE_LOGS):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        run=json.loads((root/(WAN_WRITE_DIR+"run.json")).read_text())
+        if (run["databaseId"]!=48467587574 or run["headSha"]!=WAN_WRITE_CI_COMMIT
+                or run["status"]!="completed" or run["conclusion"]!="success"):
+            return False
+        jobs=[j for j in run["jobs"] if j["name"]=="v2-contract" and j["conclusion"]=="success" and j["status"]=="completed"]
+        if len(jobs)!=1 or not any(t["name"]=="Validate source and regressions" and t["conclusion"]=="success" for t in jobs[0]["steps"]):
+            return False
+        rows=(root/(WAN_WRITE_DIR+"ci-wan-excerpt.txt")).read_text().splitlines()
+        if len(rows)!=len(WAN_WRITE_TESTS) or any(sum(x.startswith("v2-contract\\tValidate source and regressions\\t".replace("\\t","\t")) and x.endswith(t) for x in rows)!=1 for t in WAN_WRITE_TESTS):
+            return False
+        log=(root/(WAN_WRITE_DIR+"staged.txt")).read_text()
+        if not ("Ran 2 tests" in log and "\nOK\n" in log and "skipped" not in log
+                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in log
+                and "EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in log):
+            return False
+        return current_stage_valid(root,r,reference,(
+            "files/www/assets/js/chunk-4f3e33ae.e79f6535.js",
+            "files/www/cgi-bin/webapi","files/usr/libexec/oem-updated/read-only-adapter",
+            "files/usr/libexec/oem-updated/write-adapter"))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1227,6 +1287,7 @@ def check_candidate(manifest, acceptance):
                              or firewall_defaults_review_valid(op, row, manifest["reference_sha256"])
                              or dashboard_current_review_valid(op, row, manifest["reference_sha256"])
                              or smb_disable_review_valid(op, row, manifest["reference_sha256"])
+                             or wan_write_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1244,7 +1305,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

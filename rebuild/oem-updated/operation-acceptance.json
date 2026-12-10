@@ -955,10 +955,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_gps_and_voice_require_session_and_refuse_hardware_calls"
     },
     "set_wan_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.interfaces:status/save",
-      "evidence": "scripts/uat/test-interfaces-host.py; scripts/tests/test_owner_interfaces_acceptance.py; scripts/tests/test_oem_interface_writes.py#InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement",
-      "limitations": "Native host UCI/libubox configuration lifecycle and isolated adapter ACL/response fixtures passed. Manual activation only; original OEM browser behavior, physical network, DHCP reservation consistency and actual routing pending. DHCP pool/reservation compatibility and guest subnet guards now covered by native UCI fixtures; unsupported reservation types fail closed on LAN changes."
+      "evidence": "scripts/uat/test-interfaces-host.py; scripts/tests/test_owner_interfaces_acceptance.py; scripts/tests/test_oem_interface_writes.py#InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement; rebuild/oem-updated/wan-write-source-review.json",
+      "release_limitations": "Native host UCI/libubox configuration lifecycle and isolated adapter ACL/response fixtures passed. Manual activation only; original OEM browser behavior, physical network, DHCP reservation consistency and actual routing pending. DHCP pool/reservation compatibility and guest subnet guards now covered by native UCI fixtures; unsupported reservation types fail closed on LAN changes. Only guarded next-manual-activation saves are in source scope. Live routing, actual activation and browser UAT are not established.",
+      "source_review": "Exact staged WAN guard and native receipt linkage passed locally; matching source CI run48467587574 confirmed three native/adapter tests. No physical UAT.",
+      "candidate_review": "oem-wan-manual-activation-exact-source-review.v1"
     },
     "set_wan_config_nocommit": {
       "state": "SOURCE_DISABLED_REVIEWED",
