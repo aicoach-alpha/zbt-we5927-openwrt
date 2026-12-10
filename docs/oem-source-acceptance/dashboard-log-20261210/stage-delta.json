@@ -1,0 +1,19 @@
+{
+  "schema": "oem-two-asset-exact-restage.v1",
+  "base_commit": "40d70c798e6cd8807f3e729487accc6a2e4470cd",
+  "review_commit": "223c548d253c95c6974fa5aad74e063401d54d7c",
+  "before_stage_source": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+  "after_stage_source": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+  "file_count": 109,
+  "changes": {
+    "files/www/assets/js/chunk-2d0b2c80.76530190.js": {
+      "before": "3751b3b6c7f3dfa35e6d71f184e76cdedc8a282eed717c73ba8f784a0022e636",
+      "after": "c6707425f957cb31cca648a1567cb88e31a407532dafb1361d2ebe4e8860f1a6"
+    },
+    "files/www/assets/js/home.5db31f8c.js": {
+      "before": "c35f558d39957233c8139e98e0b0de42792d9f8c3e93d2796ad7b4ad21fb7d03",
+      "after": "0e9b822d82278c74cae53a621da67da23e4dfda7aff2d2ceb3ac39af89bcb08e"
+    }
+  },
+  "flash_allowed": false
+}

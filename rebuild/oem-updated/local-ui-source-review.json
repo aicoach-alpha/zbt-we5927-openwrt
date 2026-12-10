@@ -10,15 +10,15 @@
   "source_sha256": {
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "c36a3d59ce3349cd6b99f2b4554252948d6d83cbe7dc8ebd3fc3a0f9505e0754",
+    "rebuild/oem-updated/stage_variant.py": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
     "scripts/tests/test_oem_language_view.py": "200cb8171bfe4b8041779737925a15fbd2a59894cae2c90f4fb2028bec86c065",
     "scripts/tests/test_oem_local_ui_source_review.py": "a5e76c6ae776e3d2c946f8a89b8a802678dbee6093f3cafffe0907453f62042d",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_smb_view.py": "314225da6495987c8df78a347c900c18a03314a06d458ae78dababa85183240b"
   },
   "logs": {
-    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "4dfa240284ed5f0a3d74ff7532fa7fa3f19f9fcd1c6cd9b31396212fb707b6fc",
-    "docs/oem-source-acceptance/local-ui-20261201/language_view.txt": "027b0f54395be3ad28863acae9df0aa5655008d3544bde92b3145aac841f3872",
+    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "4cb8f6afa36d06282729d602e8ccd87792e31f266846dc7ed96714e107c477bf",
+    "docs/oem-source-acceptance/local-ui-20261201/language_view.txt": "6af73e43b91493d04be375bdcfe8a41ce00f0767a3e18eb9d0eabbd5b4d4d37f",
     "docs/oem-source-acceptance/local-ui-20261201/smb_view.txt": "c841b8eee3abb4016a44574faa33f53a17a46edb03b736cb02f80d3e23e3b2c3",
     "docs/oem-source-acceptance/local-ui-20261201/module_status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c"
   },

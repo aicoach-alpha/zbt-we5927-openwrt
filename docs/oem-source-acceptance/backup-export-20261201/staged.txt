@@ -1,7 +1,7 @@
 test_exact_private_export_and_digest_session_guard (test_oem_backup_staged_export.BackupStagedExport.test_exact_private_export_and_digest_session_guard) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.173s
+Ran 1 test in 0.290s
 
 OK
 EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN
