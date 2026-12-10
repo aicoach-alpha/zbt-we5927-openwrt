@@ -920,10 +920,12 @@
       "source_review": "Exact vendor replacement and executed behavior tests; browser and release acceptance not granted."
     },
     "set_samba_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:disableSmbStartup",
-      "evidence": "scripts/tests/test_oem_smb_startup.py; scripts/tests/test_oem_smb_writes.py; scripts/tests/test_oem_smb_concurrency.py; docs/oem-source-acceptance/smb-startup-20261204/",
-      "limitations": "Disable-only startup control, single request, session invalidation and native lock verified. Stock activation and runtime service restart not ported; activation and runtime rollback parity remain open. Browser and physical UAT pending."
+      "evidence": "scripts/tests/test_oem_smb_startup.py; scripts/tests/test_oem_smb_writes.py; scripts/tests/test_oem_smb_concurrency.py; docs/oem-source-acceptance/smb-startup-20261204/; rebuild/oem-updated/smb-disable-source-review.json",
+      "release_limitations": "Disable-only startup control, single request, session invalidation and native lock verified. Stock activation and runtime service restart not ported; activation and runtime rollback parity remain open. Browser and physical UAT pending. Scope only permits disabling startup on the next boot. No service activation, share editing, live process stop, target or browser UAT is established.",
+      "source_review": "Exact staged disable-only UI; native startup inventory, stale revision and failed disable, lock exclusion, write receipt validation and session concurrency tests passed. Source-only.",
+      "candidate_review": "oem-smb-disable-only-exact-source-review.v1"
     },
     "set_static_dhcp": {
       "state": "SOURCE_COMPLETE",

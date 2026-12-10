@@ -1,0 +1,14 @@
+test_inventory_and_disable_only (test_oem_smb_staged.SmbStage.test_inventory_and_disable_only) ... ok
+test_view_is_inventory_navigation_only (test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only) ... ok
+test_disable_only_and_revision (test_oem_smb_startup.SmbStartup.test_disable_only_and_revision) ... ok
+test_failed_disable (test_oem_smb_startup.SmbStartup.test_failed_disable) ... ok
+test_status_absent_and_ambiguous (test_oem_smb_startup.SmbStartup.test_status_absent_and_ambiguous) ... ok
+test_disable_receipt (test_oem_smb_writes.SmbWrite.test_disable_receipt) ... ok
+test_native_lock_prevents_mutation_then_releases (test_oem_smb_concurrency.SmbConcurrency.test_native_lock_prevents_mutation_then_releases) ... ok
+test_overlapping_requests_and_session_replacement (test_oem_smb_concurrency.SmbConcurrency.test_overlapping_requests_and_session_replacement) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 14.132s
+
+OK
+SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN

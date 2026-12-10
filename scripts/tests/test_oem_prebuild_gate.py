@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_smb_disable_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import SMB_DISABLE_FILES,SMB_DISABLE_LOG,smb_disable_review_valid
+        op="set_samba_status"
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        row=self.a["operations"][op]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in SMB_DISABLE_FILES|{SMB_DISABLE_LOG,"rebuild/oem-updated/smb-disable-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(smb_disable_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(smb_disable_review_valid(op,row,"wrong-reference",root))
+            self.assertFalse(smb_disable_review_valid("set_samba_info",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/backend/write-adapter.sh"
+            path.write_text(path.read_text()+"\\n# drift\\n")
+            self.assertFalse(smb_disable_review_valid(op,row,self.a["reference_sha256"],root))
+
     def test_current_dashboard_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import DASHBOARD_CURRENT_OPS,DASHBOARD_CURRENT_FILES,DASHBOARD_CURRENT_LOGS,dashboard_current_review_valid

@@ -1139,6 +1139,58 @@ def dashboard_current_review_valid(op,row,reference,root=None):
         return False
 
 
+SMB_DISABLE_OPS = {"set_samba_status":"SOURCE_COMPLETE"}
+SMB_DISABLE_SCHEMA = "oem-smb-disable-only-exact-source-review.v1"
+SMB_DISABLE_COMPONENTS = (
+    "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js",
+    "files/www/assets/js/chunk-2d213e1f.23b815a9.js",
+    "files/www/oem-tools/tools.js","files/www/oem-tools/index.html",
+    "files/www/cgi-bin/webapi","files/usr/libexec/oem-updated/read-only-adapter",
+    "files/usr/libexec/oem-updated/write-adapter")
+SMB_DISABLE_FILES = CURRENT_STAGE_FILES | {
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/read-only-adapter.sh",
+    "rebuild/oem-updated/backend/write-adapter.sh",
+    "rebuild/oem-updated/frontend/tools.js",
+    "rebuild/oem-updated/frontend/smb-view.js",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "scripts/tests/test_oem_smb_staged.py",
+    "scripts/tests/test_oem_smb_view.py",
+    "scripts/tests/test_oem_smb_startup.py",
+    "scripts/tests/test_oem_smb_writes.py",
+    "scripts/tests/test_oem_smb_concurrency.py",
+}
+SMB_DISABLE_LOG = "docs/oem-source-acceptance/smb-disable-20261210/smb.txt"
+def smb_disable_review_valid(op,row,reference,root=None):
+    if (op not in SMB_DISABLE_OPS or row.get("state")!=SMB_DISABLE_OPS[op]
+            or row.get("candidate_review")!=SMB_DISABLE_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/smb-disable-source-review.json").read_text())
+        if (r["schema"]!=SMB_DISABLE_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=SMB_DISABLE_OPS or r["scope"]!="disable_next_boot_only_no_share_activation"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=SMB_DISABLE_FILES or set(r["logs"])!={SMB_DISABLE_LOG}):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        log=(root/SMB_DISABLE_LOG).read_text()
+        if ("Ran 8 tests" not in log or "\nOK\n" not in log or "skipped" in log
+                or "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" not in log):
+            return False
+        return current_stage_valid(root,r,reference,SMB_DISABLE_COMPONENTS)
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1174,6 +1226,7 @@ def check_candidate(manifest, acceptance):
                              or ntp_review_valid(op, row, manifest["reference_sha256"])
                              or firewall_defaults_review_valid(op, row, manifest["reference_sha256"])
                              or dashboard_current_review_valid(op, row, manifest["reference_sha256"])
+                             or smb_disable_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1191,7 +1244,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
