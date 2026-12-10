@@ -127,15 +127,17 @@ at() { printf '%s\\r\\n' "$reply"; return 1; }
 
     def test_cold_start_selector_before_power_and_apn_after_sim(self):
         source = function("daemon")
-        self.assertLess(source.index('if set_sim "$sim"'), source.index('power_on || log'))
+        self.assertLess(source.index('if set_sim "$sim"'), source.index('power_on || { log'))
         self.assertLess(source.index('elif sim_ready_at_port; then'), source.index('apply_apn_at_ready || true'))
 
     def test_coldstart_runtime_trace(self):
-        for selector_ok, ready, expected in [
-            (True, True, ["selector", "power", "usb", "dhcp", "wait_at", "apn"]),
-            (True, False, ["selector", "power", "usb", "dhcp", "wait_at"]),
-            (False, True, ["selector"]),
-            (False, False, ["selector"]),
+        for selector_ok, power_ok, ready, expected in [
+            (True, True, True, ["selector", "power", "usb", "dhcp", "wait_at", "apn"]),
+            (True, True, False, ["selector", "power", "usb", "dhcp", "wait_at"]),
+            (False, True, True, ["selector"]),
+            (False, False, False, ["selector"]),
+            (True, False, True, ["selector", "power"]),
+            (True, False, False, ["selector", "power"]),
         ]:
             stubs = f"""
 count=0
@@ -151,7 +153,7 @@ acquire_sim_at_lock() {{ :; }}
 release_modem_action_lock() {{ :; }}
 network_manager_safe() {{ :; }}
 set_sim() {{ echo selector >&3; [ {int(selector_ok)} -eq 1 ]; }}
-power_on() {{ echo power; }}
+power_on() {{ echo power; [ {int(power_ok)} -eq 1 ]; }}
 usb_repair() {{ echo usb; }}
 lte_netifd_call() {{ echo dhcp; }}
 wait_at() {{ echo wait_at; }}
