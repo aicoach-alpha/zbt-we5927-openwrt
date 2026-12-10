@@ -132,8 +132,9 @@ at() { printf '%s\\r\\n' "$reply"; return 1; }
 
     def test_coldstart_runtime_trace(self):
         for selector_ok, ready, expected in [
-            (True, True, ["selector", "power", "apn"]),
-            (True, False, ["selector", "power"]),
+            (True, True, ["selector", "power", "usb", "dhcp", "wait_at", "apn"]),
+            (True, False, ["selector", "power", "usb", "dhcp", "wait_at"]),
+            (False, True, ["selector"]),
             (False, False, ["selector"]),
         ]:
             stubs = f"""
@@ -151,9 +152,9 @@ release_modem_action_lock() {{ :; }}
 network_manager_safe() {{ :; }}
 set_sim() {{ echo selector >&3; [ {int(selector_ok)} -eq 1 ]; }}
 power_on() {{ echo power; }}
-usb_repair() {{ :; }}
-lte_netifd_call() {{ :; }}
-wait_at() {{ :; }}
+usb_repair() {{ echo usb; }}
+lte_netifd_call() {{ echo dhcp; }}
+wait_at() {{ echo wait_at; }}
 sim_ready_at_port() {{ [ {int(ready)} -eq 1 ]; }}
 apply_apn_at_ready() {{ echo apn; }}
 modem_readiness_phase() {{ echo sim_missing; }}
