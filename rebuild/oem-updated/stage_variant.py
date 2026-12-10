@@ -498,6 +498,17 @@ def stage(image, out):
              'e[3]=this.observedStatusValue(i.tx),e[4]=this.observedStatusValue(i.rx),e[5]=this.observedStatusValue(i.txall),e[6]=this.observedStatusValue(i.rxall),e[7]=this.observedStatusValue(i.uptime,"duration")'),
             ("deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead()}","deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}"),
             ('beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead()}','beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}')])
+        # Replace unused legacy binary status polling with a visible, native
+        # observation that never equates Ethernet session state with internet.
+        wan_source=(files / "www/assets/js" / wan_name).read_text()
+        pppoe_start=wan_source.index("create_pppoe_interval:function()")
+        pppoe_end=wan_source.index(",pppoe_click0:",pppoe_start)
+        edit_chunk(wan_name, [
+            (wan_source[pppoe_start:pppoe_end],(HERE/"frontend/pppoe-status-methods.js").read_text().strip()),
+            ('pppoe_status:"",pppoe_timer:null','pppoe_status:"Not checked",pppoe_observed_ip:"",pppoe_busy:false,pppoe_timer:null'),
+            ('i("os-loading",{ref:"os_load"','i("div",{directives:[{name:"show",rawName:"v-show",value:"pppoe"===t.selected_protocol,expression:"isPPPoE"}]},[i("p",{attrs:{role:"status"}},[t._v("Ethernet PPPoE: "+t.pppoe_status+(t.pppoe_observed_ip?" | IPv4: "+t.pppoe_observed_ip:"")+" | Internet not verified")]),i("button",{attrs:{type:"button",disabled:t.pppoe_busy},on:{click:t.refreshPppoeStatus}},[t._v(t.pppoe_busy?"Checking...":"Refresh PPPoE status")])]),i("os-loading",{ref:"os_load"'),
+            ("deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}","deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus(),this.invalidatePppoeStatus()}"),
+            ("beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}","beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus(),this.invalidatePppoeStatus()}")])
         dhcp_name="chunk-003dfc75.536cfc93.js"
         edit_chunk(dhcp_name, (
             ('get_dhcp_config:function(){var t=this;this.$req.get','get_dhcp_config:function(){var t=this;return this.$req.get'),
