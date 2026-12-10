@@ -1433,6 +1433,57 @@ def pppoe_action_review_valid(op,row,reference,root=None):
         return False
 
 
+PPPOE_DISCOVERY_OPS={"pppoe_detection":"SOURCE_COMPLETE"}
+PPPOE_DISCOVERY_SCHEMA="oem-pppoe-ethernet-discovery-no-session-review.v1"
+PPPOE_DISCOVERY_FILES=PPPOE_ACTION_FILES|{"scripts/tests/test_oem_pppoe_native_discovery.py"}
+PPPOE_DISCOVERY_LOGS=PPPOE_ACTION_LOGS|{PPPOE_ACTION_DIR+"discovery-native.txt"}
+def pppoe_discovery_review_valid(op,row,reference,root=None):
+    if (op not in PPPOE_DISCOVERY_OPS or row.get("state")!=PPPOE_DISCOVERY_OPS[op]
+            or row.get("candidate_review")!=PPPOE_DISCOVERY_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/pppoe-discovery-source-review.json").read_text())
+        if (r["schema"]!=PPPOE_DISCOVERY_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=PPPOE_DISCOVERY_OPS or r["scope"]!="ethernet_discovery_no_session_only"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=PPPOE_DISCOVERY_FILES or set(r["logs"])!=PPPOE_DISCOVERY_LOGS):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        ci=json.loads((root/(PPPOE_ACTION_DIR+"pppoe-native-ci.json")).read_text())
+        run=json.loads((root/(PPPOE_ACTION_DIR+"ci-run.json")).read_text())
+        if (ci["source_commit"]!=WAN_WRITE_CI_COMMIT or ci["run_id"]!=48467587574
+                or ci["flash_allowed"] is not False or ci["hardware_uat"]!="not_run"
+                or set(ci["files"])!=PPPOE_ACTION_CI_FILES or tuple(ci["test_ids"])!=PPPOE_ACTION_TESTS
+                or any(r["source_sha256"][f]!=h for f,h in ci["files"].items())
+                or run["databaseId"]!=ci["run_id"] or run["headSha"]!=ci["source_commit"]
+                or run["status"]!="completed" or run["conclusion"]!="success"):
+            return False
+        jobs=[j for j in run["jobs"] if j["name"]=="v2-contract" and j["conclusion"]=="success" and j["status"]=="completed"]
+        if len(jobs)!=1 or not any(t["name"]=="Validate source and regressions" and t["conclusion"]=="success" for t in jobs[0]["steps"]):
+            return False
+        rows=(root/(PPPOE_ACTION_DIR+"pppoe-native-ci.txt")).read_text().splitlines()
+        if len(rows)!=len(PPPOE_ACTION_TESTS) or any(sum(x.startswith("v2-contract\\tValidate source and regressions\\t".replace("\\t","\t")) and x.endswith(t) for x in rows)!=1 for t in PPPOE_ACTION_TESTS):
+            return False
+        for filename,expected in (("pppoe-ui.txt","test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok"),("pppoe-gateway.txt","test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok")):
+            log=(root/(PPPOE_ACTION_DIR+filename)).read_text()
+            if [x for x in log.splitlines() if x.startswith("test_")]!=[expected] or "Ran 1 test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        log=(root/(PPPOE_ACTION_DIR+"discovery-native.txt")).read_text()
+        if ([x for x in log.splitlines() if x.startswith("test_")]!=["test_native_discovery_never_creates_session (test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session) ... ok"]
+                or "Ran 1 test" not in log or "\nOK\n" not in log or "skipped" in log):
+            return False
+        return current_stage_valid(root,r,reference,(
+            "files/www/assets/js/chunk-4f3e33ae.e79f6535.js","files/www/cgi-bin/webapi",
+            "files/usr/libexec/oem-updated/read-only-adapter","files/usr/libexec/oem-updated/write-adapter"))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1473,6 +1524,7 @@ def check_candidate(manifest, acceptance):
                              or disk_read_review_valid(op, row, manifest["reference_sha256"])
                              or mesh_read_review_valid(op, row, manifest["reference_sha256"])
                              or pppoe_action_review_valid(op, row, manifest["reference_sha256"])
+                             or pppoe_discovery_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1490,7 +1542,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

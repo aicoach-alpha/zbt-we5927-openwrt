@@ -58,13 +58,36 @@ class PrebuildGate(unittest.TestCase):
             path.write_text(path.read_text()+"\\n// drift\\n")
             self.assertFalse(mesh_read_review_valid(op,row,self.a["reference_sha256"],root))
 
+    def test_pppoe_discovery_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import PPPOE_DISCOVERY_FILES,PPPOE_DISCOVERY_LOGS,pppoe_discovery_review_valid
+        op="pppoe_detection";row=self.a["operations"][op]
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        self.assertIn("get_pppoe_status",check_candidate(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in PPPOE_DISCOVERY_FILES|PPPOE_DISCOVERY_LOGS|{"rebuild/oem-updated/pppoe-discovery-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(pppoe_discovery_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(pppoe_discovery_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
+            log=root/"docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt"
+            log.write_text(log.read_text()+"\n# drift\n")
+            self.assertFalse(pppoe_discovery_review_valid(op,row,self.a["reference_sha256"],root))
+
     def test_pppoe_action_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import PPPOE_ACTION_FILES,PPPOE_ACTION_LOGS,PPPOE_ACTION_OPS,pppoe_action_review_valid
         for op in PPPOE_ACTION_OPS:
             self.assertNotIn(op,check_candidate(self.m,self.a)[1])
             self.assertIn(op,check(self.m,self.a)[1])
-        self.assertIn("pppoe_detection",check_candidate(self.m,self.a)[1])
+        self.assertNotIn("pppoe_detection",check_candidate(self.m,self.a)[1])
+        self.assertIn("pppoe_detection",check(self.m,self.a)[1])
+        import copy
+        without_discovery=copy.deepcopy(self.a)
+        without_discovery["operations"]["pppoe_detection"].pop("candidate_review")
+        self.assertIn("pppoe_detection",check_candidate(self.m,without_discovery)[1])
         self.assertIn("get_pppoe_status",check_candidate(self.m,self.a)[1])
         row=self.a["operations"]["pppoe_reconnect"]
         with tempfile.TemporaryDirectory() as tmp:

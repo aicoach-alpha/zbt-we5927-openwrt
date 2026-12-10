@@ -645,10 +645,12 @@
       "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "pppoe_detection": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.interfaces:pppoeDiscovery",
-      "evidence": "scripts/tests/test_oem_discovery_writes.py",
-      "limitations": "Ethernet eth0.2 discovery only; bounded exit code/output and no session established, actual concentrator pending. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "scripts/tests/test_oem_discovery_writes.py; rebuild/oem-updated/pppoe-discovery-source-review.json",
+      "release_limitations": "Ethernet eth0.2 discovery only; bounded exit code/output and no session established, actual concentrator pending. Isolated fixture acceptance only; original OEM browser UAT pending. Source-only single confirmed diagnostic; real concentrator, concurrent browser requests and hardware UAT remain unverified.",
+      "source_review": "Exact staged discovery response and gateway checks, native CI adapter receipt, isolated native provider executed with real lock and board/interface fixtures; no session established.",
+      "candidate_review": "oem-pppoe-ethernet-discovery-no-session-review.v1"
     },
     "pppoe_disconnect": {
       "state": "SOURCE_COMPLETE",
