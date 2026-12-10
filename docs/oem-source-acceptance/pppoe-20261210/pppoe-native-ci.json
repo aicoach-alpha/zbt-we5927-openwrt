@@ -1,0 +1,31 @@
+{
+  "run_id": 48467587574,
+  "source_commit": "ce776e38b832fce9a2ce428850aa50a81641550f",
+  "files": {
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "scripts/tests/test_oem_guest_pppoe_writes.py": "9703367a9cd935964357b3aa81a3b84c6d775372059adf655016f267c1d94adf",
+    "scripts/tests/test_oem_discovery_writes.py": "dda6decf31a3473ad7f516a42973554030883663e7dddbff0a0292fc6102068f",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
+    "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "3a19f2584757ba44a4ce3313b5e94c01936145d2018247be1cccc87575dbfeca",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
+    "scripts/ci/provision-native-uci-tests.sh": "86bb3f6d4ad9a475ca6aa24a4743733d0c3886bb25ead3f310383bad0db91b2a"
+  },
+  "test_ids": [
+    "test_discovery_receipts (test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts) ... ok",
+    "test_guest_and_pppoe_pending_receipt (test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt) ... ok",
+    "test_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok",
+    "test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok",
+    "test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok"
+  ],
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

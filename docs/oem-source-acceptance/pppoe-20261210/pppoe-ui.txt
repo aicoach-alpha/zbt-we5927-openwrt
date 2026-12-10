@@ -1,0 +1,6 @@
+test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.735s
+
+OK

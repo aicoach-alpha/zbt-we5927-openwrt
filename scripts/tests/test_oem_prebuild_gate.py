@@ -58,6 +58,26 @@ class PrebuildGate(unittest.TestCase):
             path.write_text(path.read_text()+"\\n// drift\\n")
             self.assertFalse(mesh_read_review_valid(op,row,self.a["reference_sha256"],root))
 
+    def test_pppoe_action_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import PPPOE_ACTION_FILES,PPPOE_ACTION_LOGS,PPPOE_ACTION_OPS,pppoe_action_review_valid
+        for op in PPPOE_ACTION_OPS:
+            self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+            self.assertIn(op,check(self.m,self.a)[1])
+        self.assertIn("pppoe_detection",check_candidate(self.m,self.a)[1])
+        self.assertIn("get_pppoe_status",check_candidate(self.m,self.a)[1])
+        row=self.a["operations"]["pppoe_reconnect"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in PPPOE_ACTION_FILES|PPPOE_ACTION_LOGS|{"rebuild/oem-updated/pppoe-action-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(pppoe_action_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
+            self.assertFalse(pppoe_action_review_valid("pppoe_detection",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/backend/write-adapter.sh"
+            path.write_text(path.read_text()+"\\n# drift\\n")
+            self.assertFalse(pppoe_action_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
+
     def test_wan_write_exact_ci_and_stage_scope(self):
         import tempfile,shutil
         from prebuild_gate import WAN_WRITE_FILES,WAN_WRITE_LOGS,wan_write_review_valid
