@@ -34,6 +34,6 @@ test_sim_transaction_reuses_lock_and_excludes_other_processes (test_lte_same_sim
 test_active_sms_lock_refuses_manual_and_auto_selector_change (test_lte_sim_switch_failure.SimSwitchFailureTests.test_active_sms_lock_refuses_manual_and_auto_selector_change) ... ok
 
 ----------------------------------------------------------------------
-Ran 34 tests in 0.377s
+Ran 34 tests in 0.224s
 
 OK

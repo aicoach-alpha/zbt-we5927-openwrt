@@ -340,11 +340,11 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/firmware_network_watchdog.txt",
-        "log_sha256": "3f4ebd7d1c4581c94a77bdca661f8f4ca489096aed35d157f70c19285f5bce88"
+        "log_sha256": "dbda863c9a7893bec48dfac9aec47cd5859997f16b784a88be72565e1d65ae9b"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "4ce36059ccd49942f6a7545397fb289ff1c25511f6251d31519edda02c0e79c6",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
         "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
@@ -358,7 +358,7 @@
         "scripts/tests/test_lte_attached_interface_recovery.py": "ac92b99b1fbf009ee74ca8d163963c9204ded0ed1b6789f283aa6cc7260b716b",
         "scripts/tests/test_lte_wan_diag_ram.py": "2b83b48a5b7f369104711edf22726b513d54a7fb4cb8130fa828588d88a7de2e",
         "scripts/tests/test_lte_same_sim_recovery.py": "3fc584966093ad1e3c0eb038af2ef7262a5518e09b6147aa85eb4db8bff8805e",
-        "scripts/tests/test_lte_sim_switch_failure.py": "050286e600ec413e41a9c2079b4fc027df80a38318860ecc2f95bc169a897a92"
+        "scripts/tests/test_lte_sim_switch_failure.py": "4a43dede920dc8a8dd6b6e4d716a32bfbc27ce720f125fa8d311c4355181ea0a"
       },
       "status": "pass",
       "test_ids": [
@@ -550,13 +550,13 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_apn_pin_puk.txt",
-        "log_sha256": "4025ec8ac166b96778bd149ea7fc8ad14ff66b866e8e8aede990ac22f6fcdfa7"
+        "log_sha256": "faf52e1f0793e39a7141d1b2478e04e69aaa208334428e8f45f03bb9fe5b3de0"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "4ce36059ccd49942f6a7545397fb289ff1c25511f6251d31519edda02c0e79c6",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10",
         "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js": "4cca0ead3b84a747a3c0c542371207f2a2a88a879a000ec57c3f7b435c678469",
         "scripts/tests/test_owner_apn_acceptance.py": "99fa5e9454efb36943a6b0e4eddb1b7a424991d85ba3970cbec921a26f992266",
@@ -587,17 +587,17 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_dual_sim_manual.txt",
-        "log_sha256": "8049fd78609cd063a70e9b2cf2e6f0d43e701f3e343006eab28a030aef6025ee"
+        "log_sha256": "47e241944210dee1b23a92ae85267f14ac1f61d11dc23bd7cef73916cfb7b4dc"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "4ce36059ccd49942f6a7545397fb289ff1c25511f6251d31519edda02c0e79c6",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js": "c5572c2fb4b7175ecdb29f49dda59a28f4282532a7856ffe2639b7795456e465",
         "scripts/tests/test_owner_manual_sim_native_acceptance.py": "a0a0ab4cb507165392e8f4d2297fd34e498af045a5729b9920db76edafd99e09",
-        "scripts/tests/test_lte_sim_switch_failure.py": "050286e600ec413e41a9c2079b4fc027df80a38318860ecc2f95bc169a897a92",
+        "scripts/tests/test_lte_sim_switch_failure.py": "4a43dede920dc8a8dd6b6e4d716a32bfbc27ce720f125fa8d311c4355181ea0a",
         "scripts/tests/test_owner_manual_sim_source.py": "3215c19eccb8e560a2377a64cb46725ca73be002a34c73fc49646457c7c04fc1"
       },
       "status": "pass",
@@ -627,11 +627,11 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/lte_rndis_data.txt",
-        "log_sha256": "9941eb39f98afaddd107b87ca1b45a2471f796bd634d3067cb9c59ce70fba804"
+        "log_sha256": "815f9290d75ae327eeacc1e99409ab7be3404e2eaf29310807cbd5f25530a793"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "source/we5927-lte/files/usr/sbin/we5927-lte": "4ce36059ccd49942f6a7545397fb289ff1c25511f6251d31519edda02c0e79c6",
+        "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10",
         "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
         "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
         "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
