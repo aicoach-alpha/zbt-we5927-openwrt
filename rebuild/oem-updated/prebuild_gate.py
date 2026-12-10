@@ -1296,6 +1296,51 @@ def disk_read_review_valid(op,row,reference,root=None):
         return False
 
 
+MESH_READ_OPS = {"get_mesh_topology":"SOURCE_COMPLETE"}
+MESH_READ_SCHEMA = "oem-mesh-read-only-exact-source-review.v1"
+MESH_READ_FILES = CURRENT_STAGE_FILES | {
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/read-only-adapter.sh",
+    "rebuild/oem-updated/frontend/mesh-view.js",
+    "scripts/tests/test_oem_mesh_view_staged.py",
+    "scripts/tests/test_oem_mesh_exact_scope.py",
+    "scripts/tests/test_oem_network_reads.py",
+    "scripts/tests/test_oem_module_status.py",
+}
+MESH_READ_LOGS = {
+    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt":2,
+    "docs/oem-source-acceptance/mesh-view-20261210/native.txt":1,
+}
+def mesh_read_review_valid(op,row,reference,root=None):
+    if (op not in MESH_READ_OPS or row.get("state")!=MESH_READ_OPS[op]
+            or row.get("candidate_review")!=MESH_READ_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/mesh-read-source-review.json").read_text())
+        if (r["schema"]!=MESH_READ_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=MESH_READ_OPS or r["scope"]!="passive_mesh_inventory_only"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=MESH_READ_FILES or set(r["logs"])!=set(MESH_READ_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in MESH_READ_LOGS.items():
+            log=(root/name).read_text()
+            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return current_stage_valid(root,r,reference,(
+            "files/www/assets/js/chunk-35f2fde8.10293474.js",
+            "files/www/cgi-bin/webapi","files/usr/libexec/oem-updated/read-only-adapter"))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1334,6 +1379,7 @@ def check_candidate(manifest, acceptance):
                              or smb_disable_review_valid(op, row, manifest["reference_sha256"])
                              or wan_write_review_valid(op, row, manifest["reference_sha256"])
                              or disk_read_review_valid(op, row, manifest["reference_sha256"])
+                             or mesh_read_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1351,7 +1397,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

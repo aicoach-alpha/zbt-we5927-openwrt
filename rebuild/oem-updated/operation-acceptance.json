@@ -281,10 +281,12 @@
       "limitations": "Owned LAN-to-WAN unicast MAC list, duplicate rejection and bounded inventory. Isolated fixture acceptance only; original OEM browser UAT pending."
     },
     "get_mesh_topology": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native iw driver mesh inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_mesh_driver_inventory",
-      "limitations": "Passive interface/station counts only. No configuration or actual peer connectivity verification; mesh package not selected in base configuration. OEM original form pending."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_mesh_driver_inventory; rebuild/oem-updated/mesh-read-source-review.json",
+      "release_limitations": "Passive native interface and station-count observation only. No mesh provisioning, connectivity or topology verification; mesh package not selected in base configuration. Physical and browser UAT not run.",
+      "source_review": "Exact staged mesh export, bounded native iw observation, session and method checks, retired mesh action denial, zero and unknown station counts.",
+      "candidate_review": "oem-mesh-read-only-exact-source-review.v1"
     },
     "get_module_signal": {
       "state": "SOURCE_COMPLETE",

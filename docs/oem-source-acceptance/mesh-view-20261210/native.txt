@@ -1,0 +1,6 @@
+test_mesh_driver_inventory (test_oem_network_reads.NetworkReads.test_mesh_driver_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.627s
+
+OK

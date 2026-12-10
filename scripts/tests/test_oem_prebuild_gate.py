@@ -39,6 +39,25 @@ class PrebuildGate(unittest.TestCase):
             path.write_text(path.read_text()+"\\n// drift\\n")
             self.assertFalse(disk_read_review_valid(op,row,self.a["reference_sha256"],root))
 
+    def test_mesh_read_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import MESH_READ_FILES,MESH_READ_LOGS,mesh_read_review_valid
+        op="get_mesh_topology"
+        row=self.a["operations"][op]
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in MESH_READ_FILES|set(MESH_READ_LOGS)|{"rebuild/oem-updated/mesh-read-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(mesh_read_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(mesh_read_review_valid(op,row,"wrong-reference",root))
+            self.assertFalse(mesh_read_review_valid("mesh_botton",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/mesh-view.js"
+            path.write_text(path.read_text()+"\\n// drift\\n")
+            self.assertFalse(mesh_read_review_valid(op,row,self.a["reference_sha256"],root))
+
     def test_wan_write_exact_ci_and_stage_scope(self):
         import tempfile,shutil
         from prebuild_gate import WAN_WRITE_FILES,WAN_WRITE_LOGS,wan_write_review_valid
