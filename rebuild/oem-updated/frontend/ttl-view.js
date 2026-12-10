@@ -6,7 +6,7 @@
    var t=this;if(t.closed||t.busy)return Promise.resolve();
    t.busy=true;t.revision="";t.value="";t.enabled=false;t.runtime="";t.localDefault="";t.error="";
    var valid=function(v){return typeof v==="string"&&/^[1-9][0-9]{0,2}$/.test(v)&&Number(v)<=255};
-   return Promise.resolve().then(function(){return t.$req.get("/webapi?op=get_ttl")}).then(function(r){
+   return Promise.resolve().then(function(){if(!t.closed)return t.$req.get("/webapi?op=get_ttl")}).then(function(r){
     if(t.closed)return;
     if(!r||r.code!=="1"||!/^[0-9a-f]{64}$/.test(r.revision||"")||!["0","1"].includes(r.ttl_enabled)||
        r.scope!=="lan_to_wan_ipv4_forward"||r.packet_verified!=="false"||!valid(r.local_ipv4_default_ttl)||
@@ -21,10 +21,17 @@
    if(!window.confirm("Apply IPv4 forwarding policy? Firewall reload may briefly interrupt connections."))return Promise.resolve();
    var enabled=t.enabled,body={revision:t.revision,ttl_enabled:enabled?"1":"0",ttl_cnt:enabled?t.value:"",confirmation:enabled?"ENABLE_FORWARD_TTL":"DISABLE_FORWARD_TTL"};
    t.revision="";t.busy=true;t.runtime="";t.error="";
-   return Promise.resolve().then(function(){return t.$req.post("/webapi?op=set_ttl",body)}).then(function(r){
+   return Promise.resolve().then(function(){if(!t.closed)return t.$req.post("/webapi?op=set_ttl",body)}).then(function(r){
     if(t.closed)return;
     if(!r||r.code!=="1"||r.packet_verified!=="false"||r.runtime!==(enabled?"rule_present":"rule_absent"))throw Error("Policy not confirmed");
-    t.runtime=r.runtime;t.error="Policy receipt verified; packet behavior not verified. Refresh before editing again.";
+    return t.$req.get("/webapi?op=get_ttl").then(function(observed){
+     if(t.closed)return;
+     if(!observed||observed.code!=="1"||observed.scope!=="lan_to_wan_ipv4_forward"||
+        !/^[0-9a-f]{64}$/.test(observed.revision||"")||observed.packet_verified!=="false"||
+        observed.ttl_enabled!==body.ttl_enabled||observed.ttl_cnt!==body.ttl_cnt||observed.runtime!==r.runtime)
+       throw Error("TTL readback mismatch");
+     t.runtime=observed.runtime;t.error="Saved policy confirmed by readback. Packet behavior unverified.";
+    });
    }).catch(function(){if(!t.closed)t.error="Policy not confirmed. Refresh to retry."}).finally(function(){t.busy=false});
   }
  },

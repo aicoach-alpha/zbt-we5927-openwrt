@@ -18,9 +18,13 @@ const good={code:'1',revision:'a'.repeat(64),ttl_enabled:'0',ttl_cnt:'',scope:'l
  reply=good;await read();assert.equal(t.revision,good.revision);assert(!t.enabled);
  t.enabled=true;t.value='64';await save();assert.equal(posts.length,0);
  consent=true;t.value='256';await save();assert.equal(posts.length,0);
- t.value='64';receipt={code:'1',runtime:'rule_present',packet_verified:'false'};await save();
+ t.value='64';reply={...good,ttl_enabled:'1',ttl_cnt:'64',runtime:'rule_present'};receipt={code:'1',runtime:'rule_present',packet_verified:'false'};await save();
  assert.equal(posts.length,1);assert.equal(posts[0][1].revision,good.revision);assert.equal(posts[0][1].confirmation,'ENABLE_FORWARD_TTL');assert.equal(t.revision,'');
+ assert.equal(t.runtime,'rule_present');assert(t.error.includes('confirmed by readback'));
  await save();assert.equal(posts.length,1);
+ await read();t.value='65';await save();assert.equal(t.runtime,'');assert(t.error.includes('not confirmed'));
+ await read();const canceled=save();m.beforeDestroy.call(t);await canceled;assert.equal(posts.length,2);
+ t.closed=false;
  reply={...good,ttl_enabled:'1',ttl_cnt:'64',runtime:'rule_present'};await read();t.enabled=false;receipt={code:'1',runtime:'unknown',packet_verified:'false'};await save();assert.equal(t.runtime,'');assert(t.error.includes('not confirmed'));assert.equal(t.revision,'');
  for(const bad of [null,{...good,revision:'bad'},{...good,packet_verified:'true'},{...good,ttl_enabled:'1',ttl_cnt:'0'},{...good,runtime:'invented'}]){
   reply=bad;await read();assert.equal(t.revision,'');assert(t.error);
