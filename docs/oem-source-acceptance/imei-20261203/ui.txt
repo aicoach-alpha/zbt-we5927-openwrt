@@ -1,7 +1,7 @@
 test_masked_identity_and_late_response (test_oem_imei_guard.ImeiGuard.test_masked_identity_and_late_response) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.562s
+Ran 1 test in 0.477s
 
 OK
 MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN

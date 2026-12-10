@@ -1,0 +1,23 @@
+{
+  "scope": "identical test IDs, same exact stage and worktree",
+  "reused_successful_run": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
+  "also_supports": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
+  "test_ids": [
+    [
+      "test_fixed_diagnostic_positive_negative_and_acl",
+      "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl"
+    ],
+    [
+      "test_session_keepalive_and_logout_boundaries",
+      "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries"
+    ],
+    [
+      "test_native_login_transport_accepts_only_valid_nonanonymous_session",
+      "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+    ]
+  ],
+  "sha256": "28c66976f727267049d08c0d79a156d22349e1fba81c2e6e1ea982a9b925bbfc",
+  "duplicate_execution_timeout_preserved_in": "/tmp/oem-disk-replay-20261210.hRbDxF/diagnostic-timeout.txt",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

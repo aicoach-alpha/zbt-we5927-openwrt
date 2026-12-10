@@ -11,7 +11,7 @@
   "flash_allowed": false,
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "16106150506f207264897b31cf708f69172838fa04391d89a326ce7305653707",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "cdf9546b2cd3c4fc2269eaf419a2fc02ac82b8cf85690e34186548019e6a5974",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
@@ -21,7 +21,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/interface-status-methods.js": "42e11b02b929354b69f4df120c35885f943d56f1c1f1cbaf26b37f387a4f8ab8",
     "rebuild/oem-updated/frontend/wan-read-method.js": "096fde661b62bf565b2c22a7968c9d6c5a6de31f36b6c057fcf137f9b53bfdc3",
-    "rebuild/oem-updated/stage_variant.py": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+    "rebuild/oem-updated/stage_variant.py": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
     "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "7bd2e54f59ac004b8f492a2e0a847b79ac76b2b43322b914e309725d06d5a0f8",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
@@ -39,6 +39,6 @@
   "logs": {
     "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt": "94753c6f8664614e5ab21d2331b5f48a7c85693f7c0750f1487cc728ec8e60eb",
     "docs/oem-source-acceptance/wan-write-20261210/run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
-    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "5134cf42ffd8ec7e3924977bca29f9e3f233f7541f105a92fc5d7d3f73321255"
+    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "9e913c2bca502d4947fc0e185c1bee18775674bd31e392b9271fda7fc75c69d1"
   }
 }

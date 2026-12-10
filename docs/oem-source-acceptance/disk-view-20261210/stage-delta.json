@@ -1,0 +1,13 @@
+{
+  "schema": "oem-exact-disk-restage.v1",
+  "base_commit": "136090374143f93da29e413c4d445c6fb18a164a",
+  "candidate": "a236d27687787fd046d987ac8482e40bc65b3728",
+  "changes": {
+    "files/www/assets/js/chunk-054410f4.4ba087eb.js": {
+      "before": "da831b12c5d62e466d1e28e257dd00f4ddfcb87aa5f722c46687ce839ce95721",
+      "after": "184e2e7105b08c7560afdd7bcfc4584a79189bcf7d49ade40063d98705ab5571"
+    }
+  },
+  "file_count": 109,
+  "flash_allowed": false
+}

@@ -6,14 +6,14 @@
     "get_imei": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "16106150506f207264897b31cf708f69172838fa04391d89a326ce7305653707",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "cdf9546b2cd3c4fc2269eaf419a2fc02ac82b8cf85690e34186548019e6a5974",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/imei-20261203/stage-proof.json": "c8fd74b9abc620317c79e23984e2a5c455ad36aa9c74031c4e173d1dcb41601e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/imei-read-method.js": "44a7beed79653f62e96a26d7a5ad592b54e683d80a017f902210dcba98539bfa",
-    "rebuild/oem-updated/stage_variant.py": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+    "rebuild/oem-updated/stage_variant.py": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
     "scripts/tests/test_lte_coldboot_phase.py": "3f6341a95477f0b59b67ff2adf84ccd7bed65bed102845722e11e0a4b4bf2a5f",
     "scripts/tests/test_lte_recovery_guard.py": "2b12601f2252821afe193bebe98858600ff4ceed365f11cedcfcd4fc7fb2038d",
     "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
@@ -27,7 +27,7 @@
   "logs": {
     "docs/oem-source-acceptance/imei-20261203/masked.txt": "d9910a56d5c563786a4a3dee3a2c9ee1053fac910eb557d28200ac055408ac1f",
     "docs/oem-source-acceptance/imei-20261203/privileged.txt": "dea89e50064f7c5685ac060c68f4b157ad581cad638ca77db2dc6b0b335d1001",
-    "docs/oem-source-acceptance/imei-20261203/ui.txt": "e4d1682034503c9777370d5642ff73eb176e09962587966044f2769f9532fed2",
+    "docs/oem-source-acceptance/imei-20261203/ui.txt": "3fb96ecf9132b764af9d1119538f15fd1d4d65b489a5dd9da828e904f0bec2ad",
     "docs/source-acceptance/lte_rndis_data.txt": "dfc12d960cf89e831d897d20e8b8e687c379f31d389ff76cb2c083ca4b17d8bb"
   },
   "scope": "masked_cached_identity_read_only_source",

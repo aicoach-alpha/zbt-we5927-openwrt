@@ -9,6 +9,6 @@
   "physical_recovery": "not_tested",
   "flash_allowed": false,
   "full_restage": true,
-  "source_stage_sha256": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+  "source_stage_sha256": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
   "manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4"
 }

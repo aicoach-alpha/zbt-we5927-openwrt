@@ -7,7 +7,7 @@
     "set_netwatchdog": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "16106150506f207264897b31cf708f69172838fa04391d89a326ce7305653707",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "cdf9546b2cd3c4fc2269eaf419a2fc02ac82b8cf85690e34186548019e6a5974",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "docs/oem-source-acceptance/network35-20261202/stage-delta.json": "a150718e960f21c90f5b340b8ddaa0fe6a1e7e4ab7df2d794b14545c9737a6d2",
@@ -20,7 +20,7 @@
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "55eab7505611b0bd03a56db02db4a4e5ed48e772c65087017177a5c592748a46",
     "rebuild/oem-updated/frontend/watchdog-view.js": "40e6a6a4c113416c6eac067cc4b036a816054b4f23dba7540713783444802151",
-    "rebuild/oem-updated/stage_variant.py": "b1e0e8485a7e578f4b972f72b0928a9503a3b1cf5500e13aeccd79a1a60c73a1",
+    "rebuild/oem-updated/stage_variant.py": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
@@ -54,7 +54,7 @@
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "fed617a3324a70c9575db47c39a413460b3afd10f2109b84a7e2e379751d955a",
     "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "3ede42491e59a1d081232a7d41fffeb823b22c8d64f221dc5e2efb02bb5a6bc2",
     "docs/oem-source-acceptance/network35-20261202/read.txt": "f07ba67a6f489e9dd0369b1943c006e31b474e210bb2dca318427f66833a19b5",
-    "docs/oem-source-acceptance/network35-20261202/staged.txt": "f2d6f3fe2f9a00dfd95fb137d136b03400ece6d779a2ac488e892697f08cc9d1"
+    "docs/oem-source-acceptance/network35-20261202/staged.txt": "534aca161666d66e9d05c37fc6390e0175c881a2613dcb853064293f7c74d47a"
   },
   "scope": "native_lte_monitor_interval_source_only",
   "browser_uat": "not_run",

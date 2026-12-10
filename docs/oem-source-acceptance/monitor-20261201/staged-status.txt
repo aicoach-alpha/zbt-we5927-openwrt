@@ -1,7 +1,7 @@
 test_exact_interface_status_components (test_oem_monitor_staged.MonitorStaged.test_exact_interface_status_components) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.087s
+Ran 1 test in 2.124s
 
 OK
 COMPONENT_SHA256 chunk-2d22c110.8a7728fb.js 03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861
