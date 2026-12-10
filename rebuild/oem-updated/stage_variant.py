@@ -319,6 +319,15 @@ def stage(image, out):
         if sha(mesh_module.encode()) != "a6fc7166a08a9f4d3bd4a240aef536596f779596432eb53bd4da638a506ac0f9":
             raise ValueError("OEM mesh module changed")
         edit_chunk(mesh_name, [(mesh_module,'bae9:function(t,e,n){"use strict";n.r(e);e["default"]='+(HERE/"frontend/mesh-view.js").read_text().strip()+'}')])
+        # Use native revision and receipt-aware forwarding policy controls.
+        ttl_name="chunk-2d0d091d.e25d2087.js"
+        ttl_stock=(files/"www/assets/js"/ttl_name).read_text()
+        ttl_start=ttl_stock.index("var l=function()")
+        ttl_end=ttl_stock.index(',s=a,c=n("2877")',ttl_start)
+        ttl_component=ttl_stock[ttl_start:ttl_end]
+        if sha(ttl_component.encode())!="9185af83b432b62271c0f757d7fa3ceac05665bfc4628e44740d650bd981fc63":
+            raise ValueError("OEM TTL component changed")
+        edit_chunk(ttl_name,[(ttl_component,"var a="+(HERE/"frontend/ttl-view.js").read_text().strip()+",l=a.render,i=[]")])
         # Preserve native disk inventory only; reject stale/malformed replies.
         disk_name = "chunk-054410f4.4ba087eb.js"
         disk_old = (files / "www/assets/js" / disk_name).read_text()
