@@ -7,7 +7,7 @@ test_native_lock_prevents_mutation_then_releases (test_oem_smb_concurrency.SmbCo
 test_overlapping_requests_and_session_replacement (test_oem_smb_concurrency.SmbConcurrency.test_overlapping_requests_and_session_replacement) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 1.336s
+Ran 7 tests in 0.541s
 
 OK
 SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN

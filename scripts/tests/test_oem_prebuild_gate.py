@@ -14,6 +14,14 @@ class PrebuildGate(unittest.TestCase):
         self.m = {"reference_sha256": self.a["reference_sha256"],
                   "operations": dict.fromkeys(self.a["operations"])}
 
+    def test_source_complete_requires_review_even_when_metadata_is_removed(self):
+        op = "set_ddns"
+        row = self.a["operations"][op]
+        self.assertEqual(row["state"], "SOURCE_COMPLETE")
+        del row["candidate_review"]
+        del row["release_limitations"]
+        self.assertIn(op, check_candidate(self.m, self.a)[1])
+
     def test_actual_inventory_blocks_incomplete_operations(self):
         counts, blocked, gates = check(self.m, self.a)
         self.assertEqual(sum(counts.values()), 158)

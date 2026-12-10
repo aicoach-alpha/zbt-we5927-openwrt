@@ -12,6 +12,24 @@
     {
       "test_ids": [
         [
+          "test_board_and_channels",
+          "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/board-guest-20261201/board.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_observation_never_proves_isolation_or_configuration",
+          "test_oem_guest_observation_reads.GuestObservationReads.test_observation_never_proves_isolation_or_configuration"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_board_and_guest_staged_contract",
           "test_oem_board_guest_source_review.BoardGuestReview.test_board_and_guest_staged_contract"
         ]
@@ -26,6 +44,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_static_dhcp_native_translation",
+          "test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-read.txt"
     },
     {
       "test_ids": [
@@ -51,7 +78,7 @@
           "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
         ]
       ],
-      "source_log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt"
+      "source_log": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt"
     },
     {
       "test_ids": [
@@ -61,6 +88,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/diagnostics-20261209/staged.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_down_interfaces_cpu_and_disk",
+          "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/disk-view-20261210/native.txt"
     },
     {
       "test_ids": [
@@ -78,6 +114,19 @@
     {
       "test_ids": [
         [
+          "test_snapshot",
+          "test_oem_firewall_inventory.FirewallInventory.test_snapshot"
+        ],
+        [
+          "test_policy_and_route",
+          "test_oem_policy_reads.PolicyReads.test_policy_and_route"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_both_native_views_and_fail_closed",
           "test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed"
         ],
@@ -91,6 +140,15 @@
     {
       "test_ids": [
         [
+          "test_traffic_history_is_observed_not_extrapolated",
+          "test_oem_network_reads.NetworkReads.test_traffic_history_is_observed_not_extrapolated"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_exact_firmware_and_traffic_components",
           "test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_exact_firmware_and_traffic_components"
         ],
@@ -100,6 +158,55 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+          "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_catalog_never_offers_unverified_install",
+          "test_oem_verify_boundary.VerifyBoundary.test_catalog_never_offers_unverified_install"
+        ],
+        [
+          "test_wrapper_refuses_all_nonempty_queries",
+          "test_oem_verify_boundary.VerifyBoundary.test_wrapper_refuses_all_nonempty_queries"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_initial_version_lan_dhcp_reads",
+          "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_radio_lte_policy_and_masked_identity",
+          "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/imei-20261203/masked.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_privileged_modem_controls_are_disabled",
+          "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/imei-20261203/privileged.txt"
     },
     {
       "test_ids": [
@@ -149,6 +256,84 @@
     {
       "test_ids": [
         [
+          "test_5ghz_board_policy_refuses_all_vendor_forms",
+          "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms"
+        ],
+        [
+          "test_bad_device_counter_or_state_fails_closed",
+          "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed"
+        ],
+        [
+          "test_ddns_events_hide_credentials_and_unrelated_messages",
+          "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages"
+        ],
+        [
+          "test_ddns_log_requires_native_log_scope",
+          "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+        ],
+        [
+          "test_down_link_does_not_return_stale_ip",
+          "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip"
+        ],
+        [
+          "test_gateway_accepts_only_single_modem_and_authenticated_get",
+          "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get"
+        ],
+        [
+          "test_gps_and_voice_require_session_and_refuse_hardware_calls",
+          "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls"
+        ],
+        [
+          "test_legacy_cloud_and_bootflag_refused",
+          "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused"
+        ],
+        [
+          "test_legacy_topology_storage_mptcp_write_refused",
+          "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused"
+        ],
+        [
+          "test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+          "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused"
+        ],
+        [
+          "test_legacy_wizard_staging_refused",
+          "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused"
+        ],
+        [
+          "test_modem_status_uses_live_counter_and_link_state",
+          "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state"
+        ],
+        [
+          "test_network_read_dispatch_and_duplicate_empty_op",
+          "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op"
+        ],
+        [
+          "test_password_change_is_explicitly_locked_without_mutation",
+          "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation"
+        ],
+        [
+          "test_privileged_modem_controls_are_disabled",
+          "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled"
+        ],
+        [
+          "test_smb_legacy_editor_and_firmware_apply_locked",
+          "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/local-ui-20261201/module_status.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_client_logs",
+          "test_oem_client_logs.ClientLogs.test_client_logs"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/lte-view-20261201/logs.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_exact_lte_components",
           "test_oem_lte_view.LteView.test_exact_lte_components"
         ],
@@ -166,11 +351,33 @@
     {
       "test_ids": [
         [
+          "test_signal_native_and_no_subscriber_id",
+          "test_oem_network_reads.NetworkReads.test_signal_native_and_no_subscriber_id"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/lte-view-20261201/signal.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_exact_staged_maintenance_contracts",
           "test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"
         ]
       ],
       "source_log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_initial_version_lan_dhcp_reads",
+          "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads"
+        ],
+        [
+          "test_decimal_offsets",
+          "test_oem_dhcp_read_boundary.DhcpReadBoundary.test_decimal_offsets"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt"
     },
     {
       "test_ids": [
@@ -184,6 +391,15 @@
     {
       "test_ids": [
         [
+          "test_mesh_driver_inventory",
+          "test_oem_network_reads.NetworkReads.test_mesh_driver_inventory"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/mesh-view-20261210/native.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_stage_and_gateway",
           "test_oem_mesh_exact_scope.MeshScope.test_stage_and_gateway"
         ],
@@ -193,6 +409,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/mesh-view-20261210/ui.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_parallel_pairs_and_partial_failure",
+          "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/monitor-20261201/home.txt"
     },
     {
       "test_ids": [
@@ -219,6 +444,40 @@
     {
       "test_ids": [
         [
+          "test_switch_topology_and_counters",
+          "test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/monitor-20261201/topology.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_down_interfaces_cpu_and_disk",
+          "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk"
+        ],
+        [
+          "test_parallel_pairs_and_partial_failure",
+          "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure"
+        ],
+        [
+          "test_egress_rate_and_route_change",
+          "test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change"
+        ],
+        [
+          "test_client_logs",
+          "test_oem_client_logs.ClientLogs.test_client_logs"
+        ],
+        [
+          "test_ddns_log_requires_native_log_scope",
+          "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/monitor-current-20261210/native.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_exact_dashboard_read_and_failure",
           "test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure"
         ],
@@ -240,6 +499,19 @@
     {
       "test_ids": [
         [
+          "test_dhcp_current_and_nonexecuted_host",
+          "test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host"
+        ],
+        [
+          "test_radio_lte_policy_and_masked_identity",
+          "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/network35-20261202/read.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_watchdog_and_lease_contracts",
           "test_oem_network35_staged.NetworkStage.test_watchdog_and_lease_contracts"
         ]
@@ -249,11 +521,41 @@
     {
       "test_ids": [
         [
+          "test_dhcp_current_and_nonexecuted_host",
+          "test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/network36-20261202/lease-read.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_observation_label_and_read_guard",
           "test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard"
         ]
       ],
       "source_log": "docs/oem-source-acceptance/network36-20261202/staged.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_dmz_native_translation",
+          "test_oem_native_reuse.NativeReuse.test_dmz_native_translation"
+        ],
+        [
+          "test_ntp_native_translation",
+          "test_oem_native_reuse.NativeReuse.test_ntp_native_translation"
+        ],
+        [
+          "test_provider_failure_and_invalid_array",
+          "test_oem_native_reuse.NativeReuse.test_provider_failure_and_invalid_array"
+        ],
+        [
+          "test_static_dhcp_native_translation",
+          "test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/ntp-20261209/read.txt"
     },
     {
       "test_ids": [
@@ -271,6 +573,37 @@
     {
       "test_ids": [
         [
+          "test_ddns_events_hide_credentials_and_unrelated_messages",
+          "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages"
+        ],
+        [
+          "test_ddns_log_requires_native_log_scope",
+          "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/optional-20261201/ddns-log.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_ddns",
+          "test_oem_optional_reads.OptionalReads.test_ddns"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/optional-20261201/ddns.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_optional_openvpn_profile_status",
+          "test_oem_network_reads.NetworkReads.test_optional_openvpn_profile_status"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/optional-20261201/openvpn.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_exact_optional_component_replacements",
           "test_oem_optional_view.OptionalView.test_exact_optional_component_replacements"
         ],
@@ -284,6 +617,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/optional-20261201/optional.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_sqm",
+          "test_oem_optional_reads.OptionalReads.test_sqm"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/optional-20261201/sqm.txt"
     },
     {
       "test_ids": [
@@ -309,7 +651,7 @@
           "test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced"
         ]
       ],
-      "source_log": "docs/oem-source-acceptance/session-20261202/password_lock.txt"
+      "source_log": "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt"
     },
     {
       "test_ids": [
@@ -341,6 +683,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_guest_and_pppoe_read_state",
+          "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/pppoe-status-20261210/status-adapter.txt"
     },
     {
       "test_ids": [
@@ -385,6 +736,15 @@
         ]
       ],
       "source_log": "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_policy_and_route",
+          "test_oem_policy_reads.PolicyReads.test_policy_and_route"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/route-read-20261201/adapter.txt"
     },
     {
       "test_ids": [
@@ -474,11 +834,46 @@
     {
       "test_ids": [
         [
+          "test_optional_smb_inventory_no_credentials",
+          "test_oem_network_reads.NetworkReads.test_optional_smb_inventory_no_credentials"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt"
+    },
+    {
+      "test_ids": [
+        [
           "test_inventory_and_disable_only",
           "test_oem_smb_staged.SmbStage.test_inventory_and_disable_only"
         ]
       ],
       "source_log": "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_pppoe_uses_only_main_unicast_default_gateway",
+          "test_oem_network_reads.NetworkReads.test_pppoe_uses_only_main_unicast_default_gateway"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt"
+    },
+    {
+      "test_ids": [
+        [
+          "test_wan_dhcp_and_static",
+          "test_oem_network_reads.NetworkReads.test_wan_dhcp_and_static"
+        ],
+        [
+          "test_wan_down_does_not_return_stale_dhcp_address",
+          "test_oem_network_reads.NetworkReads.test_wan_down_does_not_return_stale_dhcp_address"
+        ],
+        [
+          "test_wan_failure_closed",
+          "test_oem_network_reads.NetworkReads.test_wan_failure_closed"
+        ]
+      ],
+      "source_log": "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt"
     },
     {
       "test_ids": [

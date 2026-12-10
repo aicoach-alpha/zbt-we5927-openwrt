@@ -2,7 +2,7 @@ test_power_adapter_confirmation_and_receipt (test_oem_power_staged.PowerStage.te
 test_staged_power_and_native_receipt (test_oem_power_staged.PowerStage.test_staged_power_and_native_receipt) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 1.793s
+Ran 2 tests in 1.529s
 
 OK
 EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN

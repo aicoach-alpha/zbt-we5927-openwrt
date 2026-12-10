@@ -1,6 +1,6 @@
 test_parallel_pairs_and_partial_failure (test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.958s
+Ran 1 test in 2.115s
 
 OK

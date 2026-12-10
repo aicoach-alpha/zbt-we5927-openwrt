@@ -2,7 +2,7 @@ test_exact_firmware_and_traffic_components (test_oem_firmware_traffic_source_rev
 test_firmware_view_does_not_offer_install (test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_firmware_view_does_not_offer_install) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.445s
+Ran 2 tests in 0.307s
 
 OK
 EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN

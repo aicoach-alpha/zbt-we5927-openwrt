@@ -7,7 +7,7 @@
     "get_wifi_guest": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
     "rebuild/oem-updated/frontend/tools.js": "e6c7b4a8313f73715f37f572b0b21887ec1c08f1f08f76cd31f001ebc6ff8d0a",
@@ -21,11 +21,11 @@
     "scripts/tests/test_oem_guest_view.py": "4b8b815aee44a18d3f2bb6d26add421228b199d4c3128215ab00011b65d49193"
   },
   "logs": {
-    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "6d087556257133e904e49727b0ff0dc9bbeb46146bc4bf2cb4f3a8b739565791",
-    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "fd74f038a09f45ed541679fc841bb308d510c5847e80c67a7223e7c045a6c1cc",
+    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "14bb225e8290c3b6e70ab192be43d968678ae0e9f8acf6aa31f28e8871db6f19",
+    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "0a9505a0f7a448d873ee680eafb852a488a6819a18746cac793e80d1ef65c8d3",
     "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "1680bbc6f487933c36f0fbcd9cad24a7aafaebffc78d5625f4548457860cd9ac",
     "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "c3342b1933452bb0edf40c747cb3f3254b4552d59cf1675a6a97965b06994f1c",
-    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "6930f8feca67edb39de730a8b6fe4802464b9566ca1566f3b6d4e59866b89be7"
+    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "30940c21f85241b55c1baa82f9a7ae409c2441e8afffb75505649957b6142075"
   },
   "scope": "board_identity_and_guest_observation_source_only",
   "browser_uat": "not_run",

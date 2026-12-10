@@ -7,7 +7,7 @@
   },
   "source_sha256": {
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/route-view.js": "e947841a6b22682bb491174b1815ea4ad73aa93c7c9d91bae9118ad257c45c50",
     "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
@@ -21,12 +21,12 @@
     "scripts/tests/test_oem_route_staged_read.py": "a66fc178e34b386944d05eade22c119d551642905ffe2544802513816274c7a2",
     "scripts/tests/test_owner_routes_acceptance.py": "abfa936334f48d9677b083a92bcc1ed62e1342298315ea6139f840f2c4d5f903",
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/route-read-20261201/staged.txt": "506b74bedebbb43f970a1576029aeda1c9179700f863059974a40ee820b6d991",
-    "docs/oem-source-acceptance/route-read-20261201/adapter.txt": "f855935d9f7410bd3b71f60f0e3ad1338e0fb2cae74422445f2bbed9f7206f84",
+    "docs/oem-source-acceptance/route-read-20261201/staged.txt": "693f7898e20b8354e30d128ac03c06d632b2814e0c78938e3bc0ae6d62a0911b",
+    "docs/oem-source-acceptance/route-read-20261201/adapter.txt": "deac30d62b74d4d3e1a1f4921956f9ea6a394aeec3d7124786bbf34bcc634348",
     "docs/source-acceptance/static_routes_policy.txt": "5ec1f2f1c14bdd3e9b5de2998669dd788c7fcd453a5d699f63e5487c96f7a522"
   },
   "scope": "configured_ipv4_route_inventory_source_only",

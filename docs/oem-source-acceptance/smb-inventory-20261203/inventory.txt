@@ -1,6 +1,6 @@
 test_optional_smb_inventory_no_credentials (test_oem_network_reads.NetworkReads.test_optional_smb_inventory_no_credentials) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.247s
+Ran 1 test in 0.061s
 
 OK

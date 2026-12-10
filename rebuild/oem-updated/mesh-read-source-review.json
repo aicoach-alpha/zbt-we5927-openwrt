@@ -9,8 +9,8 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/mesh-view.js": "0df2fd2bece60ae52b76a198e02a8f8d33dfb128ee4cd096a7ce36239e5e9304",
@@ -21,7 +21,7 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
   },
   "logs": {
-    "docs/oem-source-acceptance/mesh-view-20261210/native.txt": "f3fdb481102330a593793f7b7a5ed5fd981d4c7bdf96b99f1a6daa65ba07f133",
-    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "c5cc8e57bcef6316006da31cb6db6c559f074ba53322787148e8fb2e73195a8d"
+    "docs/oem-source-acceptance/mesh-view-20261210/native.txt": "c3e6c1475628fa1ac0fd3a45516b5d5ae4fa1eba294a65bc36963457ffb2f250",
+    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "a4db91aa96dbf56f369594365d538b05b08d8d6fc13eb845b830544c3ef68473"
   }
 }

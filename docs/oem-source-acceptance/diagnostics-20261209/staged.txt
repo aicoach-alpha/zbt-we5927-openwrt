@@ -1,6 +1,6 @@
 test_exact_package_and_gateway_routing (test_oem_diagnostics_staged.StagedDiagnostics.test_exact_package_and_gateway_routing) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.048s
+Ran 1 test in 0.697s
 
 OK

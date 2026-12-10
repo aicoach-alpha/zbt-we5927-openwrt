@@ -8,7 +8,7 @@
   "source_sha256": {
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/wan-read-method.js": "096fde661b62bf565b2c22a7968c9d6c5a6de31f36b6c057fcf137f9b53bfdc3",
     "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
@@ -22,14 +22,14 @@
     "scripts/tests/test_oem_wan_guard.py": "2d7313de6659b2487c066a4737b38ec0277aa7546d6a95566c3be92ac9e6cf89",
     "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
-    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "307710bfedadea9269ce5d24f40bf5a587e95e1bde9e7745445eaf55ad15f1f5",
-    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "2ad07afd13a2719898145686466a60984347e92bf7b782efa0dec40df74ef304",
-    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "b5f83e37a0816ba33088b5395afcae32070e55935212a8b552cad96124b06c96"
+    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "520b9573a1361224234badc98d7fba347fa2587139f1e011fac92ba25de4841d",
+    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "262102ea117284db04458854d34885515d7687f467b2c73b5d26304b6ab04693",
+    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "8975ef0522e935e187d8378da6ff06f121f0a455b88b6c9bbb12e52730d83072"
   },
   "scope": "guarded_wan_read_source_only",
   "browser_uat": "not_run",

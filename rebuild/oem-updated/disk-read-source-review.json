@@ -9,8 +9,8 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/disk-view.js": "876b4ead7e3a1148b76087f5e3857bf6ccb3d1dc2c4547fbe1a589b9ac597f66",
@@ -21,7 +21,7 @@
     "scripts/tests/test_oem_monitor_reads.py": "280d00df0a7d447adcb8083423ce5c6477cdb6a6769250916440e71f735b3c06"
   },
   "logs": {
-    "docs/oem-source-acceptance/disk-view-20261210/native.txt": "ba81b0ecfb8e022276edc1f437311bd9b8ee9a2fe871f249d58506dbf4665946",
-    "docs/oem-source-acceptance/disk-view-20261210/ui.txt": "7231e0825dd36777a53b19e64034c85ed748adf04f7dc299d7e700b7751dfbe0"
+    "docs/oem-source-acceptance/disk-view-20261210/native.txt": "7eb776bdb6cfbde67b3486bb58c5ec3b38b6ad7f2c9b4e15a1f836b483b539e3",
+    "docs/oem-source-acceptance/disk-view-20261210/ui.txt": "d4e51c3336b50d29f7c79697ec9ec909dbc37e61d8ad32edecd29c463277f621"
   }
 }

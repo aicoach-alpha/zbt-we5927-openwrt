@@ -17,10 +17,10 @@
     "scripts/tests/test_oem_smb_view.py": "314225da6495987c8df78a347c900c18a03314a06d458ae78dababa85183240b"
   },
   "logs": {
-    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "ed85c14d01456363328bfa76990382654577d06f7ff7a09583ad894f13ec54b6",
-    "docs/oem-source-acceptance/local-ui-20261201/language_view.txt": "c0eceb6371f4972824e5254f26acb028b6d8589e011a1e6664c31f7ba9efe999",
+    "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt": "a2cf6edf95d0d38a1bac702a56eae528030daac00601fc1cb532d3cde6f1efaf",
+    "docs/oem-source-acceptance/local-ui-20261201/language_view.txt": "ff99119b472525daaf4108b88b6f2664893cb1f7bdeabc4708402d911c2224a4",
     "docs/oem-source-acceptance/local-ui-20261201/smb_view.txt": "c841b8eee3abb4016a44574faa33f53a17a46edb03b736cb02f80d3e23e3b2c3",
-    "docs/oem-source-acceptance/local-ui-20261201/module_status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c"
+    "docs/oem-source-acceptance/local-ui-20261201/module_status.txt": "65c3a8b78fbab12ffb0c8702668f12156119bb300c4768587b883375ad68399a"
   },
   "scope": "local_preference_and_disabled_editor_source_only",
   "browser_uat": "not_run",

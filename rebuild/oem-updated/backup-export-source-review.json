@@ -21,13 +21,13 @@
     "scripts/tests/test_oem_backup_staged_export.py": "9ec6a4661915530940131763224f5fbf9afe48853a87269eb3b4e5cede0569a7",
     "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
     "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/system_backup_restore.txt": "e4e9c9c5fb693fcfef55a10b300b107b28c83f5869d9d6a5c23ed3c47ee2721a",
     "docs/oem-source-acceptance/backup-export-20261201/export.txt": "2f7916d897f5bc169dae4678daaa5b5ca8ba8583a6cd124b7498c293d24ab716",
-    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "26f0adcd834c8d17a9bd6e006c1f08e2672b7005454796acec1119a0abdeae06"
+    "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "f911dba2b8dc424c9b248ba0a4f89c1c5da7d62520605c1cf4aac9f4505812af"
   },
   "scope": "authenticated_private_backup_export_source_only",
   "browser_uat": "not_run",

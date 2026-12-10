@@ -9,8 +9,8 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -25,8 +25,8 @@
     "scripts/tests/test_oem_pppoe_status_staged.py": "794c25949dec276647fa6bb53a3b8ddbd39cf0c6688eb175e46053d18daf1969"
   },
   "logs": {
-    "docs/oem-source-acceptance/pppoe-status-20261210/status-adapter.txt": "c41e826e7f6f1433828612d4d81c5b3d7d8886e4df27084ccef6aac5b85cd356",
+    "docs/oem-source-acceptance/pppoe-status-20261210/status-adapter.txt": "d8889b8c117b0d3b418f217f7f782a81cbe5347030af3a30296020ae2de0dd23",
     "docs/oem-source-acceptance/pppoe-status-20261210/status-native.txt": "e423277ad0a201a9796751351617a7d15470b5ab090ca582bd36839aa0f17b54",
-    "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt": "24aefe44838528be0167e5983d0cefb401db7c5a8deed29de47a715f192c7c7e"
+    "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt": "bac13858d238fe8264d7d7155e0cfb717a9760b1344e7b1fa425406a6951bb9d"
   }
 }

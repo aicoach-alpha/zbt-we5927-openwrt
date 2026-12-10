@@ -1,6 +1,6 @@
 test_ddns (test_oem_optional_reads.OptionalReads.test_ddns) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 9.872s
+Ran 1 test in 7.437s
 
 OK

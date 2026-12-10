@@ -8,7 +8,7 @@
     "reboot": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json": "c93e3118a8074069e6ee025f3b6eb96796e9b45ec5592efb9f9370c93aedcc6d",
     "docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json": "160e1644ce221342782d6f6a4a5c9e7ea993d486f12c5002754890328f2ded55",
@@ -52,7 +52,7 @@
     "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt": "5edfd5653f891938adaab0c72b9fadd52989dfc057f085df646c102cf3f3fe9c",
     "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt": "66231424ccb196835c1615a0df88601b0302680ca2b3e1a11116d8fca08dbe32",
     "docs/oem-source-acceptance/maintenance-20261209/schedule.txt": "0c809f90e3d7b97acfcce5b156f6d61fbd84505de4ae824e70005bc8b51df23b",
-    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "e16f61dda674a7bcba9dffb3526e09af1da11da801e2839108f7fd1ea2de8e75",
+    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "7516a7ef3bf8f762f72ab2232d6a61f58fa3b111caa41f4a27325db765669030",
     "docs/oem-source-acceptance/maintenance-20261209/system.txt": "c51b3067e3b2641a4045fb6bd64397a64e776afb16023310b8d04ad5094377ff",
     "docs/source-acceptance/system_cron_scheduler.txt": "006ee6afe3390ec74702005a20210145d25edcbf685f383a4d701697cd0b7f1e",
     "docs/source-acceptance/system_manual_sysupgrade.txt": "070cf179ddacc7de282982a83b4ac06401b71d4d6e98f547c2e42fb6e872da1d"

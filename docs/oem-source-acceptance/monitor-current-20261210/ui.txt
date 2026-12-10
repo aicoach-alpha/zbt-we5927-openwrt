@@ -4,6 +4,6 @@ test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.t
 test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.468s
+Ran 4 tests in 0.263s
 
 OK

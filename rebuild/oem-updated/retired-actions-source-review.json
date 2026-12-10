@@ -24,10 +24,10 @@
     "scripts/tests/test_oem_retired_staged_review.py": "cce8503543e68c6dbdfd386d317ca3becd125b1dd158b83e81b8cc8ebaf18887"
   },
   "logs": {
-    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "a14b47431b5ca42644014dcc9e9762e501d73341ee0b16d261d1d6ffe8157df1",
-    "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c",
+    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "db58d670dbe1bf997238922fb59dc6caa66c3be187b44bb81b75b160fab274cd",
+    "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "65c3a8b78fbab12ffb0c8702668f12156119bb300c4768587b883375ad68399a",
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
-    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "a5b28dd273f0c708652818b76275f81d9752ed2d37e513d334119b5ddd7a37ad"
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "f61cd5596b4cb4ec158a250e5162f80188cbf47caeb115b6b974651402c2712c"
   },
   "scope": "source_disabled_only",
   "hardware_uat": "not_run",

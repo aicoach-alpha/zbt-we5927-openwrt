@@ -1,6 +1,6 @@
 test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.165s
+Ran 1 test in 0.132s
 
 OK

@@ -1,6 +1,6 @@
 test_static_dhcp_native_translation (test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 1.252s
+Ran 1 test in 0.855s
 
 OK

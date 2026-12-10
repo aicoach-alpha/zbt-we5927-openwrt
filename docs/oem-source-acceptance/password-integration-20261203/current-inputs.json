@@ -2,8 +2,8 @@
   "schema": "oem-password-current-stage.v1",
   "source_sha256": {
     ".github/workflows/oem-updated-lab-image.yml": "ce57fa4ae132125e2adad4c9ea749b981ebbbfeca0edc4d86cd64be413775522",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "b54c86f08cfbc305fb95f81095b3efe831e8e1665e1285ce7005d4070014c338",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "11d7536c5a26301f189afce513434c42d820dc617e04c6113abdad46d6e2d603",
     "docs/oem-source-acceptance/password-integration-20261203/dialog.txt": "1f8fd3e98d41d9ea2621b6bbbfd34e8a4ce504b6edda6b25afdc0c85dfb3fcd7",
     "docs/oem-source-acceptance/password-integration-20261203/https-receipt.json": "f9056c08b21722cb97b93ec3262d5825e28fa9aac5baab9406176a344bc8b760",
     "docs/oem-source-acceptance/password-integration-20261203/inputs.json": "82d6fc62cdfc0e9d054d62a4d110287c59241955c34a475afdbcd6a115d8730c",

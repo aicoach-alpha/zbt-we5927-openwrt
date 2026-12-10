@@ -11,7 +11,7 @@
     "get_openvpn_msg": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
@@ -32,11 +32,11 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "20872732226441e15562e3c4a4dd123b05a9cbc6f402cf1b1f404bd7dc6213de",
-    "docs/oem-source-acceptance/optional-20261201/ddns.txt": "5002215f4c1bd24c8d2c6cf180fb089cdc726ec37d558a40458ca2a5fce7b0dd",
-    "docs/oem-source-acceptance/optional-20261201/sqm.txt": "5b996cbb68a2a5a847b3584dc73497ad9673ea2af362c3e4ea4abe3733846c57",
-    "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "02d1cc43d8864cb6f838c7326441d494684b2138edeadbdd7d5a84ecac9d77e2",
-    "docs/oem-source-acceptance/optional-20261201/ddns-log.txt": "fc90143fed941bf2cfcbe5dfe79f571e8b19a701fc5281eccbab2fcf890a56ff",
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "0cf990eb3e4453761dcc3910af610ba74c19ad009d490d1853028abdd69fb9b8",
+    "docs/oem-source-acceptance/optional-20261201/ddns.txt": "fe620d8127239be14b18f2421fe9780effee9d3f04d95bd669af9a46498347a6",
+    "docs/oem-source-acceptance/optional-20261201/sqm.txt": "b4af1dbf5cc24d98c693cf2fa3b8a87491a31be138e2291edde98c63b4dd06a1",
+    "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "665828308b5c36a141b495347e0890e0714cff45d568700206962d75dcba2f25",
+    "docs/oem-source-acceptance/optional-20261201/ddns-log.txt": "4543adaedaa7d8dc05256259522b79b1c83e48248d31ce8b95b4603d63adb27f",
     "docs/oem-source-acceptance/optional-20261201/native-addon.txt": "fc8ddd6e5ed4390f398797e388206f0387de81236e434b8eeed21c2ebb0e5895",
     "docs/oem-source-acceptance/optional-20261201/writes.txt": "7c1ccc39d77640d9930c2367dc7659fa664e2fb84509c90fb9908878060b85f0",
     "docs/oem-source-acceptance/optional-20261201/addon.txt": "b423f6fffce438d81a601e3d51ec988eaac74a72145446928fc155ca95e6fa1d",

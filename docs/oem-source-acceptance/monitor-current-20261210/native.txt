@@ -5,6 +5,6 @@ test_client_logs (test_oem_client_logs.ClientLogs.test_client_logs) ... ok
 test_ddns_log_requires_native_log_scope (test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 16.376s
+Ran 5 tests in 6.538s
 
 OK

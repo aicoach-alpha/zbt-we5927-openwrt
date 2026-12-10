@@ -11,7 +11,7 @@
   },
   "source_sha256": {
     "docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json": "804e062850ca0e58f84329a66ea018b1da0934fa758486fa03ca78a53205278d",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
@@ -25,11 +25,11 @@
     "scripts/tests/test_oem_optional_native.py": "a01061b3e211e4639c419d31b7722a846ea957e727cc0f12d89b1b3bcc2ff32d",
     "scripts/tests/test_oem_optional_transaction_view.py": "cd9671b8dbed4453c6c77190d28ea5a0a53f54a9a0a65cf3845d0b5eb3eb254c",
     "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "8d29a111404be5318718a49cb50a87d82d3750f7da574d8f5f1eabc6d7819c2b",
+    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "f1c0348ee16ed0511300113a436218f0eb12402b4239bf661671b63d6b7ca02d",
     "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "2387784bd9bd0e756709ce33ab489f3770f1c094cd7d59bf0577724796ae5f97",
     "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "cf8594d03fdfa39110198bd5dfad331832bfc3bd96a247ef41878cccb952a618",
     "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "7c1ccc39d77640d9930c2367dc7659fa664e2fb84509c90fb9908878060b85f0"

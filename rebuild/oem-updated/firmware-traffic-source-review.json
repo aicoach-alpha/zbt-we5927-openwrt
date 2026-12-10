@@ -9,7 +9,7 @@
     "refresh_days_traffic": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/verify-only.sh": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/firmware-view.js": "cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a",
@@ -26,13 +26,13 @@
     "scripts/tests/test_owner_24x7_observability_native.py": "856d07bc56147ab3e45e09d309759301127b6c6a9d0013768d7431d6f1db32fa"
   },
   "logs": {
-    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "c00f05977790a3d34549f94219fc0aa60b5a2b0cb2b253114db9842a4fda38ca",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "88b84823afbe3124dc00b85d90b8f6cdbe300899eecb644b6dd9bee624501818",
     "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt": "fedf0d2d704f56bb8453c1e913ba5649bd9e61e81d428824b3d7b889137eea0d",
     "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt": "fe6ef52374d0cc4835f000b985f02cb6cf90b820a17ee289d2d4cec8a65e8705",
-    "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt": "88da0941f8b723bbe3fa8cc65302354baa5d1a0b058b4d1484221a834b9e263d",
-    "docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt": "0ff139f0cca02a5ba3b882c9efb06871766ce44e2692d6d78f23287386198c40",
-    "docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt": "16765960710a7bfeff78b7968f96c66cdc4226fcb28ec76c088513955f958ff1",
-    "docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt": "e58bc2d2626162885abb939d3e49463599b2e0ec41239a804fa712bfd1a57108"
+    "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt": "53244818c3cce7c0f9791cbcfff8a3e6c7ae0790d4edf4989c66f289bd626c08",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt": "786ad71c7641f161b0cc12d8d484ccc21c34fab6c1d6c2439880bc1d5c25b130",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt": "37aa6419e813af4fd2b070b0c07f367e41584b9264336ee3d610e2ce9d77f245",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt": "44e93c8b6d63a262124ecf7683f5c85237a23a6eda47ec680ccb5aabae94e9ad"
   },
   "scope": "firmware_catalog_denial_and_observed_traffic_source_only",
   "browser_uat": "not_run",

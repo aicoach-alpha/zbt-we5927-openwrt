@@ -10,8 +10,8 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -26,8 +26,8 @@
   },
   "logs": {
     "docs/oem-source-acceptance/ntp-20261209/native.txt": "abe2f48518ff8d48492390dbf8396be65d2f1eff48a3e5cbfdf6500b7718011f",
-    "docs/oem-source-acceptance/ntp-20261209/read.txt": "3859f03cb2429bdd40062edc4e5cbb45dcdc8887976b5a4f9c3986876c3b6b2a",
-    "docs/oem-source-acceptance/ntp-20261209/ui.txt": "eab68a74c7c93eac098446cc453a04373019a9e6ab7a4c48fbdd052ac844d892",
+    "docs/oem-source-acceptance/ntp-20261209/read.txt": "5ab6a32a624cd8b5e661388f2e52a1394a2e93d86c1c2eff6631c7b4ba67a871",
+    "docs/oem-source-acceptance/ntp-20261209/ui.txt": "fecb25f8612dd49ffd16000aa4c618c8ec030470d137479b572a400193c536c5",
     "docs/oem-source-acceptance/ntp-20261209/write.txt": "11bf470ac64751540c4a7db49470f5b240c802ecd5bf1735d76ef137e18184a3"
   }
 }

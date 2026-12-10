@@ -6,9 +6,9 @@
     "get_samba_info": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
@@ -22,8 +22,8 @@
     "scripts/tests/test_oem_smb_view.py": "314225da6495987c8df78a347c900c18a03314a06d458ae78dababa85183240b"
   },
   "logs": {
-    "docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt": "276ecac4404dd9b9cf640678cc9c5b8bef9156f914a3bbb7064cd47b4543f6fb",
-    "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt": "8d13c644b86dda7584c9853a123a62ec383665834b8ce7bd45a614655fd570f9",
+    "docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt": "e60d6b1090b7fc65da4e93fbf2f804275cd07a970b2ed9dabe031bed38219c5f",
+    "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt": "8b9ad3d3bc4486289539f39bf8791236436b32cbd364e2d17bb93ac23158cf77",
     "docs/oem-source-acceptance/smb-inventory-20261203/startup.txt": "1263013c46d480a43fd62fd181c7a7440c5575497e8404d7ce6e1209f39f0cfe",
     "docs/oem-source-acceptance/smb-inventory-20261203/view.txt": "0991bb0169424dc7d9f1534123ddb070b5a0bb55f1c36c1a8b9c6b7cdeab633e"
   },

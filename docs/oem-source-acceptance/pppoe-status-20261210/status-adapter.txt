@@ -1,6 +1,6 @@
 test_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 14.586s
+Ran 1 test in 2.056s
 
 OK

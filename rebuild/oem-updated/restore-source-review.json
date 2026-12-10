@@ -24,12 +24,12 @@
     "scripts/tests/test_oem_restore_staged.py": "a1eaf2e61bf0cb92732fd8222649ec8c0230cd6b666c83301c6cd1d07431f0df",
     "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
     "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/system_backup_restore.txt": "e4e9c9c5fb693fcfef55a10b300b107b28c83f5869d9d6a5c23ed3c47ee2721a",
-    "docs/oem-source-acceptance/restore-20261202/staged.txt": "67b9ff17c9bf302a2d11bec206db42b75511430758cae3b5a91e0ecf31b51d11"
+    "docs/oem-source-acceptance/restore-20261202/staged.txt": "9381d156cc2a74a54a9a1de12122ccc10fe27d32b7af37630bfce094f4e0461c"
   },
   "scope": "two_phase_restore_source_only",
   "browser_uat": "not_run",

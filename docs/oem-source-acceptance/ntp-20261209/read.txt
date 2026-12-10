@@ -4,6 +4,6 @@ test_provider_failure_and_invalid_array (test_oem_native_reuse.NativeReuse.test_
 test_static_dhcp_native_translation (test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 4.468s
+Ran 4 tests in 2.037s
 
 OK

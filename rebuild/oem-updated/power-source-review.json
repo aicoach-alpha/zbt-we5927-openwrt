@@ -8,7 +8,7 @@
   },
   "source_sha256": {
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/power-view.js": "1ae6b03b242cfb5adb37803a7b92ced171b47b15a5b314afaff110a6eab30809",
@@ -28,12 +28,12 @@
     "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
     "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/power-20261201/staged.txt": "83182c87ce1a008072816ffe2c798049beb802cc6d752f27c588c39e78e27867",
-    "docs/oem-source-acceptance/power-20261201/read.txt": "293ee2475b90e9d26f35935a33cc0a3d21f6014ad83e7efc6cce438b6c1204d1",
+    "docs/oem-source-acceptance/power-20261201/staged.txt": "12a9fe4171302bc7aa6b8b0f14fa68b246f1b8f175033b4285f6ed8683a6e753",
+    "docs/oem-source-acceptance/power-20261201/read.txt": "a752cd1f48236614b9d4d5c6ef94df697174f1c88871ed0ee172a0926dd7a98f",
     "docs/source-acceptance/wifi_ap_2g.txt": "fe3f240e2042bc3607a69aadefb4684ba7ae137f7a9eeb07e8990a19210e3319"
   },
   "scope": "configured_wifi_power_next_boot_source_only",

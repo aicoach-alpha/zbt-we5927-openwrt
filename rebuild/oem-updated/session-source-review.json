@@ -9,7 +9,7 @@
   },
   "source_sha256": {
     "docs/oem-session-candidate-20261202/full-stage-proof.json": "63c9b789a2897077be26191d830243f4fc40d47f2afbcd9e2e49b01bd39b20bf",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/password-integration-20261203/stage-delta.json": "e7d95109acdb3581f336d786066c0346ca9874664eff51f8ef62390eb3a3a31d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -22,10 +22,10 @@
     "scripts/tests/test_oem_session_memory.py": "a1d69c14e72c207d94e42601d0b4d53b8b092a719321a9200ac8fbcb6f790fc5"
   },
   "logs": {
-    "docs/oem-source-acceptance/session-20261202/cgi_routes.txt": "6481e554c63555b24858c7a0f29ef761c3c182375bb383a9e988402f0a77d667",
-    "docs/oem-source-acceptance/session-20261202/password_lock.txt": "b54c86f08cfbc305fb95f81095b3efe831e8e1665e1285ce7005d4070014c338",
-    "docs/oem-source-acceptance/session-20261202/session-final.txt": "df2da9303cd7a879c65a5fcb57348243cedf1d877f216167f36f0d25fe1099aa",
-    "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt": "88be1b4ce2527185054c9f107c96356feccc4abbdc564c681b160c26fbb73d8d"
+    "docs/oem-source-acceptance/session-20261202/cgi_routes.txt": "6eed59b3dc9e3a3c9fecec545612c25417cc6f25a4baaebfe012d6d06fd15c91",
+    "docs/oem-source-acceptance/session-20261202/password_lock.txt": "11d7536c5a26301f189afce513434c42d820dc617e04c6113abdad46d6e2d603",
+    "docs/oem-source-acceptance/session-20261202/session-final.txt": "a801ae4b4ccb89f57b88a6a2ad86046bccd788daa1473d4da1d87d1a634cdbb3",
+    "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt": "1cb007f711e256eb8e042975018f0a86fbe14d82d0f01d9a15c725279e2c8603"
   },
   "scope": "memory_only_native_session_source_only",
   "browser_uat": "not_run",

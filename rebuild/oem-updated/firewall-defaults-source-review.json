@@ -12,8 +12,8 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
-    "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -31,8 +31,8 @@
   },
   "logs": {
     "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "ebaf1d80b98aabbcc690a86e71ad3ac3ef5dc4f0b589f43e25b357efb95cc6ff",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "9a1801fbd6814ab0332237dbfae5bc742dd2b9978bd410d4e807bbd2cb45d420",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "5bbd8b99d634cf9f6599d24e58f876c6d3f4e506ee69f67e4b5188063ba1bf5c",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "d8f2f5d29f0ec00bb5473e42c5cbc2990dd735c2b2eb9afcbb76252c2c306bc5",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "8bbf08b703a6508436eeb1abf5006aabe1890aafec2a2e3016c28242e1d34d6b",
     "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "fa60e24b4b7251c60820c53373876639480be9fcfa560f9b05a9d6c9150ffab6"
   }
 }
