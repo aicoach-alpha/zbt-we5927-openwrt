@@ -12,7 +12,7 @@
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/power-view.js": "1ae6b03b242cfb5adb37803a7b92ced171b47b15a5b314afaff110a6eab30809",
-    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
+    "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",
@@ -28,11 +28,11 @@
     "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
     "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f5dbde4c3e8484a9137f03d1610970dbc1f6d3f63904b54390dad3ef428bdc0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/power-20261201/staged.txt": "04674c2a28a28b0c2b0a43c258f75fd579d0b07e0ff7f6dca422b65569557dc4",
+    "docs/oem-source-acceptance/power-20261201/staged.txt": "83182c87ce1a008072816ffe2c798049beb802cc6d752f27c588c39e78e27867",
     "docs/oem-source-acceptance/power-20261201/read.txt": "293ee2475b90e9d26f35935a33cc0a3d21f6014ad83e7efc6cce438b6c1204d1",
     "docs/source-acceptance/wifi_ap_2g.txt": "fe3f240e2042bc3607a69aadefb4684ba7ae137f7a9eeb07e8990a19210e3319"
   },

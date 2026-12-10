@@ -13,7 +13,7 @@
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
+    "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
@@ -28,10 +28,10 @@
   "logs": {
     "docs/oem-source-acceptance/monitor-20261201/topology.txt": "be26cc82a68798a7d73ff634d0506fef179ef599b6cfe38d1e42de055dd49534",
     "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "331fd3e83ae4fd61c1ab03d01649dd070f65cf279b027b060ebb27d0b57e3c47",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "adccffcec82df66b6e1e30832eed720efb0040c04d82de319468885eed353b49",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "34e0b98a24b4d8b773f32feb7504c79f8e559f430209178f7cbadb35ddb9f6e4",
     "docs/oem-source-acceptance/monitor-20261201/home.txt": "248b3fac847381b3d8ba1441075e8f3083d5ff2d5b530a686854918dec36d7cb",
     "docs/oem-source-acceptance/monitor-20261201/interface-status.txt": "8a9a568dfe960514aa7a55a602149286e6377a0a57a675384aa022009a957bd6",
-    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "524e080c0df34470af477734bbea219a5106ea60fcf57cc71852c344c285149f"
+    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "43c2ac10539c108a0133b723a04eb15188284ef174a055dcce04ae2eead84c80"
   },
   "scope": "read_only_monitoring_source_only",
   "browser_uat": "not_run",

@@ -2,7 +2,7 @@ test_wan_refresh_and_save_guards (test_oem_wan_guard.WanGuard.test_wan_refresh_a
 test_exact_staged_lan_write_and_native_evidence (test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.810s
+Ran 2 tests in 0.196s
 
 OK
 WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN

@@ -1,7 +1,7 @@
 {
   "schema": "oem-scoped-stage-replay.v1",
-  "base_commit": "220a1e85368e8e3ae73b145fc5b5a51b64d71f22",
-  "candidate": "670e7f2e5ac340e4af74f9704564bb74f62e349d",
+  "base_commit": "f9e30ec005c3ab084777a52966b56b75ac78e6f8",
+  "candidate": "354bcc02e8f37626aee53aac3c75c633cfd2fd12",
   "scope_logs": {
     "rebuild/oem-updated/backup-export-source-review.json": [
       "docs/oem-source-acceptance/backup-export-20261201/staged.txt"
@@ -121,7 +121,7 @@
     {
       "log": "docs/oem-source-acceptance/backup-export-20261201/staged.txt",
       "count": 1,
-      "sha256": "4155b3d37965ada533b03f2028502264f3b1869a452b234000915c991ce9b44d"
+      "sha256": "26f0adcd834c8d17a9bd6e006c1f08e2672b7005454796acec1119a0abdeae06"
     },
     {
       "log": "docs/oem-source-acceptance/board-guest-20261201/staged.txt",
@@ -131,207 +131,207 @@
     {
       "log": "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt",
       "count": 1,
-      "sha256": "8d842bf6499e6f7f01e6eef5589e24a3010d373284f929925c2fbc880075cc77"
+      "sha256": "5df2d5f502753856541056fcb8d5bed7afe29715e0597dbc015f6d5b030e8f58"
     },
     {
       "log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt",
       "count": 1,
-      "sha256": "55ea2a339918cef1d7aba586ee6bb3a1663ebab637a123e5f594049d59513626"
+      "sha256": "33828829762d221eaf22b27d55e264abcfafe2062ee7256f6d18f01c22ba79b3"
     },
     {
       "log": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
       "count": 3,
-      "sha256": "5650a4ade02161ff41af699481975cd213160c5c1a0dc21d979f5d412bcbea20"
+      "sha256": "de8d6cd5820e78a8e54d5b9e4825361b767cd13b777f5cb0e8b6b93200baccc4"
     },
     {
       "log": "docs/oem-source-acceptance/diagnostics-20261209/staged.txt",
       "count": 1,
-      "sha256": "82f6c4dcffc58682a9c335664d58b94adcc95ee263b33e3c4615dcc396164cea"
+      "sha256": "8235501a61ef1852f2de7e2063bc598b3e1315aa5d854e5a4093bf70fbee257f"
     },
     {
       "log": "docs/oem-source-acceptance/diagnostics-20261209/ui.txt",
       "count": 6,
-      "sha256": "48f615920e5763348ff614d72408435ee9c7e7ef0bc3f36a3e97ba9ddc83431d"
+      "sha256": "8c615a00c9e7523fe2e65e24cd54a997280b6c9f9f9c1f16414d10e783858855"
     },
     {
       "log": "docs/oem-source-acceptance/disk-view-20261210/ui.txt",
       "count": 2,
-      "sha256": "c6d787c1398b30c0983ab79b479fb3947edc93208d5235f05ba1ffca00ebad33"
+      "sha256": "7231e0825dd36777a53b19e64034c85ed748adf04f7dc299d7e700b7751dfbe0"
     },
     {
       "log": "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt",
       "count": 2,
-      "sha256": "9e0c3a234164c644b1339d44528708ff902bd9cf6982ead8a953b6dd6dfa9877"
+      "sha256": "5bbd8b99d634cf9f6599d24e58f876c6d3f4e506ee69f67e4b5188063ba1bf5c"
     },
     {
       "log": "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt",
       "count": 2,
-      "sha256": "904f64813227bce7e3217563a447df60fb6f847ef0406314909fec7b68cd5c16"
+      "sha256": "c00f05977790a3d34549f94219fc0aa60b5a2b0cb2b253114db9842a4fda38ca"
     },
     {
       "log": "docs/oem-source-acceptance/imei-20261203/ui.txt",
       "count": 1,
-      "sha256": "7d03a8ee62b0ceda752c3c110900bd5c12d2f2a44f7de1170818f73d8d989f68"
+      "sha256": "2820f7913cba0e569cdfcd12589ae52c6b35b3827394c10c4888aceea6073d8e"
     },
     {
       "log": "docs/oem-source-acceptance/lan-write-20261202/staged.txt",
       "count": 1,
-      "sha256": "64cdfb73eaf335aa7a9d3ae99c5e9c66bdf0637f3214089adb063394a6332198"
+      "sha256": "c50263554474c948d14cb6f7379f50e3090ae8bbf3fc0407312f8397bc2680f4"
     },
     {
       "log": "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
       "count": 1,
-      "sha256": "d73e0ea1e7d747858d793a56bcd69ded3539aafd8e88146d10de4f1ec4947622"
+      "sha256": "6f65806c8fc3653607f84c853578c04287153de59857478eec77824be4e5cbd6"
     },
     {
       "log": "docs/oem-source-acceptance/local-ui-20261201/language_view.txt",
       "count": 1,
-      "sha256": "2512459a2ea4355ea309e1bdb1dc5645fd2e13763523c2bf616d19878f464402"
+      "sha256": "c0eceb6371f4972824e5254f26acb028b6d8589e011a1e6664c31f7ba9efe999"
     },
     {
       "log": "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt",
       "count": 1,
-      "sha256": "093749a511c82cebb1d19c6137236582297b3696c69f1ef19a10fda3b7c533ef"
+      "sha256": "ed85c14d01456363328bfa76990382654577d06f7ff7a09583ad894f13ec54b6"
     },
     {
       "log": "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
       "count": 3,
-      "sha256": "e6463eed42611d92c9e18023471d3c5087b9f8b62c93a0295797785dcb6aa186"
+      "sha256": "66da6ab684a913021c1f6fe0f512472e926e5fc7ddf7f773a4cab587cf2a3ecf"
     },
     {
       "log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt",
       "count": 1,
-      "sha256": "b660a662c78d3d11f9bca1679ca7c10c2f3b4f49475326c737769f13e95725c9"
+      "sha256": "e16f61dda674a7bcba9dffb3526e09af1da11da801e2839108f7fd1ea2de8e75"
     },
     {
       "log": "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
       "count": 1,
-      "sha256": "db864fcfce1fb3567e90136bbbadb2929a3e7e9b7c8a45beb2850f431f3cae98"
+      "sha256": "b0030c368d967f82541a58eeede1587a0cffde42fd32df159061858e5e2fa58f"
     },
     {
       "log": "docs/oem-source-acceptance/mesh-view-20261210/ui.txt",
       "count": 2,
-      "sha256": "0ffa75d5bd824815b35bd7ecbaadca208a2b3e23f7fcdeaa75ac94ba670ef2e0"
+      "sha256": "c5cc8e57bcef6316006da31cb6db6c559f074ba53322787148e8fb2e73195a8d"
     },
     {
       "log": "docs/oem-source-acceptance/monitor-20261201/source.txt",
       "count": 2,
-      "sha256": "adccffcec82df66b6e1e30832eed720efb0040c04d82de319468885eed353b49"
+      "sha256": "34e0b98a24b4d8b773f32feb7504c79f8e559f430209178f7cbadb35ddb9f6e4"
     },
     {
       "log": "docs/oem-source-acceptance/monitor-20261201/staged-status.txt",
       "count": 1,
-      "sha256": "524e080c0df34470af477734bbea219a5106ea60fcf57cc71852c344c285149f"
+      "sha256": "43c2ac10539c108a0133b723a04eb15188284ef174a055dcce04ae2eead84c80"
     },
     {
       "log": "docs/oem-source-acceptance/monitor-current-20261210/ui.txt",
       "count": 4,
-      "sha256": "54bdc350a73ebdcc44b8da7877a01791c807ff11eaa69b139726d34645614173"
+      "sha256": "48a62ec3fb30359f64a5b52a58e24aa2bd55a69e2e6546696e1692b4b399796f"
     },
     {
       "log": "docs/oem-source-acceptance/network35-20261202/staged.txt",
       "count": 1,
-      "sha256": "cf7bc5a2aa1aa498c8932af5d1e307511bf9a23c6e545f510a70b07faaa1c9ff"
+      "sha256": "d64f3c31b13ff8da0c04b7c3e7bb0883cbaaee22a00e791302e5f19464fdb4ac"
     },
     {
       "log": "docs/oem-source-acceptance/network36-20261202/staged.txt",
       "count": 1,
-      "sha256": "1e253101fe89313805e0ff93f492b2e1386a8fdc2fe0714a96556a1323ad1c85"
+      "sha256": "6282c8608973d912f311cdf17f681d5d9e423090f722020e58fb3a575794661d"
     },
     {
       "log": "docs/oem-source-acceptance/ntp-20261209/ui.txt",
       "count": 2,
-      "sha256": "95bedfb4a11dea277366be28d16c576fea8b6028f8bcd79644b79d80c011a737"
+      "sha256": "eab68a74c7c93eac098446cc453a04373019a9e6ab7a4c48fbdd052ac844d892"
     },
     {
       "log": "docs/oem-source-acceptance/optional-20261201/optional.txt",
       "count": 3,
-      "sha256": "c29a2b25cc675ca04d7fa922adbac0c7bd6209c5d886a38af174f29933491fdd"
+      "sha256": "20872732226441e15562e3c4a4dd123b05a9cbc6f402cf1b1f404bd7dc6213de"
     },
     {
       "log": "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt",
       "count": 2,
-      "sha256": "61f07cf73a3a788d14ef678f1e15e3513812a114df21a3875e4551b5dc9ed9be"
+      "sha256": "8d29a111404be5318718a49cb50a87d82d3750f7da574d8f5f1eabc6d7819c2b"
     },
     {
       "log": "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt",
       "count": 2,
-      "sha256": "783dc83bae6ecc6e864d3b62fc53be11a511c53b6a707aaec632727041e9c4d2"
+      "sha256": "b54c86f08cfbc305fb95f81095b3efe831e8e1665e1285ce7005d4070014c338"
     },
     {
       "log": "docs/oem-source-acceptance/power-20261201/staged.txt",
       "count": 2,
-      "sha256": "04674c2a28a28b0c2b0a43c258f75fd579d0b07e0ff7f6dca422b65569557dc4"
+      "sha256": "83182c87ce1a008072816ffe2c798049beb802cc6d752f27c588c39e78e27867"
     },
     {
       "log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
       "count": 1,
-      "sha256": "49872cfa3728de9d1bc327727de08b7a21ce5c8e75d603b3b83bb316dfed24cb"
+      "sha256": "e77115ef438e7ab05591dbadabc950ccfc741fcf75be5cdda73f75ed287679a2"
     },
     {
       "log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
       "count": 1,
-      "sha256": "1d2d5325a4a299ec580f5894240caf95db69e130af8255e6bdca4bd7ee94bacc"
+      "sha256": "1145f02d91bbc1020f60ad55d1c91e434ab19ace504516958f09e9fc694c309e"
     },
     {
       "log": "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt",
       "count": 2,
-      "sha256": "d2c6a66619b507e6d5b1cf04f584d261bbb47bc752400ac097e439753112ca1a"
+      "sha256": "24aefe44838528be0167e5983d0cefb401db7c5a8deed29de47a715f192c7c7e"
     },
     {
       "log": "docs/oem-source-acceptance/restore-20261202/staged.txt",
       "count": 1,
-      "sha256": "9e3757c3e56ce7d11a06483b57ec5e73ff205b724d530e7c4b098b4f34371e25"
+      "sha256": "67b9ff17c9bf302a2d11bec206db42b75511430758cae3b5a91e0ecf31b51d11"
     },
     {
       "log": "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt",
       "count": 2,
-      "sha256": "0cf9bc5349af9c0cb8a7be369489a392864fb3076f560367fcb514df4ed1f0ea"
+      "sha256": "a14b47431b5ca42644014dcc9e9762e501d73341ee0b16d261d1d6ffe8157df1"
     },
     {
       "log": "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt",
       "count": 1,
-      "sha256": "1d0d3c42ba0b54b091ffafa465490d3d9d1d5be5b885a05ddc4adf0691ebe218"
+      "sha256": "a5b28dd273f0c708652818b76275f81d9752ed2d37e513d334119b5ddd7a37ad"
     },
     {
       "log": "docs/oem-source-acceptance/route-read-20261201/staged.txt",
       "count": 1,
-      "sha256": "29e8aea8649f0d01e8380215ab7312325c89c90a3d1203dadbda497b8905d3d4"
+      "sha256": "506b74bedebbb43f970a1576029aeda1c9179700f863059974a40ee820b6d991"
     },
     {
       "log": "docs/oem-source-acceptance/route-write-20261201/staged.txt",
       "count": 1,
-      "sha256": "e1013dedb5fda161f73924bd45d155853db76dd28db260d32d92cc72281f7b18"
+      "sha256": "acdcfa191b63d8ba266a1958bfc89fe3d5005d38c91cdc7a88f206c553b5ed1c"
     },
     {
       "log": "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
       "count": 2,
-      "sha256": "173f004aa990951abda4f2fc20bba361dec18197e5ae453b98803c945cda78bd"
+      "sha256": "6481e554c63555b24858c7a0f29ef761c3c182375bb383a9e988402f0a77d667"
     },
     {
       "log": "docs/oem-source-acceptance/session-20261202/password_lock.txt",
       "count": 2,
-      "sha256": "783dc83bae6ecc6e864d3b62fc53be11a511c53b6a707aaec632727041e9c4d2"
+      "sha256": "b54c86f08cfbc305fb95f81095b3efe831e8e1665e1285ce7005d4070014c338"
     },
     {
       "log": "docs/oem-source-acceptance/session-20261202/session-final.txt",
       "count": 4,
-      "sha256": "b384497ec03f73a1475966ffe13d705714a2f1efd2b109adcf8f411b6feda050"
+      "sha256": "df2da9303cd7a879c65a5fcb57348243cedf1d877f216167f36f0d25fe1099aa"
     },
     {
       "log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
       "count": 3,
-      "sha256": "5650a4ade02161ff41af699481975cd213160c5c1a0dc21d979f5d412bcbea20"
+      "sha256": "88be1b4ce2527185054c9f107c96356feccc4abbdc564c681b160c26fbb73d8d"
     },
     {
       "log": "docs/oem-source-acceptance/smb-disable-20261210/smb.txt",
       "count": 7,
-      "sha256": "f1f206abe1cf6fdbf35a43eb93ecb77db766eda943bb8f0d9ffdc0b5147f471f"
+      "sha256": "8bcf2bbadebb99da9d98f9325cdecbdbf4e763a8ce3add6a9f5db5a107449542"
     },
     {
       "log": "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt",
       "count": 1,
-      "sha256": "2b65bdb8614ba3a8d5e92b23a384a82a2ff45ca2ff993654753f459552342a98"
+      "sha256": "8d13c644b86dda7584c9853a123a62ec383665834b8ce7bd45a614655fd570f9"
     },
     {
       "log": "docs/oem-source-acceptance/survey-review-20261203/ui.txt",
@@ -341,12 +341,12 @@
     {
       "log": "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt",
       "count": 1,
-      "sha256": "a4102dc98cb789a66c3a5999fd4210cd44750a5afd6331b1cb20b5341d7048f2"
+      "sha256": "307710bfedadea9269ce5d24f40bf5a587e95e1bde9e7745445eaf55ad15f1f5"
     },
     {
       "log": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
       "count": 2,
-      "sha256": "ffb808c68cb496d9a947ec2c875fb88e56c6a9b8525ff2a4a20443d66bcb73a9"
+      "sha256": "dc14b787334b6b93dcdb23983bf8f99fd37946ed05a41bb8de5eadcf7994a7d1"
     }
   ],
   "hardware_uat": "not_run",

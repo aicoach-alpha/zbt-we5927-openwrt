@@ -2,7 +2,7 @@
   "schema": "oem-exact-combined-stage.v1",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "manifest_sha256": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
-  "source_stage_sha256": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
+  "source_stage_sha256": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
   "files": {
     "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
     "development-manifest.json": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
@@ -105,11 +105,11 @@
     "files/www/oem-tools/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
     "files/www/oem-tools/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
     "files/www/oem-tools/guest-check.js": "80756b35a41bcdccb6eae1b532ab775e1f4491b275a13c5e652a5eb4345d97d3",
-    "files/www/oem-tools/index.html": "bbf94bf990bcc1bc92b258acca772e6ccc8cdf12e30c6a450f93546d4493f0c3",
+    "files/www/oem-tools/index.html": "8a1d69986566a8b47f455c99f305b89070ffa32c92a19944d20e840f2519aef8",
     "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
     "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
     "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-    "files/www/oem-tools/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
+    "files/www/oem-tools/tools.js": "e6c7b4a8313f73715f37f572b0b21887ec1c08f1f08f76cd31f001ebc6ff8d0a",
     "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
     "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
     "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"

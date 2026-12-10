@@ -323,7 +323,9 @@ def optional_write_review_valid(op, row, reference, root=None):
         stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
-                and stage.get("after")==r["source_sha256"]["rebuild/oem-updated/frontend/tools.js"]
+                and stage.get("after")=="3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a"
+                and current_stage_valid(root,r,reference,("files/www/oem-tools/index.html","files/www/oem-tools/tools.js"))
+                and json.loads((root/CURRENT_STAGE).read_text())["files"]["files/www/oem-tools/tools.js"]==r["source_sha256"]["rebuild/oem-updated/frontend/tools.js"]
                 and "STAGED_OPTIONAL_TRANSACTIONS=5/5; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/optional-writes-20261201/transaction.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -344,6 +346,7 @@ def current_stage_valid(root, receipt, reference, components):
     return exact_stage_valid(proof, receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"],
                              reference, components)
 
+OPTIONAL_WRITE_FILES.update(CURRENT_STAGE_FILES)
 LTE_VIEW_FILES.update(CURRENT_STAGE_FILES)
 def lte_view_review_valid(op, row, reference, root=None):
     if (op not in LTE_VIEW_OPS or row.get("state") != LTE_VIEW_OPS[op]
@@ -1600,7 +1603,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)
+        current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

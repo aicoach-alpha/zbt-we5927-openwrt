@@ -2,7 +2,7 @@ test_confirm_receipt_single_flight_and_session (test_oem_optional_transaction_vi
 test_exact_staged_transaction_controls (test_oem_optional_transaction_view.OptionalTransaction.test_exact_staged_transaction_controls) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.911s
+Ran 2 tests in 0.275s
 
 OK
 STAGED_OPTIONAL_TRANSACTIONS=5/5; BROWSER_UAT=NOT_RUN

@@ -8,10 +8,10 @@
     "reboot": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f5dbde4c3e8484a9137f03d1610970dbc1f6d3f63904b54390dad3ef428bdc0d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "4cfc44dd1f533fc12f1111d3719680683c29f5a9e69e0c8caad276cf30b28efa",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json": "c93e3118a8074069e6ee025f3b6eb96796e9b45ec5592efb9f9370c93aedcc6d",
-    "docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json": "36f81d1a234c38b2f10bed0f782b45c3256dd830902f0d54b6c55848746c084d",
+    "docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json": "160e1644ce221342782d6f6a4a5c9e7ea993d486f12c5002754890328f2ded55",
     "docs/oem-source-acceptance/maintenance-20261209/historical-fixture-report.json": "b2e1a54dbc2100b76fa90dc376eb8c1e22b4e0a04461f7a05931aea51104a3c4",
     "rebuild/oem-updated/backend/verify-only.sh": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -19,8 +19,8 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/firmware-view.js": "cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
-    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
+    "rebuild/oem-updated/frontend/tools.js": "e6c7b4a8313f73715f37f572b0b21887ec1c08f1f08f76cd31f001ebc6ff8d0a",
+    "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31",
@@ -52,7 +52,7 @@
     "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt": "5edfd5653f891938adaab0c72b9fadd52989dfc057f085df646c102cf3f3fe9c",
     "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt": "66231424ccb196835c1615a0df88601b0302680ca2b3e1a11116d8fca08dbe32",
     "docs/oem-source-acceptance/maintenance-20261209/schedule.txt": "0c809f90e3d7b97acfcce5b156f6d61fbd84505de4ae824e70005bc8b51df23b",
-    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "b660a662c78d3d11f9bca1679ca7c10c2f3b4f49475326c737769f13e95725c9",
+    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "e16f61dda674a7bcba9dffb3526e09af1da11da801e2839108f7fd1ea2de8e75",
     "docs/oem-source-acceptance/maintenance-20261209/system.txt": "c51b3067e3b2641a4045fb6bd64397a64e776afb16023310b8d04ad5094377ff",
     "docs/source-acceptance/system_cron_scheduler.txt": "006ee6afe3390ec74702005a20210145d25edcbf685f383a4d701697cd0b7f1e",
     "docs/source-acceptance/system_manual_sysupgrade.txt": "070cf179ddacc7de282982a83b4ac06401b71d4d6e98f547c2e42fb6e872da1d"
