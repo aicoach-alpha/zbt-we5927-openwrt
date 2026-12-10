@@ -1420,7 +1420,8 @@ daemon() {
    if set_sim "$sim" >/dev/null 2>&1; then
      power_on || log "LTE cold-start modem power-on failed"
    else
-     log "LTE cold-start SIM selector failed; preserving modem power"
+     log "LTE cold-start SIM selector failed; deferring USB, DHCP and APN changes"
+     exit 1
    fi
    usb_repair
    # Start RNDIS DHCP independently of the serial control port.
