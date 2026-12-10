@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_disk_read_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import DISK_READ_FILES,DISK_READ_LOGS,disk_read_review_valid
+        op="get_disk"
+        row=self.a["operations"][op]
+        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+        self.assertIn(op,check(self.m,self.a)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in DISK_READ_FILES|set(DISK_READ_LOGS)|{"rebuild/oem-updated/disk-read-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(disk_read_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(disk_read_review_valid(op,row,"wrong-reference",root))
+            self.assertFalse(disk_read_review_valid("set_disk",row,self.a["reference_sha256"],root))
+            path=root/"rebuild/oem-updated/frontend/disk-view.js"
+            path.write_text(path.read_text()+"\\n// drift\\n")
+            self.assertFalse(disk_read_review_valid(op,row,self.a["reference_sha256"],root))
+
     def test_wan_write_exact_ci_and_stage_scope(self):
         import tempfile,shutil
         from prebuild_gate import WAN_WRITE_FILES,WAN_WRITE_LOGS,wan_write_review_valid

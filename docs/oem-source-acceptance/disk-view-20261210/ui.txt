@@ -1,0 +1,7 @@
+test_stage_and_gateway (test_oem_disk_exact_scope.DiskScope.test_stage_and_gateway) ... ok
+test_exact_disk_read_validation (test_oem_disk_view_staged.DiskView.test_exact_disk_read_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.960s
+
+OK

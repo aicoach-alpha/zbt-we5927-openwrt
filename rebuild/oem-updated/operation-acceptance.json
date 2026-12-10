@@ -198,10 +198,12 @@
       "candidate_review": "oem-mandatory-read-source-review.v1"
     },
     "get_disk": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt df and procfs",
-      "evidence": "scripts/tests/test_oem_monitor_reads.py",
-      "limitations": "Exact overlay/tmp mount inventory, df bounds, missing mount rejection; synthetic filesystem snapshots. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_monitor_reads.py; rebuild/oem-updated/disk-read-source-review.json",
+      "release_limitations": "Exact overlay/tmp mount inventory, df bounds, missing mount rejection; synthetic filesystem snapshots. Isolated fixture acceptance only. Only internal overlay/tmp read-only inventory; removal, unmount, physical storage accuracy and browser UAT are not accepted.",
+      "source_review": "Exact staged disk component, session/method checks, no destructive disk route, native df fixture and missing mount rejection. Source-only.",
+      "candidate_review": "oem-disk-read-only-exact-source-review.v1"
     },
     "get_dmz": {
       "state": "FIXTURE_PASS",
