@@ -39,6 +39,48 @@ log() {{ :; }}
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stdout, '')
 
+    def test_persistence_failure_restores_only_known_previous_selector(self):
+        for initial, persisted, restore_ok, expected in (
+            ("1", "1", True, ["gpio 0", "gpio 1"]),
+            ("1", "1", False, ["gpio 0", "gpio 1"]),
+            ("2", "1", True, ["gpio 0"]),
+            ("unknown", "1", True, ["gpio 0"]),
+            ("1", "2", True, ["gpio 0"]),
+        ):
+            with self.subTest(initial=initial, persisted=persisted, restore_ok=restore_ok):
+                with tempfile.TemporaryDirectory() as tmp:
+                    # GPIO and UCI are fixtures, not the live router.
+                    trace = Path(tmp) / "slot"
+                    trace.write_text(initial)
+                    stubs = f"""
+STATE='{tmp}/state'
+cfg() {{
+ case "$1" in
+ sim) if [ -f '{tmp}/failed' ]; then echo {persisted}; else echo 1; fi;;
+ sim_gpio) echo 46;;
+ sim1_value) echo 1;;
+ sim2_value) echo 0;;
+ esac
+}}
+selector_slot() {{ cat '{trace}'; }}
+gpio_set() {{
+ echo "gpio $2"
+ if [ "$2" = 1 ] && [ '{int(restore_ok)}' = 0 ]; then return 1; fi
+ if [ "$2" = 1 ]; then echo 1 > '{trace}'; else echo 2 > '{trace}'; fi
+}}
+uci() {{
+ [ "$2" = changes ] && return 0
+ [ "$4" = set ] && return 0
+ [ "$4" = commit ] && touch '{tmp}/failed'
+ return 1
+}}
+log() {{ :; }}
+"""
+                    result = simulate(stubs, "set_sim 2")
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout.splitlines(), expected)
+                    self.assertFalse(Path(tmp, "state").exists())
+
     def test_failed_rollback_stops_before_second_cycle(self):
         for ready in ('true', 'false'):
             stubs = f"""
