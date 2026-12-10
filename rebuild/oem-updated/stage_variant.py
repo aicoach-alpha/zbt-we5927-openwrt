@@ -309,6 +309,15 @@ def stage(image, out):
             if sha(old.encode()) != digest:
                 raise ValueError("OEM retired action anchor changed: " + name)
             edit_chunk(name, [(old, replacement)])
+        # Preserve native disk inventory only; reject stale/malformed replies.
+        disk_name = "chunk-054410f4.4ba087eb.js"
+        disk_old = (files / "www/assets/js" / disk_name).read_text()
+        start = disk_old.index("var s=function()",disk_old.index("ceea:function"))
+        end = disk_old.index(",n=c,a=",start)
+        disk_component = disk_old[start:end]
+        if sha(disk_component.encode()) != "b894e8cd46619015dec5abea4158b90a7aeff3d49b1e546658e1f1d25bc73614":
+            raise ValueError("OEM disk component changed")
+        edit_chunk(disk_name, [(disk_component,"var c="+(HERE/"frontend/disk-view.js").read_text().strip()+",s=c.render,d=[]")])
         # Retire both SMB edit components, including direct navigation.
         # Existing native inventory is the only supported service surface.
         smb_components = (
