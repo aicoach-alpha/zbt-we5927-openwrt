@@ -2,37 +2,37 @@ TAP version 13
 # Subtest: ping sends validated target and shows a failed command
 ok 1 - ping sends validated target and shows a failed command
   ---
-  duration_ms: 91.599616
+  duration_ms: 14.9795
   type: 'test'
   ...
 # Subtest: nslookup sends validated target and shows a failed command
 ok 2 - nslookup sends validated target and shows a failed command
   ---
-  duration_ms: 0.800432
+  duration_ms: 0.786711
   type: 'test'
   ...
 # Subtest: traceroute sends validated target and shows a failed command
 ok 3 - traceroute sends validated target and shows a failed command
   ---
-  duration_ms: 7.360183
+  duration_ms: 0.599283
   type: 'test'
   ...
 # Subtest: fixed HTTPS ignores host and distinguishes unverified connectivity
 ok 4 - fixed HTTPS ignores host and distinguishes unverified connectivity
   ---
-  duration_ms: 19.14932
+  duration_ms: 6.955519
   type: 'test'
   ...
 # Subtest: invalid input, duplicate clicks, late replies and permission errors
 ok 5 - invalid input, duplicate clicks, late replies and permission errors
   ---
-  duration_ms: 52.317081
+  duration_ms: 15.327331
   type: 'test'
   ...
 # Subtest: leaving the view before dispatch drops the queued diagnostic
 ok 6 - leaving the view before dispatch drops the queued diagnostic
   ---
-  duration_ms: 0.936499
+  duration_ms: 0.750814
   type: 'test'
   ...
 1..6
@@ -43,4 +43,4 @@ ok 6 - leaving the view before dispatch drops the queued diagnostic
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1699.491137
+# duration_ms 727.554296

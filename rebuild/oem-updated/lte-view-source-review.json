@@ -11,7 +11,7 @@
     "set_4g_sim": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "cdf9546b2cd3c4fc2269eaf419a2fc02ac82b8cf85690e34186548019e6a5974",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "1fae8e01b8aed386710ff63d660287d02715d468ca1ffb89bb1d79d518e8cbf7",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
@@ -21,7 +21,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "55eab7505611b0bd03a56db02db4a4e5ed48e772c65087017177a5c592748a46",
-    "rebuild/oem-updated/stage_variant.py": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
+    "rebuild/oem-updated/stage_variant.py": "6aa58604840593d8dacbb98cf4ae1db4a95b97cebc4cf95a5f709c1e02b5eea1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
@@ -52,7 +52,7 @@
     "docs/oem-source-acceptance/lte-view-20261201/counter.txt": "1deeaee8cceed4b0bc0d3655e731f0e32380bbe7282b76c9cf14383ebea19c2c",
     "docs/oem-source-acceptance/lte-view-20261201/logs.txt": "55065fe753346ee52e4d16e934a56c152b187eedc14825ff4b158ed98dcacbf4",
     "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt": "6b14323d8139c2b97e7de94b725480e6b55396c92db8575bc4f8dae7ba9e6699",
-    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "ec1a03d63ad2d149f25b311e272bb23d45cfae8b893a65f00767a72a81700bf5",
+    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "34a85e4234585c870111ec623bc27e1cb99ffd93f83b4752974129a6c4af509c",
     "docs/oem-source-acceptance/lte-view-20261201/modem.txt": "18880b7912ade6f1ec2613b84cd53100d4a0138f2a9376240d547e2953164c23",
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "fed617a3324a70c9575db47c39a413460b3afd10f2109b84a7e2e379751d955a",
     "docs/oem-source-acceptance/lte-view-20261201/poll.txt": "7fb3f083efa4a4c98368bd5d3931a5571db0f034f64e14b4161229dccced2007",

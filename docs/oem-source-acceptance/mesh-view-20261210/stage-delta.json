@@ -1,0 +1,12 @@
+{
+  "base_commit": "a71aaf45b047e6b5f059844e9ef1231df82d968b",
+  "candidate": "eb32b0e2a774409807c4cc618dce64715f0ef682",
+  "changes": {
+    "files/www/assets/js/chunk-35f2fde8.10293474.js": {
+      "before": "26d5373725e07da2bb8b8a178864bb54dbf41c76769ae3f5427c2fceb7e061ab",
+      "after": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923"
+    }
+  },
+  "file_count": 109,
+  "flash_allowed": false
+}

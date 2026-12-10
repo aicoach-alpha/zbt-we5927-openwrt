@@ -2,7 +2,7 @@ test_exact_dashboard_source (test_oem_monitor_source_review.MonitorSourceReview.
 test_gateway_scope_and_methods (test_oem_monitor_source_review.MonitorSourceReview.test_gateway_scope_and_methods) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 3.558s
+Ran 2 tests in 3.229s
 
 OK
 EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN

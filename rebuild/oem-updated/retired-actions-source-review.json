@@ -17,17 +17,17 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/menu_policy.py": "f0247cb896ca6061c6247a76216972c6c062b05c3fd7978d2461e1f4f0ba7d57",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "9128542ddba91e90128bec124e6cac58cc169bd3663d7eabb09f29d0e3541c3d",
+    "rebuild/oem-updated/stage_variant.py": "6aa58604840593d8dacbb98cf4ae1db4a95b97cebc4cf95a5f709c1e02b5eea1",
     "scripts/tests/test_oem_menu_policy.py": "98c23a04c5a32a4bd17043c22cad1c0cc0431be1b68f3082a51400cc8bd0ee24",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_retired_actions.py": "8d2d8ff0a6200084bf812c9cc68d2818a2834e06ae832d8f98d22e15be41adb0",
     "scripts/tests/test_oem_retired_staged_review.py": "cce8503543e68c6dbdfd386d317ca3becd125b1dd158b83e81b8cc8ebaf18887"
   },
   "logs": {
-    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "93b0ce39c10f59c997e50b976cab76eeb19baf4f26b65f8db3961dd8e4be872c",
+    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": "061a25f2ae3cc0d0d5b13897d519fe55cab2d4362f2cb9cf687ce49bfb3c11ee",
     "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": "d91a78ad617673f4b9779d18d7c270777a3a1d8dc860710a97e4d7c4d551ce3c",
     "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
-    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "cb458e8a67237b7b618c1fee128b1e755ad3500ef4f3f1e29497403f3caa0487"
+    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": "90b5f6807281e71f02421ac986b5fb9513fa761fe88848fbe7fa6605d8bf9f43"
   },
   "scope": "source_disabled_only",
   "hardware_uat": "not_run",
