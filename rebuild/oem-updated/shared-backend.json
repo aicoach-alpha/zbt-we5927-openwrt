@@ -67,9 +67,9 @@
     "source/veci-cellular-we5927/files/usr/libexec/veci-sms-send-one": "2fa48fb00d185bc32a50a41d29a6ed1b10be88de2ad8733efe24a912059d3eeb",
     "source/veci-cellular-we5927/files/usr/libexec/veci-sms-sent-history": "2cf28a23fbde16efd3acfc211308ca8e00835a1dc93f571f131f4dccf0c57e0c",
     "source/veci-cellular-we5927/files/usr/share/rpcd/acl.d/veci-cellular-we5927.json": "5a17e406ae3a8e6f0896a46d9152de47ee4b6932e2baf5944e4636549c5275bb",
-    "source/veci-wifi-guardian/Makefile": "c0bd6315cc30187d874bb98d7bddc9a08461a463cd0b5ea7cb623ab6342087fd",
-    "source/veci-wifi-guardian/files/etc/init.d/veci-wifi-guardian": "731132377b2b8ad74ec3ec72b8d5cd593ff64a416510b39dc6dd24424593d1ad",
-    "source/veci-wifi-guardian/veci-wifi-guardian": "4ef08e5eb5bcbb9bcdeca8705a0794af7401366e82598ece0d702892ba781355",
+    "source/veci-wifi-guardian/Makefile": "c0874eecf8fc0a59149b7214ea36f2d1b11b60839a05c4c66c6700b3d0562cfa",
+    "source/veci-wifi-guardian/files/etc/init.d/veci-wifi-guardian": "6a021116de61257717bf33553dc9a776cdc91dd96e29ccf1f0efa042fbbb1452",
+    "source/veci-wifi-guardian/veci-wifi-guardian": "75c5a730bb61f5b0638e21910a602339ed2be71ffc383598bd70274d4eb47111",
     "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
     "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
     "source/we5927-lte/files/etc/hotplug.d/usb/30-we5927-lte": "d0677344354f77a99886c39d1c17aee562d87e048093fe37e66a8d31c5040f48",
@@ -81,7 +81,8 @@
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
-    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de"
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
+    "source/veci-wifi-guardian/files/etc/config/veci_performance": "2fcd65971e91e2d12d884cc76cf31dc3b1fa9a208996327da608825841fdbd87"
   },
   "file_upstream_commits": {
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check": "1c874bcaf2f291e51283cbc630d399abeec7bde1",
