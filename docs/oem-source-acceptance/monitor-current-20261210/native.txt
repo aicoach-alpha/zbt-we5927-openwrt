@@ -1,0 +1,10 @@
+test_down_interfaces_cpu_and_disk (test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk) ... ok
+test_parallel_pairs_and_partial_failure (test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure) ... ok
+test_egress_rate_and_route_change (test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change) ... ok
+test_client_logs (test_oem_client_logs.ClientLogs.test_client_logs) ... ok
+test_ddns_log_requires_native_log_scope (test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 16.376s
+
+OK

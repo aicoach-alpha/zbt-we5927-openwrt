@@ -8,10 +8,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "app_home": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Native Linux interface counters and default route",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_egress_rate_and_route_change",
-      "limitations": "Measured elapsed egress byte rate and default route change gaps; real counters and actual egress pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_egress_rate_and_route_change; rebuild/oem-updated/dashboard-current-source-review.json; scripts/tests/test_oem_dashboard_log_current.py",
+      "release_limitations": "Measured elapsed egress byte rate and default route change gaps; real counters and actual egress pending. Isolated fixture acceptance only. Physical counters, end-to-end browser, session and device UAT remain unverified; no release authorization.",
+      "source_review": "Exact staged dashboard/log UI, source-to-package hashes, bounded native sampling, read-scope and log privacy fixtures passed. Offline source scope only.",
+      "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "bootflag": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -263,10 +265,12 @@
       "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_log_list": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.system:logs",
-      "evidence": "scripts/tests/test_oem_client_logs.py",
-      "limitations": "Bounded native log formatting and conservative suppression of sensitive records, not exhaustive privacy verification. Isolated fixture acceptance only; target and browser UAT pending."
+      "evidence": "scripts/tests/test_oem_client_logs.py; rebuild/oem-updated/dashboard-current-source-review.json; scripts/tests/test_oem_dashboard_log_current.py",
+      "release_limitations": "Bounded native log formatting and conservative suppression of sensitive records, not exhaustive privacy verification. Isolated fixture acceptance only; target and browser UAT pending. Physical counters, end-to-end browser, session and device UAT remain unverified; no release authorization.",
+      "source_review": "Exact staged dashboard/log UI, source-to-package hashes, bounded native sampling, read-scope and log privacy fixtures passed. Offline source scope only.",
+      "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "get_mac_blacklist": {
       "state": "FIXTURE_PASS",
@@ -475,10 +479,12 @@
       "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "get_system_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Linux procfs + veci.v2.wifi:info",
-      "evidence": "scripts/tests/test_oem_monitor_reads.py",
-      "limitations": "Measured CPU delta, memory, uptime, load and primary AP client count; synthetic proc snapshots only. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_monitor_reads.py; rebuild/oem-updated/dashboard-current-source-review.json; scripts/tests/test_oem_dashboard_log_current.py",
+      "release_limitations": "Measured CPU delta, memory, uptime, load and primary AP client count; synthetic proc snapshots only. Isolated fixture acceptance only. Physical counters, end-to-end browser, session and device UAT remain unverified; no release authorization.",
+      "source_review": "Exact staged dashboard/log UI, source-to-package hashes, bounded native sampling, read-scope and log privacy fixtures passed. Offline source scope only.",
+      "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "get_ttl": {
       "state": "FIXTURE_PASS",
@@ -567,10 +573,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_wizard_staging_refused"
     },
     "home_json": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Existing native OEM read adapters",
-      "evidence": "scripts/tests/test_oem_home_parallel.py",
-      "limitations": "Two concurrent fixed readers, safe missing-source fallback; actual target latency and original UI bindings pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_home_parallel.py; rebuild/oem-updated/dashboard-current-source-review.json; scripts/tests/test_oem_dashboard_log_current.py",
+      "release_limitations": "Two concurrent fixed readers, safe missing-source fallback; actual target latency and original UI bindings pending. Isolated fixture acceptance only. Physical counters, end-to-end browser, session and device UAT remain unverified; no release authorization.",
+      "source_review": "Exact staged dashboard/log UI, source-to-package hashes, bounded native sampling, read-scope and log privacy fixtures passed. Offline source scope only.",
+      "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "language_get": {
       "state": "SOURCE_COMPLETE",

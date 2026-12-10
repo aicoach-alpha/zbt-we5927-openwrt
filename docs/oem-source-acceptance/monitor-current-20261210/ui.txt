@@ -1,0 +1,9 @@
+test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure) ... ok
+test_read_scope_and_gateway (test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway) ... ok
+test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed) ... ok
+test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.864s
+
+OK

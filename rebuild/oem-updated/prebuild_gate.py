@@ -1083,6 +1083,62 @@ def firewall_defaults_review_valid(op,row,reference,root=None):
         return False
 
 
+DASHBOARD_CURRENT_OPS = dict.fromkeys(("get_system_status","app_home","home_json","get_log_list"),"SOURCE_COMPLETE")
+DASHBOARD_CURRENT_SCHEMA = "oem-dashboard-log-exact-source-review.v1"
+DASHBOARD_CURRENT_COMPONENTS = (
+    "files/www/assets/js/home.5db31f8c.js",
+    "files/www/assets/js/chunk-2d0b2c80.76530190.js",
+    "files/www/cgi-bin/webapi", "files/usr/libexec/oem-updated/home-adapter",
+    "files/usr/libexec/oem-updated/read-only-adapter")
+DASHBOARD_CURRENT_FILES = CURRENT_STAGE_FILES | {
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/home-adapter.sh",
+    "rebuild/oem-updated/backend/read-only-adapter.sh",
+    "rebuild/oem-updated/frontend/system-log-method.js",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "scripts/tests/test_oem_dashboard_log_current.py",
+    "scripts/tests/test_oem_dashboard_truth.py",
+    "scripts/tests/test_oem_system_log_staged.py",
+    "scripts/tests/test_oem_monitor_reads.py",
+    "scripts/tests/test_oem_home_parallel.py",
+    "scripts/tests/test_oem_network_reads.py",
+    "scripts/tests/test_oem_client_logs.py",
+    "scripts/tests/test_oem_module_status.py",
+}
+DASHBOARD_CURRENT_LOGS = {
+    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt":4,
+    "docs/oem-source-acceptance/monitor-current-20261210/native.txt":5,
+}
+def dashboard_current_review_valid(op,row,reference,root=None):
+    if (op not in DASHBOARD_CURRENT_OPS or row.get("state")!=DASHBOARD_CURRENT_OPS[op]
+            or row.get("candidate_review")!=DASHBOARD_CURRENT_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/dashboard-current-source-review.json").read_text())
+        if (r["schema"]!=DASHBOARD_CURRENT_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=DASHBOARD_CURRENT_OPS or r["scope"]!="read_only_dashboard_log_source_only"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run"
+                or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=DASHBOARD_CURRENT_FILES or set(r["logs"])!=set(DASHBOARD_CURRENT_LOGS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,count in DASHBOARD_CURRENT_LOGS.items():
+            log=(root/name).read_text()
+            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return current_stage_valid(root,r,reference,DASHBOARD_CURRENT_COMPONENTS)
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1117,6 +1173,7 @@ def check_candidate(manifest, acceptance):
                              or diagnostic_review_valid(op, row, manifest["reference_sha256"])
                              or ntp_review_valid(op, row, manifest["reference_sha256"])
                              or firewall_defaults_review_valid(op, row, manifest["reference_sha256"])
+                             or dashboard_current_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1134,7 +1191,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

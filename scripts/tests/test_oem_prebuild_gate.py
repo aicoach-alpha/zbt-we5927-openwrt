@@ -20,6 +20,25 @@ class PrebuildGate(unittest.TestCase):
         self.assertIn("get_module_status", blocked)
         self.assertIn("full_ui_integration", gates)
 
+    def test_current_dashboard_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import DASHBOARD_CURRENT_OPS,DASHBOARD_CURRENT_FILES,DASHBOARD_CURRENT_LOGS,dashboard_current_review_valid
+        ops=set(DASHBOARD_CURRENT_OPS)
+        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in DASHBOARD_CURRENT_FILES|set(DASHBOARD_CURRENT_LOGS)|{"rebuild/oem-updated/dashboard-current-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            for op in ops:
+                row=self.a["operations"][op]
+                self.assertTrue(dashboard_current_review_valid(op,row,self.a["reference_sha256"],root))
+                self.assertFalse(dashboard_current_review_valid(op,row,"wrong-reference",root))
+            path=root/"rebuild/oem-updated/frontend/system-log-method.js"
+            path.write_text(path.read_text()+"\\n// drift\\n")
+            self.assertFalse(dashboard_current_review_valid("get_log_list",self.a["operations"]["get_log_list"],self.a["reference_sha256"],root))
+
     def test_firewall_defaults_exact_source_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import FIREWALL_DEFAULTS_OPS,FIREWALL_DEFAULTS_FILES,FIREWALL_DEFAULTS_LOGS,firewall_defaults_review_valid
