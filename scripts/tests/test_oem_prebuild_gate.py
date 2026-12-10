@@ -576,11 +576,18 @@ class PrebuildGate(unittest.TestCase):
             path.write_text(path.read_text()+"\n// drift\n")
             self.assertFalse(imei_review_valid("get_imei",row,self.a["reference_sha256"],root))
 
-    def test_smb_inventory_keeps_write_and_release_locked(self):
+    def test_smb_inventory_cannot_authorize_write_and_release(self):
         import tempfile,shutil
         from prebuild_gate import SMB_INVENTORY_FILES,SMB_INVENTORY_LOGS,smb_inventory_review_valid
         self.assertNotIn("get_samba_info",check_candidate(self.m,self.a)[1])
-        self.assertIn("set_samba_status",check_candidate(self.m,self.a)[1])
+        # Disable-next-boot has independent source evidence. Inventory
+        # acceptance alone must not authorize it, nor allow live release.
+        self.assertNotIn("set_samba_status",check_candidate(self.m,self.a)[1])
+        self.assertIn("set_samba_status",check(self.m,self.a)[1])
+        import copy
+        inventory_only=copy.deepcopy(self.a)
+        inventory_only["operations"]["set_samba_status"].pop("candidate_review")
+        self.assertIn("set_samba_status",check_candidate(self.m,inventory_only)[1])
         self.assertIn("get_samba_info",check(self.m,self.a)[1])
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
