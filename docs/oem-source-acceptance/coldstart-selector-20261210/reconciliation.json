@@ -1,0 +1,118 @@
+{
+  "base_commit": "faaa68e1c92f2919c7003bac42a16d5da98b7d9c",
+  "upstream_commit": "58257c230fc27a6775bbdad8c66ab49e4e1a321f",
+  "changed_native_modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "wan_native_module_unchanged": true,
+  "wan_native_module_sha256": "78f02adae120f4d8949d399261d5737274283114ab0e1314281afedfa4c1cea1",
+  "scope_logs": {
+    "rebuild/oem-updated/imei-source-review.json": [
+      "docs/oem-source-acceptance/imei-20261203/masked.txt",
+      "docs/oem-source-acceptance/imei-20261203/privileged.txt",
+      "docs/oem-source-acceptance/imei-20261203/ui.txt"
+    ],
+    "rebuild/oem-updated/lte-view-source-review.json": [
+      "docs/oem-source-acceptance/lte-view-20261201/counter.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/logs.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/modem.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/poll.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/signal.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/writes.txt"
+    ],
+    "rebuild/oem-updated/watchdog-source-review.json": [
+      "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      "docs/oem-source-acceptance/lte-view-20261201/writes.txt",
+      "docs/oem-source-acceptance/network35-20261202/read.txt",
+      "docs/oem-source-acceptance/network35-20261202/staged.txt"
+    ],
+    "rebuild/oem-updated/wan-write-source-review.json": [
+      "docs/oem-source-acceptance/wan-write-20261210/staged.txt"
+    ]
+  },
+  "executed": [
+    {
+      "file": "docs/oem-source-acceptance/imei-20261203/masked.txt",
+      "count": 1,
+      "sha256": "d9910a56d5c563786a4a3dee3a2c9ee1053fac910eb557d28200ac055408ac1f"
+    },
+    {
+      "file": "docs/oem-source-acceptance/imei-20261203/privileged.txt",
+      "count": 1,
+      "sha256": "dea89e50064f7c5685ac060c68f4b157ad581cad638ca77db2dc6b0b335d1001"
+    },
+    {
+      "file": "docs/oem-source-acceptance/imei-20261203/ui.txt",
+      "count": 1,
+      "sha256": "e4d1682034503c9777370d5642ff73eb176e09962587966044f2769f9532fed2"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/counter.txt",
+      "count": 1,
+      "sha256": "1deeaee8cceed4b0bc0d3655e731f0e32380bbe7282b76c9cf14383ebea19c2c"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/logs.txt",
+      "count": 1,
+      "sha256": "55065fe753346ee52e4d16e934a56c152b187eedc14825ff4b158ed98dcacbf4"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt",
+      "count": 1,
+      "sha256": "6b14323d8139c2b97e7de94b725480e6b55396c92db8575bc4f8dae7ba9e6699"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      "count": 3,
+      "sha256": "2bc2480dcd7d7d8218a8df988b4a1f400f68e6be52cf845f9c4d2cb66784ad02"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/modem.txt",
+      "count": 16,
+      "sha256": "18880b7912ade6f1ec2613b84cd53100d4a0138f2a9376240d547e2953164c23"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      "count": 1,
+      "sha256": "fed617a3324a70c9575db47c39a413460b3afd10f2109b84a7e2e379751d955a"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/poll.txt",
+      "count": 1,
+      "sha256": "7fb3f083efa4a4c98368bd5d3931a5571db0f034f64e14b4161229dccced2007"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/signal.txt",
+      "count": 1,
+      "sha256": "8fe7b39f6254e6d32d9abc679780eaa7d223ab40b2aea6fd3dc62ee60db2f853"
+    },
+    {
+      "file": "docs/oem-source-acceptance/lte-view-20261201/writes.txt",
+      "count": 1,
+      "sha256": "3ede42491e59a1d081232a7d41fffeb823b22c8d64f221dc5e2efb02bb5a6bc2"
+    },
+    {
+      "file": "docs/oem-source-acceptance/network35-20261202/read.txt",
+      "count": 2,
+      "sha256": "f07ba67a6f489e9dd0369b1943c006e31b474e210bb2dca318427f66833a19b5"
+    },
+    {
+      "file": "docs/oem-source-acceptance/network35-20261202/staged.txt",
+      "count": 1,
+      "sha256": "f2d6f3fe2f9a00dfd95fb137d136b03400ece6d779a2ac488e892697f08cc9d1"
+    },
+    {
+      "file": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      "count": 2,
+      "sha256": "5134cf42ffd8ec7e3924977bca29f9e3f233f7541f105a92fc5d7d3f73321255"
+    }
+  ],
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

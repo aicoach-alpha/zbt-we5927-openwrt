@@ -3,7 +3,7 @@ test_single_action_refresh_and_receipts (test_oem_lte_view.LteView.test_single_a
 test_staged_lte_poll_and_action_contract (test_oem_lte_view.LteView.test_staged_lte_poll_and_action_contract) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 2.687s
+Ran 3 tests in 1.823s
 
 OK
 EXACT_LTE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN

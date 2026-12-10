@@ -1,6 +1,6 @@
 test_independent_decimal_counters (test_oem_lte_counter_boundary.CounterBoundary.test_independent_decimal_counters) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.329s
+Ran 1 test in 2.634s
 
 OK
