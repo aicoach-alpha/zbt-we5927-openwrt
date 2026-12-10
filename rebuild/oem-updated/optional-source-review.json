@@ -17,7 +17,7 @@
     "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
     "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
     "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
@@ -32,7 +32,7 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "420b0913f870aa33a2a421ad39c7d8eed8221d18770939b907de6a44dbca11da",
+    "docs/oem-source-acceptance/optional-20261201/optional.txt": "c29a2b25cc675ca04d7fa922adbac0c7bd6209c5d886a38af174f29933491fdd",
     "docs/oem-source-acceptance/optional-20261201/ddns.txt": "5002215f4c1bd24c8d2c6cf180fb089cdc726ec37d558a40458ca2a5fce7b0dd",
     "docs/oem-source-acceptance/optional-20261201/sqm.txt": "5b996cbb68a2a5a847b3584dc73497ad9673ea2af362c3e4ea4abe3733846c57",
     "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "02d1cc43d8864cb6f838c7326441d494684b2138edeadbdd7d5a84ecac9d77e2",

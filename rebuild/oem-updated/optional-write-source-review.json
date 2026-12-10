@@ -17,7 +17,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/optional-view.js": "f183da8bf314111111c76863c261b9f393f628740b0ffbaa87b68885a763c2f4",
     "rebuild/oem-updated/frontend/tools.js": "3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
@@ -27,7 +27,7 @@
     "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "fd0a817ba107321b97ed1007ea491958bb4646ee77a2d9551866a3391d349c04",
+    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "61f07cf73a3a788d14ef678f1e15e3513812a114df21a3875e4551b5dc9ed9be",
     "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "2387784bd9bd0e756709ce33ab489f3770f1c094cd7d59bf0577724796ae5f97",
     "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "cf8594d03fdfa39110198bd5dfad331832bfc3bd96a247ef41878cccb952a618",
     "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "7c1ccc39d77640d9930c2367dc7659fa664e2fb84509c90fb9908878060b85f0"

@@ -11,7 +11,7 @@
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/frontend/route-view.js": "e947841a6b22682bb491174b1815ea4ad73aa93c7c9d91bae9118ad257c45c50",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes": "cffcc7b124b806c0182a5770e1ee1f836e274eb7265571136607b566c2687c23",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json": "f4ceaff61b58e31ac7c93484055d88bce670da1799fdd1aa81ea0b38257efa18",
@@ -25,12 +25,12 @@
     "scripts/tests/test_oem_route_view.py": "bf82471d72f99943b45e7cbf8768eb392980705a896ba593f892c1ea730d8f57",
     "scripts/tests/test_owner_routes_acceptance.py": "abfa936334f48d9677b083a92bcc1ed62e1342298315ea6139f840f2c4d5f903",
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f5dbde4c3e8484a9137f03d1610970dbc1f6d3f63904b54390dad3ef428bdc0d",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/static_routes_policy.txt": "5ec1f2f1c14bdd3e9b5de2998669dd788c7fcd453a5d699f63e5487c96f7a522",
-    "docs/oem-source-acceptance/route-write-20261201/staged.txt": "6ea2774ae2b954e5e90d6aaac8209bf10a69b56ed55800021751a358c839435f",
+    "docs/oem-source-acceptance/route-write-20261201/staged.txt": "e1013dedb5fda161f73924bd45d155853db76dd28db260d32d92cc72281f7b18",
     "docs/oem-source-acceptance/route-write-20261201/route-adapter.txt": "a7598be24193faf3967acf6dce2d094b1cb81a50b1462e8ce7503d6e1cc80e50",
     "docs/oem-source-acceptance/route-write-20261201/route-ui.txt": "bdc6626374f2fa606737d73db9a6d74ef429bfd5d5c03e1d85523904a95fb2d9"
   },

@@ -14,7 +14,7 @@
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/firmware-view.js": "cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a",
     "rebuild/oem-updated/frontend/traffic-view.js": "9982aeb29ecea9815f0627e6f891fa77766f0725b3776620970413dd78e89b36",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe": "de0c50024bf99f9bf3723f460075c8ccd3c1ea78bec566288fb2f3c5e01796e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json": "6ac441515a7b90f8887d3b8e5c5b0340d3bf47134c779d37b41823514671de33",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc": "3160e026e1b262e122207f2a9a141d1b3ed057ffe4bc3bc953817a1c326bd812",
@@ -26,7 +26,7 @@
     "scripts/tests/test_owner_24x7_observability_native.py": "856d07bc56147ab3e45e09d309759301127b6c6a9d0013768d7431d6f1db32fa"
   },
   "logs": {
-    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "a505745d2640fea4fb5a08ce7d0f37a373ee12b20f4254d40a5de89e657b3312",
+    "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt": "904f64813227bce7e3217563a447df60fb6f847ef0406314909fec7b68cd5c16",
     "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt": "fedf0d2d704f56bb8453c1e913ba5649bd9e61e81d428824b3d7b889137eea0d",
     "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt": "fe6ef52374d0cc4835f000b985f02cb6cf90b820a17ee289d2d4cec8a65e8705",
     "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt": "88da0941f8b723bbe3fa8cc65302354baa5d1a0b058b4d1484221a834b9e263d",

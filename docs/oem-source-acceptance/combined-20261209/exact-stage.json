@@ -1,11 +1,11 @@
 {
   "schema": "oem-exact-combined-stage.v1",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-  "manifest_sha256": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
-  "source_stage_sha256": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+  "manifest_sha256": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
+  "source_stage_sha256": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
   "files": {
     "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
-    "development-manifest.json": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+    "development-manifest.json": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
     "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
     "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -51,7 +51,7 @@
     "files/www/assets/js/chunk-2d0c11c7.1bbced5d.js": "1f3e7dcbd1ccb95eca74892dc3e0edb455c3d7b0ad3bb44c4ea4795190b7e629",
     "files/www/assets/js/chunk-2d0c4a94.805a5d25.js": "3a79348791ec7d971a39321c1bce62945674e630fbfc007c710f60ab22304c56",
     "files/www/assets/js/chunk-2d0c8fa4.ea2af3a8.js": "e92f0b48707169935a9d3c4cf43c951127afe378d58769bdb0e07f3170115590",
-    "files/www/assets/js/chunk-2d0d091d.e25d2087.js": "52e993df41e03a8c59d8199b5285dd46942edd70d332a08a7b6d78403d9be1eb",
+    "files/www/assets/js/chunk-2d0d091d.e25d2087.js": "48a346f72b5f1e45c7d263b5ec865f299458551184bb10435d6eaf7dbdadd73c",
     "files/www/assets/js/chunk-2d0d5c3d.e0e941eb.js": "85798ebe2a091f9a9c49cafa139d954ba4c34a9a4ae901707bb00bb1b69813be",
     "files/www/assets/js/chunk-2d0d6200.6fca3f4f.js": "59460d7281a50d628e58ed29c9809df273e04d171e6f540e32538534fe055666",
     "files/www/assets/js/chunk-2d0dac93.ea499f5a.js": "f16eb0aaafc41597cad70eb87892466a94ace9b04609e2226850d38650cf4c5b",

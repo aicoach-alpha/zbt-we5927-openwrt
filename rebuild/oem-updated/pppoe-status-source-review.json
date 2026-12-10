@@ -9,13 +9,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f5dbde4c3e8484a9137f03d1610970dbc1f6d3f63904b54390dad3ef428bdc0d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/pppoe-status-methods.js": "462f85efbf0c7b42327bbd09658ec53e4471eb49adc23d283b1dd17afb94c14b",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
     "scripts/tests/test_native_pppoe_provider.py": "b78a4cd2fcccc5c2fe659413d1d10a3396107c0b80e8bca1fdb1dcc1dd6172a9",
@@ -27,6 +27,6 @@
   "logs": {
     "docs/oem-source-acceptance/pppoe-status-20261210/status-adapter.txt": "c41e826e7f6f1433828612d4d81c5b3d7d8886e4df27084ccef6aac5b85cd356",
     "docs/oem-source-acceptance/pppoe-status-20261210/status-native.txt": "e423277ad0a201a9796751351617a7d15470b5ab090ca582bd36839aa0f17b54",
-    "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt": "9cbb6abf9d8f44685488e3e5bce7892c90ef095a1c913b9cd86cebddd426c3ec"
+    "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt": "d2c6a66619b507e6d5b1cf04f584d261bbb47bc752400ac097e439753112ca1a"
   }
 }

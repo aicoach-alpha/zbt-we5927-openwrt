@@ -9,12 +9,12 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "008c154e8e61ac5559a1d6c930e9d1c3fe57eda8b5abb36e533f7ca29219b240",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f5dbde4c3e8484a9137f03d1610970dbc1f6d3f63904b54390dad3ef428bdc0d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "7c81eae0e9d8e1df587841476ecaa20715befb5579253c0f053a85a2436501d0",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/mesh-view.js": "0df2fd2bece60ae52b76a198e02a8f8d33dfb128ee4cd096a7ce36239e5e9304",
-    "rebuild/oem-updated/stage_variant.py": "78137c4140a7cfefd7f3b981daf8ee8b795f9268684668100e5f92629d79c3f9",
+    "rebuild/oem-updated/stage_variant.py": "004a306cf09ed6b9e5093d906558b9aaf9723475a2a7251569400e874d5b217e",
     "scripts/tests/test_oem_mesh_exact_scope.py": "8455f611087cc85b1d673b1d3983f311413f2cc2c49615f5031e5667ac9f7da8",
     "scripts/tests/test_oem_mesh_view_staged.py": "806b4961f1cf91b6c492ffcdd42b1b18729d0cce701c29a1ac6b3d471cdf0ed3",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
@@ -22,6 +22,6 @@
   },
   "logs": {
     "docs/oem-source-acceptance/mesh-view-20261210/native.txt": "f3fdb481102330a593793f7b7a5ed5fd981d4c7bdf96b99f1a6daa65ba07f133",
-    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "e38629572c593414a4293f89b1928b4812fcacecc3f25288721ea611f9eb2016"
+    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "0ffa75d5bd824815b35bd7ecbaadca208a2b3e23f7fcdeaa75ac94ba670ef2e0"
   }
 }

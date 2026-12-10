@@ -1,0 +1,18 @@
+{
+  "base_commit": "220a1e85368e8e3ae73b145fc5b5a51b64d71f22",
+  "candidate": "670e7f2e5ac340e4af74f9704564bb74f62e349d",
+  "changes": {
+    "development-manifest.json": {
+      "before": "1e1f14050bb0b469a1f12c5ee76a952f792c815444909866c4f7facced228db4",
+      "after": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144"
+    },
+    "files/www/assets/js/chunk-2d0d091d.e25d2087.js": {
+      "before": "52e993df41e03a8c59d8199b5285dd46942edd70d332a08a7b6d78403d9be1eb",
+      "after": "48a346f72b5f1e45c7d263b5ec865f299458551184bb10435d6eaf7dbdadd73c"
+    }
+  },
+  "file_count": 109,
+  "transport_route_count_before": 138,
+  "transport_route_count_after": 139,
+  "flash_allowed": false
+}
