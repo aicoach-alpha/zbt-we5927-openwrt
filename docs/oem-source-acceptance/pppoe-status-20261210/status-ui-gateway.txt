@@ -1,0 +1,7 @@
+test_status_truth_and_lifecycle (test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle) ... ok
+test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.157s
+
+OK

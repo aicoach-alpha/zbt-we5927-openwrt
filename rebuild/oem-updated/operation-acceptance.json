@@ -387,10 +387,12 @@
       "source_review": "Exact native read contract, malformed snapshot rejection, GET-only authorization, and staged dashboard patch verified. No physical topology, browser or live rates accepted."
     },
     "get_pppoe_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.interfaces:pppoeStatus",
-      "evidence": "scripts/uat/test-interfaces-host.py; scripts/tests/test_owner_interfaces_acceptance.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state",
-      "limitations": "Configured/live PPPoE state and stale address clearing; actual Ethernet session pending. Isolated fixture acceptance only."
+      "evidence": "scripts/uat/test-interfaces-host.py; scripts/tests/test_owner_interfaces_acceptance.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_network_reads.py#NetworkReads.test_guest_and_pppoe_read_state; rebuild/oem-updated/pppoe-status-source-review.json",
+      "release_limitations": "Configured/live PPPoE state and stale address clearing; actual Ethernet session pending. Isolated fixture acceptance only. Manual read-only observation; live session and Internet reachability are not established by source tests.",
+      "source_review": "Exact staged six-state status and lifecycle, gateway method/session scope, real isolated native provider and adapter tests; stale IPv4 and malformed state rejected.",
+      "candidate_review": "oem-pppoe-native-status-read-only-review.v1"
     },
     "get_pptp_msg": {
       "state": "FIXTURE_PASS",

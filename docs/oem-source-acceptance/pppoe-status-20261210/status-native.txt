@@ -1,0 +1,6 @@
+test_discovery_and_status_never_create_session (test_native_pppoe_provider.NativePppoeProvider.test_discovery_and_status_never_create_session) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.195s
+
+OK

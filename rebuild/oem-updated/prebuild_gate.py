@@ -1484,6 +1484,63 @@ def pppoe_discovery_review_valid(op,row,reference,root=None):
         return False
 
 
+PPPOE_STATUS_OPS={"get_pppoe_status":"SOURCE_COMPLETE"}
+PPPOE_STATUS_SCHEMA="oem-pppoe-native-status-read-only-review.v1"
+PPPOE_STATUS_FILES=CURRENT_STAGE_FILES|{
+    "rebuild/oem-updated/stage_variant.py",
+    "rebuild/oem-updated/frontend/pppoe-status-methods.js",
+    "rebuild/oem-updated/backend/webapi",
+    "rebuild/oem-updated/backend/read-only-adapter.sh",
+    "rebuild/oem-updated/backend/write-adapter.sh",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json",
+    "scripts/tests/test_oem_pppoe_status_staged.py",
+    "scripts/tests/test_oem_pppoe_exact_scope.py",
+    "scripts/tests/test_oem_module_status.py",
+    "scripts/tests/test_native_pppoe_provider.py",
+    "scripts/tests/test_oem_network_reads.py",
+}
+PPPOE_STATUS_DIR="docs/oem-source-acceptance/pppoe-status-20261210/"
+PPPOE_STATUS_TESTS={
+    PPPOE_STATUS_DIR+"status-ui-gateway.txt":(
+        "test_status_truth_and_lifecycle (test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle) ... ok",
+        "test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok",
+    ),
+    PPPOE_STATUS_DIR+"status-native.txt":(
+        "test_discovery_and_status_never_create_session (test_native_pppoe_provider.NativePppoeProvider.test_discovery_and_status_never_create_session) ... ok",
+    ),
+    PPPOE_STATUS_DIR+"status-adapter.txt":(
+        "test_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok",
+    ),
+}
+def pppoe_status_review_valid(op,row,reference,root=None):
+    if (op not in PPPOE_STATUS_OPS or row.get("state")!=PPPOE_STATUS_OPS[op]
+            or row.get("candidate_review")!=PPPOE_STATUS_SCHEMA
+            or not row.get("release_limitations") or not row.get("source_review")):
+        return False
+    root=root or Path(__file__).resolve().parents[2]
+    try:
+        r=json.loads((root/"rebuild/oem-updated/pppoe-status-source-review.json").read_text())
+        if (r["schema"]!=PPPOE_STATUS_SCHEMA or r["reference_sha256"]!=reference
+                or r["operations"]!=PPPOE_STATUS_OPS or r["scope"]!="native_status_read_only_internet_unverified"
+                or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
+                or set(r["source_sha256"])!=PPPOE_STATUS_FILES or set(r["logs"])!=set(PPPOE_STATUS_TESTS)):
+            return False
+        for name,digest in (r["source_sha256"]|r["logs"]).items():
+            path=root/name
+            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
+                return False
+        for name,expected in PPPOE_STATUS_TESTS.items():
+            log=(root/name).read_text()
+            if tuple(x for x in log.splitlines() if x.startswith("test_"))!=expected or f"Ran {len(expected)} test" not in log or "\nOK\n" not in log or "skipped" in log:
+                return False
+        return current_stage_valid(root,r,reference,(
+            "files/www/assets/js/chunk-4f3e33ae.e79f6535.js","files/www/cgi-bin/webapi",
+            "files/usr/libexec/oem-updated/read-only-adapter","files/usr/libexec/oem-updated/write-adapter"))
+    except (OSError,ValueError,KeyError,TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1525,6 +1582,7 @@ def check_candidate(manifest, acceptance):
                              or mesh_read_review_valid(op, row, manifest["reference_sha256"])
                              or pppoe_action_review_valid(op, row, manifest["reference_sha256"])
                              or pppoe_discovery_review_valid(op, row, manifest["reference_sha256"])
+                             or pppoe_status_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
@@ -1542,7 +1600,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)
+        current_ops=set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
