@@ -47,7 +47,7 @@ function clearSession() {
   globalThis.VeciUplink?.reset?.();
   globalThis.OemWifiObservation?.reset?.();
   pppoeRevision="";el("pppoe-profile").reset();el("pppoe-save").disabled=true;el("pppoe-result").textContent="";
-  ttlRevision='';el('ttl-form').reset();el('ttl-save').disabled=true;el('ttl-result').textContent='';
+  ttlRevision='';el('ttl-refresh').disabled=false;el('ttl-form').reset();el('ttl-save').disabled=true;el('ttl-result').textContent='';
   macRevision=''; el('mac-form').reset(); el('mac-save').disabled=true; el('mac-result').textContent='';
   fwRevision=''; el('fw-save').disabled=true; el('offload-save').disabled=true; el('fw-form').reset(); el('offload-form').reset(); el('fw-result').textContent='';
   globalThis.VeciGuestCheck?.reset?.();
@@ -407,27 +407,45 @@ el('ddns-check').onclick=async()=>{
 };
 
 let ttlRevision='';
+function validTtl(value){
+  return typeof value==='string' && /^[1-9][0-9]{0,2}$/.test(value) && Number(value)<=255;
+}
+function validTtlStatus(x){
+  return x && x.scope==='lan_to_wan_ipv4_forward' && x.packet_verified==='false' &&
+    /^[0-9a-f]{64}$/.test(x.revision||'') && validTtl(x.local_ipv4_default_ttl) &&
+    ['rule_present','rule_absent','unexpected_rule','configured_not_loaded','unknown'].includes(x.runtime) &&
+    (x.ttl_enabled==='1' ? validTtl(x.ttl_cnt) : x.ttl_enabled==='0' && x.ttl_cnt==='');
+}
 el('ttl-refresh').onclick=async()=>{
   const token=sid,b=el('ttl-refresh');if(!token||b.disabled)return;
   b.disabled=true;ttlRevision='';el('ttl-save').disabled=true;
   try{
     const x=await oem('get_ttl',undefined,token);
-    if(!/^[0-9a-f]{64}$/.test(x.revision||'')||!['0','1'].includes(x.ttl_enabled))throw Error('TTL policy unavailable');
+    if(!validTtlStatus(x))throw Error('TTL policy unavailable');
     ttlRevision=x.revision;el('ttl-enabled').checked=x.ttl_enabled==='1';
-    el('ttl-value').value=x.ttl_cnt||'64';el('ttl-save').disabled=false;
+    el('ttl-value').value=x.ttl_cnt;el('ttl-save').disabled=false;
     el('ttl-result').textContent='Runtime: '+x.runtime+'; local default TTL: '+x.local_ipv4_default_ttl+'; packet behavior not verified.';
   }catch(e){if(sid===token)el('ttl-result').textContent=e.message;}
-  finally{b.disabled=false;}
+  finally{if(sid===token)b.disabled=false;}
 };
 el('ttl-form').onsubmit=async e=>{
-  e.preventDefault();const token=sid,revision=ttlRevision;if(!token||!revision)return;
-  const enabled=el('ttl-enabled').checked,ttl=el('ttl-value').value;
+  e.preventDefault();const token=sid,revision=ttlRevision,b=el('ttl-refresh');
+  if(!token||!revision||b.disabled)return;
+  const enabled=el('ttl-enabled').checked,ttl=enabled?el('ttl-value').value:'';
+  if(enabled&&!validTtl(ttl)){el('ttl-result').textContent='Enter a TTL from 1 to 255.';return;}
   if(!window.confirm('Apply IPv4 forwarding TTL policy? Firewall reload may briefly interrupt connections.'))return;
-  ttlRevision='';el('ttl-save').disabled=true;clearFirewall();
+  ttlRevision='';b.disabled=true;el('ttl-save').disabled=true;clearFirewall();
+  el('ttl-result').textContent='Checking policy…';
   try{
     const x=await oem('set_ttl',{ttl_enabled:enabled?'1':'0',ttl_cnt:ttl,revision,confirmation:enabled?'ENABLE_FORWARD_TTL':'DISABLE_FORWARD_TTL'},token);
-    if(sid===token)el('ttl-result').textContent='Policy saved. Runtime: '+x.runtime+'; packet verification pending.';
+    const runtime=enabled?'rule_present':'rule_absent';
+    if(x.runtime!==runtime||x.packet_verified!=='false')throw Error('TTL change unconfirmed. Refresh the policy.');
+    const observed=await oem('get_ttl',undefined,token);
+    if(!validTtlStatus(observed)||observed.runtime!==runtime||observed.ttl_cnt!==ttl||observed.ttl_enabled!==(enabled?'1':'0'))
+      throw Error('TTL readback mismatch. Refresh the policy.');
+    if(sid===token)el('ttl-result').textContent='Policy confirmed by readback. Packet verification pending.';
   }catch(e){if(sid===token)el('ttl-result').textContent=e.message;}
+  finally{if(sid===token)b.disabled=false;}
 };
 
 el('sqm-form').onsubmit=async e=>{

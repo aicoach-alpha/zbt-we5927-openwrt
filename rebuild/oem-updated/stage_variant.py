@@ -698,7 +698,7 @@ def stage(image, out):
             '<article><h2>IPv4 forwarding TTL (optional)</h2><p>Default disabled. Scope: LAN to WAN forwarding only, not locally originated traffic. Flow offload must be disabled.</p>'
             '<button id="ttl-refresh" type="button">Baca TTL</button><form id="ttl-form">'
             '<label><input id="ttl-enabled" type="checkbox">Enable forwarding TTL policy</label>'
-            '<label>TTL (1–255)<input id="ttl-value" type="number" min="1" max="255" required value="64"></label>'
+            '<label>TTL (1–255)<input id="ttl-value" type="number" min="1" max="255"></label>'
             '<button id="ttl-save" disabled>Simpan TTL</button></form><p id="ttl-result" role="status"></p></article>'
             '<article><h2>Ethernet PPPoE profile</h2><p>Save for next manual activation. LTE settings are preserved. Credentials are never returned to the browser.</p>'
             '<button id="pppoe-refresh" type="button">Baca status PPPoE</button><form id="pppoe-profile" autocomplete="off">'
