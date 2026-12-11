@@ -22,9 +22,9 @@ GROUPS={
     "policy_ui_gateway":(
         "test_oem_policy_inventory_view.PolicyInventoryView.test_all_five_read_contracts_and_lifecycle",
         "test_oem_policy_inventory_gateway.PolicyGateway.test_read_only_policy_routes"),
-    "acl_native":("test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",),
-    "parent_native":("test_oem_policy_reads.PolicyReads.test_policy_and_route",),
-    "mac_native":("test_oem_firewall_inventory.FirewallInventory.test_snapshot",),
+    "acl_native":("test_oem_policy_read_scoped.ACLInventory.test_acl_read",),
+    "parent_native":("test_oem_policy_read_scoped.ParentInventory.test_parent_read",),
+    "mac_native":("test_oem_policy_read_scoped.MACInventory.test_mac_read",),
 }
 
 def select(changed):
@@ -68,9 +68,12 @@ def main():
     a.output.mkdir(parents=True,exist_ok=False)
     (a.output/"impact.json").write_text(json.dumps(impact,indent=2)+"\n")
     # Deliberately bounded to two independent offline workers.
+    def native_groups():
+        return [run_group(n,t,a.new_package,a.output) for n,t in groups.items() if n!="policy_ui_gateway"]
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        jobs=[pool.submit(run_group,n,t,a.new_package,a.output) for n,t in groups.items()]
-        results=[f.result() for f in jobs]
+        ui=pool.submit(run_group,"policy_ui_gateway",groups["policy_ui_gateway"],a.new_package,a.output)
+        native=pool.submit(native_groups)
+        results=[ui.result(),*native.result()]
     report={"schema":"oem-targeted-development-run.v1","changed_files":impact["changed_files"],
         "groups":results,"all_selected_pass":all(x["ok"] for x in results),
         "full_regression_run":False,"acceptance_modified":False,"release_authorized":False,"flash_allowed":False}
