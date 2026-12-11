@@ -25,6 +25,9 @@ class CompleteRomSourceMap(unittest.TestCase):
                 destination=self.rom/inside
                 destination.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(ROOT/original,destination)
+        link=self.rom/"etc/rc.d/S78veci-wifi-guardian"
+        link.parent.mkdir(parents=True,exist_ok=True)
+        link.symlink_to("../init.d/veci-wifi-guardian")
     def test_39_active_sources_have_exact_compiled_image_path_and_bytes(self):
         self.assertEqual(len(module.FEATURES),39)
         self.assertNotIn("lte_ussd",module.FEATURES)
@@ -45,6 +48,24 @@ class CompleteRomSourceMap(unittest.TestCase):
             config.symlink_to(external, target_is_directory=True)
             self.assertIn("ROM_PATH_ESCAPES_ROOT:system_ipv6_off_by_default:etc/config/veci2_ipv6",
                           module.check(self.rom))
+
+    def test_guardian_boot_files_are_mandatory(self):
+        init=self.rom/"etc/init.d/veci-wifi-guardian"
+        config=self.rom/"etc/config/veci_performance"
+        self.assertTrue(init.is_file())
+        self.assertTrue(config.is_file())
+        link=self.rom/"etc/rc.d/S78veci-wifi-guardian"
+        self.assertTrue(link.is_symlink())
+        link.unlink()
+        self.assertIn("GUARDIAN_STARTUP_LINK_INVALID",module.check(self.rom))
+        link.symlink_to("../init.d/other")
+        self.assertIn("GUARDIAN_STARTUP_LINK_INVALID",module.check(self.rom))
+        link.unlink();link.symlink_to("../init.d/veci-wifi-guardian")
+        config.unlink()
+        self.assertIn("ROM_MISSING_OR_WRONG_SIZE:firmware_network_watchdog:etc/config/veci_performance",module.check(self.rom))
+        shutil.copyfile(ROOT/"source/veci-wifi-guardian/files/etc/config/veci_performance",config)
+        data=bytearray(init.read_bytes());data[0]^=1;init.write_bytes(data)
+        self.assertIn("ROM_DIFFERENT_FROM_VERIFIED_SOURCE:firmware_network_watchdog:etc/init.d/veci-wifi-guardian",module.check(self.rom))
 
     def test_any_missing_runtime_sends_fail_closed(self):
         target=self.rom/"usr/libexec/rpcd/veci.v2.observability"

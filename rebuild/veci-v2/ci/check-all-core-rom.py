@@ -70,7 +70,9 @@ FEATURES={
  "addon_enable_disable":[(RTL+"veci2-addon","usr/libexec/rpcd/veci.v2.addon"),
                          (RTL+"veci2-services","usr/libexec/rpcd/veci.v2.services")],
  "firmware_network_watchdog":[(WE+"usr/sbin/we5927-lte","usr/sbin/we5927-lte"),
-                               (GUARD+"veci-wifi-guardian","usr/sbin/veci-wifi-guardian")],
+                               (GUARD+"veci-wifi-guardian","usr/sbin/veci-wifi-guardian"),
+                               (GUARD+"files/etc/init.d/veci-wifi-guardian","etc/init.d/veci-wifi-guardian"),
+                               (GUARD+"files/etc/config/veci_performance","etc/config/veci_performance")],
  "firmware_gpio_hardware_watchdog":[(RTL+"veci2-gpio-watchdog","usr/libexec/veci2-gpio-watchdog"),
                                     (RTL+"veci2-watchdog-status","usr/libexec/rpcd/veci.v2.watchdog")],
  "firmware_24x7_observability":[(RTL+"veci2-observe","usr/libexec/veci2-observe"),
@@ -169,6 +171,16 @@ def check(rom:Path, verified=None)->list[str]:
             elif verified is not None:
                 verified.append({"module":name, "source":relative_source,
                                  "rom":relative_rom, "sha256":image_digest})
+    startup=rom/"etc/rc.d/S78veci-wifi-guardian"
+    try:
+        valid_startup=(startup.parent.resolve().is_relative_to(root)
+                       and startup.is_symlink()
+                       and str(startup.readlink())=="../init.d/veci-wifi-guardian"
+                       and startup.resolve(strict=True)==(rom/"etc/init.d/veci-wifi-guardian").resolve(strict=True))
+    except (OSError,RuntimeError,ValueError):
+        valid_startup=False
+    if not valid_startup:
+        errors.append("GUARDIAN_STARTUP_LINK_INVALID")
     for forbidden in ("www/cgi-bin/luci","www/luci-static","usr/share/luci"):
         if (rom/forbidden).exists():
             errors.append("LUCI_PRESENT:"+forbidden)

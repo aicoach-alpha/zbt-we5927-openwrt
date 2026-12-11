@@ -26,6 +26,8 @@ class AllUiAssetsRomGate(unittest.TestCase):
     for original,relative in entries:
      dst=rom/relative;dst.parent.mkdir(parents=True,exist_ok=True)
      shutil.copyfile(ROOT/original,dst)
+   link=rom/"etc/rc.d/S78veci-wifi-guardian"
+   link.parent.mkdir(parents=True,exist_ok=True);link.symlink_to("../init.d/veci-wifi-guardian")
    self.assertEqual(mod.check(rom),[])
    (rom/"www/veci2/veci-design.css").unlink()
    problems=mod.check(rom)
