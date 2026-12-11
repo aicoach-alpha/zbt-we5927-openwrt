@@ -4,7 +4,10 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import adapter_modules as modules
 
-# Initial explicit coverage; unknown changed modules require review.
+# Only identical test sets on the same candidate and adapter may share a run.
+CLIENT_POLICY = ("test_oem_client_policy_writes.ClientPolicyWrites.test_client_policy_mutations_and_receipts",)
+FIREWALL_WRITES = ("test_oem_firewall_writes.FirewallWrites.test_firewall_writes_and_response_checks",)
+WIFI_WRITES = ("test_oem_wifi_writes.WifiWrites.test_wifi_mutation_response_and_acl",)
 TESTS = {
     ("read", "search_ctcode_and_channals"):(
         "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels",),
@@ -12,6 +15,23 @@ TESTS = {
         "test_oem_optional_reads.OptionalReads.test_openvpn",),
     ("read", "get_redirect_dnat"):(
         "test_oem_forward_inventory_scoped.ForwardInventory.test_forward_inventory",),
+    ("read", "getWiFi2"): ("test_oem_network_reads.NetworkReads.test_wifi_config_reports_native_uplink_without_key",),
+    ("read", "get_wifi_client"): ("test_oem_client_logs.ClientLogs.test_client_logs",),
+    ("read", "get_arp"): ("test_oem_network_reads.NetworkReads.test_arp_lan_only",),
+    ("read", "get_mptcp_info"): ("test_oem_network_reads.NetworkReads.test_mptcp_read_never_claims_aggregation",),
+    ("read", "get_acl_rule"): ("test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",),
+    ("read", "get_ttl"): ("test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",),
+    ("read", "get_mac_blacklist"): ("test_oem_firewall_inventory.FirewallInventory.test_snapshot",),
+    ("read", "get_dmz"): ("test_oem_native_reuse.NativeReuse.test_dmz_native_translation",),
+    ("write", "set_wifi_client"): CLIENT_POLICY,
+    ("write", "set_mac_blacklist"): CLIENT_POLICY,
+    ("write", "set_acl_rule"): CLIENT_POLICY,
+    ("write", "set_parents_ctrl_rule"): CLIENT_POLICY,
+    ("write", "setWiFi2"): WIFI_WRITES,
+    ("write", "set_wifi_power"): WIFI_WRITES,
+    ("write", "set_wifi_guest"): ("test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",),
+    ("write", "set_dmz"): FIREWALL_WRITES,
+    ("write", "set_redirect_dnat"): FIREWALL_WRITES,
 }
 
 def verified(root, variant):
@@ -69,8 +89,26 @@ def run_group(candidate, output, name, ids):
          "seconds":round(time.monotonic()-started,3),"log_sha256":digest(path),
          "test_source_sha256":{t:digest(candidate/"scripts/tests"/(t.split(".")[0]+".py")) for t in ids},
          "adapter_sha256":digest(candidate/(modules.ADAPTER if name.startswith("read.") else modules.WRITE_ADAPTER))}
-    (output/(name+".json")).write_text(json.dumps(row,indent=2)+"\n")
     return row
+
+def run_selected(candidate, output, groups, workers):
+    batches = {}
+    for name, ids in sorted(groups.items()):
+        key = (name.split(".", 1)[0], tuple(ids))
+        batches.setdefault(key, []).append(name)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        jobs = [(names, pool.submit(run_group, candidate, output, names[0], ids))
+                for (_, ids), names in batches.items()]
+        rows = []
+        for names, job in jobs:
+            row = job.result()
+            for name in names:
+                if name != names[0]:
+                    (output / (name + ".txt")).write_bytes((output / (names[0] + ".txt")).read_bytes())
+                record = dict(row, group=name, log_group=names[0])
+                (output / (name + ".json")).write_text(json.dumps(record, indent=2) + "\n")
+                rows.append(record)
+    return rows
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -89,9 +127,7 @@ def main():
         print(json.dumps(info["requires_review"]));return 2
     if not info["groups"]:
         print("No adapter changes; no adapter tests selected.");return 0
-    with ThreadPoolExecutor(max_workers=a.workers) as pool:
-        futures=[pool.submit(run_group,candidate,output,name,ids) for name,ids in sorted(info["groups"].items())]
-        rows=[f.result() for f in futures]
+    rows = run_selected(candidate, output, info["groups"], a.workers)
     result={"schema":"oem-adapter-development-result.v1","groups":rows,
             "all_selected_pass":bool(rows) and all(r["ok"] for r in rows),
             "full_regression_run":False,"acceptance_modified":False,"flash_allowed":False}

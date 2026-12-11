@@ -63,7 +63,7 @@ class AdapterModules(unittest.TestCase):
         with self.assertRaises(ValueError):m.partition(data.replace(m.START,b'case "$op" in\n',1))
 
 class AdapterDevelopmentSelection(unittest.TestCase):
-    def test_only_three_registered_groups_selected(self):
+    def test_pr35_registered_groups_selected(self):
         import adapter_development as d
         names=["get_openvpn_status","get_redirect_dnat","search_ctcode_and_channals"]
         groups,review=d.selection("read",{"all_modules_require_review":False,"changed_modules":names})
@@ -74,7 +74,7 @@ class AdapterDevelopmentSelection(unittest.TestCase):
         import adapter_development as d
         for variant,report in [
             ("read",{"all_modules_require_review":True,"changed_modules":["get_openvpn_status"]}),
-            ("write",{"all_modules_require_review":False,"changed_modules":["set_acl_rule"]}),
+            ("write",{"all_modules_require_review":False,"changed_modules":["set_unknown"]}),
             ("read",{"all_modules_require_review":False,"changed_modules":["get_unknown"]}),
         ]:
             groups,review=d.selection(variant,report)
@@ -86,3 +86,19 @@ class AdapterDevelopmentSelection(unittest.TestCase):
         self.assertEqual(p["groups"],{})
         self.assertEqual(p["requires_review"],[])
         self.assertFalse(p["flash_allowed"])
+
+    def test_same_candidate_shares_one_failure_across_identical_write_tests(self):
+        import adapter_development as d
+        from unittest.mock import patch
+        names = ["set_wifi_client", "set_mac_blacklist", "set_acl_rule", "set_parents_ctrl_rule"]
+        groups, review = d.selection("write", {"all_modules_require_review": False, "changed_modules": names})
+        self.assertFalse(review)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(d, "run_group", return_value={"ok": False}) as run:
+            (Path(tmp) / "write.set_acl_rule.txt").write_text("failed")
+            rows = d.run_selected(ROOT, Path(tmp), groups, 2)
+            for name in groups:
+                self.assertEqual((Path(tmp) / (name + ".txt")).read_text(), "failed")
+            run.assert_called_once()
+            self.assertEqual({row["group"] for row in rows}, set(groups))
+            self.assertEqual(len({row["log_group"] for row in rows}), 1)
+            self.assertFalse(any(row["ok"] for row in rows))

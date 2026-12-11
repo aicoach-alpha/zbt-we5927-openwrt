@@ -22,7 +22,9 @@ generated runtime artifacts. Initial migration is byte-identical.
    runs explicitly registered offline tests. --workers 2 permits bounded
    parallelism. Group logs and source digests are saved independently.
 
-Initial coverage maps the three read repairs in PR 35. Unregistered changed
+The registry includes the three PR 35 reads and 17 additional read/write groups.
+Identical test lists within one adapter and candidate run once. Each group
+retains its log and JSON. Count distinct log_group values for executions. Unregistered changed
 groups and shared helper or dispatch changes require review. Other repository
 changes require separate dependency assessment.
 
