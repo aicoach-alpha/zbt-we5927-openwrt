@@ -127,3 +127,36 @@ compares actual package inventories and rejects unexpected output deltas.
 A comment-only disk stager change was restaged and all 109 files matched.
 This does not relax historical global stager receipt checks: source acceptance
 migration for changed staging code still requires independent review.
+
+## Semantic-preserving stager equivalence (2026-12-12)
+
+A non-behavioral local stager edit must not require broad native replay
+solely because the original Python file digest changed. Generate the proof
+only from the original accepted actual stage and a newly staged actual
+candidate:
+
+```sh
+python3 rebuild/oem-updated/stager_equivalence.py OLD_ROOT NEW_ROOT OLD_PACKAGE NEW_PACKAGE VENDOR_IMAGE
+```
+
+The candidate must have byte-exact stage-module assembly. Capture checks the
+original historical exact-stage receipt, both actual packages, identical AST
+(including type comments), local component boundaries and identical complete
+stage inventories. Store the generated proof as
+`rebuild/oem-updated/stager-equivalence.json` alongside the candidate's new
+exact-stage receipt, not in place of historical receipts. Every consumer
+rechecks old source digest, historical proof digest when present, exact
+current source and package receipt, AST and component assembly. Missing,
+stale, changed-output or behavior-changing proof fails closed.
+The candidate CLI continues to check the actual complete package.
+
+Eight sensitive scopes (maintenance, session, restore, backup-export,
+firmware-traffic, diagnostics and the two PPPoE native CI-bound scopes)
+remain strict. Unmigrated legacy validators and signed/release conditions
+are unchanged. This mechanism deliberately does not authorize substantive
+stager edits, shared code changes, or acceptance promotion.
+
+Actual disk comment-only proof: all 109 stage files identical, 64/84
+migrated operations retain source evidence, 20 remain strict. Optimized
+repeated exact-byte AST/compile caching: 32.089s to 2.680s on this local
+fixture. No mutable acceptance result, path or timestamp cache.

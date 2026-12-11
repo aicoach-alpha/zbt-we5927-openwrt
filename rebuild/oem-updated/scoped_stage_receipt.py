@@ -103,6 +103,7 @@ SCOPES = (TUNNEL, DISK, MESH, ROUTE_READ, IMEI, WAN_READ, SMB_INVENTORY, DASHBOA
           PPPOE_ACTION, PPPOE_DISCOVERY, WAN_WRITE, FIRMWARE_TRAFFIC, MONITOR,
           BOARD_GUEST, OPTIONAL_READ, BACKUP_EXPORT, RESTORE, DIAGNOSTICS, SESSION,
           SURVEY, MAINTENANCE)
+STRICT_STAGER_SCOPES = frozenset(("maintenance","session","restore","backup-export","firmware-traffic","diagnostics","pppoe-action","pppoe-discovery"))
 PILOT, LEGACY, OPS = TUNNEL.receipt, TUNNEL.legacy, frozenset(TUNNEL.operations)
 
 def read_file(root, name):
@@ -128,9 +129,13 @@ def adapter_scope(root, variant, groups):
             "modules": {name: hashes[name] for name in groups},
             "all_module_hashes": hashes}
 
-def current(root, legacy, reference):
+def current(root, legacy, reference, allow_equivalence=False):
     proof = load(root, PROOF)
-    if not exact_valid(proof, legacy["source_sha256"][STAGER], reference, BACKEND):
+    expected=legacy["source_sha256"][STAGER]
+    if allow_equivalence:
+        from stager_equivalence import equivalent_hash
+        expected=equivalent_hash(root,legacy,reference,proof) or expected
+    if not exact_valid(proof, expected, reference, BACKEND):
         raise ValueError("invalid current stage")
     for dest, source in BACKEND.items():
         if proof["files"].get(dest) != digest(read_file(root, source)):
@@ -147,10 +152,14 @@ def snapshot(root, legacy, reference, scope=TUNNEL):
         raise ValueError("legacy receipt missing stager dependency")
     # A scope with no legacy adapter input is bound by the actual captured
     # complete baseline stage, never by an unverified source-only hash.
+    allow_equivalence=scope.name not in STRICT_STAGER_SCOPES
+    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence)
+    from stager_equivalence import equivalent_hash
+    if allow_equivalence and equivalent_hash(root,legacy,reference,proof):
+        excluded.add(STAGER)
     for name, expected in (legacy["source_sha256"] | legacy["logs"]).items():
         if name not in excluded and digest(read_file(root, name)) != expected:
             raise ValueError("legacy dependency drift: " + name)
-    proof = current(root, legacy, reference)
     excluded_stage = {ADAPTERS[v][2] for v, _ in scope.groups}
     return {"schema": SCHEMA, "reference_sha256": reference,
             "operations": sorted(scope.operations),

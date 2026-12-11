@@ -6,6 +6,7 @@ require complete review. Component changes still require an actual restage.
 import argparse
 import ast
 import json
+from functools import lru_cache
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -61,6 +62,10 @@ ASSETS={
 }
 # SMB includes additional shared vendor form patches; keep it strict.
 def partition(data):
+    return dict(_partition_bytes(data))
+
+@lru_cache(maxsize=8)
+def _partition_bytes(data):
     ast.parse(data)
     lines=data.splitlines(keepends=True)
     starts=[0];names=["shared-prefix"]
@@ -69,7 +74,7 @@ def partition(data):
         if len(hits)!=1 or hits[0]<=starts[-1]:
             raise ValueError("unknown or reordered stager boundary: "+name)
         starts.append(hits[0]);names.append(name)
-    return {name:b"".join(lines[a:b]) for name,a,b in zip(names,starts,starts[1:]+[len(lines)])}
+    return tuple((name,b"".join(lines[a:b])) for name,a,b in zip(names,starts,starts[1:]+[len(lines)]))
 
 def export(data,directory):
     parts=partition(data)
@@ -88,6 +93,10 @@ def assemble(directory):
     parts={n:(directory/(n+".part")).read_bytes() for n in names}
     result=b"".join(parts.values())
     if partition(result)!=parts:raise ValueError("staging boundary mismatch")
+    return _compiled_bytes(result)
+
+@lru_cache(maxsize=8)
+def _compiled_bytes(result):
     compile(result,str(STAGER),"exec")
     return result
 
