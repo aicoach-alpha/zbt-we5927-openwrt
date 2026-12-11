@@ -22,13 +22,13 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
     "source/we5927-lte/Makefile": "3b3ec53bdf38ea96733cd6ef7d82f77cfa96454791a499467e68bae82d4cfa05",
     "source/we5927-lte/files/etc/config/we5927_lte": "a4a212ca925e1b7bc491c37ff2dc467f37d400384968d275444d90802d9cc09a",
-    "source/we5927-lte/files/usr/sbin/we5927-lte": "4ce36059ccd49942f6a7545397fb289ff1c25511f6251d31519edda02c0e79c6"
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10"
   },
   "logs": {
-    "docs/oem-source-acceptance/imei-20261203/masked.txt": "a752cd1f48236614b9d4d5c6ef94df697174f1c88871ed0ee172a0926dd7a98f",
-    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "ab297bb28e2e1885c1b3ba8641ad10bd7dcd574aa4cf16ab5cbbe51387243007",
-    "docs/oem-source-acceptance/imei-20261203/ui.txt": "0422b036d528771257e1e8838b443f05887d5fbacbecde96c29b358628b0d268",
-    "docs/source-acceptance/lte_rndis_data.txt": "9941eb39f98afaddd107b87ca1b45a2471f796bd634d3067cb9c59ce70fba804"
+    "docs/oem-source-acceptance/imei-20261203/masked.txt": "6e593dcd2132423b0d1f79f2332d43d57530918be28b4c1936879fa8e42bc727",
+    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "0ed49aa05140e869459b4831e4706a4ce4d3c6a705b46ec7f5aa882e0179cbe8",
+    "docs/oem-source-acceptance/imei-20261203/ui.txt": "6bcbd155cdea0371620c96d5d18ac6c171be5651f4fa0ef850d5b0ca56fc9730",
+    "docs/source-acceptance/lte_rndis_data.txt": "815f9290d75ae327eeacc1e99409ab7be3404e2eaf29310807cbd5f25530a793"
   },
   "scope": "masked_cached_identity_read_only_source",
   "browser_uat": "not_run",

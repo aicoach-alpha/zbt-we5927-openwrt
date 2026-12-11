@@ -1,0 +1,112 @@
+{
+  "base_commit": "2a985421fc153c0ea250658df438c34913f69694",
+  "source_runtime_commit": "ac3bdebf4429396bf6c51592d27cdf4b70458660",
+  "native_receipt_commit": "915f52a26e58b7143244fbea84ec8d987359f3e1",
+  "source_scopes": [
+    "imei-source-review.json",
+    "lte-view-source-review.json",
+    "wan-write-source-review.json",
+    "watchdog-source-review.json"
+  ],
+  "native_modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "exact_package_unchanged": true,
+  "executed": [
+    [
+      "docs/oem-source-acceptance/imei-20261203/masked.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/imei-20261203/privileged.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/imei-20261203/ui.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/counter.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/logs.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      true,
+      3,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/modem.txt",
+      true,
+      16,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/poll.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/signal.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/lte-view-20261201/writes.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/network35-20261202/read.txt",
+      true,
+      2,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/network35-20261202/staged.txt",
+      true,
+      1,
+      0
+    ],
+    [
+      "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      true,
+      2,
+      0
+    ]
+  ],
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

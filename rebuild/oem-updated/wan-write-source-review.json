@@ -22,7 +22,7 @@
     "rebuild/oem-updated/frontend/interface-status-methods.js": "42e11b02b929354b69f4df120c35885f943d56f1c1f1cbaf26b37f387a4f8ab8",
     "rebuild/oem-updated/frontend/wan-read-method.js": "096fde661b62bf565b2c22a7968c9d6c5a6de31f36b6c057fcf137f9b53bfdc3",
     "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
-    "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "f9909348fa14ff9585cdfd9a8db7caa667a18fb0090a9139778e668e1f677de6",
+    "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "e071906393e1d13547c6abebcf1fdac855218d035953c64ada17c1b98c689f8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
@@ -39,6 +39,6 @@
   "logs": {
     "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt": "94753c6f8664614e5ab21d2331b5f48a7c85693f7c0750f1487cc728ec8e60eb",
     "docs/oem-source-acceptance/wan-write-20261210/run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
-    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "464fb8cee56fffe764073354555d425752ae4313c3057091a33e87c8029bf9b0"
+    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "47dd4281156bbb6357d0bdbc31011e3cc3c3598a2c413781e5f0d7f833a8b97b"
   }
 }

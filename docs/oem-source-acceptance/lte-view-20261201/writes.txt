@@ -1,6 +1,6 @@
 test_policy_and_sim_adapter (test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 36.559s
+Ran 1 test in 22.162s
 
 OK
