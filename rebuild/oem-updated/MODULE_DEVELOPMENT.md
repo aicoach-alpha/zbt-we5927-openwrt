@@ -33,3 +33,15 @@ change. The development lane never grants acceptance, modifies historical
 receipts, or approves firmware installation. Authoritative acceptance and
 release gates remain unchanged. Migration of those gates to dependency-bound
 proofs requires review of complete dependency closure, not merely smaller hashes.
+
+## Exact-input development retry
+
+For a clean baseline, candidate and runner checkout, append --checkpoint to
+the initial --run invocation. On retry, pass --resume /path/previous-report
+and a fresh output directory. Successful groups are reused only if the full
+checkout identities, plan, tool fingerprints, environment fingerprint, exact
+test source, adapter and recorded log still match. Missing, failing or invalid
+groups run again. Inputs changing during the execution cause the run to fail.
+Keep both output directories. This does not authenticate evidence against a
+malicious local writer and does not replace source acceptance or release UAT.
+The same entire candidate is required; a new source commit needs a fresh run.
