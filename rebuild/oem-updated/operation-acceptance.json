@@ -316,10 +316,12 @@
       "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
     },
     "get_n2n_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt UCI/netifd public profile inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_n2n_inventory_and_link_state",
-      "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_n2n_inventory_and_link_state; rebuild/oem-updated/tunnel-inventory-source-review.json",
+      "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Passive count and public profile observation only. No service provisioning, tunnel setup, live connectivity, browser or hardware acceptance.",
+      "source_review": "Current exact supplemental inventory UI and authenticated GET-only gateway tested; isolated libubox serialization, count and credential non-disclosure verified. No write operation accepted.",
+      "candidate_review": "oem-optional-passive-profile-count-review.v1"
     },
     "get_nat_acceleration": {
       "state": "SOURCE_COMPLETE",
@@ -443,22 +445,28 @@
       "source_review": "Exact staged vendor inventory navigation, native tools and adapter fixtures. No share or credential disclosure; startup disable adapter tests timed out and write acceptance remains pending."
     },
     "get_ss_dns": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt Shadowsocks UCI public profile inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory",
-      "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory; rebuild/oem-updated/tunnel-inventory-source-review.json",
+      "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Passive count and public profile observation only. No service provisioning, tunnel setup, live connectivity, browser or hardware acceptance.",
+      "source_review": "Current exact supplemental inventory UI and authenticated GET-only gateway tested; isolated libubox serialization, count and credential non-disclosure verified. No write operation accepted.",
+      "candidate_review": "oem-optional-passive-profile-count-review.v1"
     },
     "get_ss_redir": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt Shadowsocks UCI public profile inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory",
-      "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory; rebuild/oem-updated/tunnel-inventory-source-review.json",
+      "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Passive count and public profile observation only. No service provisioning, tunnel setup, live connectivity, browser or hardware acceptance.",
+      "source_review": "Current exact supplemental inventory UI and authenticated GET-only gateway tested; isolated libubox serialization, count and credential non-disclosure verified. No write operation accepted.",
+      "candidate_review": "oem-optional-passive-profile-count-review.v1"
     },
     "get_ss_tunnel_info": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt Shadowsocks UCI public profile inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory",
-      "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
+      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_shadowsocks_profile_inventory; rebuild/oem-updated/tunnel-inventory-source-review.json",
+      "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Passive count and public profile observation only. No service provisioning, tunnel setup, live connectivity, browser or hardware acceptance.",
+      "source_review": "Current exact supplemental inventory UI and authenticated GET-only gateway tested; isolated libubox serialization, count and credential non-disclosure verified. No write operation accepted.",
+      "candidate_review": "oem-optional-passive-profile-count-review.v1"
     },
     "get_static_dhcp": {
       "state": "SOURCE_COMPLETE",

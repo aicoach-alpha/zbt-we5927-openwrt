@@ -39,6 +39,27 @@ class PrebuildGate(unittest.TestCase):
             path.write_text(path.read_text()+"\\n// drift\\n")
             self.assertFalse(disk_read_review_valid(op,row,self.a["reference_sha256"],root))
 
+    def test_passive_tunnel_inventory_scope_and_drift(self):
+        import tempfile,shutil
+        from prebuild_gate import TUNNEL_INVENTORY_FILES,TUNNEL_INVENTORY_TESTS,TUNNEL_INVENTORY_OPS,tunnel_inventory_review_valid
+        for op in TUNNEL_INVENTORY_OPS:
+            self.assertNotIn(op,check_candidate(self.m,self.a)[1])
+            self.assertIn(op,check(self.m,self.a)[1])
+        for op in ("get_n2n","set_n2n","set_l2tp","set_pptp"):
+            self.assertIn(op,check_candidate(self.m,self.a)[1])
+        row=self.a["operations"]["get_n2n_status"]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for name in TUNNEL_INVENTORY_FILES|set(TUNNEL_INVENTORY_TESTS)|{"rebuild/oem-updated/tunnel-inventory-source-review.json"}:
+                dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(BASE.parents[1]/name,dest)
+            self.assertTrue(tunnel_inventory_review_valid("get_n2n_status",row,self.a["reference_sha256"],root))
+            self.assertFalse(tunnel_inventory_review_valid("set_n2n",row,self.a["reference_sha256"],root))
+            self.assertFalse(tunnel_inventory_review_valid("get_n2n_status",row,"wrong-reference",root))
+            log=root/"docs/oem-source-acceptance/tunnel-inventory-20261211/native.txt"
+            log.write_text(log.read_text()+"\n# drift\n")
+            self.assertFalse(tunnel_inventory_review_valid("get_n2n_status",row,self.a["reference_sha256"],root))
+
     def test_mesh_read_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import MESH_READ_FILES,MESH_READ_LOGS,mesh_read_review_valid
