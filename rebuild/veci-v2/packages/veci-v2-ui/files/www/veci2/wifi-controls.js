@@ -12,10 +12,18 @@
     fixed.channel.selectedIndex = -1;
     const observed = data.client_observation || {};
     const stationList = el('station-list');
-    switch (observed.state) {
+    const clients = data.clients;
+    const count = observed.iw_count;
+    const consistent = Number.isSafeInteger(count) && count >= 0 &&
+      count === observed.hostapd_count && Array.isArray(clients) && clients.length === count &&
+      clients.every(mac => typeof mac === 'string' && /^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$/i.test(mac) &&
+        mac !== '00:00:00:00:00:00') && new Set(clients.map(mac => mac.toLowerCase())).size === count;
+    let state = observed.state;
+    if ((state === 'observed' && (!consistent || !count)) ||
+        (state === 'zero_observed' && (!consistent || count !== 0))) state = 'unavailable';
+    switch (state) {
       case 'observed':
-        stationList.textContent = Array.isArray(data.clients) && data.clients.length
-          ? data.clients.join(', ') : 'Klien terasosiasi terdeteksi; daftar belum tersedia.';
+        stationList.textContent = clients.join(', ');
         break;
       case 'zero_observed':
         stationList.textContent = '0 klien terdeteksi saat pemeriksaan (iw dan hostapd). ' +
@@ -44,6 +52,8 @@
     const gen = ++generation;
     controls.disabled = true;
     status.textContent = 'Memproses…';
+    const output = el(method === 'survey' ? 'scan-results' : 'station-list');
+    output.textContent = '';
     try {
       async function call(name, params) {
         const data = await rpc('veci.v2.wifi', name, params, session, name === 'survey' ? 16000 : 8500);
@@ -63,7 +73,10 @@
       status.textContent = method.startsWith('set') ? 'Tersimpan untuk Wi-Fi berikutnya dimulai.' : '';
       if (method === 'setAuth') void globalThis.VeciWifiActivation?.refresh?.();
     } catch (error) {
-      if (gen === generation && sid === session) status.textContent = error.message;
+      if (gen === generation && sid === session) {
+        output.textContent = '';
+        status.textContent = error.message;
+      }
     } finally {
       if (gen === generation && sid === session) controls.disabled = false;
     }
