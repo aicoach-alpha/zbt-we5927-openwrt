@@ -22,10 +22,9 @@ GROUPS={
     "policy_ui_gateway":(
         "test_oem_policy_inventory_view.PolicyInventoryView.test_all_five_read_contracts_and_lifecycle",
         "test_oem_policy_inventory_gateway.PolicyGateway.test_read_only_policy_routes"),
-    "policy_native_reads":(
-        "test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",
-        "test_oem_policy_reads.PolicyReads.test_policy_and_route",
-        "test_oem_firewall_inventory.FirewallInventory.test_snapshot"),
+    "acl_native":("test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",),
+    "parent_native":("test_oem_policy_reads.PolicyReads.test_policy_and_route",),
+    "mac_native":("test_oem_firewall_inventory.FirewallInventory.test_snapshot",),
 }
 
 def select(changed):

@@ -10,7 +10,7 @@ class DevelopmentSelection(unittest.TestCase):
         for path in runner.FIREWALL_VIEWS:
             groups=runner.select({path,"development-manifest.json"})
             self.assertEqual(sum(map(len,groups.values())),5)
-            self.assertEqual(set(groups),{"policy_ui_gateway","policy_native_reads"})
+            self.assertEqual(set(groups),{"policy_ui_gateway","acl_native","parent_native","mac_native"})
     def test_unknown_common_and_empty_changes_require_review(self):
         for files in (set(),{"development-manifest.json"},{"files/www/cgi-bin/webapi"},
                       set(runner.FIREWALL_VIEWS)|{"files/unknown"}):
