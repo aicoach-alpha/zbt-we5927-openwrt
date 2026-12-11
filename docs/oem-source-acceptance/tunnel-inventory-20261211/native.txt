@@ -1,0 +1,6 @@
+test_public_profile_inventory_serialization (test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.105s
+
+OK
