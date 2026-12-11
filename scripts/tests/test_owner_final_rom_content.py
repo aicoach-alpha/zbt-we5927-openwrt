@@ -49,6 +49,17 @@ class CompleteRomSourceMap(unittest.TestCase):
             self.assertIn("ROM_PATH_ESCAPES_ROOT:system_ipv6_off_by_default:etc/config/veci2_ipv6",
                           module.check(self.rom))
 
+    def test_manual_upgrade_requires_expected_public_key_in_rom(self):
+        key_path = "etc/opkg/keys/1d8759d36251c36c"
+        key = self.rom / key_path
+        original = key.read_bytes()
+        key.unlink()
+        self.assertIn("ROM_MISSING_OR_WRONG_SIZE:system_manual_sysupgrade:" + key_path,
+                      module.check(self.rom))
+        key.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
+        self.assertIn("ROM_DIFFERENT_FROM_VERIFIED_SOURCE:system_manual_sysupgrade:" + key_path,
+                      module.check(self.rom))
+
     def test_guardian_boot_files_are_mandatory(self):
         init=self.rom/"etc/init.d/veci-wifi-guardian"
         config=self.rom/"etc/config/veci_performance"
