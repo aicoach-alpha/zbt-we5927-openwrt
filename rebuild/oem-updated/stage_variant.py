@@ -360,6 +360,16 @@ def stage(image, out):
                 ('t.proto=this.category,console.log(t),this.proxy_req',
                  't.proto=this.category,this.proxy_req'),
             ])
+        # Replace obsolete global policy switches with native scoped inventory.
+        policy_components = (('chunk-11ebab60.63b29ac3.js', 'var a=function(){', ',s=n,o=i("2877")', '1c81e585c1ba9b1bc270f271d25931470cb2042108a908c2e2c6c33efab88716', 'mac', 'var n=', ',a=n.render,l=[]'), ('chunk-d5178aea.a4005ff5.js', 'var o=function(){', ',r=s,n=(i("cc7a"),i("2877"))', '17d2515854d2b2120eb5800d6eb30a0820b4e917fd7a90f38419df67b231b2cc', 'acl', 'var s=', ',o=s.render,a=[]'), ('chunk-3f852184.f3bb6d12.js', 'var s=function(){var e=this,t=e.$createElement', ',l=i,o=(a("1a67"),a("2877"))', '786d263c4f6b6723ff0237c55d7caeb2bb26ec02e65d5ffa5703cfbb574110dd', 'parent', 'var i=', ',s=i.render,n=[]'))
+        for name,first,last,digest,kind,prefix,suffix in policy_components:
+            stock=(files/"www/assets/js"/name).read_text()
+            start=stock.index(first);end=stock.index(last,start)
+            component=stock[start:end]
+            if sha(component.encode())!=digest:
+                raise ValueError("OEM policy component changed: "+kind)
+            view=(HERE/"frontend/policy-inventory-view.js").read_text().strip()
+            edit_chunk(name,[(component,prefix+view+"("+json.dumps(kind)+")"+suffix)])
         # Native optional services replace incompatible legacy edit forms.
         optional_components = (('chunk-2d20f743.9c6cf458.js', 'var s=function(){', ',r=l,c=o("2877")', '698a200e3dd2e42a544f861782f940a9fff32d5f6000b6de7014f3da37312100', 'sqm', 'var l=', ',s=l.render,n=[]'), ('chunk-2d224d12.c4bda38e.js', 'var o=function(){', ',l=i,a=s("2877")', '4b11c8e447f153a6cb09a0a0e37fc4264bd0b69b0d990046ab3542cb4ba1f9ad', 'ddns', 'var i=', ',o=i.render,n=[]'), ('chunk-2d225296.9ea3b9f6.js', 'var s=function(){', ',c=i,l=n("2877")', '8da7ae0a0b40e9a68f7517b3b1868ad1da7904a88ee221f2319537647d756046', 'openvpn', 'var i=', ',s=i.render,a=[]'))
         for name,first,last,digest,kind,prefix,suffix in optional_components:
