@@ -1362,6 +1362,7 @@ PPPOE_ACTION_OPS = {op:"SOURCE_COMPLETE" for op in ("pppoe_disconnect","pppoe_re
 PPPOE_ACTION_SCHEMA = "oem-pppoe-ethernet-pending-action-source-review.v1"
 PPPOE_ACTION_DIR = "docs/oem-source-acceptance/pppoe-20261210/"
 PPPOE_ACTION_CI_FILES = {
+    ".github/workflows/oem-scoped-receipts.yml",
     "rebuild/oem-updated/backend/write-adapter.sh",
     "rebuild/oem-updated/backend/read-only-adapter.sh",
     "rebuild/oem-updated/backend/webapi",
@@ -1393,6 +1394,33 @@ PPPOE_ACTION_TESTS = (
     "test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok",
     "test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok",
 )
+def pppoe_native_ci_valid(root, receipt):
+    evidence = root / PPPOE_ACTION_DIR
+    ci = json.loads((evidence / "pppoe-native-ci.json").read_text())
+    run = json.loads((evidence / "ci-run.json").read_text())
+    if (ci["source_commit"] != "ead7aaf26e4a2f0f802966a7f4cfc7d40ec40a4d"
+            or ci["run_id"] != 48650132044 or ci["flash_allowed"] is not False
+            or ci["hardware_uat"] != "not_run" or set(ci["files"]) != PPPOE_ACTION_CI_FILES
+            or tuple(ci["test_ids"]) != PPPOE_ACTION_TESTS
+            or any(receipt["source_sha256"][path] != digest for path, digest in ci["files"].items())
+            or run["databaseId"] != ci["run_id"] or run["headSha"] != ci["source_commit"]
+            or run["status"] != "completed" or run["conclusion"] != "success"):
+        return False
+    jobs = [job for job in run["jobs"] if job["databaseId"] == 149523148977
+            and job["name"].startswith("native-receipts (network,")
+            and job["status"] == "completed" and job["conclusion"] == "success"]
+    if len(jobs) != 1:
+        return False
+    step = "Verify PPPoE adapter and native interface scope"
+    if not any(item["name"] == step and item["conclusion"] == "success" for item in jobs[0]["steps"]):
+        return False
+    rows = (evidence / "pppoe-native-ci.txt").read_text().splitlines()
+    prefix = jobs[0]["name"] + "\t" + step + "\t"
+    return (len(rows) == len(PPPOE_ACTION_TESTS)
+            and all(sum(line.startswith(prefix) and line.endswith(test) for line in rows) == 1
+                    for test in PPPOE_ACTION_TESTS))
+
+
 def pppoe_action_review_valid(op,row,reference,root=None):
     if (op not in PPPOE_ACTION_OPS or row.get("state")!=PPPOE_ACTION_OPS[op]
             or row.get("candidate_review")!=PPPOE_ACTION_SCHEMA
@@ -1410,20 +1438,7 @@ def pppoe_action_review_valid(op,row,reference,root=None):
             path=root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 return False
-        ci=json.loads((root/(PPPOE_ACTION_DIR+"pppoe-native-ci.json")).read_text())
-        run=json.loads((root/(PPPOE_ACTION_DIR+"ci-run.json")).read_text())
-        if (ci["source_commit"]!=WAN_WRITE_CI_COMMIT or ci["run_id"]!=48467587574
-                or ci["flash_allowed"] is not False or ci["hardware_uat"]!="not_run"
-                or set(ci["files"])!=PPPOE_ACTION_CI_FILES or tuple(ci["test_ids"])!=PPPOE_ACTION_TESTS
-                or any(r["source_sha256"][f]!=h for f,h in ci["files"].items())
-                or run["databaseId"]!=ci["run_id"] or run["headSha"]!=ci["source_commit"]
-                or run["status"]!="completed" or run["conclusion"]!="success"):
-            return False
-        jobs=[j for j in run["jobs"] if j["name"]=="v2-contract" and j["conclusion"]=="success" and j["status"]=="completed"]
-        if len(jobs)!=1 or not any(t["name"]=="Validate source and regressions" and t["conclusion"]=="success" for t in jobs[0]["steps"]):
-            return False
-        rows=(root/(PPPOE_ACTION_DIR+"pppoe-native-ci.txt")).read_text().splitlines()
-        if len(rows)!=len(PPPOE_ACTION_TESTS) or any(sum(x.startswith("v2-contract\\tValidate source and regressions\\t".replace("\\t","\t")) and x.endswith(t) for x in rows)!=1 for t in PPPOE_ACTION_TESTS):
+        if not pppoe_native_ci_valid(root, r):
             return False
         for filename,expected in (("pppoe-ui.txt","test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok"),("pppoe-gateway.txt","test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok")):
             log=(root/(PPPOE_ACTION_DIR+filename)).read_text()
@@ -1457,20 +1472,7 @@ def pppoe_discovery_review_valid(op,row,reference,root=None):
             path=root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 return False
-        ci=json.loads((root/(PPPOE_ACTION_DIR+"pppoe-native-ci.json")).read_text())
-        run=json.loads((root/(PPPOE_ACTION_DIR+"ci-run.json")).read_text())
-        if (ci["source_commit"]!=WAN_WRITE_CI_COMMIT or ci["run_id"]!=48467587574
-                or ci["flash_allowed"] is not False or ci["hardware_uat"]!="not_run"
-                or set(ci["files"])!=PPPOE_ACTION_CI_FILES or tuple(ci["test_ids"])!=PPPOE_ACTION_TESTS
-                or any(r["source_sha256"][f]!=h for f,h in ci["files"].items())
-                or run["databaseId"]!=ci["run_id"] or run["headSha"]!=ci["source_commit"]
-                or run["status"]!="completed" or run["conclusion"]!="success"):
-            return False
-        jobs=[j for j in run["jobs"] if j["name"]=="v2-contract" and j["conclusion"]=="success" and j["status"]=="completed"]
-        if len(jobs)!=1 or not any(t["name"]=="Validate source and regressions" and t["conclusion"]=="success" for t in jobs[0]["steps"]):
-            return False
-        rows=(root/(PPPOE_ACTION_DIR+"pppoe-native-ci.txt")).read_text().splitlines()
-        if len(rows)!=len(PPPOE_ACTION_TESTS) or any(sum(x.startswith("v2-contract\\tValidate source and regressions\\t".replace("\\t","\t")) and x.endswith(t) for x in rows)!=1 for t in PPPOE_ACTION_TESTS):
+        if not pppoe_native_ci_valid(root, r):
             return False
         for filename,expected in (("pppoe-ui.txt","test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok"),("pppoe-gateway.txt","test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok")):
             log=(root/(PPPOE_ACTION_DIR+filename)).read_text()

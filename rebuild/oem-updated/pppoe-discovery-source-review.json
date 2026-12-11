@@ -31,14 +31,15 @@
     "scripts/tests/test_oem_pppoe_native_discovery.py": "ae3291fec27b2d3a6b22d9013684e2e651ee247a37a6c651dddc03e19b3db1d6",
     "scripts/tests/test_oem_pppoe_staged.py": "992b7680ff4d951c7d778ebb70e6a76f5040aebdb0d03b8d9895bb2cf9bb7fe6",
     "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
-    "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42"
+    "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
+    ".github/workflows/oem-scoped-receipts.yml": "0f9dcd8be2f5bca132ab56bc51b4f6b60c1657b567246b2e10f47e4bf94498bc"
   },
   "logs": {
-    "docs/oem-source-acceptance/pppoe-20261210/ci-run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
+    "docs/oem-source-acceptance/pppoe-20261210/ci-run.json": "1da8e9f927f8c81845dd3ec014c73ae577f9aee230057f9e5a7b6be96fcf0757",
     "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt": "ed45ac110ed55788dde16ba7ccd64ac3cfc02dbae95c08bcb555c10d0f134958",
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt": "ab0f084fc7731bfb3b4e67e13cea4ff6070d33f8b03ca061b85d1aaff76fac1c",
-    "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.json": "4c32745e5987bc7620351db367a232273da4c548ec7a88b61bf20c926e56ee27",
-    "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": "66a107071e4f7e3838dbffd5f1fe823319ca0d4ee4327bc00330ddfd988a84d6",
+    "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.json": "5e5233995141cc96b083671c3567130b6dfbc22f85ca269fdd6889fe30f3348c",
+    "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": "a3b7c5a5417956e26f2cde0371337c62b728afe57a9dacccdba0f1ba5b9c5b6b",
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": "618812ecdb88a3ad2607d67102972d8a3cdf59dc4e75a1c8c220a7f969ad4ce1"
   }
 }
