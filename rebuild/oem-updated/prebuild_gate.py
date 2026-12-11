@@ -1299,10 +1299,9 @@ def disk_read_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=DISK_READ_FILES or set(r["logs"])!=set(DISK_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import DISK, dependencies_valid
+        if not dependencies_valid(root,r,reference,DISK):
+            return False
         for name,count in DISK_READ_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1344,10 +1343,9 @@ def mesh_read_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=MESH_READ_FILES or set(r["logs"])!=set(MESH_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import MESH, dependencies_valid
+        if not dependencies_valid(root,r,reference,MESH):
+            return False
         for name,count in MESH_READ_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1582,10 +1580,9 @@ def tunnel_inventory_review_valid(op,row,reference,root=None):
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=TUNNEL_INVENTORY_FILES or set(r["logs"])!=set(TUNNEL_INVENTORY_TESTS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import TUNNEL, dependencies_valid
+        if not dependencies_valid(root,r,reference,TUNNEL):
+            return False
         for name,expected in TUNNEL_INVENTORY_TESTS.items():
             log=(root/name).read_text()
             if (tuple(x for x in log.splitlines() if x.startswith("test_"))!=expected
