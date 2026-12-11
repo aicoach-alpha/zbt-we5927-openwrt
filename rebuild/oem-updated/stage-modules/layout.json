@@ -1,0 +1,28 @@
+{
+  "schema": "oem-stage-module-layout.v1",
+  "parts": [
+    "shared-prefix",
+    "dashboard",
+    "logs",
+    "client",
+    "pppoe",
+    "diagnostics-survey",
+    "wifi-power",
+    "watchdog",
+    "ntp",
+    "firewall-defaults",
+    "route",
+    "retired-mesh",
+    "ttl",
+    "disk",
+    "smb",
+    "optional",
+    "backup-firmware",
+    "guest-voice",
+    "lte",
+    "interface-pppoe-dhcp",
+    "traffic",
+    "schedule",
+    "shared-package"
+  ]
+}

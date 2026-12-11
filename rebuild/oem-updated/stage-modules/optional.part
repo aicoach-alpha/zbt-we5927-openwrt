@@ -1,0 +1,11 @@
+        # Native optional services replace incompatible legacy edit forms.
+        optional_components = (('chunk-2d20f743.9c6cf458.js', 'var s=function(){', ',r=l,c=o("2877")', '698a200e3dd2e42a544f861782f940a9fff32d5f6000b6de7014f3da37312100', 'sqm', 'var l=', ',s=l.render,n=[]'), ('chunk-2d224d12.c4bda38e.js', 'var o=function(){', ',l=i,a=s("2877")', '4b11c8e447f153a6cb09a0a0e37fc4264bd0b69b0d990046ab3542cb4ba1f9ad', 'ddns', 'var i=', ',o=i.render,n=[]'), ('chunk-2d225296.9ea3b9f6.js', 'var s=function(){', ',c=i,l=n("2877")', '8da7ae0a0b40e9a68f7517b3b1868ad1da7904a88ee221f2319537647d756046', 'openvpn', 'var i=', ',s=i.render,a=[]'))
+        for name,first,last,digest,kind,prefix,suffix in optional_components:
+            stock = (files / "www/assets/js" / name).read_text()
+            start = stock.index(first)
+            end = stock.index(last, start)
+            component = stock[start:end]
+            if sha(component.encode()) != digest:
+                raise ValueError("OEM optional component changed: " + kind)
+            view = (HERE / "frontend/optional-view.js").read_text().strip()
+            edit_chunk(name, [(component, prefix + view + "(" + json.dumps(kind) + ")" + suffix)])

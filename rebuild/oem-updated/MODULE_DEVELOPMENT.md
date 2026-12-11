@@ -97,3 +97,33 @@ get_disk remained affected. This was a controlled comment-only test, not
 a feature acceptance or browser test. Shared staging changes, write adapter
 changes, unknown assets and unmigrated scopes remain strict. No receipt
 authorizes hardware, signing, browser or flash acceptance.
+
+## Write and staging architecture expansion (2026-12-12)
+
+All 82 adapter groups now have explicit development test IDs (56 unique
+methods). Registration is a test selection contract, not evidence of a
+successful execution. The exact assembly cache keys the full inventory of
+file names and bytes, not timestamps, paths, or acceptance decisions.
+
+23 existing reviewed scopes (59 operations) now bind write groups as well as
+read groups. Migration captures intact historical receipts against the same
+actual package; it does not promote any operation. Same-provider and
+cross-fixture write groups are explicitly included. Ten scopes, including
+maintenance, session, restore, externally bound PPPoE CI and security-related
+reviews, retain the strict complete write-adapter dependency. Shared prefix,
+suffix, layout, and unregistered changes remain fail-closed.
+
+Actual comment-only NTP writer restage: 109 files, exactly one writer delta,
+51/84 scoped operations retained, 33 correctly affected; the isolated NTP
+and schedule adapter fixture passed. This is not a live router test.
+
+The stager has 23 ordered byte-exact source fragments under stage-modules.
+Use stage_modules.py verify to check source assembly. Edit the relevant part
+then assemble to a new output path and review before replacing the generated
+stage_variant.py. The original stager bytes remain unchanged by this
+architecture migration. The impact planner requires real staging for changed
+components and refuses shared or unmapped changes. verify_output_impact
+compares actual package inventories and rejects unexpected output deltas.
+A comment-only disk stager change was restaged and all 109 files matched.
+This does not relax historical global stager receipt checks: source acceptance
+migration for changed staging code still requires independent review.

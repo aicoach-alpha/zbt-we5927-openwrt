@@ -1,0 +1,37 @@
+        # Keep the original OEM forms; save against the revision actually shown
+        # to the user, never fetch a newer revision just before overwriting it.
+        def edit_chunk(name, edits):
+            path = files / "www/assets/js" / name
+            value = path.read_text()
+            for old,new in edits:
+                if value.count(old)!=1:
+                    raise ValueError("OEM network form anchor changed: "+name+" "+old[:70])
+                value=value.replace(old,new)
+            path.write_text(value)
+            subprocess.run(["node","--check",str(path)],check=True)
+        diagnostics_name = 'chunk-2d0c4a94.805a5d25.js'
+        diagnostic_js = (files / "www/assets/js" / diagnostics_name).read_text()
+        begin = diagnostic_js.index("handle_submit:function")
+        end = diagnostic_js.index("},created:function", begin)
+        diagnostic_handler = diagnostic_js[begin:end]
+        if hashlib.sha256(diagnostic_handler.encode()).hexdigest() != '752fbde0d6a52716ce76180f43e67602e5fa7907ee1feb2540f356474e841e21':
+            raise ValueError("OEM diagnostics submit handler changed")
+        cleanup = "function(){this._diagnosticRequest=null;this.log_info=[];}"
+        edit_chunk(diagnostics_name, [
+            (diagnostic_handler, (HERE / "frontend/diagnostics-method.js").read_text().strip()),
+            ('label:"WGET"', 'label:"LTE HTTPS (fixed endpoint)"'),
+            ("},created:function", "},deactivated:"+cleanup+",beforeDestroy:"+cleanup+",created:function"),
+            ('l("os-entry",{attrs:{item:t.data.fields[0]}}', 't.selected.net_tool==="wget"?t._e():l("os-entry",{attrs:{item:t.data.fields[0]}}'),
+            ('l("os-entry",{attrs:{item:t.data.fields[2]}}', 't.selected.net_tool==="wget"?t._e():l("os-entry",{attrs:{item:t.data.fields[2]}}'),
+        ])
+        survey_method = (HERE / "frontend/survey-method.js").read_text().strip()
+        for name, digest in (
+            ("chunk-2d0a421e.a9021053.js", "ac90c47e71e97bbf8fac54d05af16d599b06a95483759b977d604b41a9f7b805"),
+            ("chunk-74ad2fa9.83e873d7.js", "88f9426af9f5bb68734d85129173b94fce8a4109cc6ef786e492616a6ca119ae"),
+        ):
+            stock = (files / "www/assets/js" / name).read_text()
+            begin = stock.index("site_investigate:function")
+            method = stock[begin:stock.index(",hexToStr:function", begin)]
+            if sha(method.replace("/webapi/webapi?", "/webapi?").replace("/webapi/?", "/webapi?").encode()) != digest:
+                raise ValueError("OEM survey method changed: " + name)
+            edit_chunk(name, [(method, "site_investigate:" + survey_method)])

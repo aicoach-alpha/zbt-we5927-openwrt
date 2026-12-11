@@ -1,0 +1,133 @@
+        name = "chunk-2d0b2983.5d159001.js"
+        source = (files / "www/assets/js" / name).read_text()
+        start = source.index(',t("os-input",{attrs:{item:e.origin.set_imei}')
+        end = source.index("],1)},s=[]", start)
+        method = source.index("setImei:function()")
+        next_method = source.index("getPollingState:function(", method)
+        edit_chunk(name, [
+            (source[start:end], ''),
+            (source[method:next_method], ''),
+            (',set_imei:""', ''),
+            ('console.log(t),i.imei=t.imei,e||(i.set_imei=t.imei)', 'i.imei=t.imei'),
+            ('beforeDestroyed:function()', 'beforeDestroy:function()'),
+        ])
+        imei_source=(files / "www/assets/js" / name).read_text()
+        start=imei_source.index("getImeiState:function(")
+        end=imei_source.index("},created:function()",start)
+        edit_chunk(name, [(imei_source[start:end], (HERE / "frontend/imei-read-method.js").read_text().strip()),
+            ('created:function(){this.getImeiState(),this.timer=setInterval(this.getPollingState,2e3)},beforeDestroy:function(){clearInterval(this.timer)}',
+             'created:function(){this.startIdentityPolling()},activated:function(){this.startIdentityPolling()},deactivated:function(){this.stopIdentityPolling()},beforeDestroy:function(){this.stopIdentityPolling()}')])
+        lan_name="chunk-2d22c110.8a7728fb.js"
+        lan_source=(files / "www/assets/js" / lan_name).read_text()
+        lan_start=lan_source.index("set_lan_config:function()")
+        lan_end=lan_source.index(",created:function()",lan_start)
+        edit_chunk(lan_name, (
+            ('get_lan_config:function(){var t=this;this.$req.get','get_lan_config:function(){var t=this;return this.$req.get'),
+            ('var s=a.data;t.ipaddr=s.ipaddr,t.netmask=s.netmask,t.lan_config=a.data',
+             'if(!a||a.code!=="1"||!a.data)throw Error("LAN unavailable");t._lanRevision=a.revision;var s=a.data;t.ipaddr=s.ipaddr,t.netmask=s.netmask,t.lan_config=a.data'),
+            (lan_source[lan_start:lan_end],
+             'set_lan_config:function(){var t=this;if(t._lanBusy||!t.isValidIP(t.ipaddr,t.netmask)||!/^[0-9a-f]{64}$/.test(t._lanRevision||""))return;if(!window.confirm("Save LAN configuration for next manual activation? Record the new IP address."))return;t._lanBusy=true;var a={ipaddr:t.ipaddr,netmask:t.netmask,revision:t._lanRevision,confirmation:"SAVE_NETWORK"};t._lanRevision="";t.$req.post("/webapi?op=set_lan_config",a).then(function(r){if(!r||r.code!=="1")throw Error("Save rejected");t.$message.success("Saved for next manual activation; no redirect or automatic restart.");return t.get_lan_config()}).catch(function(){t.$message.error("LAN save not confirmed; refresh configuration.")}).finally(function(){t._lanBusy=false})}}'),
+            ('this.timer=setInterval(this.get_lan_config,3e3)','this.timer=setInterval(this.get_lan_status,3e3)'),
+        ))
+        lan_source=(files / "www/assets/js" / lan_name).read_text()
+        start=lan_source.index("get_lan_config:function()")
+        end=lan_source.index("get_lan_status:function()",start)
+        edit_chunk(lan_name, [(lan_source[start:end],
+            (HERE / "frontend/lan-read-method.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer)}","deactivated:function(){clearInterval(this.timer),this.invalidateLanRead()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer)}","beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead()}"),
+            ('activated:function(){this.$bus.emit("changeTab",2),this.timer=setInterval(this.get_lan_status,3e3)}',
+             'activated:function(){this.$bus.emit("changeTab",2),this.get_lan_config(),this.timer=setInterval(this.get_lan_status,3e3)}')])
+        wan_name="chunk-4f3e33ae.e79f6535.js"
+        wan_source=(files / "www/assets/js" / wan_name).read_text()
+        wan_start=wan_source.index("handleSave:function()")
+        wan_end=wan_source.index(",create_pppoe_interval:function()",wan_start)
+        edit_chunk(wan_name, (
+            ('var i=e.data;console.log(e.data),t.selected_protocol=i.proto',
+             'if(!e||e.code!=="1"||!e.data)throw Error("WAN unavailable");t._wanRevision=e.revision;var i=e.data;t._wanOriginalProto=i.proto;t.selected_protocol=i.proto'),
+            (wan_source[wan_start:wan_end],
+             'handleSave:function(){var t=this;if(t._wanBusy||!/^[0-9a-f]{64}$/.test(t._wanRevision||""))return;var p=t.selected_protocol;if(p!=="dhcp"&&p!=="static"){t.$message.error("Use the PPPoE profile editor in OEM tools. Existing credentials are not displayed.");return}var replacing=t._wanOriginalProto==="pppoe";var a={proto:p,revision:t._wanRevision,confirmation:replacing?"REPLACE_PPPOE_NEXT_BOOT":"SAVE_NETWORK"};if(p==="static"){Object.assign(a,{ipaddr:t.value_static[0],netmask:t.value_static[1],gateway:t.value_static[2],dns_primary:t.value_static[3]||"",dns_secondary:t.value_static[4]||""})}else Object.assign(a,{dns_primary:t.value_dhcp[0]||"",dns_secondary:t.value_dhcp[1]||""});if(!window.confirm(replacing?"Replace PPPoE with "+p+" at next manual activation? Existing PPPoE profile settings will be removed.":"Save Ethernet WAN configuration for next manual activation?"))return;t._wanBusy=true;t._wanRevision="";var epoch=t._wanEpoch||0;return t.$req.post("/webapi?op=set_wan_config",a).then(function(r){if(!r||r.code!=="1"||r.apply_state!=="pending_manual_activation")throw Error("Save rejected");if((t._wanEpoch||0)!==epoch)return false;return t.get_wan_config()}).then(function(ok){if((t._wanEpoch||0)!==epoch)return;if(ok!==true||t._wanOriginalProto!==p||!t.wan_config||t.wan_config.dns_primary!==a.dns_primary||t.wan_config.dns_secondary!==a.dns_secondary)throw Error("WAN readback unconfirmed");if(p==="static"){var mask=function(m){if(/^(?:[1-9]|[12][0-9]|30)$/.test(m))return Number(m);var parts=String(m).split(".");if(parts.length!==4||parts.some(function(x){return !/^(0|[1-9][0-9]?[0-9]?)$/.test(x)||Number(x)>255}))return -1;var v=parts.reduce(function(n,x){return n*256+Number(x)},0);for(var i=1;i<=30;i++)if(v===4294967296-Math.pow(2,32-i))return i;return -1};if(t.wan_config.ipaddr!==a.ipaddr||t.wan_config.gateway!==a.gateway||mask(a.netmask)<1||mask(t.wan_config.netmask)!==mask(a.netmask))throw Error("WAN static readback unconfirmed")};t.$message.success("Saved for next manual activation; verify connection manually.")}).catch(function(){if((t._wanEpoch||0)===epoch){t._wanRevision="";t.$message.error("WAN save not confirmed; refresh. Use native DNS settings for DNS changes.")}}).finally(function(){t._wanBusy=false})}'),
+        ))
+        wan_source=(files / "www/assets/js" / wan_name).read_text()
+        start=wan_source.index("get_wan_config:function()")
+        end=wan_source.index("get_wan_status:function()",start)
+        edit_chunk(wan_name, [(wan_source[start:end],
+            (HERE / "frontend/wan-read-method.js").read_text().strip()+","),
+            ('this.traffic_timer=setInterval((function(){t.get_wan_config()}),3e3)',
+             'clearInterval(this.traffic_timer),this.get_wan_config(),this.traffic_timer=setInterval((function(){t.get_wan_status()}),3e3)'),
+            ('deactivated:function(){clearInterval(this.traffic_timer)}',
+             'deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead()}'),
+            ('beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),console.log("distroyed")}',
+             'beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead()}')])
+        # Both interface views use the same bounded, fail-closed observation.
+        for iface,name,end_method in (("lan",lan_name,"set_lan_config:function()"),("wan",wan_name,"handleSave:function()")):
+            source=(files / "www/assets/js" / name).read_text()
+            start=source.index("get_"+iface+"_status:function()")
+            end=source.index(end_method,start)
+            methods=(HERE / "frontend/interface-status-methods.js").read_text().strip().replace("__IFACE__",iface)
+            edit_chunk(name,[(source[start:end],methods+",")])
+        edit_chunk(lan_name,[
+            ('t[0]=this.$t("home.protoMap")[this.lan_status.proto],t[1]=this.lan_status.ipaddr,t[2]=this.lan_status.macaddr,t[3]=this.formatValue(this.formatByte(this.lan_status.tx)),t[4]=this.formatValue(this.formatByte(this.lan_status.rx)),t[5]=this.lan_status.txall,t[6]=this.lan_status.rxall,t[7]=this.formatDuration(this.lan_status.uptime)',
+             't[0]=this.$t("home.protoMap")[this.lan_status.proto]||"--",t[1]=this.lan_status.ipaddr||"--",t[2]=this.lan_status.macaddr||"--",t[3]=this.observedStatusValue(this.lan_status.tx),t[4]=this.observedStatusValue(this.lan_status.rx),t[5]=this.observedStatusValue(this.lan_status.txall),t[6]=this.observedStatusValue(this.lan_status.rxall),t[7]=this.observedStatusValue(this.lan_status.uptime,"duration")'),
+            ("deactivated:function(){clearInterval(this.timer),this.invalidateLanRead()}","deactivated:function(){clearInterval(this.timer),this.invalidateLanRead(),this.invalidateInterfaceStatus()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead()}","beforeDestroy:function(){clearInterval(this.timer),this.invalidateLanRead(),this.invalidateInterfaceStatus()}")])
+        edit_chunk(wan_name,[
+            ('e[3]=this.formatByte(i.tx),e[4]=this.formatByte(i.rx),e[5]=this.formatByte(i.txall),e[6]=this.formatByte(i.rxall),e[7]=this.formatDuration(i.uptime)',
+             'e[3]=this.observedStatusValue(i.tx),e[4]=this.observedStatusValue(i.rx),e[5]=this.observedStatusValue(i.txall),e[6]=this.observedStatusValue(i.rxall),e[7]=this.observedStatusValue(i.uptime,"duration")'),
+            ("deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead()}","deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}"),
+            ('beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead()}','beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}')])
+        # Replace unused legacy binary status polling with a visible, native
+        # observation that never equates Ethernet session state with internet.
+        wan_source=(files / "www/assets/js" / wan_name).read_text()
+        pppoe_start=wan_source.index("create_pppoe_interval:function()")
+        pppoe_end=wan_source.index(",pppoe_click0:",pppoe_start)
+        edit_chunk(wan_name, [
+            (wan_source[pppoe_start:pppoe_end],(HERE/"frontend/pppoe-status-methods.js").read_text().strip()),
+            ('pppoe_status:"",pppoe_timer:null','pppoe_status:"Not checked",pppoe_observed_ip:"",pppoe_busy:false,pppoe_timer:null'),
+            ('i("os-loading",{ref:"os_load"','i("div",{directives:[{name:"show",rawName:"v-show",value:"pppoe"===t.selected_protocol,expression:"isPPPoE"}]},[i("p",{attrs:{role:"status"}},[t._v("Ethernet PPPoE: "+t.pppoe_status+(t.pppoe_observed_ip?" | IPv4: "+t.pppoe_observed_ip:"")+" | Internet not verified")]),i("button",{attrs:{type:"button",disabled:t.pppoe_busy},on:{click:t.refreshPppoeStatus}},[t._v(t.pppoe_busy?"Checking...":"Refresh PPPoE status")])]),i("os-loading",{ref:"os_load"'),
+            ("deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}","deactivated:function(){clearInterval(this.traffic_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus(),this.invalidatePppoeStatus()}"),
+            ("beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus()}","beforeDestroy:function(){clearInterval(this.traffic_timer),clearInterval(this.pppoe_timer),this.invalidateWanRead(),this.invalidateInterfaceStatus(),this.invalidatePppoeStatus()}")])
+        dhcp_name="chunk-003dfc75.536cfc93.js"
+        edit_chunk(dhcp_name, (
+            ('get_dhcp_config:function(){var t=this;this.$req.get','get_dhcp_config:function(){var t=this;return this.$req.get'),
+            ('get_static_dhcp:function(){var t=this;this.$req.get','get_static_dhcp:function(){var t=this;return this.$req.get'),
+            ('console.log(e.data),t.prefix=e.data.dhcp_head','if(!e||e.code!=="1"||!e.data)throw Error("DHCP unavailable");t._dhcpRevision=e.revision;t.prefix=e.data.dhcp_head'),
+            ('var a=parseInt(e.data.dhcp_lease),i=Math.floor(a/3600),s=Math.floor(a/60%60);i>0?(t.$set(t.dhcp_state,3,i),t.$set(t.dhcp_state,4,"h")):(t.$set(t.dhcp_state,3,s),t.$set(t.dhcp_state,4,"m"))',
+             'var m=/^([0-9]+)([smhd]?)$/.exec(String(e.data.dhcp_lease));if(!m)throw Error("Unsupported lease format");var a=Number(m[1])*({"":1,s:1,m:60,h:3600,d:86400}[m[2]]);if(a%60!==0)throw Error("Lease not a whole minute");a%3600===0?(t.$set(t.dhcp_state,3,a/3600),t.$set(t.dhcp_state,4,"h")):(t.$set(t.dhcp_state,3,a/60),t.$set(t.dhcp_state,4,"m"))'),
+            ('this.proxy_req("get","/webapi?op=set_dhcp_config",s,(function(t){"1"==t.code&&e.get_dhcp_config()}),!0,this.$t("network.dhcp.resultMap"))',
+             'if(e._dhcpBusy||!/^[0-9a-f]{64}$/.test(e._dhcpRevision||"")||!window.confirm("Apply DHCP pool settings? Client service may briefly restart."))return;e._dhcpBusy=true;Object.assign(s,{revision:e._dhcpRevision,confirmation:"SAVE_DHCP_POOL"});e._dhcpRevision="";e.$req.post("/webapi?op=set_dhcp_config",s).then(function(r){if(!r||r.code!=="1")throw Error("DHCP rejected");return e.get_dhcp_config()}).catch(function(){e.$message.error("DHCP save not confirmed; refresh.")}).finally(function(){e._dhcpBusy=false})'),
+            ('"SL"==t.corporation&&e.arp_mac_list.forEach','if(!e||e.code!=="1"||!Array.isArray(e.data))throw Error("Reservation list unavailable");t._reservationRevision=e.revision;"SL"==t.corporation&&e.arp_mac_list.forEach'),
+            ('console.log(e),this.proxy_req("post","/webapi?op=delete_static_dhcp",e,(function(t){"1"==t.code&&a.get_static_dhcp()}),!0)',
+             'if(e.maclist.length!==1){a.$message.error("Select one reservation at a time.");return}if(!/^[0-9a-f]{64}$/.test(a._reservationRevision||"")){a.$message.error("Refresh reservation list.");return}window.confirm("Delete selected DHCP reservation?")&&(e.revision=a._reservationRevision,e.confirmation="DELETE_RESERVATION",a._reservationRevision="",a.$req.post("/webapi?op=delete_static_dhcp",e).then(function(r){if(!r||r.code!=="1")throw Error("Delete rejected");return a.get_static_dhcp()}).catch(function(){a.$message.error("Delete not confirmed; refresh. Select one reservation at a time.")}))'),
+        ))
+        # Preserve the vendor form, replace its reservation transaction methods.
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("put_static:function()")
+        end=dhcp_source.index("get_dhcp_config:function()",start)
+        edit_chunk(dhcp_name, [(dhcp_source[start:end],
+            (HERE / "frontend/dhcp-reservation-methods.js").read_text().strip()+",")])
+        # Active leases must never remain visible after failed or late polls.
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("get_dhcp_allocation:function()")
+        end=dhcp_source.index("switch_dhcp:function()",start)
+        edit_chunk(dhcp_name, [(dhcp_source[start:end],
+            (HERE / "frontend/dhcp-lease-method.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer),this.timer=null}",
+             "deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null}",
+             "beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}")])
+        edit_chunk(dhcp_name, [
+            ('dhcp_allocation:[],timer:null','dhcp_allocation:[],leaseState:"unavailable",timer:null'),
+            ('t._v(" "+t._s(t.info1.title)+": ")',
+             't._v(" "+t._s(t.info1.title)+": "+({loading:"Refreshing",observed:"Observed leases",empty:"No active leases",unavailable:"Lease data unavailable"}[t.leaseState]||"Lease data unavailable"))')])
+        dhcp_source=(files / "www/assets/js" / dhcp_name).read_text()
+        start=dhcp_source.index("get_dhcp_config:function()")
+        end=dhcp_source.index("get_dhcp_allocation:function()",start)
+        save=dhcp_source.index("set_dhcp_config:function()")
+        stop=dhcp_source.index("batch_confirm:function()",save)
+        edit_chunk(dhcp_name, [
+            (dhcp_source[start:end],(HERE / "frontend/dhcp-pool-methods.js").read_text().strip()+","),
+            (dhcp_source[save:stop],(HERE / "frontend/dhcp-pool-save.js").read_text().strip()+","),
+            ("deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}","deactivated:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead(),this.invalidateDhcpConfig()}"),
+            ("beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead()}","beforeDestroy:function(){clearInterval(this.timer),this.timer=null,this.invalidateLeaseRead(),this.invalidateDhcpConfig()}"),
+            ('activated:function(){var t=this;this.timer=setInterval((function(){t.get_dhcp_allocation()}),3e3)}','activated:function(){var t=this;this.get_dhcp_config(),this.timer=setInterval((function(){t.get_dhcp_allocation()}),3e3)}')])

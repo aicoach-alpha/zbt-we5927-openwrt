@@ -1,0 +1,10 @@
+        # Parse the redacted native log format without crashing on empty rows.
+        log_page = files / "www/assets/js/chunk-2d0b2c80.76530190.js"
+        log_code = log_page.read_text()
+        old_log = r'''get_log:function(){var t=this;this.$req.get("/webapi?op=get_log_list").then((function(e){console.log(e);var i=e.data,s=i.split("\n"),n=[];s.forEach((function(t){var e={},i=t.split('"');e.content=i[1];var s=i[0].split(" ");e.date=s[0]+" "+s[1],e.type=s[2].substr(0,s[2].length-1),n.push(e)})),t.list=n}))}'''
+        old_destroy = "beforeDestroy:function(){clearInterval(this.timer)}"
+        if log_code.count(old_log) != 1 or log_code.count(old_destroy) != 1:
+            raise ValueError("OEM system log method changed")
+        log_method = (HERE / "frontend/system-log-method.js").read_text().strip()
+        log_page.write_text(log_code.replace(old_log,log_method).replace(old_destroy,"beforeDestroy:function(){this._oemLogClosed=true;clearInterval(this.timer)}"))
+        subprocess.run(["node","--check",str(log_page)],check=True)

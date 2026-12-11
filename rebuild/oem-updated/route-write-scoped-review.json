@@ -394,6 +394,238 @@
       },
       "prefix": "7463404ca9175648a37146dbcbc69769558acc0285aa7a8e0bd35c30f1969c4f",
       "suffix": "c8406dda3aa87bbb0d7d4720ec1ae3898a88fa33241fd251b17c2336edb2b34f"
+    },
+    "write": {
+      "all_module_hashes": {
+        "ddns_detection": "c7347b22fcd8b407664dbb09529ab51341d1cb5f7b96af4b72dfc699e83d0715",
+        "delete_static_dhcp": "045c003e60cabef7272c584c13393f4733a51e0bf117ae4397e80acb000b99aa",
+        "pppoe_disconnect": "e7929010cc7a31703b304854ecb07550b997704f49f7def83e3ceb7cb87c463a",
+        "reboot": "6cbfaef56fd9fa985723b7b37ec5edcfd566295f65c7f28d41e7cf0ef7f6bfcf",
+        "setAutoreboot": "681c646e03c3cfbff8d4976952240f5327e25377d56fc78b5aa8eff321f75c1b",
+        "setWiFi2": "e0d42b7e8d771be32a3a36f5f7b7becf29492415b9944f7253f9bfee6c7fe4b4",
+        "set_4g": "34ef33281d9531842b1d35247179675302d6d53ac4007644121cb5ae1a7d520f",
+        "set_4g_sim": "fdab5133fe1892b953c2f94b8f49e87a2b01cce5ca1bc7fa250522adfb8f653c",
+        "set_acl_rule": "7662dd2810e5e4ee28e03dca834d6996b0c8aa050c18a7088bbd63c033256674",
+        "set_ddns": "2394f34308ce7dd3185c803a8e8ad4bd3cbbd82b05ae9590f514d66012b65e99",
+        "set_dhcp_config": "3b6b7d94b1129c500b7b86feae0cdc45ba51efd82f9498d5b9f9d57033d93e79",
+        "set_dmz": "1b34d2bb80cef576d4ea966657678e8a586fe661e57bbc3277658cdfd6874589",
+        "set_fw_setting": "003cd521747576a938539fea99ca6f9f3d97ccecd4847bf863efccbcf041b9f5",
+        "set_lan_config": "88b09246a045f2d97a90b683e45f84d54fb7b6d9b103bd6236f929ca4bef9323",
+        "set_mac_blacklist": "7176f93a5a5e7965f8359341a14a498b4d14ec8d01b79f9af4e92c99700dc099",
+        "set_netwatchdog": "1fcb9b328b46a13d3d8633418d0e74c9ae2fb3f085550a5641921ff59ef7d82f",
+        "set_ntp": "f3dbc8231ba70d0097c8f9f197ebfeec91950680921a318388d61e144d882c73",
+        "set_openvpn": "4c3cef8c28fe21b50911b50eb83bc049b3cf711fde2fea0d704d614ba9ed8035",
+        "set_parents_ctrl_rule": "26be29f884d850c3f55822cfe4b6be6f1ca5edea3a4883a24b7774b95618ed01",
+        "set_pptp": "44018fc1e835f698085a9a30b09f46cc48628d760b936d1e6aaf8c54d5e0b359",
+        "set_qos": "709f1487d548401998378a4568f1b0d821ccf0854ff05a8d22439e2fef0c6df3",
+        "set_redirect_dnat": "27ee2c7d8442fd26f00995d862a10b9254ab13b044003af4bbd6f932bd601f17",
+        "set_samba_status": "bbc37270649a1e124aef19280b909213fe20eed8fdaba0b5c3f5ce2a5db1f1c9",
+        "set_static_dhcp": "d2d100deb475a70d7b0e7849010b72f036c5caf3afce398534348b72c50cb36b",
+        "set_static_route": "254af551ac03cec78660dc224a1d14d166f448ade6569f50d76a02409e7904dd",
+        "set_ttl": "27b6a5bd395526cf38cddbef85be9782eec813a43fe9e4f811462ad3539b8d00",
+        "set_wifi_apclient": "7ef978cf43a8b1692b4499bbb2f8729d8165eee591571ec54daba36f25b65e63",
+        "set_wifi_client": "966bb2d893c5fc96564df9e9992ef684592a67a8274042ccca6fda19e286ec1e",
+        "set_wifi_guest": "4b3b1161fde66f322b98480eea0af07aaa2947ab8d5362ebb222a10c0056378c",
+        "set_wifi_power": "383012ed192dc07de956f9beb442a2466e7a1a51d2627fca329c0048cb42f1e9"
+      },
+      "layout": [
+        [
+          "reboot",
+          [
+            "reboot"
+          ]
+        ],
+        [
+          "ddns_detection",
+          [
+            "ddns_detection"
+          ]
+        ],
+        [
+          "set_wifi_apclient",
+          [
+            "set_wifi_apclient"
+          ]
+        ],
+        [
+          "set_parents_ctrl_rule",
+          [
+            "set_parents_ctrl_rule",
+            "set_parents_ctrl_status"
+          ]
+        ],
+        [
+          "set_acl_rule",
+          [
+            "set_acl_rule",
+            "set_acl_status"
+          ]
+        ],
+        [
+          "set_samba_status",
+          [
+            "set_samba_status"
+          ]
+        ],
+        [
+          "set_pptp",
+          [
+            "set_pptp",
+            "set_l2tp",
+            "set_n2n"
+          ]
+        ],
+        [
+          "set_openvpn",
+          [
+            "set_openvpn"
+          ]
+        ],
+        [
+          "set_qos",
+          [
+            "set_qos"
+          ]
+        ],
+        [
+          "set_ddns",
+          [
+            "set_ddns",
+            "set_qos_status"
+          ]
+        ],
+        [
+          "pppoe_disconnect",
+          [
+            "pppoe_disconnect",
+            "pppoe_reconnect",
+            "pppoe_detection"
+          ]
+        ],
+        [
+          "set_ttl",
+          [
+            "set_ttl"
+          ]
+        ],
+        [
+          "set_wifi_power",
+          [
+            "set_wifi_power"
+          ]
+        ],
+        [
+          "setAutoreboot",
+          [
+            "setAutoreboot"
+          ]
+        ],
+        [
+          "set_wifi_client",
+          [
+            "set_wifi_client"
+          ]
+        ],
+        [
+          "set_mac_blacklist",
+          [
+            "set_mac_blacklist"
+          ]
+        ],
+        [
+          "set_fw_setting",
+          [
+            "set_fw_setting",
+            "set_nat_acceleration"
+          ]
+        ],
+        [
+          "set_wifi_guest",
+          [
+            "set_wifi_guest"
+          ]
+        ],
+        [
+          "set_dhcp_config",
+          [
+            "set_dhcp_config"
+          ]
+        ],
+        [
+          "set_static_dhcp",
+          [
+            "set_static_dhcp"
+          ]
+        ],
+        [
+          "delete_static_dhcp",
+          [
+            "delete_static_dhcp"
+          ]
+        ],
+        [
+          "set_ntp",
+          [
+            "set_ntp"
+          ]
+        ],
+        [
+          "set_dmz",
+          [
+            "set_dmz"
+          ]
+        ],
+        [
+          "set_lan_config",
+          [
+            "set_lan_config",
+            "set_wan_config"
+          ]
+        ],
+        [
+          "set_4g",
+          [
+            "set_4g"
+          ]
+        ],
+        [
+          "set_4g_sim",
+          [
+            "set_4g_sim"
+          ]
+        ],
+        [
+          "set_netwatchdog",
+          [
+            "set_netwatchdog"
+          ]
+        ],
+        [
+          "setWiFi2",
+          [
+            "setWiFi2"
+          ]
+        ],
+        [
+          "set_static_route",
+          [
+            "set_static_route"
+          ]
+        ],
+        [
+          "set_redirect_dnat",
+          [
+            "set_redirect_dnat"
+          ]
+        ]
+      ],
+      "modules": {
+        "set_fw_setting": "003cd521747576a938539fea99ca6f9f3d97ccecd4847bf863efccbcf041b9f5",
+        "set_static_route": "254af551ac03cec78660dc224a1d14d166f448ade6569f50d76a02409e7904dd",
+        "set_ttl": "27b6a5bd395526cf38cddbef85be9782eec813a43fe9e4f811462ad3539b8d00"
+      },
+      "prefix": "eb5950c0da0085f83a0eed5ef73e2cd5531a8f485f6e68ca2189ad542049731a",
+      "suffix": "8400ebb4285cf428f5abb26197c304c8ee4534df7e7ffd46a0f0ee3fcda56bba"
     }
   },
   "browser_uat": "not_run",
@@ -411,7 +643,6 @@
     "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "files/usr/libexec/oem-updated/shared-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
     "files/usr/libexec/oem-updated/shared-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
-    "files/usr/libexec/oem-updated/write-adapter": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "files/usr/share/rpcd/acl.d/oem-updated.json": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
     "files/www/assets/fonts/element-icons.535877f5.woff": "ab40a58972be2ceab32e7e35dab3131b959aae63835d7bda1a79ae51f9a73c17",
     "files/www/assets/fonts/element-icons.732389de.ttf": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",

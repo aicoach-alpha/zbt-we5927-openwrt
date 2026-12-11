@@ -4,6 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import adapter_modules as modules
 import development_checkpoints as checkpoints
+import stage_modules
 
 # Only identical test sets on the same candidate and adapter may share a run.
 CLIENT_POLICY = ("test_oem_client_policy_writes.ClientPolicyWrites.test_client_policy_mutations_and_receipts",)
@@ -55,6 +56,46 @@ TESTS = {
     ("write", "set_wifi_guest"): ("test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",),
     ("write", "set_dmz"): FIREWALL_WRITES,
     ("write", "set_redirect_dnat"): FIREWALL_WRITES,
+    ('read', 'get_sys_version'): ('test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads',),
+    ('read', 'get_lan_config'): ('test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads',),
+    ('read', 'get_dhcp_config'): ('test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads',),
+    ('read', 'get_module_status'): ('test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state', 'test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed', 'test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip'),
+    ('read', 'get_dhcp_allocation'): ('test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host',),
+    ('read', 'get_wan_config'): ('test_oem_network_reads.NetworkReads.test_wan_dhcp_and_static', 'test_oem_network_reads.NetworkReads.test_pppoe_uses_only_main_unicast_default_gateway', 'test_oem_network_reads.NetworkReads.test_wan_failure_closed', 'test_oem_network_reads.NetworkReads.test_wan_down_does_not_return_stale_dhcp_address'),
+    ('read', 'get_openvpn_msg'): ('test_oem_network_reads.NetworkReads.test_optional_openvpn_profile_status',),
+    ('read', 'get_pptp_msg'): ('test_oem_network_reads.NetworkReads.test_optional_tunnel_profiles_and_live_counters',),
+    ('read', 'get_port'): ('test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters',),
+    ('read', 'get_wan_traffic'): ('test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters',),
+    ('read', 'online_upgrade_check'): ('test_oem_verify_boundary.VerifyBoundary.test_catalog_never_offers_unverified_install',),
+    ('read', 'get_days_traffic'): ('test_oem_network_reads.NetworkReads.test_traffic_history_is_observed_not_extrapolated',),
+    ('read', 'getAutoreboot'): ('test_oem_schedule_read_contract.ScheduleRead.test_schedule_read_and_provider_failure',),
+    ('read', 'get_wifi_apclient_config'): ('test_oem_network_reads.NetworkReads.test_uplink_read_and_stale_link_redaction',),
+    ('read', 'app_home'): ('test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change',),
+    ('read', 'get_ddns_log'): ('test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages',),
+    ('read', 'get_ddns'): ('test_oem_optional_reads.OptionalReads.test_ddns',),
+    ('read', 'get_qos'): ('test_oem_optional_reads.OptionalReads.test_sqm',),
+    ('read', 'get_web_msg'): ('test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels',),
+    ('write', 'reboot'): ('test_oem_system_writes.SystemWrites.test_manual_reboot_receipt_and_exact_permission',),
+    ('write', 'ddns_detection'): ('test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts',),
+    ('write', 'set_wifi_apclient'): ('test_oem_wwan_native.WwanNative.test_oem_uplink_adapter_scope_and_acl',),
+    ('write', 'set_samba_status'): ('test_oem_smb_writes.SmbWrite.test_disable_receipt',),
+    ('write', 'set_pptp'): ('test_oem_legacy_tunnel.LegacyTunnel.test_oem_adapter_protocol_scope_and_acl',),
+    ('write', 'set_openvpn'): ('test_oem_optional_writes.OptionalWrites.test_optional_receipts',),
+    ('write', 'set_qos'): ('test_oem_optional_writes.OptionalWrites.test_optional_receipts',),
+    ('write', 'set_ddns'): ('test_oem_optional_writes.OptionalWrites.test_optional_receipts',),
+    ('write', 'pppoe_disconnect'): ('test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt', 'test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts'),
+    ('write', 'set_ttl'): ('test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts', 'test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate'),
+    ('write', 'setAutoreboot'): ('test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts',),
+    ('write', 'set_fw_setting'): ('test_oem_firewall_writes.FirewallWrites.test_firewall_writes_and_response_checks',),
+    ('write', 'set_dhcp_config'): ('test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl',),
+    ('write', 'set_static_dhcp'): ('test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl',),
+    ('write', 'delete_static_dhcp'): ('test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl',),
+    ('write', 'set_ntp'): ('test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts',),
+    ('write', 'set_lan_config'): ('test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement', 'test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed'),
+    ('write', 'set_4g'): ('test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter',),
+    ('write', 'set_4g_sim'): ('test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter',),
+    ('write', 'set_netwatchdog'): ('test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter',),
+    ('write', 'set_static_route'): ('test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts', 'test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate'),
 }
 
 def verified(root, variant):
@@ -82,7 +123,23 @@ def plan(base, candidate):
         reports[v]=result
         selected,unknown=selection(v,result)
         groups.update(selected);review.extend(unknown)
-    return {"schema":"oem-adapter-development-plan.v1","adapters":reports,
+    # A staging edit is a separate workstream. Never treat an adapter-only
+    # success or a no-adapter-change result as a successful staged candidate.
+    stager_before=base/stage_modules.STAGER
+    stager_after=candidate/stage_modules.STAGER
+    staging=None
+    if stager_before.is_file() and stager_after.is_file():
+        if (candidate/stage_modules.MODULES).exists() and stage_modules.assemble(candidate/stage_modules.MODULES)!=stager_after.read_bytes():
+            raise ValueError("candidate stager/module assembly mismatch")
+        try:
+            staging=stage_modules.impact(stager_before.read_bytes(),stager_after.read_bytes())
+        except (ValueError,SyntaxError):
+            staging={"actual_restage_required":True,"requires_shared_review":["unmapped stager structure"]}
+        if staging["actual_restage_required"]:
+            review.append("stager change: actual package impact and staged tests required")
+    elif stager_before.exists()!=stager_after.exists():
+        review.append("stager inventory changed")
+    return {"schema":"oem-adapter-development-plan.v1","adapters":reports,"staging":staging,
             "groups":groups,"requires_review":review,
             "other_repository_changes_require_separate_review":True,
             "release_gate_unchanged":True,"flash_allowed":False}

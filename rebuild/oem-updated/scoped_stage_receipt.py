@@ -70,6 +70,33 @@ DIAGNOSTICS = Scope('diagnostics', ('test_ping', 'test_nslookup', 'test_tracerou
 SESSION = Scope('session', ('login', 'logout', 'long_link'), (("read", ()),))
 SURVEY = Scope('survey', ('site_survey',), (("read", ()),))
 MAINTENANCE = Scope('maintenance', ('sysupgrade_upload_file', 'setAutoreboot', 'reboot'), (("read", ('getAutoreboot', 'get_sys_version')),))
+# Reviewed write dependency closures; other scopes retain full writer bytes.
+def _with_write(scope, groups):
+    return Scope(scope.name, scope.operations, scope.groups + (("write", groups),))
+
+TUNNEL = _with_write(TUNNEL, ('set_pptp', 'set_openvpn'))
+DISK = _with_write(DISK, ())
+MESH = _with_write(MESH, ())
+ROUTE_READ = _with_write(ROUTE_READ, ('set_static_route', 'set_ttl'))
+IMEI = _with_write(IMEI, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+WAN_READ = _with_write(WAN_READ, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+SMB_INVENTORY = _with_write(SMB_INVENTORY, ('set_samba_status',))
+DASHBOARD = _with_write(DASHBOARD, ('set_4g', 'set_4g_sim', 'set_netwatchdog', 'set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+PPPOE_STATUS = _with_write(PPPOE_STATUS, ('pppoe_disconnect', 'set_lan_config', 'set_wifi_guest'))
+TTL = _with_write(TTL, ('set_ttl', 'set_static_route', 'set_fw_setting'))
+SMB_DISABLE = _with_write(SMB_DISABLE, ('set_samba_status',))
+NTP = _with_write(NTP, ('set_ntp', 'setAutoreboot'))
+POWER = _with_write(POWER, ('setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+WATCHDOG = _with_write(WATCHDOG, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+DHCP_RESERVATION = _with_write(DHCP_RESERVATION, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+ROUTE_WRITE = _with_write(ROUTE_WRITE, ('set_static_route', 'set_ttl', 'set_fw_setting'))
+MANDATORY = _with_write(MANDATORY, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setAutoreboot', 'set_ntp'))
+LTE = _with_write(LTE, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+OPTIONAL_WRITE = _with_write(OPTIONAL_WRITE, ('set_ddns', 'set_qos', 'set_openvpn', 'ddns_detection', 'pppoe_disconnect'))
+WAN_WRITE = _with_write(WAN_WRITE, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+MONITOR = _with_write(MONITOR, ('set_4g', 'set_4g_sim', 'set_netwatchdog', 'set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+BOARD_GUEST = _with_write(BOARD_GUEST, ('setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+OPTIONAL_READ = _with_write(OPTIONAL_READ, ('set_ddns', 'set_qos', 'set_openvpn', 'ddns_detection', 'pppoe_disconnect'))
 SCOPES = (TUNNEL, DISK, MESH, ROUTE_READ, IMEI, WAN_READ, SMB_INVENTORY, DASHBOARD,
           PPPOE_STATUS, TTL, SMB_DISABLE, NTP, POWER, FIREWALL_DEFAULTS, WATCHDOG,
           DHCP_RESERVATION, ROUTE_WRITE, MANDATORY, LTE, OPTIONAL_WRITE,

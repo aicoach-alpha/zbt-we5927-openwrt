@@ -102,3 +102,20 @@ class AdapterDevelopmentSelection(unittest.TestCase):
             self.assertEqual({row["group"] for row in rows}, set(groups))
             self.assertEqual(len({row["log_group"] for row in rows}), 1)
             self.assertFalse(any(row["ok"] for row in rows))
+
+class AssemblyCache(unittest.TestCase):
+    def test_same_size_mutation_changes_cache_identity(self):
+        import os
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)/"modules"
+            m.export_modules((ROOT/m.ADAPTER).read_bytes(),d)
+            before=m.assemble(d)
+            f=d/"get_sys_version.part"
+            old=f.read_bytes();st=f.stat()
+            # Change a literal, preserving file size and timestamps.
+            new=old.replace(b"get_sys_version)",b"get_sys_versioN)",1)
+            self.assertNotEqual(old,new)
+            f.write_bytes(new);os.utime(f,ns=(st.st_atime_ns,st.st_mtime_ns))
+            with self.assertRaises(ValueError):m.assemble(d)
+            f.write_bytes(old)
+            self.assertEqual(m.assemble(d),before)

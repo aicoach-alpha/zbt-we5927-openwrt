@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Produce a separate, incomplete OEM Updated package staging tree.
+
+No flash, signing, installation or deployment. Only verified static OEM assets
+and reviewed modern adapter code enter the package. A local vendor image is
+required; never consume a router dump or publish vendor files in Git.
+"""
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from stage_oem_ui import STATIC, API, SQ_OFFSET, prepare, OEM_SHA, OPENWRT_BASE
+
+PUBLIC_SHA = "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9"
+ASSET_DIGEST = "d0d7c7c3b81557398f56ad5802f9113d2b0512722c10de4a76e0bdc97bef7c58"
+HERE = Path(__file__).resolve().parent
+APP = "www/assets/js/app.d4300432.js"
+REPLACEMENTS = (
+    ('function i(e){return Object(l["a"])({url:"/webapi?op=login",method:"get",params:e})}',
+     'function i(e){if(location.protocol!=="https:")return Promise.reject(Error("HTTPS required"));return fetch("/ubus",{method:"POST",redirect:"error",mode:"same-origin",credentials:"omit",headers:{"Content-Type":"application/json"},cache:"no-store",body:JSON.stringify({jsonrpc:"2.0",id:1,method:"call",params:["00000000000000000000000000000000","session","login",{username:e.username,password:e.password,timeout:300}]})}).then(function(r){if(!r.ok)throw Error("Login failed");return r.json()}).then(function(r){if(!r.result||r.result[0]!==0||!r.result[1]||!/^[a-f0-9]{32}$/.test(r.result[1].ubus_rpc_session)||r.result[1].ubus_rpc_session==="00000000000000000000000000000000")throw Error("Login failed");return {code:"1",reason:"success",access_token:r.result[1].ubus_rpc_session,wifi_type:"2"}})}'),
+    ('a={access_token:t,t:new Date};return e.params?Object.assign(e.params,a):e.params=a,e',
+     'a={t:new Date};return e.headers=e.headers||{},t&&(e.headers["X-OEM-Session"]=t),e.params?Object.assign(e.params,a):e.params=a,e'),
+    # Bind the original dialog to the restricted rpcd provider over HTTPS.
+    ('handle_user:function(e,t){var a=this;console.log(t),t.show=!1,1==e?this.show_dialog=!0:2==e&&this.$store.dispatch("user/logout").then((function(e){a.$message(a.$t("notification.logoutSuccess")),a.$router.push({path:"/login",query:{redirect:a.$route.fullPath}})}))},close_dialog:function(){this.show_dialog=!1},handle_confirm:function(){var e=this;if(!this.verify_password(this.new_password))if(this.new_password==this.confirm_password){if(this.new_password.length<5)return void(this.notice_change=this.$t("notification.pwdShort"));this.$req.post("/webapi?op=change_password",{role:p.a.get("ROLE"),oldpassword:this.old_password,newpassword:this.new_password}).then((function(t){t.code;e.show_dialog=!1,e.$message.success(e.$t("notification.changePwdSuccess")),Object.assign(e,{old_password:"",new_password:"",confirm_password:""})}),(function(t){e.notice_change=e.$t("notification.oldpwderr"),e.$message.error(e.$t("notification.oldpwderr"))}))}else this.notice_change=this.$t("notification.confirm_pwderr")}',
+     (HERE / "frontend/password-dialog-methods.js").read_text().strip()),
+    *((f'attrs:{{type:"text"}},domProps:{{value:e.{field}}}',
+       f'attrs:{{type:"password",autocomplete:"{purpose}"}},domProps:{{value:e.{field}}}')
+      for field, purpose in (("old_password","current-password"),("new_password","new-password"),
+                             ("confirm_password","new-password"))),
+    # Keep the authenticated session path, without logging the rpcd token or
+    # copying the submitted password into the OEM global Vuex state.
+    ('username:"admin",password:"admin"', 'username:"admin",password:""'),
+    ('var a=t.username,l=t.password;e.username=a,e.password=l', 'e.username=t.username'),
+    ('console.log(l);var i=l.access_token;', 'var i=l.access_token;'),
+    ('url:"/webapi/login?op=logout",method:"get"', 'url:"/webapi?op=logout",method:"post"'),
+    ('method:"get",params:{token:e}', 'method:"get"'),
+    # Never persist or hydrate authenticated Vuex state or the native session token.
+    ('var l=a("a78e"),i=a.n(l),n="AC_TOKEN";function o(e){return i.a.set(n,e)}function r(){return i.a.get(n)}function s(){return i.a.remove(n)}', 'var l=a("a78e"),i=a.n(l),n="AC_TOKEN",v;try{i.a.remove(n)}catch(e){}function o(e){v=typeof e==="string"&&/^[a-f0-9]{32}$/.test(e)&&e!=="00000000000000000000000000000000"?e:void 0}function r(){return v}function s(){v=void 0;try{i.a.remove(n)}catch(e){}}'),
+    ('sessionStorage.getItem("store")&&(this.$store.replaceState(Object.assign({},this.$store.state,JSON.parse(sessionStorage.getItem("store")))),this.$store.commit("user/RESET_STATE"))', '(function(){try{sessionStorage.removeItem("store")}catch(e){}})()'),
+    ('sessionStorage.setItem("store",JSON.stringify(e.$store.state))', 'sessionStorage.removeItem("store")'),
+)
+MAKEFILE = """include $(TOPDIR)/rules.mk
+PKG_NAME:=oem-updated-ui-dev
+PKG_VERSION:=0.1
+PKG_RELEASE:=9
+include $(INCLUDE_DIR)/package.mk
+define Package/oem-updated-ui-dev
+  SECTION:=admin
+  CATEGORY:=Administration
+  TITLE:=ZBT OEM Updated UI development package
+  DEPENDS:=+uhttpd +uhttpd-mod-ubus +rpcd +libubox +libustream-mbedtls +px5g-mbedtls +veci-v2-runtime +veci-v2-sms +veci-v2-ipv6 +veci-v2-package-manager +coreutils-timeout +ip-tiny +firewall4
+endef
+define Build/Compile
+endef
+define Package/oem-updated-ui-dev/install
+	$(INSTALL_DIR) $(1)/www
+	$(CP) ./files/www/. $(1)/www/
+	$(INSTALL_DIR) $(1)/usr/libexec/oem-updated $(1)/usr/share/rpcd/acl.d
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/read-only-adapter $(1)/usr/libexec/oem-updated/read-only-adapter
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/write-adapter $(1)/usr/libexec/oem-updated/write-adapter
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/diagnostics-adapter $(1)/usr/libexec/oem-updated/diagnostics-adapter
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/home-adapter $(1)/usr/libexec/oem-updated/home-adapter
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/shared-backup $(1)/usr/libexec/oem-updated/shared-backup
+	$(INSTALL_BIN) ./files/usr/libexec/oem-updated/shared-verify $(1)/usr/libexec/oem-updated/shared-verify
+	$(INSTALL_DATA) ./files/usr/share/rpcd/acl.d/oem-updated.json $(1)/usr/share/rpcd/acl.d/oem-updated.json
+	$(INSTALL_BIN) ./files/www/cgi-bin/webapi $(1)/www/cgi-bin/webapi
+	$(INSTALL_DIR) $(1)/etc/uci-defaults
+	$(INSTALL_BIN) ./files/etc/uci-defaults/97-oem-updated-https $(1)/etc/uci-defaults/97-oem-updated-https
+endef
+$(eval $(call BuildPackage,oem-updated-ui-dev))
+"""
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+def route_oem_cgi(www):
+    """Route every known OEM CGI URL to the installed modern gateway."""
+    count = 0
+    for path in sorted(www.rglob("*")):
+        if not path.is_file() or path.suffix not in (".js", ".html"):
+            continue
+        original = path.read_text()
+        code = original
+        for legacy in ('"/webapi/webapi?', '"/webapi/?', '"/webapi?',
+                       "'/webapi/webapi?", "'/webapi/?", "'/webapi?"):
+            count += code.count(legacy)
+            code = code.replace(legacy, legacy[0] + "/cgi-bin/webapi?")
+        if any(x in code for x in ('"/webapi', "'/webapi")):
+            raise ValueError("unmapped OEM CGI URL: " + str(path))
+        if code != original:
+            path.write_text(code)
+            if path.suffix == ".js":
+                subprocess.run(["node", "--check", str(path)], check=True)
+    return count
+
+def stage(image, out):
+    data = image.read_bytes()
+    image_digest = sha(data)
+    if (image_digest, len(data)) not in {(OEM_SHA, 7536644), (PUBLIC_SHA, 7471108)}:
+        raise ValueError("unverified OEM reference refused")
+    if data[SQ_OFFSET:SQ_OFFSET+4] != b"hsqs" or out.exists():
+        raise ValueError("invalid image or output exists")
+    with tempfile.TemporaryDirectory(prefix="oem-updated-") as td:
+        tmp = Path(td)
+        root = tmp / "root"
+        subprocess.run(["unsquashfs", "-no-progress", "-offset", str(SQ_OFFSET),
+                        "-d", str(root), str(image.resolve()), *STATIC, API], check=True)
+        m = prepare(root, tmp / "preview")
+        asset_digest = sha("".join("/"+x["path"]+" "+x["sha256"]+"\n"
+                                   for x in m["assets"]).encode())
+        if asset_digest != ASSET_DIGEST:
+            raise ValueError("reference assets differ")
+        pkg = tmp / "oem-updated-ui-dev"
+        files = pkg / "files"
+        shutil.copytree(tmp / "preview/preview/www", files / "www")
+        from frontend.menu_policy import apply_menu_policy
+        # Both profiles use the same board-specific capability policy.
+        for profile in ("menu_conf.json", "menu_conf1.json"):
+            profile_path = files / "www" / profile
+            menu = apply_menu_policy(json.loads(profile_path.read_text()))
+            profile_path.write_text(json.dumps(menu, indent=2) + "\n")
+        app = files / APP
+        original = app.read_text()
+        code = original
+        for old, new in REPLACEMENTS:
+            if code.count(old) != 1:
+                raise ValueError("unexpected frontend transport anchor")
+            code = code.replace(old, new)
+        # Language is a browser preference, not a privileged router mutation.
+        language_old = 'setLang:function(e){var t=this;this.$req.get("webapi?op=language_set&language="+e).then((function(a){t.$i18n.locale=e,localStorage.removeItem("lang"),localStorage.setItem("lang",e),localStorage.setItem("numberSum","1"),window.location.reload()}))}'
+        language_new = 'setLang:function(e){if(["zh","en","fr","id","vi","th","de","kr","ru"].indexOf(e)<0)return;this.$i18n.locale=e;localStorage.setItem("lang",e);localStorage.setItem("numberSum","1");window.location.reload()}'
+        lang_get = 'this.$req.get("/webapi?op=language_get").then((function(t){if(t.language&&""!=t.language)'
+        lang_local = 'Promise.resolve({language:(["zh","en","fr","id","vi","th","de","kr","ru"].indexOf(localStorage.getItem("lang"))>=0?localStorage.getItem("lang"):"")}).then((function(t){if(t.language&&""!=t.language)'
+        for old,new in ((language_old,language_new),(lang_get,lang_local),('localStorage.setItem("en","en")','localStorage.setItem("lang","en")')):
+            if code.count(old)!=1:
+                raise ValueError("OEM language preference anchor changed")
+            code=code.replace(old,new)
+        # Original maintenance menu must link to the reviewed controls, not
+        # obsolete state-changing GET calls or misleading success animations.
+        start = code.index("handle_system:function")
+        end = code.index(",handle_user:function", start)
+        if sha(code[start:end].encode()) != "90a7169ce39a6cd13eb3b2664f3fd9fdee0f22e60957e38c0bd9b90a57e0b5f6":
+            raise ValueError("OEM maintenance menu anchor changed")
+        code = code[:start] + 'handle_system:function(e,t){t.show=!1;if(e===0||e==="0")window.location.assign("/oem-tools/#reboot-check");else if(e===1||e==="1")window.location.assign("/oem-tools/#reset-check");else this.$router.push("/system/settings")}' + code[end:]
+        app.write_text(code)

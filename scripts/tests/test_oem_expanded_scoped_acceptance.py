@@ -8,7 +8,7 @@ from pathlib import Path
 import test_oem_scoped_stage_receipt as fixture
 ROOT=fixture.ROOT
 from scoped_stage_receipt import SCOPES, TUNNEL, DISK, FIREWALL_DEFAULTS, IMEI, POWER, WATCHDOG
-from adapter_modules import MODULES
+from adapter_modules import MODULES, WRITE_MODULES
 from exact_stage_receipt import BACKEND, PROOF
 from adapter_development import TESTS
 import prebuild_gate as gate
@@ -30,6 +30,7 @@ class ExpandedScopes(unittest.TestCase):
             target.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/name,target)
         shutil.copytree(ROOT/MODULES,self.root/MODULES)
+        shutil.copytree(ROOT/WRITE_MODULES,self.root/WRITE_MODULES)
 
     def result(self):
         return {op:verify(op,self.acceptance["operations"][op],self.ref,self.root)
@@ -64,7 +65,7 @@ class ExpandedScopes(unittest.TestCase):
         from adapter_modules import partition, ADAPTER, WRITE_ADAPTER
         groups={v:set(partition((ROOT/p).read_bytes(),v)[1]) for v,p in (("read",ADAPTER),("write",WRITE_ADAPTER))}
         self.assertTrue(all(name in groups[v] for v,name in TESTS))
-        self.assertGreaterEqual(len(TESTS),42)
+        self.assertEqual(set(TESTS), {(v,n) for v,names in groups.items() for n in names})
         for ids in TESTS.values():
             for test_id in ids:
                 self.assertTrue((ROOT/"scripts/tests"/(test_id.split(".")[0]+".py")).is_file())

@@ -1,0 +1,9 @@
+        # Keep unsupported timezone and NTP server-mode changes read-only.
+        ntp_name="chunk-2d21dbcb.d508d1ac.js"
+        ntp_source=(files / "www/assets/js" / ntp_name).read_text()
+        a=ntp_source.index("var i=function()"); b=ntp_source.index(",a=o,c=",a)
+        component=ntp_source[a:b]
+        routed=component.replace('/webapi?','/cgi-bin/webapi?')
+        if sha(routed.encode())!="b64ab846cc9257d8168c16541fa009af9ae969000133dab856f9f2685d5f0c86":
+            raise ValueError("OEM NTP component changed")
+        edit_chunk(ntp_name, [(component,"var o="+(HERE / "frontend/ntp-view.js").read_text().strip()+",i=o.render,s=[]")])

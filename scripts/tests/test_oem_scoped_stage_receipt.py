@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/"rebuild/oem-updated"))
-from adapter_modules import ADAPTER, MODULES, assemble, digest
+from adapter_modules import ADAPTER, MODULES, WRITE_MODULES, assemble, digest
 from exact_stage_receipt import BACKEND, PROOF
 from scoped_stage_receipt import LEGACY, PILOT, OPS, STAGED_ADAPTER, TUNNEL, DISK, MESH, valid
 from prebuild_gate import (tunnel_inventory_review_valid, disk_read_review_valid,
@@ -34,6 +34,7 @@ class ScopedStage(unittest.TestCase):
             out.parent.mkdir(parents=True,exist_ok=True)
             shutil.copyfile(ROOT/name,out)
         shutil.copytree(ROOT/MODULES,self.root/MODULES)
+        shutil.copytree(ROOT/WRITE_MODULES,self.root/WRITE_MODULES)
         self.assertTrue(self.verify())
 
     def verify(self):
@@ -57,7 +58,10 @@ class ScopedStage(unittest.TestCase):
 
     def test_unknown_module_requires_review(self):
         self.restage_adapter("get_sys_version.part")
-        self.assertFalse(self.verify())
+        from unittest.mock import patch
+        from scoped_stage_receipt import TESTS
+        with patch.dict(TESTS, {k:v for k,v in TESTS.items() if k != ("read","get_sys_version")}, clear=True):
+            self.assertFalse(self.verify())
 
     def test_own_module_drift_invalidates(self):
         self.restage_adapter("get_ss_dns.part")

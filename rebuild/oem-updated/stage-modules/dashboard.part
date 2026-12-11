@@ -1,0 +1,32 @@
+        # Fix the vendor dashboard's random suppression of high CPU usage,
+        # disable overlapping polls, and preserve unknown samples as gaps.
+        home = files / "www/assets/js/home.5db31f8c.js"
+        dashboard = home.read_text()
+        edits = (
+            ('if(console.log("拓扑",r),console.log("wan",s),console.log("lan",o),e.topology=r,t&&t(r),e.wan_conf=s,e.lan_conf=o,a.cpu_usage>80){var u=Math.random(100);u<80&&(a.cpu_usage=Math.floor(a.cpu_usage/(1.5+Math.random())))}',
+             'e.topology=r,t&&t(r),e.wan_conf=s,e.lan_conf=o;'),
+            ('get_home_info:function(t){var e=this;this.$req.get',
+             'get_home_info:function(t){var e=this;if(e._oemPolling)return;e._oemPolling=true;this.$req.get'),
+            ('console.log("获取wifi2",e.wifi2),e.wifi5=c,console.log("获取wifi5",e.wifi5)}))}',
+             'e.wifi5=c})).catch(function(){e.resp.device="";e.traffic={rx:"",tx:""};e.topology={port:[],internet:"unknown"};e.status4g=""}).finally(function(){e._oemPolling=false})}'),
+            ('t.get_home_info()}),3e3)', 't.get_home_info()}),1e4)'),
+            ('n=Number(t.traffic.tx),o=Number(t.traffic.rx)', 'n=t.traffic.tx===""||t.traffic.tx==null?null:Number(t.traffic.tx),o=t.traffic.rx===""||t.traffic.rx==null?null:Number(t.traffic.rx)'),
+            ('if(e.cpu_usage>80){var i=Math.random(100);i<80&&(e.cpu_usage=Math.floor(e.cpu_usage/(1.5+Math.random())))}t.resp.device=e,console.log("系统信息",e)',
+             't.resp.device=e'),
+            ('console.log("shirt",i);',''),
+        )
+        for old,new in edits:
+            if dashboard.count(old) != 1:
+                raise ValueError("OEM dashboard patch anchor changed: " + old[:80])
+            dashboard = dashboard.replace(old,new)
+        # Remove the disabled location dialog handler and its external map request.
+        gps_start = dashboard.index("dialogGps:function()")
+        gps_end = dashboard.index("format_value:function", gps_start)
+        if sha(dashboard[gps_start:gps_end].encode()) != "4023ef753cc614deff1f7622d6cd309366a8eabd0df40c2e4292d0a5cf739bb4":
+            raise ValueError("OEM GPS handler changed")
+        gps_button = '1==t.$config.isGps?i("span",{on:{click:t.dialogGps}},[t._v("GPS")]):t._e()'
+        if dashboard.count(gps_button) != 1:
+            raise ValueError("OEM GPS button changed")
+        dashboard = (dashboard[:gps_start] + dashboard[gps_end:]).replace(gps_button, "t._e()")
+        home.write_text(dashboard)
+        subprocess.run(["node","--check",str(home)],check=True)
