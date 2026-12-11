@@ -17,7 +17,7 @@ const m=vm.runInNewContext('({'+s.slice(a+9,b)+'})',{setInterval:()=>++timers,cl
 const rev='a'.repeat(64),arp={code:'1',list:[{ipaddr:'192.168.1.2',macaddr:'02:00:00:00:00:01',interface:'br-lan'}]};
 const wifi={code:'1',device_table:'1',policy_scope:'owned_mac_blacklist_only',revision:rev,list:[{...arp.list[0],wifi_type_ssid:'2.4G/Lab',operation:'ACCEPT',operation_scope:'lan_to_wan',runtime_verified:'false',revision:rev}]};
 let responses={get_arp:arp,get_wifi_client:wifi},calls=0,resolve;
-const t={...m,$req:{get:async url=>{assert(/^[/]cgi-bin[/]webapi[?]op=get_(wifi_client|arp)$/.test(url));calls++;return responses[url.split('op=')[1]]}}};
+const t={...m,$req:{get:async (url,options)=>{assert.equal(options.timeout,8000);assert(/^[/]cgi-bin[/]webapi[?]op=get_(wifi_client|arp)$/.test(url));calls++;return responses[url.split('op=')[1]]}}};
 (async()=>{
  t.startInventory();t.startInventory();await Promise.all([t.get_wifi_client(),t.get_arp()]);
  assert.equal(timers,1);assert.equal(calls,2);assert.equal(t.arp_list.length,1);assert.equal(t.client_list[0].interface,'2.4G/Lab');
@@ -29,6 +29,14 @@ const t={...m,$req:{get:async url=>{assert(/^[/]cgi-bin[/]webapi[?]op=get_(wifi_
  }
  responses={get_arp:{...arp,list:[]},get_wifi_client:{...wifi,list:[]}};
  await t.get_arp();await t.get_wifi_client();assert(t.arp_status.includes('No LAN'));assert(t.client_status.includes('No Wi-Fi'));
+ const read=t.$req.get;
+ t.$req.get=async()=>{throw Error('timeout')};
+ await Promise.all([t.get_arp(),t.get_wifi_client()]);
+ assert(t.arp_status.includes('unavailable'));assert(t.client_status.includes('unavailable'));
+ t.$req.get=read;responses={get_arp:arp,get_wifi_client:wifi};
+ await Promise.all([t.get_arp(),t.get_wifi_client()]);
+ assert.equal(t.arp_list.length,1);assert.equal(t.client_list.length,1);
+ responses.get_arp={...arp,list:[]};
  t.$req.get=()=>new Promise(r=>resolve=r);const p=t.get_arp();await Promise.resolve();assert.equal(t.get_arp(),p);
  t.stopInventory();resolve(arp);await p;assert.equal(t.arp_list.length,0);assert(t.arp_status.includes('not checked'));assert.equal(cleared,1);
  t.$req.get=async url=>responses[url.split('op=')[1]];

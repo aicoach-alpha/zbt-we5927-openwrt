@@ -11,7 +11,7 @@ readInventory:function(kind){
  var clear=function(){if(wifi){t.client_list=[];t.client_show="0";t.client_status="Wi-Fi inventory unavailable"}else{t.arp_list=[];t.arp_status="ARP inventory unavailable"}};
  var pending=Promise.resolve().then(function(){
   if(!current())return null;
-  return t.$req.get(wifi?"/webapi?op=get_wifi_client":"/webapi?op=get_arp");
+  return t.$req.get(wifi?"/webapi?op=get_wifi_client":"/webapi?op=get_arp",{timeout:8000});
  }).then(function(r){
   if(!current())return;
   if(!r||r.code!=="1"||!Array.isArray(r.list)||r.list.length>(wifi?128:512))throw Error("Invalid inventory");
