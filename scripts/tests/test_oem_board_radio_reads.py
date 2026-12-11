@@ -57,5 +57,5 @@ esac
    data=call("search_ctcode_and_channals",WIFI=json.dumps(wifi))
    self.assertEqual(data["channel_list"],["1","6","11"])
    self.assertEqual(data["country_list"],["ID"])
-   for channels in ([1,1],[36],[0],list(range(1,15))+[1]):
+   for channels in ([1,1],[36],[0],list(range(1,15))+[1],[1,"",11],[1,None,11],[1,"6",11],[True,6],[1,6.5,11]):
     self.assertEqual(call("search_ctcode_and_channals",WIFI=json.dumps(wifi|dict(channels=channels)))["code"],"-4")
