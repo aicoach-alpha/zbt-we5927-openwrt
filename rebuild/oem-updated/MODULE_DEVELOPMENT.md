@@ -22,15 +22,29 @@ generated runtime artifacts. Initial migration is byte-identical.
    runs explicitly registered offline tests. --workers 2 permits bounded
    parallelism. Group logs and source digests are saved independently.
 
-Initial coverage maps the three read repairs in PR 35. Unregistered changed
+The registry includes the three PR 35 reads and 17 additional read/write groups.
+Identical test lists within one adapter and candidate run once. Each group
+retains its log and JSON. Count distinct log_group values for executions. Unregistered changed
 groups and shared helper or dispatch changes require review. Other repository
 changes require separate dependency assessment.
 
 Structural equality is not proof of runtime equivalence when dependencies
 change. The development lane never grants acceptance, modifies historical
-receipts, or approves firmware installation. Authoritative acceptance and
-release gates remain unchanged. Migration of those gates to dependency-bound
-proofs requires review of complete dependency closure, not merely smaller hashes.
+receipts, or approves firmware installation. The release gate remains unchanged. Authoritative source acceptance is
+separate and only the explicitly reviewed scopes below use narrower proofs.
+Migration requires review of complete dependency closure, not merely smaller hashes.
+
+## Exact-input development retry
+
+For a clean baseline, candidate and runner checkout, append --checkpoint to
+the initial --run invocation. On retry, pass --resume /path/previous-report
+and a fresh output directory. Successful groups are reused only if the full
+checkout identities, plan, tool fingerprints, environment fingerprint, exact
+test source, adapter and recorded log still match. Missing, failing or invalid
+groups run again. Inputs changing during the execution cause the run to fail.
+Keep both output directories. This does not authenticate evidence against a
+malicious local writer and does not replace source acceptance or release UAT.
+The same entire candidate is required; a new source commit needs a fresh run.
 
 ## Dependency-scoped source acceptance (initial migration)
 The official prebuild source validator now supports explicit reviewed scopes via
