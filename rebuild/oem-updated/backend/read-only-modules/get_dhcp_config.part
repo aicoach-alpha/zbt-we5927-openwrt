@@ -1,0 +1,33 @@
+    get_dhcp_config)
+        native="$(native_read veci.v2.dhcp status)" || error "DHCP revision unavailable"
+        before="$(field '@.revision')" || error "DHCP revision unavailable"
+        ignore="$(get dhcp.lan.ignore || true)"
+        case "$ignore" in 1) enabled=0;; ''|0) enabled=1;; *) error "invalid DHCP flag";; esac
+        start="$(get dhcp.lan.start)" || error "DHCP start unavailable"
+        limit="$(get dhcp.lan.limit)" || error "DHCP limit unavailable"
+        # Both values enter shell arithmetic; require bounded decimal offsets.
+        for offset in "$start" "$limit"; do
+            case "$offset" in ''|0*|*[!0-9]*) error "invalid DHCP range";; esac
+            [ "${#offset}" -le 5 ] || error "invalid DHCP range"
+        done
+        [ "$((start+limit))" -le 99999 ] || error "invalid DHCP range"
+        lease="$(get dhcp.lan.leasetime)" || error "DHCP lease unavailable"
+        address="$(get network.lan.ipaddr)" || error "LAN address unavailable"
+        address="${address%/*}"
+        head="${address%.*}"
+        options="$(get dhcp.lan.dhcp_option || true)"
+        native="$(native_read veci.v2.dhcp status)" || error "DHCP revision unavailable"
+        revision="$(field '@.revision')" || error "DHCP revision unavailable"
+        [ "$before" = "$revision" ] || error "DHCP configuration changed"
+        success "get dhcp config success"
+        json_add_string revision "$revision"
+        json_add_object data
+        json_add_string dhcp_enabled "$enabled"
+        json_add_string dhcp_start "$start"
+        # Preserve original OEM wire convention, not an inclusive pool end.
+        json_add_string dhcp_end "$((start+limit))"
+        json_add_string dhcp_lease "$lease"
+        json_add_string dhcp_head "$head"
+        json_add_string dhcp_option "$options"
+        json_close_object
+        ;;

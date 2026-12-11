@@ -1,0 +1,16 @@
+    get_arp)
+        # Consume the kernel neighbour table, not vendor collection daemons.
+        [ -r /proc/net/arp ] || error "neighbour table unavailable"
+        success "success"
+        json_add_array list
+        while read -r ip hw flags mac mask device; do
+            [ "$flags" = 0x2 ] && [ "$device" = br-lan ] || continue
+            [ "$mac" != 00:00:00:00:00:00 ] || continue
+            json_add_object ""
+            json_add_string ipaddr "$ip"
+            json_add_string macaddr "$mac"
+            json_add_string interface "$device"
+            json_close_object
+        done < /proc/net/arp
+        json_close_array
+        ;;

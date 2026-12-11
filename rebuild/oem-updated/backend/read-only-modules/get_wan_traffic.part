@@ -1,0 +1,14 @@
+    get_wan_traffic)
+        native="$(ubus -t 3 call veci.v2 traffic '{}')" || error "traffic counters unavailable"
+        [ "$(field '@.source')" = kernel_interface_counters ] &&
+        [ "$(field '@.interface')" = usb0 ] || error "unexpected counter source"
+        rx="$(field '@.rx_bytes')" || error "RX unavailable"
+        tx="$(field '@.tx_bytes')" || error "TX unavailable"
+        for counter in "$rx" "$tx"; do
+            case "$counter" in ''|*[!0-9]*) error "invalid counters";; esac
+        done
+        success "get traffic counters success"
+        json_add_object data
+        json_add_string interface usb0; json_add_string rxall "$rx"; json_add_string txall "$tx"
+        json_close_object
+        ;;

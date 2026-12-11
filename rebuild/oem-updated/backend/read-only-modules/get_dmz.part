@@ -1,0 +1,22 @@
+    get_dmz)
+        native="$(native_read veci.v2.firewall status)" || error "native firewall unavailable"
+        dest="$(field '@.dmz_destination')" || error "DMZ state unavailable"
+        enabled=0
+        ports=""
+        if [ -n "$dest" ]; then
+            # The shared VeCI DMZ contract supports all ports, not OEM
+            # arbitrary ranges. Report only the canonical managed rule.
+            [ "$(get firewall.veci_owner_dmz)" = redirect ] || error "DMZ rule unavailable"
+            [ "$(get firewall.veci_owner_dmz.target)" = DNAT ] || error "DMZ rule invalid"
+            [ "$(get firewall.veci_owner_dmz.src)" = wan ] || error "DMZ source invalid"
+            [ "$(get firewall.veci_owner_dmz.dest)" = lan ] || error "DMZ destination invalid"
+            [ -z "$(get firewall.veci_owner_dmz.src_dport || true)" ] || error "DMZ port range unsupported"
+            case "$(get firewall.veci_owner_dmz.enabled || true)" in
+                ''|1) enabled=1; ports=1-65535;; 0) ;; *) error "DMZ enabled state invalid";;
+            esac
+        fi
+        success "get dmz success"
+        json_add_string ipaddr "$dest"
+        json_add_string sport "$ports"
+        json_add_string enabled "$enabled"
+        ;;

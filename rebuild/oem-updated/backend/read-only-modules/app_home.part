@@ -1,0 +1,25 @@
+    app_home)
+        # Measure the current default IPv4 egress, not estimated link speed.
+        route_dev() { ip -4 route show default | awk 'NR==1{for(i=1;i<NF;i++)if($i=="dev"){print $(i+1);exit}}'; }
+        dev="$(route_dev)"
+        rx=""; tx=""; selected=none
+        case "$dev" in ''|.|..|-*|*[!a-zA-Z0-9_.-]*) ;;
+            *)
+                selected=local_route
+                # Exact interface only. No modem AT or active Internet probe.
+                counter() { cat "/sys/class/net/$dev/statistics/$1" 2>/dev/null; }
+                a="$(counter rx_bytes || true)"; b="$(counter tx_bytes || true)"
+                t1="$(cut -d' ' -f1 /proc/uptime)"
+                sleep 1
+                c="$(counter rx_bytes || true)"; d="$(counter tx_bytes || true)"
+                t2="$(cut -d' ' -f1 /proc/uptime)"
+                if [ "$(route_dev)" = "$dev" ]; then
+                    rate() { awk -v a="$1" -v b="$2" -v t="$t1" -v u="$t2" 'BEGIN{if(a~/^[0-9]+$/&&b~/^[0-9]+$/&&length(a)<=15&&length(b)<=15&&b>=a&&u>t&&u-t<=5)printf "%.0f",(b-a)/(u-t)}'; }
+                    rx="$(rate "$a" "$c")"; tx="$(rate "$b" "$d")"
+                fi;;
+        esac
+        success "local egress sample"
+        json_add_string interface "$dev"; json_add_string route_state "$selected"
+        json_add_string internet_status unknown
+        json_add_string rx "$rx"; json_add_string tx "$tx"
+        ;;

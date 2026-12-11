@@ -1,0 +1,12 @@
+    set_netwatchdog)
+        interval="$(read_field '@.detect_itv')" || fail "monitor interval required"
+        expected="$(read_field '@.expected')" || fail "previous interval required"
+        action="$(read_field '@.action')" || fail "recovery policy required"
+        [ "$action" = lte_recovery ] || fail "global network reset is unsupported"
+        host="$(read_field '@.detect_host1')" || fail "monitor host required"
+        [ "$host" = "$(uci -q get we5927_lte.main.ping_host)" ] || fail "monitor host change unsupported"
+        [ -z "$(read_field '@.detect_host2' || true)" ] || fail "second monitor host unsupported"
+        json_init; json_add_string interval "$interval"; json_add_string expected "$expected"
+        rpc veci.v2.lte setMonitor "$(json_dump)"
+        [ "$(native_field '@.monitor_interval')" = "$interval" ] || fail "monitor interval unconfirmed"
+        ;;

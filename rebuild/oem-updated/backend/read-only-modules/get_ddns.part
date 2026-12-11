@@ -1,0 +1,21 @@
+    get_ddns|get_ddns_stat)
+        native="$(native_read veci.v2.addon ddnsStatus)" || error "DDNS profile unavailable"
+        state="$(field '@.state')" || error "DDNS state unavailable"
+        case "$state" in absent|unconfigured|enabled|disabled) ;; *) error "invalid DDNS state";; esac
+        [ "$(field '@.service')" = ddns ] || error "unexpected service"
+        flag="$(field '@.enabled')" || error "service flag unavailable"
+        case "$state:$flag" in absent:0|unconfigured:0|disabled:0|enabled:1) ;; *) error "inconsistent service state";; esac
+        success "native DDNS profile inventory"
+        json_add_string state "$state"
+        json_add_string revision "$(field '@.revision' || true)"
+        json_add_string enabled "$flag"
+        json_add_string services "$(field '@.service_name' || true)"
+        json_add_string domain "$(field '@.domain' || true)"
+        json_add_string lookup_host "$(field '@.lookup_host' || true)"
+        json_add_string network "$(field '@.ip_network' || true)"
+        json_add_string service_startup "$(field '@.service_startup' || true)"
+        json_add_string update_success unknown
+        json_add_string password ""
+        json_add_string username ""
+        json_add_string credential_set "$(field '@.credential_set' || true)"
+        ;;

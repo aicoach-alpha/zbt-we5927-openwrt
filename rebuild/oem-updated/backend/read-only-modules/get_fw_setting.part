@@ -1,0 +1,18 @@
+    get_fw_setting)
+        native="$(native_read veci.v2.firewall status)" || error "firewall unavailable"
+        wan="$(field '@.wan_input')" || error "WAN policy unavailable"
+        case "$wan" in ACCEPT) input=1;; REJECT|DROP) input=0;; *) error "invalid WAN policy";; esac
+        revision="$(field '@.revision')" || error "firewall revision unavailable"
+        success "get fw setting success"
+        json_add_string revision "$revision"
+        json_add_object data
+        for option in drop_invalid disable_ipv6 syn_flood accept_redirects; do
+            case "$option" in syn_flood) value="$(field '@.synflood_protect' || true)";; drop_invalid) value="$(field '@.drop_invalid' || true)";; *) value="";; esac
+            case "$value" in 0|1|'') ;; *) error "invalid firewall option";; esac
+            json_add_string "$option" "$value"
+        done
+        # WAN input policy alone does not prove ICMP-specific filtering.
+        json_add_string prohibit_wan_ping ""
+        json_add_string wan_input "$wan"
+        json_close_object
+        ;;

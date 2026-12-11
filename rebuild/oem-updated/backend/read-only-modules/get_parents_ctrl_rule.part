@@ -1,0 +1,35 @@
+    get_parents_ctrl_rule|get_parents_ctrl_status)
+        native="$(native_read veci.v2.firewall parentStatus)" || error "parental schedule unavailable"
+        (json_load "$native" && json_get_type typ rules && [ "$typ" = array ]) || error "schedule inventory invalid"
+        seen=" "
+        success "native scheduled LAN policy"
+        json_add_string revision "$(field '@.revision')"
+        json_add_string timezone UTC
+        json_add_string runtime_verified false
+        json_add_array data
+        count=0; active=0; idx=0
+        while [ "$idx" -lt 8 ]; do
+            slot="$(field "@.rules[$idx].slot" || true)"
+            [ -n "$slot" ] || break
+            case "$slot" in [1-8]) ;; *) error "invalid schedule slot";; esac
+            case "$seen" in *" $slot "*) error "duplicate schedule slot";; esac
+            seen="$seen$slot "
+            [ "$(field "@.rules[$idx].timezone")" = UTC ] || error "unexpected schedule timezone"
+            enabled="$(field "@.rules[$idx].enabled")" || error "invalid schedule state"
+            case "$enabled" in 0) ;; 1) active=$((active+1));; *) error "invalid schedule state";; esac
+            json_add_object ""
+            json_add_string name "$slot"; json_add_string slot "$slot"
+            json_add_string src_mac "$(field "@.rules[$idx].mac")"
+            json_add_string enabled "$enabled"
+            for key in start_time stop_time weekdays; do
+                json_add_string "$key" "$(field "@.rules[$idx].$key")"
+            done
+            json_close_object
+            count=$((count+1)); idx=$((idx+1))
+        done
+        json_close_array
+        [ -z "$(field '@.rules[8].slot' || true)" ] || error "schedule inventory oversized"
+        json_add_string parents_ctrl_enabled "$(if [ "$active" -gt 0 ]; then echo 1; else echo 0; fi)"
+        json_add_int rule_count "$count"; json_add_int enabled_count "$active"
+        json_add_string management_scope per_rule
+        ;;

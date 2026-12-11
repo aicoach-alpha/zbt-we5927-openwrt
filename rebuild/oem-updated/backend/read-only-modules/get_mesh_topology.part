@@ -1,0 +1,31 @@
+    get_mesh_topology)
+        # Passive driver inventory, no WPS button, arbitrary script or scan.
+        command -v iw >/dev/null 2>&1 || error "native Wi-Fi inventory unavailable"
+        inventory="$(timeout 4 iw dev)" || error "native Wi-Fi inventory failed"
+        names="$(printf '%s\n' "$inventory" | awk '
+          $1=="Interface" { name=$2; next }
+          $1=="type" && $2=="mesh" && $3=="point" && NF==3 { print name }
+        ')"
+        success "native mesh interface inventory"
+        json_add_array data
+        count=0
+        for dev in $names; do
+            count=$((count+1)); [ "$count" -le 8 ] || error "mesh inventory exceeds limit"
+            case "$dev" in ''|.|..|-*|*[!a-zA-Z0-9_.-]*) error "invalid mesh interface";; esac
+            peers=""
+            if dump="$(timeout 3 iw dev "$dev" station dump 2>/dev/null)"; then
+                peers="$(printf '%s\n' "$dump" | awk '$1=="Station" {n++} END{print n+0}')"
+            fi
+            json_add_object ""
+            json_add_string interface "$dev"
+            json_add_string type mesh_point
+            json_add_string observed_station_count "$peers"
+            json_add_string peer_connectivity_verified false
+            json_close_object
+        done
+        json_close_array
+        json_add_int interface_count "$count"
+        if [ "$count" = 0 ]; then json_add_string state no_mesh_interface; else json_add_string state mesh_interface_observed; fi
+        json_add_string configuration_supported 0
+        json_add_string topology_verified false
+        ;;

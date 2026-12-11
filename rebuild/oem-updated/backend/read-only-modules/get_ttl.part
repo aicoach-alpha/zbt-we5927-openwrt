@@ -1,0 +1,28 @@
+    get_ttl)
+        native="$(native_read veci.v2.firewall ttlStatus)" || error "TTL policy unavailable"
+        local_ttl="$(cat /proc/sys/net/ipv4/ip_default_ttl)" || error "local TTL unavailable"
+        enabled="$(field '@.enabled')" || error "TTL flag unavailable"
+        value="$(field '@.ttl' || true)"
+        case "$enabled" in 0) value="";; 1) case "$value" in ''|0*|*[!0-9]*) error "invalid TTL";; esac; [ "${#value}" -le 3 ] && [ "$value" -le 255 ] || error "invalid TTL";; *) error "invalid TTL flag";; esac
+        case "$local_ttl" in [1-9]|[1-9][0-9]|[1-9][0-9][0-9]) ;; *) error "invalid local TTL";; esac
+        [ "$local_ttl" -le 255 ] || error "invalid local TTL"
+        json_load "$native" || error "invalid TTL status"
+        json_get_var revision revision || error "missing TTL revision"
+        case "$revision" in *[!0-9a-f]*) error "invalid TTL revision";; esac
+        [ "${#revision}" -eq 64 ] || error "invalid TTL revision"
+        json_get_var runtime runtime || error "missing TTL runtime"
+        case "$runtime" in rule_present|rule_absent|unexpected_rule|configured_not_loaded|unknown) ;; *) error "invalid TTL runtime";; esac
+        json_get_var scope scope || error "missing TTL scope"
+        [ "$scope" = lan_to_wan_ipv4_forward ] || error "invalid TTL scope"
+        json_get_type verified_type packet_verified || error "missing TTL packet evidence"
+        json_get_var verified packet_verified || error "missing TTL packet evidence"
+        [ "$verified_type" = boolean ] && [ "$verified" = 0 ] || error "invalid TTL packet evidence"
+        success "native IPv4 TTL policy"
+        json_add_string ttl_enabled "$enabled"
+        json_add_string ttl_cnt "$value"
+        json_add_string revision "$revision"
+        json_add_string runtime "$runtime"
+        json_add_string scope "$scope"
+        json_add_string local_ipv4_default_ttl "$local_ttl"
+        json_add_string packet_verified false
+        ;;

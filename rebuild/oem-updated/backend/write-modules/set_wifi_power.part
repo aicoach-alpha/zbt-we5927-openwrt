@@ -1,0 +1,10 @@
+    set_wifi_power)
+        dbm="$(read_field '@.dbm')" || fail "native power value required"
+        expected="$(read_field '@.expected')" || fail "previous power required"
+        confirm="$(read_field '@.confirmation')" || fail "confirmation required"
+        [ "$confirm" = SAVE_TXPOWER_NEXT_BOOT ] || fail "confirmation mismatch"
+        json_init; json_add_string dbm "$dbm"; json_add_string expected "$expected"
+        json_add_string confirmation "$confirm"
+        rpc veci.v2.wifi setPower "$(json_dump)"
+        [ "$(native_field '@.configured')" = "$dbm" ] || fail "Wi-Fi power unconfirmed"
+        ;;

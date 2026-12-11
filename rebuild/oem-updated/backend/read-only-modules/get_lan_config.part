@@ -1,0 +1,30 @@
+    get_lan_config)
+        native="$(native_read veci.v2.interfaces status)" || error "LAN revision unavailable"
+        before="$(field '@.revision')" || error "LAN revision unavailable"
+        proto="$(get network.lan.proto)" || error "LAN protocol unavailable"
+        address="$(get network.lan.ipaddr)" || error "LAN address unavailable"
+        case "$address" in
+            *' '*) error "multiple LAN addresses not supported yet" ;;
+            */*)
+                prefix="${address##*/}"
+                address="${address%/*}"
+                case "$prefix" in ''|*[!0-9]*) error "invalid prefix";; esac
+                [ "$prefix" -le 32 ] || error "invalid prefix"
+                mask="$(awk -v p="$prefix" 'BEGIN {for(i=0;i<4;i++){n=p>8?8:p; if(n<0)n=0; b=1;for(j=n;j<8;j++)b*=2;printf "%s%d",i?".":"",256-b;p-=n}}')"
+                ;;
+            *) mask="$(get network.lan.netmask)" || error "LAN netmask unavailable" ;;
+        esac
+        mac="$(cat /sys/class/net/br-lan/address | tr 'a-z' 'A-Z')" || error "LAN MAC unavailable"
+        [ -n "$mac" ] && [ -n "$address" ] && [ -n "$mask" ] || error "LAN unavailable"
+        native="$(native_read veci.v2.interfaces status)" || error "LAN revision unavailable"
+        revision="$(field '@.revision')" || error "LAN revision unavailable"
+        [ "$before" = "$revision" ] || error "LAN configuration changed"
+        success "get lan config success"
+        json_add_string revision "$revision"
+        json_add_object data
+        json_add_string proto "$proto"
+        json_add_string ipaddr "$address"
+        json_add_string netmask "$mask"
+        json_add_string macaddr "$mac"
+        json_close_object
+        ;;

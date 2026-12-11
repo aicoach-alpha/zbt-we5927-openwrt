@@ -1,0 +1,16 @@
+    set_openvpn)
+        revision="$(read_field '@.revision')" || fail "revision required"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        enabled="$(read_field '@.enabled')" || fail "enabled required"
+        case "$enabled:$confirmation" in 1:ENABLE_OPENVPN_NEXT_BOOT|0:DISABLE_OPENVPN_NEXT_BOOT) ;; *) fail "confirmation mismatch";; esac
+        for key in remote port dev_type proto client nobind verb comp_lzo ca cert key config; do
+            [ -z "$(read_field "@.$key" || true)" ] || fail "inline OpenVPN profile editing unsupported"
+        done
+        json_init; json_add_string revision "$revision"; json_add_string confirmation "$confirmation"
+        json_add_string enabled "$enabled"
+        rpc veci.v2.addon setOpenvpnStartup "$(json_dump)"
+        [ "$(native_field '@.enabled')" = "$enabled" ] || fail "OpenVPN startup unconfirmed"
+        case "$enabled:$(native_field '@.state')" in 1:enabled|0:disabled) ;; *) fail "OpenVPN state unconfirmed";; esac
+        json_init; json_add_string code 1; json_add_string reason "OpenVPN startup saved; manual activation required"
+        json_add_string state "$(native_field '@.state')"; json_dump; exit 0
+        ;;

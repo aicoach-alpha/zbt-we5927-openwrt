@@ -1,0 +1,24 @@
+    get_web_msg)
+        board_snapshot="$(ubus -t 3 call system board '{}')" || error "board unavailable"
+        actual="$(printf '%s' "$board_snapshot" | jsonfilter -e '@.board_name')" || error "board unavailable"
+        [ "$actual" = zbtlink,zbt-we5927 ] || error "unsupported board"
+        version="$(printf '%s' "$board_snapshot" | jsonfilter -e '@.release.version')" || error "version unavailable"
+        [ -n "$version" ] || error "version unavailable"
+        address="$(get network.lan.ipaddr)" || error "LAN unavailable"
+        address="${address%/*}"
+        mac="$(cat /sys/class/net/br-lan/address | tr 'a-z' 'A-Z')" || error "LAN unavailable"
+        uptime="$(cut -d. -f1 /proc/uptime)"
+        timezone="$(get system.@system[0].timezone || true)"
+        success "get web msg success"
+        json_add_object data
+        json_add_string board "WE5927-2SIM"
+        json_add_string board_name "$actual"
+        json_add_string sysversion "$version"
+        json_add_string ipaddr "$address"
+        json_add_string macaddr "$mac"
+        json_add_string mode "route"
+        json_add_string systime "$(date +%s)"
+        json_add_string uptime "$uptime"
+        json_add_string timezone "$timezone"
+        json_close_object
+        ;;

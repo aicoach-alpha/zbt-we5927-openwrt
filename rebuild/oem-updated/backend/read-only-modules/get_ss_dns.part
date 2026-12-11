@@ -1,0 +1,32 @@
+    get_ss_dns|get_ss_redir|get_ss_tunnel_info)
+        # Enumerate only the matching native Shadowsocks section types.
+        # No credential, server secret, arbitrary file or tunnel activation.
+        case "$1" in get_ss_dns|get_ss_tunnel_info) kind=ss_tunnel;; *) kind=ss_redir;; esac
+        if [ -f /etc/config/shadowsocks-libev ]; then
+            config="$(uci -q show shadowsocks-libev)" || error "optional profile inventory unavailable"
+            state=configured
+        else
+            config=""; state=absent
+        fi
+        names="$(printf '%s\n' "$config" | sed -nE "s/^shadowsocks-libev\.([a-zA-Z0-9_]+)=$kind$/\1/p")"
+        success "optional Shadowsocks public profile inventory"
+        json_add_array data
+        count=0
+        for section in $names; do
+            if [ "$1" = get_ss_dns ] && [ "$section" != dns ]; then continue; fi
+            count=$((count+1)); [ "$count" -le 8 ] || error "profile inventory exceeds limit"
+            disabled="$(get "shadowsocks-libev.$section.disabled" || true)"
+            case "$disabled" in ''|0) enabled=1;; 1) enabled=0;; *) error "invalid profile state";; esac
+            json_add_object ""; json_add_string name "$section"; json_add_string enabled "$enabled"
+            json_add_string mode "$(get "shadowsocks-libev.$section.mode" || true)"
+            json_add_string listen_port "$(get "shadowsocks-libev.$section.local_port" || true)"
+            json_close_object
+        done
+        json_close_array
+        json_add_int profile_count "$count"
+        if [ "$state" = configured ] && [ "$count" = 0 ]; then state=unconfigured; fi
+        json_add_string state "$state"
+        json_add_string runtime unknown
+        json_add_string configuration_supported 0
+        json_add_string aggregation_verified false
+        ;;

@@ -1,0 +1,26 @@
+    search_ctcode_and_channals)
+        native="$(native_read veci.v2.wifi info)" || error "Wi-Fi capabilities unavailable"
+        country="$(get wireless.radio0.country || true)"
+        channel="$(get wireless.radio0.channel || true)"
+        case "$country" in ''|[A-Z][A-Z]) ;; *) error "invalid configured country";; esac
+        case "$channel" in ''|auto|[1-9]|1[0-4]) ;; *) error "invalid configured channel";; esac
+        (json_load "$native" && json_get_type typ channels && [ "$typ" = array ]) || error "live regulatory channels unavailable"
+        success "get regulatory channels success"
+        json_add_string country "$country"; json_add_string channel "$channel"
+        json_add_array country_list
+        [ -z "$country" ] || json_add_string "" "$country"
+        json_close_array
+        json_add_array channel_list
+        idx=0; seen=" "
+        while [ "$idx" -lt 14 ]; do
+            ch="$(field "@.channels[$idx]" || true)"
+            [ -n "$ch" ] || break
+            case "$ch" in [1-9]|1[0-4]) ;; *) error "invalid native channel";; esac
+            case "$seen" in *" $ch "*) error "duplicate channel";; esac
+            seen="$seen$ch "
+            json_add_string "" "$ch"
+            idx=$((idx+1))
+        done
+        [ -z "$(field '@.channels[14]' || true)" ] || error "channel inventory oversized"
+        json_close_array
+        ;;

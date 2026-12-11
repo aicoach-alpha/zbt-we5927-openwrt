@@ -1,0 +1,22 @@
+    set_ddns|set_qos_status)
+        revision="$(read_field '@.revision')" || fail "profile revision required"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        if [ "$op" = set_ddns ]; then
+            service=ddns; enabled="$(read_field '@.enabled')" || fail "enabled flag required"
+            case "$enabled:$confirmation" in 1:ENABLE_DDNS_NEXT_BOOT|0:DISABLE_DDNS_NEXT_BOOT) ;; *) fail "confirmation mismatch";; esac
+            # Do not accept a legacy combined profile replacement here.
+            for field_name in services username password domain poll_time log_path; do
+                [ -z "$(read_field "@.$field_name" || true)" ] || fail "profile editing unsupported"
+            done
+        else
+            service=sqm; enabled="$(read_field '@.qos_enabled')" || fail "enabled flag required"
+            case "$enabled:$confirmation" in 1:ENABLE_SQM_NEXT_BOOT|0:DISABLE_SQM_NEXT_BOOT) ;; *) fail "confirmation mismatch";; esac
+        fi
+        json_init; json_add_string service "$service"; json_add_string enabled "$enabled"
+        json_add_string revision "$revision"; json_add_string confirmation "$confirmation"
+        rpc veci.v2.addon setOptionalStartup "$(json_dump)"
+        [ "$(native_field '@.service')" = "$service" ] && [ "$(native_field '@.enabled')" = "$enabled" ] || fail "optional startup unconfirmed"
+        case "$enabled:$(native_field '@.state')" in 1:enabled|0:disabled) ;; *) fail "optional state unconfirmed";; esac
+        json_init; json_add_string code 1; json_add_string reason "profile startup setting saved"
+        json_add_string apply_state pending_manual_activation; json_dump; exit 0
+        ;;

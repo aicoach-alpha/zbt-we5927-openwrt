@@ -1,0 +1,59 @@
+    getWiFi2)
+        # Use the exact-board Wi-Fi provider for primary-AP layout and
+        # access policy. Do not import legacy MediaTek private controls.
+        native="$(native_read veci.v2.wifi info)" || error "native Wi-Fi unavailable"
+        enc="$(field '@.encryption')" || error "Wi-Fi encryption unavailable"
+        case "$enc" in psk2|psk-mixed|sae|sae-mixed|none) ;; *) error "Wi-Fi encryption unsupported";; esac
+        access="$(field '@.access')" || error "Wi-Fi access policy unavailable"
+        case "$access" in disable|allow|deny) ;; *) error "Wi-Fi access policy unsupported";; esac
+        macs="$(field '@.addresses[*]' || true)"
+        native="$(native_read veci.v2.wifi status)" || error "native Wi-Fi state unavailable"
+        visible="$(field '@.configured_visible')" || error "Wi-Fi visibility unavailable"
+        case "$visible" in true) hidden=0;; false) hidden=1;; *) error "Wi-Fi visibility invalid";; esac
+        channel="$(field '@.configured_channel')" || error "Wi-Fi channel unavailable"
+        case "$channel" in auto) channel=0;; [1-9]|1[0-4]) ;; *) error "Wi-Fi channel invalid";; esac
+        radio_disabled="$(get wireless.radio0.disabled || true)"
+        ap_disabled="$(get wireless.default_radio0.disabled || true)"
+        case "$radio_disabled" in ''|0|1) ;; *) error "Wi-Fi enabled state invalid";; esac
+        case "$ap_disabled" in ''|0|1) ;; *) error "Wi-Fi enabled state invalid";; esac
+        enabled=1
+        [ "$radio_disabled" != 1 ] && [ "$ap_disabled" != 1 ] || enabled=0
+        ht="$(get wireless.radio0.htmode)" || error "Wi-Fi width unavailable"
+        case "$ht" in HT20) ht=ht20;; HT40|HT40+|HT40-) ht=ht40;; *) error "Wi-Fi width unsupported";; esac
+        ssid="$(get wireless.default_radio0.ssid)" || error "Wi-Fi SSID unavailable"
+        snapshot="$(ubus -t 3 call network.wireless status '{}')" || error "wireless state unavailable"
+        iface="$(printf '%s' "$snapshot" | jsonfilter -e '@.radio0.interfaces[@.section="default_radio0"].ifname' || true)"
+        bssid=""
+        if [ -n "$iface" ]; then
+            case "$iface" in -*|*[!A-Za-z0-9_.-]*) error "Wi-Fi interface invalid";; esac
+            bssid="$(cat "/sys/class/net/$iface/address" 2>/dev/null || true)"
+        fi
+        uplink_enabled=""
+        uplink_state="$(native_read veci.v2.wifi uplinkStatus || true)"
+        if [ -n "$uplink_state" ]; then
+            case "$(printf '%s' "$uplink_state" | jsonfilter -e '@.enabled' || true)" in true) uplink_enabled=1;; false) uplink_enabled=0;; esac
+        fi
+        success "getWiFi2 success"
+        json_add_string enabled "$enabled"
+        json_add_string wifi2_enabled "$enabled"
+        json_add_string country "$(get wireless.radio0.country || true)"
+        json_add_string channel "$channel"
+        json_add_string htmode "$ht"
+        json_add_string threshold "$(get wireless.radio0.frag || true)"
+        json_add_string rts_threshold "$(get wireless.radio0.rts || true)"
+        json_add_string wmm "$(get wireless.default_radio0.wmm || true)"
+        json_add_string isolated "$(get wireless.default_radio0.isolate || true)"
+        json_add_string bssid "$bssid"
+        json_add_string ssid "$ssid"
+        json_add_string hidden "$hidden"
+        json_add_string encryption "$enc"
+        # Never disclose stored Wi-Fi keys through periodic read requests.
+        json_add_string key ""
+        json_add_string macfilter "$access"
+        json_add_string ApCliEnable "$uplink_enabled"
+        json_add_string uplink_connection_verified false
+        json_add_string channel_disabled "0"
+        json_add_array maclist
+        for mac in $macs; do json_add_string "" "$mac"; done
+        json_close_array
+        ;;

@@ -1,0 +1,10 @@
+    get_imei)
+        # Cached read only, never raw AT or hardware identifier modification.
+        native="$(/usr/sbin/we5927-lte status-fast)" || error "modem status unavailable"
+        imei="$(field '@.imei' || true)"
+        case "$imei" in *[!0-9]*|'') imei="";; *) [ "${#imei}" = 15 ] || imei="";; esac
+        success "get modem identity success"
+        # Keep raw identifiers out of legacy OEM JSON; expose last four only.
+        if [ -n "$imei" ]; then json_add_string imei "***********${imei#???????????}"; else json_add_string imei "NOT GET"; fi
+        json_add_string set_imei "NOT SUPPORTED"
+        ;;

@@ -1,0 +1,23 @@
+    delete_static_dhcp)
+        json_get_type typ maclist && [ "$typ" = array ] || fail "MAC list required"
+        json_select maclist; json_get_keys keys; set -- $keys; [ "$#" = 1 ] && [ "$1" = 1 ] || fail "select one reservation at a time"
+        json_get_var mac 1; json_select ..
+        mac="$(printf '%s' "$mac" | tr A-F a-f)"
+        printf '%s\n' "$mac" | grep -Eiq '^([0-9a-f]{2}:){5}[0-9a-f]{2}$' || fail "invalid MAC"
+        rpc veci.v2.dhcp status '{}'
+        revision="$(native_field '@.revision')" || fail "revision unavailable"
+        [ "$(read_field '@.revision')" = "$revision" ] || fail "stale reservation list"
+        [ "$(read_field '@.confirmation')" = DELETE_RESERVATION ] || fail "confirmation required"
+        idx=0; match=""
+        while [ "$idx" -lt 256 ]; do
+            n="$(native_field "@.leases[$idx].index" || true)"
+            [ -n "$n" ] || break
+            [ "$n" = "$idx" ] || fail "invalid index"
+            existing="$(native_field "@.leases[$idx].mac" | tr A-F a-f)"
+            if [ "$existing" = "$mac" ]; then [ -z "$match" ] || fail "ambiguous lease"; match="$idx"; fi
+            idx=$((idx+1))
+        done
+        [ -n "$match" ] || fail "reservation not found"
+        json_init; json_add_int index "$match"; json_add_string revision "$revision"; json_add_string confirmation "DELETE_LEASE_$match"
+        rpc veci.v2.dhcp delete "$(json_dump)"
+        ;;

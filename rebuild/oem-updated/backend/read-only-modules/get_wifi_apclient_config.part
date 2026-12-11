@@ -1,0 +1,36 @@
+    get_wifi_apclient_config|get_wifi_apclient_status)
+        # The legacy apcli0 driver is not present. Inventory native STA
+        # sections without returning credentials or creating a second WAN.
+        inventory="$(uci -q show wireless)" || error "wireless inventory unavailable"
+        sections="$(printf '%s\n' "$inventory" | sed -nE "s/^wireless\.([^.]*)\.mode='sta'$/\1/p")"
+        set -- $sections
+        [ "$#" -le 1 ] || error "multiple Wi-Fi uplinks unsupported"
+        sta="${1:-}"
+        enabled=0; ssid=""; bssid=""; address=""; rx=""; tx=""; uptime=""
+        if [ -n "$sta" ]; then
+            case "$sta" in *[!a-zA-Z0-9_]*) error "unnamed or invalid STA profile";; esac
+            [ "$(get "wireless.$sta.device")" = radio0 ] || error "unsupported STA radio"
+            [ "$(get "wireless.$sta.network")" = wwan ] || error "unsupported STA network binding"
+            disabled="$(get "wireless.$sta.disabled" || true)"
+            case "$disabled" in ''|0) enabled=1;; 1) ;; *) error "invalid STA state";; esac
+            ssid="$(get "wireless.$sta.ssid" || true)"
+            bssid="$(get "wireless.$sta.bssid" || true)"
+            state="$(ubus -t 3 call network.interface.wwan status '{}' || true)"
+            if [ "$enabled" = 1 ] && [ "$(printf '%s' "$state" | jsonfilter -e '@.up' || true)" = true ] && [ "$(printf '%s' "$state" | jsonfilter -e '@.proto' || true)" = dhcp ]; then
+                address="$(printf '%s' "$state" | jsonfilter -e '@["ipv4-address"][0].address' || true)"
+                uptime="$(printf '%s' "$state" | jsonfilter -e '@.uptime' || true)"
+                dev="$(printf '%s' "$state" | jsonfilter -e '@.l3_device' || true)"
+                case "$dev" in ''|.|..|-*|*[!a-zA-Z0-9_.-]*) ;; *)
+                    rx="$(cat "/sys/class/net/$dev/statistics/rx_bytes" 2>/dev/null || true)"
+                    tx="$(cat "/sys/class/net/$dev/statistics/tx_bytes" 2>/dev/null || true)";;
+                esac
+            fi
+        fi
+        success "native Wi-Fi uplink inventory"
+        json_add_string enabled "$enabled"; json_add_string ssid "$ssid"
+        json_add_string apclient_wifiname "$ssid"; json_add_string bssid "$bssid"
+        json_add_string key ""; json_add_string encryption "$(if [ -n "$sta" ]; then get "wireless.$sta.encryption" || true; fi)"
+        json_add_string apclient_ip "$address"; json_add_string apclient_rx "$rx"
+        json_add_string apclient_tx "$tx"; json_add_string apclient_uptime "$uptime"
+        json_add_string configuration_supported 0
+        ;;

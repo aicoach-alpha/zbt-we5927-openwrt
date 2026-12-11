@@ -1,0 +1,36 @@
+    get_acl_rule|get_acl_status)
+        # Read the same owned slots that the native save/toggle operations edit.
+        native="$(native_read veci.v2.firewall aclStatus)" || error "ACL inventory unavailable"
+        (json_load "$native" && json_get_type typ rules && [ "$typ" = array ]) || error "ACL inventory invalid"
+        revision="$(field '@.revision')" || error "firewall revision unavailable"
+        success "native scoped LAN ACL inventory"
+        json_add_string revision "$revision"
+        json_add_string management_scope per_rule
+        json_add_string global_acl_switch_supported 0
+        json_add_string runtime_verified false
+        json_add_array data
+        count=0; active=0; seen=" "
+        while [ "$count" -lt 8 ]; do
+            slot="$(field "@.rules[$count].slot" || true)"
+            [ -n "$slot" ] || break
+            case "$slot" in [1-8]) ;; *) error "invalid ACL slot";; esac
+            case "$seen" in *" $slot "*) error "duplicate ACL slot";; esac
+            seen="$seen$slot "
+            mac="$(field "@.rules[$count].mac")" || error "MAC unavailable"
+            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid ACL MAC"
+            [ "$mac" != 00:00:00:00:00:00 ] || error "invalid ACL MAC"
+            enabled="$(field "@.rules[$count].enabled")" || error "ACL state unavailable"
+            case "$enabled" in 0) ;; 1) active=$((active+1));; *) error "invalid ACL state";; esac
+            json_add_object ""
+            json_add_string name "$slot"; json_add_string slot "$slot"
+            json_add_string src_mac "$mac"; json_add_string enabled "$enabled"
+            json_add_string src lan; json_add_string dest wan; json_add_string target REJECT
+            json_add_string data_flow forward; json_add_string editable 1
+            json_close_object
+            count=$((count+1))
+        done
+        [ -z "$(field '@.rules[8].slot' || true)" ] || error "ACL inventory oversized"
+        json_close_array
+        json_add_int rule_count "$count"; json_add_int enabled_count "$active"
+        json_add_string acl_enabled "$(if [ "$active" -gt 0 ]; then echo 1; else echo 0; fi)"
+        ;;

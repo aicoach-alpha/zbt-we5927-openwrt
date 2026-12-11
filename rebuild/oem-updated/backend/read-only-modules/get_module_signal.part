@@ -1,0 +1,25 @@
+    get_module_signal)
+        # Existing single modem service; never invoke raw AT from CGI.
+        native="$(/usr/sbin/we5927-lte status-fast)" || error "modem state unavailable"
+        (json_load "$native") || error "modem state invalid"
+        operator="$(field '@.operator' || true)"
+        model="$(field '@.model' || true)"
+        sim="$(field '@.sim')" || error "SIM state unavailable"
+        case "$sim" in 1|2) ;; *) error "SIM state invalid";; esac
+        signal="$(field '@.signal_dbm' || true)"
+        case "$signal" in -[0-9]|-[0-9][0-9]|-1[0-9][0-9]) ;; *) signal="";; esac
+        tech="$(field '@.access_tech' || true)"
+        success "get module signal success"
+        json_add_array data
+        json_add_object ""
+        json_add_string operator "$operator"
+        json_add_string model "$model"
+        # No subscriber identifiers in polling responses.
+        json_add_string imei ""
+        json_add_string iccid ""
+        json_add_string signal "$signal"
+        json_add_string module_sim "SIM$sim"
+        json_add_string net_type "$tech"
+        json_close_object
+        json_close_array
+        ;;

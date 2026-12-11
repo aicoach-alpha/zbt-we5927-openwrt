@@ -1,0 +1,16 @@
+    set_wifi_apclient)
+        # Credential changes use direct authenticated HTTPS RPC, not argv.
+        action="$(read_field '@.action')" || fail "action required"
+        revision="$(read_field '@.revision')" || fail "revision required"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        case "$action:$confirmation" in enable:ENABLE_UPLINK_NEXT_BOOT|disable:DISABLE_UPLINK_NEXT_BOOT) ;; *) fail "use native uplink profile editor";; esac
+        for key in key password ssid; do
+            [ -z "$(read_field "@.$key" || true)" ] || fail "use native uplink profile editor"
+        done
+        json_init; json_add_string action "$action"; json_add_string revision "$revision"
+        json_add_string confirmation "$confirmation"
+        rpc veci.v2.wifi saveUplink "$(json_dump)"
+        case "$action:$(native_field '@.enabled')" in enable:true|disable:false) ;; *) fail "uplink state unconfirmed";; esac
+        json_init; json_add_string code 1; json_add_string reason "Uplink startup saved; manual activation required"
+        json_dump; exit 0
+        ;;

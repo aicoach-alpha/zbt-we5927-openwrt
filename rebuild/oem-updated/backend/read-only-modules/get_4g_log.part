@@ -1,0 +1,8 @@
+    get_4g_log)
+        native="$(native_read veci.v2.system logs)" || error "native log service unavailable"
+        logs="$(field '@.logs')" || error "native logs unavailable"
+        logs="$(printf '%s\n' "$logs" | awk 'tolower($0) !~ /(password|passwd|passphrase|imei|iccid|imsi|api[-_ ]?key|token|authorization|secret|private[-_ ]?key)/ && $0 !~ /[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {print substr($0,1,512)}' | tail -n 50)"
+        content="$(printf '%s\n' "$logs" | grep -Ei 'we5927-lte|veci2-lte|usb0|rndis_host' | tail -n 30 || true)"
+        success "get 4g log success"
+        json_add_string content "$content"
+        ;;

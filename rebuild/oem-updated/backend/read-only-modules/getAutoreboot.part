@@ -1,0 +1,8 @@
+    getAutoreboot)
+        native="$(native_read veci.v2.cron rebootStatus)" || error "schedule unavailable"
+        success "get managed reboot schedule"
+        for key in enabled hour minute weekdays revision scope; do
+            value="$(field "@.$key" || true)"
+            json_add_string "$key" "$value"
+        done
+        ;;

@@ -1,0 +1,10 @@
+    get_log_list)
+        native="$(native_read veci.v2.system logs)" || error "native logs unavailable"
+        logs="$(field '@.logs')" || error "native logs unavailable"
+        logs="$(printf '%s\n' "$logs" | awk 'tolower($0) !~ /(password|passwd|passphrase|imei|iccid|imsi|api[-_ ]?key|token|authorization|secret|private[-_ ]?key)/ && $0 !~ /[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/ {print substr($0,1,512)}' | tail -n 50)"
+        success "get log list success"
+        # OEM browser expects date, type and quoted text per line.
+        # Escape quote delimiters in the already redacted native log text.
+        formatted="$(printf '%s\n' "$logs" | awk 'NF>=5 {d=$2" "$3" "$4; sub(/^[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +/,""); gsub(/"/,"\047"); printf "%s system: \"%s\"\n",d,$0}')"
+        json_add_string data "$formatted"
+        ;;

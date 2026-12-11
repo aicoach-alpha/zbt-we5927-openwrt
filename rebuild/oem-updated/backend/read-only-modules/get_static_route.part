@@ -1,0 +1,38 @@
+    get_static_route)
+        native="$(native_read veci.v2.routes status)" || error "route provider unavailable"
+        (json_load "$native" && json_get_type typ entries && [ "$typ" = array ]) || error "route inventory invalid"
+        revision="$(field '@.revision')" || error "route revision unavailable"
+        success "get static route success"
+        json_add_string revision "$revision"
+        json_add_array interface_list
+        for iface in $(uci -q show network | sed -nE 's/^network\.([a-zA-Z0-9_]+)=interface$/\1/p'); do
+            [ "$iface" != loopback ] || continue
+            json_add_string "" "$iface"
+        done
+        json_close_array
+        json_add_array data
+        idx=0
+        while [ "$idx" -lt 256 ]; do
+            section="$(field "@.entries[$idx].section" || true)"
+            [ -n "$section" ] || break
+            kind="$(field "@.entries[$idx].kind")" || error "route type unavailable"
+            if [ "$kind" = route ]; then
+                target="$(field "@.entries[$idx].target")" || error "route target unavailable"
+                case "$target" in */*) prefix="${target##*/}"; target="${target%/*}";; *) prefix="";; esac
+                mask=""
+                case "$prefix" in '') ;; *[!0-9]*) error "route prefix invalid";; *) [ "$prefix" -le 32 ] || error "route prefix invalid"; mask="$(awk -v p="$prefix" 'BEGIN {for(i=0;i<4;i++){n=p>8?8:p;if(n<0)n=0;block=1;for(j=n;j<8;j++)block*=2;printf "%s%d",i?".":"",256-block;p-=n}}')";; esac
+                json_add_object ""
+                json_add_string name "$section"
+                json_add_string target "$target"
+                json_add_string netmask "$mask"
+                json_add_string interface "$(field "@.entries[$idx].interface" || true)"
+                json_add_string gateway "$(field "@.entries[$idx].gateway" || true)"
+                json_add_string table "$(field "@.entries[$idx].table" || true)"
+                json_add_string editable "$(field "@.entries[$idx].editable" || true)"
+                json_add_string metric "$(get "network.$section.metric" || true)"
+                json_close_object
+            fi
+            idx=$((idx+1))
+        done
+        json_close_array
+        ;;

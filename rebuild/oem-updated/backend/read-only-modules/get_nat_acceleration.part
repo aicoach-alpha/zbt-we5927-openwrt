@@ -1,0 +1,16 @@
+    get_nat_acceleration)
+        # Read flags and revision from the same native snapshot.
+        native="$(native_read veci.v2.firewall status)" || error "firewall revision unavailable"
+        offload="$(field '@.flow_offloading' || true)"
+        hardware="$(field '@.flow_offloading_hw' || true)"
+        case "$offload" in 1) enabled=1;; ''|0) enabled=0;; *) error "invalid flow offload setting";; esac
+        case "$hardware" in ''|0|1) ;; *) error "invalid hardware flag";; esac
+        revision="$(field '@.revision')" || error "firewall revision unavailable"
+        success "get net acceleration success"
+        json_add_string revision "$revision"
+        json_add_object data
+        json_add_string status "$enabled"
+        json_add_string hardware_configured "$hardware"
+        json_add_string runtime_verified false
+        json_close_object
+        ;;

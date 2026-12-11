@@ -1,0 +1,22 @@
+    get_ntp)
+        native="$(native_read veci.v2.system ntp)" || error "native NTP unavailable"
+        enabled="$(field '@.enabled')" || error "NTP state unavailable"
+        case "$enabled" in 0|1) ;; *) error "NTP state unknown";; esac
+        server="$(get system.ntp.enable_server || true)"
+        case "$server" in ''|0) server=0;; 1) ;; *) error "NTP server state invalid";; esac
+        timezone="$(get system.@system[0].timezone)" || error "timezone unavailable"
+        [ -n "$timezone" ] || error "timezone unavailable"
+        first="$(field '@.servers[0]' || true)"
+        second="$(field '@.servers[1]' || true)"
+        success "get ntp success"
+        json_add_string enable_ntp_server "$server"
+        json_add_string enable_ntp_client "$enabled"
+        json_add_string server_primary "$first"
+        json_add_string server_secondary "$second"
+        json_add_string timezone "$timezone"
+        # Only report the actual configured timezone until the picker has
+        # a reviewed mapping to modern OpenWrt POSIX/TZ database values.
+        json_add_array timezone_list
+        json_add_string "" "$timezone"
+        json_close_array
+        ;;

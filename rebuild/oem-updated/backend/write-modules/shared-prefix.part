@@ -1,0 +1,74 @@
+#!/bin/sh
+# OEM contract translation only. Mutations exclusively use shared native RPC.
+# Called from authenticated CGI with a bounded JSON request on stdin.
+set -ef
+umask 077
+. /usr/share/libubox/jshn.sh
+fail() { json_init; json_add_string code -4; json_add_string reason "$1"; json_dump; exit 0; }
+read_field() { printf '%s' "$body" | jsonfilter -e "$1"; }
+native_field() { printf '%s' "$native" | jsonfilter -e "$1"; }
+rpc() {
+    case "$1:$2" in veci.v2.dhcp:add|veci.v2.dhcp:delete|veci.v2.dhcp:status|veci.v2.dhcp:setPool|veci.v2.addon:setPortalStartup|veci.v2.guest:setNativeStartup|veci.v2.addon:setOptionalStartup|veci.v2.addon:saveSqm|veci.v2.addon:setOpenvpnStartup|veci.v2.addon:disableLegacyTunnel|veci.v2.addon:disableSmbStartup|veci.v2.addon:ddnsLookup|veci.v2.system:setNtp|veci.v2.system:rebootNow|veci.v2.firewall:status|veci.v2.firewall:setDmz|veci.v2.firewall:setDefaults|veci.v2.firewall:setOffload|veci.v2.firewall:setMacBlock|veci.v2.firewall:setTtl|veci.v2.firewall:saveAcl|veci.v2.firewall:aclStatus|veci.v2.firewall:parentStatus|veci.v2.firewall:saveParent|veci.v2.interfaces:status|veci.v2.interfaces:save|veci.v2.interfaces:pppoeAction|veci.v2.interfaces:pppoeDiscovery|veci.v2.lte:status|veci.v2.lte:setApn|veci.v2.lte:setFailover|veci.v2.lte:setMonitor|veci.v2.sim:switchSim|veci.v2.wifi:setSsid|veci.v2.wifi:setChannel|veci.v2.wifi:setAutoChannel|veci.v2.wifi:setVisibility|veci.v2.wifi:setAuth|veci.v2.wifi:setAccess|veci.v2.wifi:setPower|veci.v2.wifi:saveUplink|veci.v2.cron:setReboot|veci.v2.routes:status|veci.v2.routes:save|veci.v2.routes:remove|veci.v2.firewall:addForward|veci.v2.firewall:deleteForward) ;; *) fail "unsupported RPC";; esac
+    # Do not bypass the session's permission on the actual backend method.
+    json_init; json_add_string ubus_rpc_session "$session"; json_add_string scope ubus
+    json_add_string object "$1"; json_add_string function "$2"
+    permit="$(ubus -t 3 call session access "$(json_dump)" | jsonfilter -e '@.access')" || fail "native permission unavailable"
+    [ "$permit" = true ] || fail "native permission denied"
+    native="$(ubus -t 20 call "$1" "$2" "$3")" || fail "native call failed"
+    [ "$(native_field '@.ok')" = true ] || fail "native operation rejected"
+}
+normalize_macs() (
+    seen=" "; count=0
+    for item in $1; do
+        printf '%s\n' "$item" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || return 1
+        item="$(printf '%s' "$item" | tr A-F a-f)"
+        [ "$item" != 00:00:00:00:00:00 ] || return 1
+        case "$seen" in *" $item "*) continue;; esac
+        seen="$seen$item "; count=$((count+1))
+        [ "$count" -le 16 ] || return 1
+    done
+    seen=${seen# }; printf '%s' "${seen% }"
+)
+native_macs() (
+    json_load "$native" && json_get_type typ blocked_macs && [ "$typ" = array ] || return 1
+    json_select blocked_macs; json_get_keys keys
+    all=""
+    for k in $keys; do
+        json_get_type kind "$k" && [ "$kind" = string ] || return 1
+        json_get_var item "$k"
+        # Each JSON array element must contain exactly one MAC.
+        printf '%s\n' "$item" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || return 1
+        all="${all:+$all }$item"
+    done
+    normalize_macs "$all"
+)
+verify_slot() {
+    (json_load "$native" && json_get_type typ rules && [ "$typ" = array ]) || fail "rule inventory unavailable"
+    idx=0; matches=0
+    while [ "$idx" -lt 8 ]; do
+        entry="$(native_field "@.rules[$idx].slot" || true)"
+        [ -n "$entry" ] || break
+        if [ "$entry" = "$slot" ]; then
+            [ "$action" = save ] || fail "rule deletion unconfirmed"
+            [ "$(native_field "@.rules[$idx].mac" | tr A-F a-f)" = "$(printf '%s' "$mac" | tr A-F a-f)" ] &&
+            [ "$(native_field "@.rules[$idx].enabled")" = "$enabled" ] || fail "rule state unconfirmed"
+            if [ "$op" = set_parents_ctrl_rule ] || [ "$op" = set_parents_ctrl_status ]; then
+                [ "$(native_field "@.rules[$idx].start_time")" = "$start" ] &&
+                [ "$(native_field "@.rules[$idx].stop_time")" = "$stop" ] &&
+                [ "$(native_field "@.rules[$idx].weekdays")" = "$days" ] &&
+                [ "$(native_field "@.rules[$idx].timezone")" = UTC ] || fail "schedule unconfirmed"
+            fi
+            matches=$((matches+1))
+        fi
+        idx=$((idx+1))
+    done
+    case "$action:$matches" in save:1|delete:0) ;; *) fail "rule state unconfirmed";; esac
+}
+[ "$#" = 2 ] || fail "invalid arguments"
+op="$1"; session="$2"
+case "$session" in ''|*[!0-9a-f]*|00000000000000000000000000000000) fail "invalid session";; esac
+[ "${#session}" = 32 ] || fail "invalid session"
+body="$(head -c 2049)"
+[ "$(printf '%s' "$body" | wc -c)" -le 2048 ] || fail "request too large"
+json_load "$body" || fail "invalid JSON"
+case "$op" in

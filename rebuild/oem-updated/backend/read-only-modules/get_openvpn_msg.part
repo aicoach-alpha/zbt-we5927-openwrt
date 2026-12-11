@@ -1,0 +1,26 @@
+    get_openvpn_msg)
+        native="$(native_read veci.v2.addon openvpnStatus)" || error "OpenVPN status unavailable"
+        state="$(field '@.state')" || error "OpenVPN state unavailable"
+        case "$state" in absent|unconfigured|disabled|enabled) ;; *) error "invalid OpenVPN state";; esac
+        if [ "$state" = absent ] || [ "$state" = unconfigured ]; then
+            success "optional OpenVPN profile unavailable"
+            json_add_string state "$state"; json_add_string enabled ""
+            json_add_string eligible false; json_add_string revision "$(field '@.revision' || true)"
+            for name in remote port dev_type proto client nobind verb comp_lzo ca cert key; do json_add_string "$name" ""; done
+            exit 0
+        fi
+        [ "$(get openvpn.sample_client)" = openvpn ] || error "OpenVPN client profile unavailable"
+        [ -z "$(get openvpn.sample_client.config || true)" ] || error "external OpenVPN profile"
+        success "OpenVPN client settings"
+        json_add_string state "$state"
+        json_add_string revision "$(field '@.revision')"
+        json_add_string eligible "$(field '@.eligible')"
+        json_add_string tunnel_verified false
+        for name in enabled remote port dev_type proto client nobind verb comp_lzo; do
+            value="$(get "openvpn.sample_client.$name" || true)"
+            case "$name:$value" in enabled:) value=0 ;; port:) value=1194 ;; dev_type:) value=tun ;; esac
+            json_add_string "$name" "$value"
+        done
+        # The original UI expects these three fields. Never read credential files.
+        for name in ca cert key; do json_add_string "$name" ""; done
+        ;;

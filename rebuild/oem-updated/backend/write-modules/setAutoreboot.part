@@ -1,0 +1,17 @@
+    setAutoreboot)
+        enabled="$(read_field '@.enabled')" || fail "schedule enable state required"
+        hour="$(read_field '@.hour')" || fail "hour required"
+        minute="$(read_field '@.minute')" || fail "minute required"
+        weekdays="$(read_field '@.weekdays')" || fail "weekdays required"
+        revision="$(read_field '@.revision' || true)"
+        confirm="$(read_field '@.confirmation')" || fail "confirmation required"
+        case "$enabled:$confirm" in 1:ENABLE_SCHEDULED_REBOOT|0:DISABLE_SCHEDULED_REBOOT) ;; *) fail "confirmation mismatch";; esac
+        json_init; json_add_string enabled "$enabled"; json_add_string hour "$hour"
+        json_add_string minute "$minute"; json_add_string weekdays "$weekdays"
+        json_add_string revision "$revision"; json_add_string confirmation "$confirm"
+        rpc veci.v2.cron setReboot "$(json_dump)"
+        [ "$(native_field '@.enabled')" = "$enabled" ] &&
+        [ "$(native_field '@.hour')" = "$hour" ] &&
+        [ "$(native_field '@.minute')" = "$minute" ] &&
+        [ "$(native_field '@.weekdays')" = "$weekdays" ] || fail "schedule unconfirmed"
+        ;;

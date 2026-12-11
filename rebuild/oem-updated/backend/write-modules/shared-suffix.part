@@ -1,0 +1,5 @@
+    *) fail "operation not implemented";;
+esac
+json_init; json_add_string code 1; json_add_string reason "native operation accepted"
+case "$op" in set_lan_config|set_wan_config|setWiFi2|set_static_route|set_wifi_guest|set_wifi_power) json_add_string apply_state pending_manual_activation;; esac
+json_dump

@@ -1,0 +1,12 @@
+    online_upgrade_check)
+        native="$(native_read veci.v2.updatepolicy status)" || error "update policy unavailable"
+        mode="$(field '@.mode')" || error "update policy invalid"
+        case "$mode" in manual|verify_only) ;; *) error "update policy invalid";; esac
+        # There is no approved OEM release catalog yet. Never return an OTA URL.
+        json_init; json_add_string code -6
+        json_add_string reason "No verified OEM release catalog available"
+        json_add_string update_policy "$mode"
+        json_add_string release_status unverified
+        json_add_boolean install_allowed 0
+        json_add_boolean catalog_verified 0
+        ;;

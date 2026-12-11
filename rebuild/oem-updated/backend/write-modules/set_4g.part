@@ -1,0 +1,16 @@
+    set_4g)
+        # Single explicit action avoids partly applying a legacy multi-field form.
+        action="$(read_field '@.action')" || fail "explicit LTE action required"
+        case "$action" in
+            SET_APN)
+                apn="$(read_field '@.apn')" || fail "APN required"
+                json_init; json_add_string apn "$apn"
+                rpc veci.v2.lte setApn "$(json_dump)"
+                [ "$(native_field '@.configured_apn')" = "$apn" ] || fail "APN unconfirmed";;
+            ENABLE_FAILOVER|DISABLE_FAILOVER)
+                json_init; json_add_string action "$action"
+                rpc veci.v2.lte setFailover "$(json_dump)"
+                case "$action:$(native_field '@.auto_failover')" in ENABLE_FAILOVER:true|DISABLE_FAILOVER:false) ;; *) fail "failover unconfirmed";; esac;;
+            *) fail "unsupported LTE action";;
+        esac
+        ;;

@@ -1,0 +1,17 @@
+    set_qos)
+        revision="$(read_field '@.revision')" || fail "revision required"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        [ "$confirmation" = SAVE_SQM_NEXT_BOOT ] || fail "confirmation mismatch"
+        json_init; json_add_string revision "$revision"; json_add_string confirmation "$confirmation"
+        for key in interface download upload qdisc script; do
+            value="$(read_field "@.$key")" || fail "missing SQM field"
+            json_add_string "$key" "$value"
+        done
+        rpc veci.v2.addon saveSqm "$(json_dump)"
+        [ "$(native_field '@.state')" = disabled ] && [ "$(native_field '@.enabled')" = 0 ] || fail "SQM disabled profile unconfirmed"
+        for key in interface download upload qdisc script; do
+            [ "$(native_field "@.$key")" = "$(read_field "@.$key")" ] || fail "SQM profile unconfirmed"
+        done
+        json_init; json_add_string code 1; json_add_string reason "SQM profile saved disabled"
+        json_add_string apply_state pending_manual_activation; json_dump; exit 0
+        ;;

@@ -1,0 +1,43 @@
+    get_wifi_client)
+        native="$(native_read veci.v2.wifi info)" || error "Wi-Fi provider unavailable"
+        (json_load "$native" && json_get_type typ clients && [ "$typ" = array ]) || error "client inventory unavailable"
+        ssid="$(get wireless.default_radio0.ssid)" || error "SSID unavailable"
+        clients="$(field '@.clients[*]' || true)"
+        native="$(native_read veci.v2.firewall status)" || error "MAC block status unavailable"
+        revision="$(field '@.revision')" || error "firewall revision unavailable"
+        (json_load "$native" && json_get_type typ blocked_macs && [ "$typ" = array ]) || error "MAC block inventory unavailable"
+        blocked="$(field '@.blocked_macs[*]' || true)"
+        for entry in $blocked; do
+            printf '%s\n' "$entry" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid MAC block inventory"
+            [ "$entry" != 00:00:00:00:00:00 ] || error "invalid MAC block inventory"
+        done
+        success "get wifi client success"
+        json_add_string policy_scope owned_mac_blacklist_only
+        json_add_string revision "$revision"
+        json_add_string device_table 1
+        json_add_array list
+        seen=" "; count=0
+        for mac in $clients; do
+            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f][02468ace](:[0-9a-f]{2}){5}$' || error "invalid client MAC"
+            mac="$(printf '%s' "$mac" | tr A-F a-f)"
+            [ "$mac" != 00:00:00:00:00:00 ] || error "invalid client MAC"
+            case "$seen" in *" $mac "*) continue;; esac
+            seen="$seen$mac "; count=$((count+1))
+            [ "$count" -le 128 ] || error "client inventory oversized"
+            ip="$(awk -v mac="$mac" 'tolower($4)==tolower(mac)&&$3=="0x2"&&$6=="br-lan"{print $1;exit}' /proc/net/arp)"
+            json_add_object ""
+            json_add_string macaddr "$mac"; json_add_string ipaddr "$ip"
+            json_add_string wifi_type_ssid "2.4G/$ssid"
+            json_add_string rssi ""; json_add_string speed ""; json_add_string bandwidth ""
+            operation=ACCEPT
+            for entry in $blocked; do
+                if [ "$(printf '%s' "$entry" | tr A-F a-f)" = "$(printf '%s' "$mac" | tr A-F a-f)" ]; then operation=REJECT; break; fi
+            done
+            json_add_string operation "$operation"
+            json_add_string operation_scope lan_to_wan
+            json_add_string runtime_verified false
+            json_add_string revision "$revision"
+            json_close_object
+        done
+        json_close_array
+        ;;

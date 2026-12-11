@@ -1,0 +1,18 @@
+    get_openvpn_status)
+        inventory="$(ubus -t 3 call service list '{"name":"openvpn"}')" || error "service inventory unavailable"
+        json_load "$inventory" || error "invalid service inventory"
+        if json_get_type type openvpn; then [ "$type" = object ] || error "invalid OpenVPN inventory"; fi
+        running=0
+        if json_select openvpn && json_select instances; then
+            json_get_keys instances
+            for instance in $instances; do
+                json_select "$instance" || error "invalid OpenVPN instance"
+                json_get_var live running
+                case "$live" in 1) running=1 ;; 0) ;; *) error "invalid OpenVPN process state" ;; esac
+                json_select ..
+            done
+        fi
+        success "OpenVPN service process status"
+        json_add_string openvpn_status "$running"
+        json_add_string tunnel_verified false
+        ;;

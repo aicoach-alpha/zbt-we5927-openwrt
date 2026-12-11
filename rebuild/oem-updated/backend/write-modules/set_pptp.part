@@ -1,0 +1,18 @@
+    set_pptp|set_l2tp|set_n2n)
+        protocol="${op#set_}"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        [ "$confirmation" = DISABLE_LEGACY_TUNNEL_NEXT_BOOT ] || fail "activation and profile editing unsupported"
+        [ "$(read_field '@.enabled')" = 0 ] || fail "disable only"
+        name="$(read_field '@.name')" || fail "profile name required"
+        revision="$(read_field '@.revision')" || fail "revision required"
+        case "$name" in ''|*[!a-zA-Z0-9_]*) fail "invalid profile name";; esac
+        [ "${#name}" -le 32 ] || fail "invalid profile name"
+        for field in password username key community server server_ip gateway ipaddr; do
+            [ -z "$(read_field "@.$field" || true)" ] || fail "profile editing unsupported"
+        done
+        json_init; json_add_string protocol "$protocol"; json_add_string name "$name"
+        json_add_string revision "$revision"; json_add_string confirmation "$confirmation"
+        rpc veci.v2.addon disableLegacyTunnel "$(json_dump)"
+        json_init; json_add_string code 1; json_add_string reason "Startup disabled; live tunnel unchanged"
+        json_add_string apply_state pending_manual_activation; json_dump; exit 0
+        ;;

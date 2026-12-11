@@ -1,0 +1,17 @@
+    get_pppoe_status)
+        native="$(native_read veci.v2.interfaces pppoeStatus)" || error "PPPoE state unavailable"
+        state="$(field '@.state')" || error "PPPoE state invalid"
+        case "$state" in connected) status=1;; disconnected|connecting|not_configured|pending_activation|link_up_no_ipv4) status=0;; *) error "PPPoE state invalid";; esac
+        success "native PPPoE status"
+        json_add_string pppoe_status "$status"
+        json_add_string state "$state"
+        json_add_string revision "$(field '@.revision')"
+        address=""
+        if [ "$state" = connected ]; then
+            address="$(field '@.ipv4')" || error "connected address unavailable"
+            printf '%s\n' "$address" | awk -F. 'NF!=4{exit 1}{for(i=1;i<=4;i++)if($i !~ /^[0-9]+$/ || $i>255)exit 1}' || error "invalid connected address"
+            [ "$address" != 0.0.0.0 ] || error "invalid connected address"
+        fi
+        json_add_string ipv4 "$address"
+        json_add_string internet_verified false
+        ;;

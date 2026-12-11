@@ -1,0 +1,21 @@
+    set_mac_blacklist)
+        revision="$(read_field '@.revision')" || fail "firewall revision required"
+        confirm="$(read_field '@.confirmation')" || fail "explicit confirmation required"
+        [ "$confirm" = SAVE_MAC_BLOCK ] || fail "confirmation mismatch"
+        json_get_type typ mac_blacklist && [ "$typ" = array ] || fail "MAC array required"
+        json_select mac_blacklist; json_get_keys keys
+        addresses=""
+        for key in $keys; do
+            json_get_type kind "$key" && [ "$kind" = string ] || fail "MAC must be string"
+            json_get_var mac "$key"
+            printf '%s\n' "$mac" | grep -Eiq '^[0-9a-f]{2}(:[0-9a-f]{2}){5}$' || fail "invalid MAC"
+            addresses="${addresses:+$addresses }$mac"
+        done
+        json_select ..
+        addresses="$(normalize_macs "$addresses")" || fail "invalid MAC list"
+        json_init; json_add_string revision "$revision"; json_add_string confirmation "$confirm"
+        json_add_string addresses "$addresses"
+        rpc veci.v2.firewall setMacBlock "$(json_dump)"
+        actual="$(native_macs)" || fail "MAC inventory unavailable"
+        [ "$actual" = "$addresses" ] || fail "MAC list unconfirmed"
+        ;;

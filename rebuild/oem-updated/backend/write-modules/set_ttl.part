@@ -1,0 +1,16 @@
+    set_ttl)
+        enabled="$(read_field '@.ttl_enabled')" || fail "TTL flag required"
+        ttl="$(read_field '@.ttl_cnt' || true)"
+        revision="$(read_field '@.revision')" || fail "revision required"
+        confirmation="$(read_field '@.confirmation')" || fail "confirmation required"
+        case "$enabled:$confirmation" in 0:DISABLE_FORWARD_TTL|1:ENABLE_FORWARD_TTL) ;; *) fail "confirmation mismatch";; esac
+        json_init; json_add_string enabled "$enabled"; json_add_string ttl "$ttl"
+        json_add_string revision "$revision"; json_add_string confirmation "$confirmation"
+        rpc veci.v2.firewall setTtl "$(json_dump)"
+        [ "$(native_field '@.enabled')" = "$enabled" ] || fail "TTL state unconfirmed"
+        case "$enabled:$(native_field '@.runtime')" in 1:rule_present|0:rule_absent) ;; *) fail "TTL runtime unconfirmed";; esac
+        if [ "$enabled" = 1 ]; then [ "$(native_field '@.ttl')" = "$ttl" ] || fail "TTL value unconfirmed"; fi
+        json_init; json_add_string code 1; json_add_string reason "TTL policy saved"
+        json_add_string runtime "$(native_field '@.runtime')"; json_add_string packet_verified false
+        json_dump; exit 0
+        ;;

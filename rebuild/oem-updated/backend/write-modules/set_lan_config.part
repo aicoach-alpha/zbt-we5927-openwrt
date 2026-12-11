@@ -1,0 +1,49 @@
+    set_lan_config|set_wan_config)
+        confirm="$(read_field '@.confirmation')" || fail "explicit network confirmation required"
+        case "$op:$confirm" in set_lan_config:SAVE_NETWORK|set_wan_config:SAVE_NETWORK|set_wan_config:REPLACE_PPPOE_NEXT_BOOT) ;; *) fail "confirmation mismatch";; esac
+        rpc veci.v2.interfaces status '{}'
+        revision="$(native_field '@.revision')" || fail "revision unavailable"
+        expected="$(read_field '@.revision')" || fail "revision required"
+        [ "$revision" = "$expected" ] || fail "stale network configuration"
+        lan="$(native_field '@.lan')" || fail "LAN unavailable"
+        lan_mask="$(native_field '@.lan_mask')" || fail "LAN mask unavailable"
+        mode="$(native_field '@.wan_mode')" || fail "WAN mode unavailable"
+        wan="$(native_field '@.wan' || true)"
+        wan_mask="$(native_field '@.wan_mask' || true)"
+        gateway="$(native_field '@.gateway' || true)"
+        if [ "$op" = set_lan_config ]; then
+            lan="$(read_field '@.ipaddr')" || fail "LAN address required"
+            lan_mask="$(read_field '@.netmask')" || fail "LAN mask required"
+            requested_mac="$(read_field '@.macaddr' || true)"
+            current_mac="$(cat /sys/class/net/br-lan/address 2>/dev/null || true)"
+            [ -z "$requested_mac" ] || [ "$(printf '%s' "$requested_mac" | tr A-F a-f)" = "$(printf '%s' "$current_mac" | tr A-F a-f)" ] || fail "LAN MAC override unsupported"
+        else
+            mode="$(read_field '@.proto')" || fail "WAN protocol required"
+            case "$mode" in dhcp) wan=""; wan_mask=""; gateway="";;
+                static) wan="$(read_field '@.ipaddr')" || fail "WAN address required"
+                    wan_mask="$(read_field '@.netmask')" || fail "WAN mask required"
+                    gateway="$(read_field '@.gateway')" || fail "WAN gateway required";;
+                *) fail "WAN protocol unsupported";;
+            esac
+            # Do not silently discard a DNS or PPPoE change.
+            dns="$(uci -q get network.wan.dns || true)"
+            dns1="$(printf '%s' "$dns" | awk '{print $1}')"
+            dns2="$(printf '%s' "$dns" | awk '{print $2}')"
+            [ "$(read_field '@.dns_primary' || true)" = "$dns1" ] &&
+            [ "$(read_field '@.dns_secondary' || true)" = "$dns2" ] || fail "use native DNS settings for DNS changes"
+            for key in username password service ac; do
+                [ -z "$(read_field "@.$key" || true)" ] || fail "separate DNS or PPPoE configuration required"
+            done
+        fi
+        json_init
+        json_add_string revision "$revision"; json_add_string confirm "$confirm"
+        json_add_string lan "$lan"; json_add_string lan_mask "$lan_mask"
+        json_add_string wan_mode "$mode"; json_add_string wan "$wan"
+        json_add_string wan_mask "$wan_mask"; json_add_string gateway "$gateway"
+        rpc veci.v2.interfaces save "$(json_dump)"
+        [ "$(native_field '@.lan')" = "$lan" ] &&
+        [ "$(native_field '@.wan_mode')" = "$mode" ] || fail "network configuration unconfirmed"
+        if [ "$mode" = static ]; then
+            [ "$(native_field '@.wan')" = "$wan" ] && [ "$(native_field '@.gateway')" = "$gateway" ] || fail "WAN configuration unconfirmed"
+        fi
+        ;;

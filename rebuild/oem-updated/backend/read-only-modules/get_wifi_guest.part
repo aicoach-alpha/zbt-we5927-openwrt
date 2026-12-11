@@ -1,0 +1,24 @@
+    get_wifi_guest)
+        native="$(native_read veci.v2.guest status)" || error "guest provider unavailable"
+        installed="$(field '@.installed')" || error "guest status unavailable"
+        configured="$(field '@.configured')" || error "guest configuration unavailable"
+        enabled="$(field '@.enabled_configured')" || error "guest enabled state unavailable"
+        case "$installed:$configured:$enabled" in true:true:true|true:true:false|true:false:false|false:false:false) ;; *) error "invalid guest status";; esac
+        ssid=""
+        if [ "$configured" = true ]; then
+            ssid="$(get wireless.veci_guest.ssid)" || error "guest SSID unavailable"
+        fi
+        success "get wifi guest success"
+        case "$enabled" in true) json_add_string guest_enabled 1;; false) json_add_string guest_enabled 0;; esac
+        json_add_string guest_ssid "$ssid"
+        json_add_string installed "$installed"
+        json_add_string configured "$configured"
+        json_add_string isolation_verified unknown
+        # Runtime observation is not configuration state or packet isolation.
+        runtime="$(field '@.guest_ap_runtime' || true)"
+        case "$runtime" in ap_running_unverified|not_observed|unavailable) ;; *) runtime=unavailable;; esac
+        if [ "$configured" != true ]; then runtime=unavailable; fi
+        json_add_string guest_ap_runtime "$runtime"
+        json_add_string mode "$(field '@.mode' || true)"
+        json_add_string revision "$(field '@.revision' || true)"
+        ;;

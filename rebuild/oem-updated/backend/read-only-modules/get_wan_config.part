@@ -1,0 +1,73 @@
+    get_wan_config)
+        native="$(native_read veci.v2.interfaces status)" || error "native WAN unavailable"
+        mode="$(field '@.wan_mode')" || error "WAN mode unavailable"
+        case "$mode" in dhcp|static|pppoe) ;; *) error "WAN mode unsupported";; esac
+        state="$(ubus -t 3 call network.interface.wan status)" || error "WAN state unavailable"
+        live() { printf '%s' "$state" | jsonfilter -e "$1"; }
+        up="$(live '@.up')" || error "WAN link state unavailable"
+        case "$up" in true|false) ;; *) error "WAN link state invalid";; esac
+        dev="$(live '@.device' || true)"
+        if [ "$mode" = pppoe ] && [ -z "$dev" ]; then dev="$(get network.wan.device || true)"; fi
+        case "$dev" in ''|.|..|-*|*[!a-zA-Z0-9_.-]*) error "WAN device unavailable";; esac
+        mac="$(cat "/sys/class/net/$dev/address" 2>/dev/null || true)"
+        [ -n "$mac" ] || [ "$up" = false ] || error "WAN MAC unavailable"
+        if [ "$mode" = static ]; then
+            address="$(field '@.wan')" || error "WAN address unavailable"
+            mask="$(field '@.wan_mask')" || error "WAN mask unavailable"
+            gateway="$(field '@.gateway')" || error "WAN gateway unavailable"
+        else
+            address="$(live '@["ipv4-address"][0].address' || true)"
+            mask="$(live '@["ipv4-address"][0].mask' || true)"
+            gateway=""
+            idx=0
+            while [ "$idx" -lt 64 ]; do
+                target="$(live "@.route[$idx].target" || true)"
+                [ -n "$target" ] || break
+                table="$(live "@.route[$idx].table" || true)"
+                if [ "$target" = 0.0.0.0 ] && [ "$(live "@.route[$idx].mask" || true)" = 0 ]; then
+                    case "$table" in ''|main|254)
+                        kind="$(live "@.route[$idx].type" || true)"
+                        hop="$(live "@.route[$idx].nexthop" || true)"
+                        case "$kind" in ''|1)
+                            case "$hop" in ''|0.0.0.0) ;; *) gateway="$hop"; break;; esac
+                        esac;;
+                    esac
+                fi
+                idx=$((idx+1))
+            done
+            [ "$up" = true ] || { address=""; mask=""; gateway=""; }
+        fi
+        case "$mask" in
+            '' ) ;;
+            *.*) ;;
+            *[!0-9]*) error "WAN mask invalid";;
+            *) [ "$mask" -le 32 ] || error "WAN mask invalid"
+               mask="$(awk -v p="$mask" 'BEGIN {for(i=0;i<4;i++){n=p>8?8:p;if(n<0)n=0;block=1;for(j=n;j<8;j++)block*=2;printf "%s%d",i?".":"",256-block;p-=n}}')" ;;
+        esac
+        dns="$(get network.wan.dns || true)"
+        dns1="$(printf '%s' "$dns" | awk '{print $1}')"
+        dns2="$(printf '%s' "$dns" | awk '{print $2}')"
+        nameserver="$(live '@["dns-server"][0]' || true)"
+        ipv6="$(live '@["ipv6-address"][*].address' || true)"
+        [ "$up" = true ] || { nameserver=""; ipv6=""; }
+        revision="$(field '@.revision' || true)"
+        success "get wan config success"
+        json_add_string revision "$revision"
+        json_add_object data
+        json_add_string proto "$mode"
+        json_add_string macaddr "$mac"
+        json_add_string ipaddr "${address:-0.0.0.0}"
+        json_add_string netmask "$mask"
+        json_add_string gateway "$gateway"
+        json_add_string dns_primary "$dns1"
+        json_add_string dns_secondary "$dns2"
+        json_add_string nameserver "$nameserver"
+        json_add_string username ""
+        json_add_string password ""
+        json_add_string service ""
+        json_add_string ac ""
+        json_add_array ipv6
+        for address in $ipv6; do json_add_string "" "$address"; done
+        json_close_array
+        json_close_object
+        ;;

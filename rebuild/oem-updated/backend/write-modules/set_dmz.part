@@ -1,0 +1,14 @@
+    set_dmz)
+        enabled="$(read_field '@.enabled')" || fail "DMZ flag required"
+        dest="$(read_field '@.ipaddr' || true)"
+        ports="$(read_field '@.sport' || true)"
+        confirm="$(read_field '@.confirmation')" || fail "explicit DMZ confirmation required"
+        case "$enabled" in
+            0) [ "$confirm" = DISABLE_DMZ ] || fail "confirmation mismatch"; dest=DISABLE;;
+            1) [ "$ports" = 1-65535 ] || fail "custom port ranges not supported"; [ "$confirm" = "ENABLE_DMZ_$dest" ] || fail "confirmation mismatch";;
+            *) fail "invalid DMZ flag";;
+        esac
+        json_init; json_add_string destination "$dest"; json_add_string confirmation "$confirm"
+        rpc veci.v2.firewall setDmz "$(json_dump)"
+        if [ "$dest" = DISABLE ]; then [ -z "$(native_field '@.dmz_destination')" ] || fail "DMZ disable unconfirmed"; else [ "$(native_field '@.dmz_destination')" = "$dest" ] || fail "DMZ destination unconfirmed"; fi
+        ;;

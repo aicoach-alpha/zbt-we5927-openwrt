@@ -1,0 +1,17 @@
+    get_netwatchdog)
+        native="$(native_read veci.v2.lte status)" || error "LTE monitor unavailable"
+        interval="$(field '@.monitor_interval')" || error "monitor interval unavailable"
+        case "$interval" in [5-9]|[1-9][0-9]|1[01][0-9]|120) ;; *) error "monitor interval invalid";; esac
+        host1="$(get we5927_lte.main.ping_host)" || error "monitor host unavailable"
+        threshold="$(get we5927_lte.main.fail_threshold)" || error "monitor threshold unavailable"
+        case "$threshold" in [2-9]|1[0-9]|20) ;; *) error "monitor threshold invalid";; esac
+        success "get anyos netwatchdog success"
+        json_add_object data
+        json_add_string detect_host1 "$host1"
+        json_add_string detect_host2 ""
+        json_add_string detect_itv "$interval"
+        json_add_string fail_threshold "$threshold"
+        # Do not represent native recovery as vendor global network restart.
+        json_add_string action "lte_recovery"
+        json_close_object
+        ;;

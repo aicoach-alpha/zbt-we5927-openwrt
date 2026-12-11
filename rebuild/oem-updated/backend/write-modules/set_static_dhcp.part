@@ -1,0 +1,10 @@
+    set_static_dhcp)
+        mac="$(read_field '@.mac')" || fail "MAC required"
+        ip="$(read_field '@.ip')" || fail "IP required"
+        name="$(read_field '@.name' || true)"
+        lease="$(read_field '@.leasetime' || true)"
+        default_lease="$(uci -q get dhcp.lan.leasetime || true)"
+        [ -z "$lease" ] || [ "$lease" = "$default_lease" ] || fail "custom lease duration not supported"
+        json_init; json_add_string mac "$mac"; json_add_string ip "$ip"; json_add_string name "$name"
+        rpc veci.v2.dhcp add "$(json_dump)"
+        ;;

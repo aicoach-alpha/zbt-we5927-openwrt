@@ -1,0 +1,39 @@
+    get_4g)
+        native="$(native_read veci.v2.lte status)" || error "LTE policy unavailable"
+        apn="$(field '@.configured_apn')" || error "APN unavailable"
+        [ -n "$apn" ] && [ "$apn" != null ] || error "APN unavailable"
+        slot="$(field '@.configured_slot')" || error "configured SIM unavailable"
+        case "$slot" in 1|2) ;; *) error "configured SIM invalid";; esac
+        failover="$(field '@.auto_failover')" || error "failover state unavailable"
+        case "$failover" in true) failover=1;; false) failover=0;; *) error "failover state invalid";; esac
+        # Native policy is global, not a pair of vendor APN profiles.
+        # Expose canonical slot labels instead of assuming GPIO polarity.
+        case "$preview" in '' ) preview="SIM$slot";; SIM1|SIM2) ;; *) error "invalid SIM preview";; esac
+        success "get 4g config success"
+        json_add_object data
+        json_add_string apn "$apn"
+        json_add_string SIMX "$preview"
+        json_add_string sim_set "SIM$slot"
+        json_add_string switch_sim_enabled "$failover"
+        json_add_string apn_scope "shared"
+        json_add_string pin ""
+        json_add_string dialnumber ""
+        json_add_string username ""
+        json_add_string password ""
+        json_add_string mobile_priority ""
+        json_add_string module_first ""
+        json_add_string auth_apn "0"
+        json_add_string band ""
+        json_add_array band_list
+        json_close_array
+        json_add_array select_band_list
+        json_close_array
+        json_close_object
+        json_add_array module_section_list
+        json_add_string "" "4gwan"
+        json_close_array
+        json_add_array sim_list
+        json_add_string "" "SIM1"
+        json_add_string "" "SIM2"
+        json_close_array
+        ;;

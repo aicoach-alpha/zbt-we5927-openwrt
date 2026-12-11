@@ -1,0 +1,16 @@
+    set_ntp)
+        first="$(read_field '@.server_primary')" || fail "NTP server required"
+        second="$(read_field '@.server_secondary' || true)"
+        client="$(read_field '@.enable_ntp_client')" || fail "NTP client flag required"
+        server="$(read_field '@.enable_ntp_server')" || fail "NTP server flag required"
+        timezone="$(read_field '@.timezone')" || fail "timezone required"
+        [ "$client" = 1 ] || fail "disabling NTP client not supported"
+        current_server="$(uci -q get system.ntp.enable_server || true)"
+        [ "$server" = "${current_server:-0}" ] || fail "NTP server flag change not supported"
+        [ "$timezone" = "$(uci -q get 'system.@system[0].timezone')" ] || fail "timezone change not supported"
+        json_init; json_add_string first "$first"; json_add_string second "$second"; json_add_string confirmation SET_NTP
+        rpc veci.v2.system setNtp "$(json_dump)"
+        [ "$(native_field '@.enabled')" = 1 ] &&
+        [ "$(native_field '@.servers[0]')" = "$first" ] &&
+        [ "$(native_field '@.servers[1]' || true)" = "$second" ] || fail "NTP configuration unconfirmed"
+        ;;

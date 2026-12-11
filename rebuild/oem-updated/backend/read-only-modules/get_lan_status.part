@@ -1,0 +1,60 @@
+    get_lan_status|get_wan_status)
+        case "$1" in get_lan_status) network=lan;; *) network=wan;; esac
+        state="$(ubus -t 3 call "network.interface.$network" status '{}')" || error "interface state unavailable"
+        live() { printf '%s' "$state" | jsonfilter -e "$1"; }
+        up="$(live '@.up')" || error "link state unavailable"
+        case "$up" in true|false) ;; *) error "invalid link state";; esac
+        dev="$(live '@.l3_device' || live '@.device' || true)"
+        case "$dev" in '') [ "$up" = false ] || error "interface unavailable";; .|..|-*|*[!a-zA-Z0-9_.-]*) error "interface unavailable";; esac
+        proto="$(live '@.proto' || get "network.$network.proto")" || error "protocol unavailable"
+        address="$(live '@["ipv4-address"][0].address' || true)"
+        ipv6="$(live '@["ipv6-address"][*].address' || true)"
+        uptime="$(live '@.uptime' || true)"
+        [ "$up" = true ] || { address=""; ipv6=""; uptime=0; }
+        mac=""; rx=""; tx=""
+        if [ -n "$dev" ]; then
+            mac="$(cat "/sys/class/net/$dev/address" 2>/dev/null || true)"
+            rx="$(cat "/sys/class/net/$dev/statistics/rx_bytes" 2>/dev/null || true)"
+            tx="$(cat "/sys/class/net/$dev/statistics/tx_bytes" 2>/dev/null || true)"
+            case "$rx" in *[!0-9]*) rx="";; esac
+            case "$tx" in *[!0-9]*) tx="";; esac
+        fi
+        # Bounded sampling; never fabricate rates from link speed or use a
+        # shell-sourced shared cache. On counter reset, rate is unknown.
+        rx_rate=""; tx_rate=""
+        if [ "$up" = true ] && [ -n "$rx" ] && [ -n "$tx" ]; then
+            t1="$(cut -d' ' -f1 /proc/uptime)"
+            sleep 1
+            next_rx="$(cat "/sys/class/net/$dev/statistics/rx_bytes" 2>/dev/null || true)"
+            next_tx="$(cat "/sys/class/net/$dev/statistics/tx_bytes" 2>/dev/null || true)"
+            t2="$(cut -d' ' -f1 /proc/uptime)"
+            next_state="$(ubus -t 3 call "network.interface.$network" status '{}' || true)"
+            next_up="$(printf '%s' "$next_state" | jsonfilter -e '@.up' || true)"
+            next_dev="$(printf '%s' "$next_state" | jsonfilter -e '@.l3_device' || printf '%s' "$next_state" | jsonfilter -e '@.device' || true)"
+            if [ "$next_up:$next_dev" = "true:$dev" ]; then
+            valid=1
+            for counter in "$next_rx" "$next_tx"; do
+                case "$counter" in ''|*[!0-9]*) valid=0;; esac
+            done
+            if [ "$valid" = 1 ]; then
+                rx_rate="$(awk -v a="$rx" -v b="$next_rx" -v t="$t1" -v u="$t2" 'BEGIN{if(length(a)<=15&&length(b)<=15&&b>=a&&u>t&&u-t<=5)printf "%.0f",(b-a)/(u-t)}')"
+                tx_rate="$(awk -v a="$tx" -v b="$next_tx" -v t="$t1" -v u="$t2" 'BEGIN{if(length(a)<=15&&length(b)<=15&&b>=a&&u>t&&u-t<=5)printf "%.0f",(b-a)/(u-t)}')"
+                rx="$next_rx"; tx="$next_tx"
+            else
+                rx=""; tx=""
+            fi
+            else
+                address=""; ipv6=""; uptime=""; rx=""; tx=""; mac=""; up=unknown
+            fi
+        fi
+        success "get interface status success"
+        json_add_object data
+        json_add_string rx "$rx_rate"; json_add_string tx "$tx_rate"
+        json_add_string rxall "$rx"; json_add_string txall "$tx"
+        json_add_string uptime "$uptime"; json_add_string proto "$proto"
+        json_add_string ipaddr "$address"; json_add_string macaddr "$mac"
+        json_add_string link_state "$up"
+        json_add_array ipv6
+        for ip in $ipv6; do json_add_string "" "$ip"; done
+        json_close_array; json_close_object
+        ;;

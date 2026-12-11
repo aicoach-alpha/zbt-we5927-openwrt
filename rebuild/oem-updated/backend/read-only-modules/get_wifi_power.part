@@ -1,0 +1,13 @@
+    get_wifi_power)
+        native="$(native_read veci.v2.wifi power)" || error "power provider unavailable"
+        power="$(field '@.configured')" || error "power unavailable"
+        cap="$(field '@.safe_max_dbm' || true)"
+        case "$power" in auto|[1-9]|1[0-9]|20) ;; *) error "invalid power";; esac
+        case "$cap" in ''|null|[1-9]|1[0-9]|20) ;; *) error "invalid power cap";; esac
+        [ "$cap" != null ] || cap=""
+        success "get native Wi-Fi power success"
+        json_add_string wifi_power native
+        json_add_string configured "$power"
+        json_add_string safe_max_dbm "$cap"
+        json_add_string live_power_verified false
+        ;;

@@ -1,0 +1,334 @@
+{
+  "schema": "oem-adapter-module-layout.v1",
+  "modules": [
+    {
+      "file": "get_sys_version.part",
+      "operations": [
+        "get_sys_version"
+      ]
+    },
+    {
+      "file": "get_lan_config.part",
+      "operations": [
+        "get_lan_config"
+      ]
+    },
+    {
+      "file": "get_dhcp_config.part",
+      "operations": [
+        "get_dhcp_config"
+      ]
+    },
+    {
+      "file": "get_module_status.part",
+      "operations": [
+        "get_module_status"
+      ]
+    },
+    {
+      "file": "get_ntp.part",
+      "operations": [
+        "get_ntp"
+      ]
+    },
+    {
+      "file": "get_static_dhcp.part",
+      "operations": [
+        "get_static_dhcp"
+      ]
+    },
+    {
+      "file": "get_dmz.part",
+      "operations": [
+        "get_dmz"
+      ]
+    },
+    {
+      "file": "get_module_signal.part",
+      "operations": [
+        "get_module_signal"
+      ]
+    },
+    {
+      "file": "get_arp.part",
+      "operations": [
+        "get_arp"
+      ]
+    },
+    {
+      "file": "get_dhcp_allocation.part",
+      "operations": [
+        "get_dhcp_allocation"
+      ]
+    },
+    {
+      "file": "get_wan_config.part",
+      "operations": [
+        "get_wan_config"
+      ]
+    },
+    {
+      "file": "getWiFi2.part",
+      "operations": [
+        "getWiFi2"
+      ]
+    },
+    {
+      "file": "get_pppoe_status.part",
+      "operations": [
+        "get_pppoe_status"
+      ]
+    },
+    {
+      "file": "get_4g.part",
+      "operations": [
+        "get_4g"
+      ]
+    },
+    {
+      "file": "get_4g_log.part",
+      "operations": [
+        "get_4g_log"
+      ]
+    },
+    {
+      "file": "get_wifi_guest.part",
+      "operations": [
+        "get_wifi_guest"
+      ]
+    },
+    {
+      "file": "get_static_route.part",
+      "operations": [
+        "get_static_route"
+      ]
+    },
+    {
+      "file": "get_redirect_dnat.part",
+      "operations": [
+        "get_redirect_dnat"
+      ]
+    },
+    {
+      "file": "get_log_list.part",
+      "operations": [
+        "get_log_list"
+      ]
+    },
+    {
+      "file": "get_mesh_topology.part",
+      "operations": [
+        "get_mesh_topology"
+      ]
+    },
+    {
+      "file": "get_n2n.part",
+      "operations": [
+        "get_n2n",
+        "get_n2n_status"
+      ]
+    },
+    {
+      "file": "get_ss_dns.part",
+      "operations": [
+        "get_ss_dns",
+        "get_ss_redir",
+        "get_ss_tunnel_info"
+      ]
+    },
+    {
+      "file": "get_samba_info.part",
+      "operations": [
+        "get_samba_info"
+      ]
+    },
+    {
+      "file": "get_openvpn_msg.part",
+      "operations": [
+        "get_openvpn_msg"
+      ]
+    },
+    {
+      "file": "get_openvpn_status.part",
+      "operations": [
+        "get_openvpn_status"
+      ]
+    },
+    {
+      "file": "get_pptp_msg.part",
+      "operations": [
+        "get_pptp_msg",
+        "get_l2tp_msg",
+        "get_pptp_sl_status",
+        "get_l2tp_sl_status",
+        "get_pptp_status",
+        "get_l2tp_status"
+      ]
+    },
+    {
+      "file": "get_lan_status.part",
+      "operations": [
+        "get_lan_status",
+        "get_wan_status"
+      ]
+    },
+    {
+      "file": "get_system_status.part",
+      "operations": [
+        "get_system_status"
+      ]
+    },
+    {
+      "file": "get_wifi_client.part",
+      "operations": [
+        "get_wifi_client"
+      ]
+    },
+    {
+      "file": "get_fw_setting.part",
+      "operations": [
+        "get_fw_setting"
+      ]
+    },
+    {
+      "file": "get_port.part",
+      "operations": [
+        "get_port",
+        "get_network_topology"
+      ]
+    },
+    {
+      "file": "get_wan_traffic.part",
+      "operations": [
+        "get_wan_traffic"
+      ]
+    },
+    {
+      "file": "online_upgrade_check.part",
+      "operations": [
+        "online_upgrade_check"
+      ]
+    },
+    {
+      "file": "get_days_traffic.part",
+      "operations": [
+        "get_days_traffic",
+        "refresh_days_traffic"
+      ]
+    },
+    {
+      "file": "get_disk.part",
+      "operations": [
+        "get_disk"
+      ]
+    },
+    {
+      "file": "get_wifi_power.part",
+      "operations": [
+        "get_wifi_power"
+      ]
+    },
+    {
+      "file": "getAutoreboot.part",
+      "operations": [
+        "getAutoreboot"
+      ]
+    },
+    {
+      "file": "search_ctcode_and_channals.part",
+      "operations": [
+        "search_ctcode_and_channals"
+      ]
+    },
+    {
+      "file": "get_imei.part",
+      "operations": [
+        "get_imei"
+      ]
+    },
+    {
+      "file": "get_wifi_apclient_config.part",
+      "operations": [
+        "get_wifi_apclient_config",
+        "get_wifi_apclient_status"
+      ]
+    },
+    {
+      "file": "app_home.part",
+      "operations": [
+        "app_home"
+      ]
+    },
+    {
+      "file": "get_parents_ctrl_rule.part",
+      "operations": [
+        "get_parents_ctrl_rule",
+        "get_parents_ctrl_status"
+      ]
+    },
+    {
+      "file": "get_acl_rule.part",
+      "operations": [
+        "get_acl_rule",
+        "get_acl_status"
+      ]
+    },
+    {
+      "file": "get_mptcp_info.part",
+      "operations": [
+        "get_mptcp_info"
+      ]
+    },
+    {
+      "file": "get_ttl.part",
+      "operations": [
+        "get_ttl"
+      ]
+    },
+    {
+      "file": "get_ddns_log.part",
+      "operations": [
+        "get_ddns_log"
+      ]
+    },
+    {
+      "file": "get_ddns.part",
+      "operations": [
+        "get_ddns",
+        "get_ddns_stat"
+      ]
+    },
+    {
+      "file": "get_qos.part",
+      "operations": [
+        "get_qos",
+        "get_qos_status"
+      ]
+    },
+    {
+      "file": "get_mac_blacklist.part",
+      "operations": [
+        "get_mac_blacklist"
+      ]
+    },
+    {
+      "file": "get_netwatchdog.part",
+      "operations": [
+        "get_netwatchdog"
+      ]
+    },
+    {
+      "file": "get_nat_acceleration.part",
+      "operations": [
+        "get_nat_acceleration"
+      ]
+    },
+    {
+      "file": "get_web_msg.part",
+      "operations": [
+        "get_web_msg"
+      ]
+    }
+  ],
+  "variant": "read"
+}

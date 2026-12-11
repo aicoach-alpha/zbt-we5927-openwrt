@@ -1,0 +1,25 @@
+    get_dhcp_allocation)
+        # dnsmasq is the authoritative source. Never eval a lease hostname.
+        [ -r /tmp/dhcp.leases ] || error "DHCP lease table unavailable"
+        now="$(date +%s)"
+        case "$now" in ''|*[!0-9]*) error "clock unavailable";; esac
+        success "get dhcp allocation success"
+        json_add_array data
+        while read -r expiry mac ip host rest; do
+            case "$expiry" in 0|[1-9]|[1-9][0-9]*) ;; *) continue;; esac
+            case "$expiry" in *[!0-9]*) continue;; esac
+            # Reject overflow before arithmetic, and skip expired leases.
+            [ "${#expiry}" -le 10 ] || continue
+            [ "$expiry" -eq 0 ] || [ "$expiry" -gt "$now" ] || continue
+            remain=0
+            [ "$expiry" -eq 0 ] || remain=$((expiry-now))
+            [ "$host" != "*" ] || host=""
+            json_add_object ""
+            json_add_string dhcp_remain_lease "$remain"
+            json_add_string dhcp_mac "$mac"
+            json_add_string dhcp_ip "$ip"
+            json_add_string dhcp_host "$host"
+            json_close_object
+        done < /tmp/dhcp.leases
+        json_close_array
+        ;;

@@ -1,0 +1,24 @@
+    set_dhcp_config)
+        start="$(read_field '@.dhcp_start')" || fail "DHCP start required"
+        end="$(read_field '@.dhcp_end')" || fail "DHCP end required"
+        lease="$(read_field '@.dhcp_lease')" || fail "DHCP lease required"
+        # OEM original sends seconds; native OpenWrt accepts a duration suffix.
+        case "$lease" in *[!0-9]*) ;; '') fail "invalid lease";; *) lease="${lease}s";; esac
+        enabled="$(read_field '@.dhcp_enabled')" || fail "DHCP enable flag required"
+        revision="$(read_field '@.revision')" || fail "DHCP revision required"
+        confirm="$(read_field '@.confirmation')" || fail "explicit DHCP confirmation required"
+        [ "$confirm" = SAVE_DHCP_POOL ] || fail "confirmation mismatch"
+        # OEM's end is exclusive, native limit is the number of addresses.
+        for n in "$start" "$end"; do
+            case "$n" in ''|0*|*[!0-9]*) fail "invalid pool";; esac
+            [ "${#n}" -le 5 ] || fail "invalid pool"
+        done
+        [ "$end" -gt "$start" ] || fail "invalid pool"
+        # Do not change DHCP options via this endpoint.
+        options="$(read_field '@.dhcp_option' || true)"
+        [ -z "$options" ] || [ "$options" = "$(uci -q get dhcp.lan.dhcp_option || true)" ] || fail "custom DHCP options unsupported"
+        json_init; json_add_string start "$start"; json_add_string limit "$((end-start))"
+        json_add_string lease "$lease"; json_add_string enabled "$enabled"
+        json_add_string revision "$revision"; json_add_string confirmation "$confirm"
+        rpc veci.v2.dhcp setPool "$(json_dump)"
+        ;;

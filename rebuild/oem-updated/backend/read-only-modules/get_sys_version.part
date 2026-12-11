@@ -1,0 +1,6 @@
+    get_sys_version)
+        version="$(ubus call system board | jsonfilter -e '@.release.version')" || error "version unavailable"
+        [ -n "$version" ] || error "version unavailable"
+        success "get sysversion success"
+        json_add_string sysversion "$version"
+        ;;

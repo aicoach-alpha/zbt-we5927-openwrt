@@ -1,0 +1,8 @@
+    set_4g_sim)
+        slot="$(read_field '@.slot')" || fail "SIM slot required"
+        confirm="$(read_field '@.confirmation')" || fail "confirmation required"
+        case "$slot:$confirm" in 1:SWITCH_SIM_1|2:SWITCH_SIM_2) ;; *) fail "SIM confirmation mismatch";; esac
+        json_init; json_add_int slot "$slot"; json_add_string confirmation "$confirm"
+        rpc veci.v2.sim switchSim "$(json_dump)"
+        [ "$(native_field '@.configured_slot')" = "$slot" ] && [ "$(native_field '@.selector_slot')" = "$slot" ] || fail "SIM selection unconfirmed"
+        ;;

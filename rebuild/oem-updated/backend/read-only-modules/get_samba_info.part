@@ -1,0 +1,15 @@
+    get_samba_info)
+        # Inventory only; no public mount, password or share contents.
+        packages=absent
+        if [ -x /etc/init.d/samba4 ] || [ -x /etc/init.d/ksmbd ]; then packages=installed; fi
+        service=unknown
+        if [ "$packages" = installed ]; then
+            if pidof smbd >/dev/null 2>&1 || pidof ksmbd.mountd >/dev/null 2>&1; then service=process_present; else service=process_not_observed; fi
+        fi
+        success "optional SMB service inventory"
+        json_add_string state "$packages"; json_add_string runtime "$service"
+        json_add_string smb_username ""; json_add_string smb_passwd ""; json_add_string smb_addr ""
+        json_add_string any_samba_disabled unknown
+        json_add_string configuration_supported 0
+        json_add_string share_verified false
+        ;;
