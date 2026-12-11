@@ -501,10 +501,12 @@
       "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "get_ttl": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:ttlStatus + local IPv4 sysctl",
-      "evidence": "scripts/tests/test_oem_firewall_reads.py",
-      "limitations": "Configured IPv4 TTL and native reported runtime state; real packet TTL pending. Isolated fixture acceptance only."
+      "evidence": "scripts/tests/test_oem_firewall_reads.py; rebuild/oem-updated/ttl-source-review.json",
+      "release_limitations": "Configured IPv4 TTL and native reported runtime state; real packet TTL pending. Isolated fixture acceptance only. No packet capture, on-device enforcement, browser UAT or release approval.",
+      "source_review": "Exact stock component and CGI method/session checks; native UCI configuration and rollback tested in isolation.",
+      "candidate_review": "oem-ipv4-forward-ttl-source.v1"
     },
     "get_voice": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -964,10 +966,12 @@
       "source_review": "Exact staged route editor confirmation and ownership, isolated adapter save/remove receipts and existing native route transaction evidence. Runtime routing, physical and browser acceptance not granted."
     },
     "set_ttl": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:setTtl",
-      "evidence": "scripts/tests/test_owner_routes_acceptance.py; scripts/uat/test-routes-host.py; scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_route_ttl_writes.py",
-      "limitations": "Explicit IPv4 forwarding TTL setting and observable rule state; offload guard. Native UCI and isolated adapter/rollback fixtures passed. Real netifd routes, nft/fw4 and packet enforcement, original OEM form and physical UAT pending."
+      "evidence": "scripts/tests/test_owner_routes_acceptance.py; scripts/uat/test-routes-host.py; scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_route_ttl_writes.py; rebuild/oem-updated/ttl-source-review.json",
+      "release_limitations": "Explicit IPv4 forwarding TTL setting and observable rule state; offload guard. Native UCI and isolated adapter/rollback fixtures passed. Real netifd routes, nft/fw4 and packet enforcement, original OEM form and physical UAT pending. No packet capture, on-device enforcement, browser UAT or release approval.",
+      "source_review": "Exact stock component and CGI method/session checks; native UCI configuration and rollback tested in isolation.",
+      "candidate_review": "oem-ipv4-forward-ttl-source.v1"
     },
     "set_voice": {
       "state": "SOURCE_DISABLED_REVIEWED",

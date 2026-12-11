@@ -1,0 +1,6 @@
+test_acl_scope_and_no_wan_policy_relaxation (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+OK

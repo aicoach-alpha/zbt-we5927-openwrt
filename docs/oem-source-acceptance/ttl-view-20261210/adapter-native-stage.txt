@@ -1,0 +1,11 @@
+test_acl_and_ttl (test_oem_firewall_reads.FirewallReads.test_acl_and_ttl) ... ok
+test_conflicting_policy_and_foreign_routes_never_mutate (test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate) ... ok
+test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok
+test_ttl_state_and_rollback (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_ttl_state_and_rollback) ... ok
+test_authenticated_read_and_confirmed_write_route (test_oem_ttl_gateway.TtlGateway.test_authenticated_read_and_confirmed_write_route) ... ok
+test_revision_and_receipt_guards (test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 23.719s
+
+OK

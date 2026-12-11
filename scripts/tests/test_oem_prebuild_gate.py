@@ -22,6 +22,34 @@ class PrebuildGate(unittest.TestCase):
         del row["release_limitations"]
         self.assertIn(op, check_candidate(self.m, self.a)[1])
 
+    def test_ttl_source_proof_rejects_drift_and_preserves_release_gate(self):
+        import hashlib
+        import shutil
+        import tempfile
+        from prebuild_gate import TTL_FILES, TTL_OPS, TTL_TESTS, ttl_review_valid
+
+        reference = self.a["reference_sha256"]
+        release_blockers = check(self.m, self.a)[1]
+        receipt = "rebuild/oem-updated/ttl-source-review.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in TTL_FILES | set(TTL_TESTS) | {receipt}:
+                dest = root / name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(BASE.parents[1] / name, dest)
+            for op in TTL_OPS:
+                self.assertTrue(ttl_review_valid(op, self.a["operations"][op], reference, root))
+                self.assertIn(op, release_blockers)
+            row = self.a["operations"]["set_ttl"]
+            self.assertFalse(ttl_review_valid("set_dmz", row, reference, root))
+            log_name = next(iter(TTL_TESTS))
+            log = root / log_name
+            log.write_text(log.read_text().replace(" ... ok", " ... skipped", 1))
+            data = json.loads((root / receipt).read_text())
+            data["logs"][log_name] = hashlib.sha256(log.read_bytes()).hexdigest()
+            (root / receipt).write_text(json.dumps(data))
+            self.assertFalse(ttl_review_valid("set_ttl", row, reference, root))
+
     def test_actual_inventory_blocks_incomplete_operations(self):
         counts, blocked, gates = check(self.m, self.a)
         self.assertEqual(sum(counts.values()), 158)

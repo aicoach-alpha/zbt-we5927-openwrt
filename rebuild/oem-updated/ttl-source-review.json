@@ -1,0 +1,35 @@
+{
+  "schema": "oem-ipv4-forward-ttl-source.v1",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_ttl": "SOURCE_COMPLETE",
+    "set_ttl": "SOURCE_COMPLETE"
+  },
+  "scope": "ipv4_forward_configuration_and_rule_observation",
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false,
+  "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "c8ba3c73ad5273ffbacab2211cb4f6de10e3b363d281cce3d5e6aabc4f6cbb5d",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/ttl-view.js": "3d3e97c8fd6c1ddeb4d72bc77736d5da9570ed6389d20c78c4ef314fb64f50bb",
+    "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "scripts/tests/test_oem_firewall_reads.py": "b58dde2ff10ca088b2a5dda440a804775ac42f1a923ba32c1f4551a1bd1f8a37",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/tests/test_oem_route_ttl_writes.py": "2c8bc2a01dd1829763fac83500518c49c330a249b5942b2b1463bea5d2cc00a2",
+    "scripts/tests/test_oem_ttl_gateway.py": "d95c537e13abbbc9953dbb61671449c800e3b7b9041fb71fa323df462862d5a3",
+    "scripts/tests/test_oem_ttl_staged.py": "39b887f8211eb61444a8ca3903f3555a7c7ea3ea216cfde592ab7504d7c64d4d",
+    "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt": "6c9343b3d29e19d854aa5d917d7a8f07911257f89fbd6680871abe0b71bcd809",
+    "docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt": "bbc106a8bdef1d25e35632f069f40abfd3928235f4a7850618561601c85ca689"
+  }
+}

@@ -3,6 +3,7 @@ import argparse
 import collections
 import hashlib
 import json
+import re
 from pathlib import Path
 from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_valid, matches_package
 
@@ -1597,6 +1598,72 @@ def tunnel_inventory_review_valid(op,row,reference,root=None):
         return False
 
 
+TTL_OPS = {'get_ttl': 'SOURCE_COMPLETE', 'set_ttl': 'SOURCE_COMPLETE'}
+TTL_SCHEMA = 'oem-ipv4-forward-ttl-source.v1'
+TTL_FILES = {
+    'docs/oem-source-acceptance/combined-20261209/exact-stage.json',
+    'rebuild/oem-updated/backend/read-only-adapter.sh',
+    'rebuild/oem-updated/backend/webapi',
+    'rebuild/oem-updated/backend/write-adapter.sh',
+    'rebuild/oem-updated/exact_stage_receipt.py',
+    'rebuild/oem-updated/frontend/ttl-view.js',
+    'rebuild/oem-updated/stage_variant.py',
+    'rebuild/veci-v2/packages/veci-v2-runtime/Makefile',
+    'rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall',
+    'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds',
+    'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json',
+    'scripts/tests/test_oem_firewall_reads.py',
+    'scripts/tests/test_oem_module_status.py',
+    'scripts/tests/test_oem_route_ttl_writes.py',
+    'scripts/tests/test_oem_ttl_gateway.py',
+    'scripts/tests/test_oem_ttl_staged.py',
+    'scripts/tests/test_owner_firewall_native_acceptance.py',
+}
+TTL_TESTS = {
+    'docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt': (
+        'test_acl_and_ttl (test_oem_firewall_reads.FirewallReads.test_acl_and_ttl) ... ok',
+        'test_conflicting_policy_and_foreign_routes_never_mutate (test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate) ... ok',
+        'test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok',
+        'test_ttl_state_and_rollback (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_ttl_state_and_rollback) ... ok',
+        'test_authenticated_read_and_confirmed_write_route (test_oem_ttl_gateway.TtlGateway.test_authenticated_read_and_confirmed_write_route) ... ok',
+        'test_revision_and_receipt_guards (test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards) ... ok',
+    ),
+    'docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt': (
+        'test_acl_scope_and_no_wan_policy_relaxation (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation) ... ok',
+    ),
+}
+
+def ttl_review_valid(op, row, reference, root=None):
+    if (op not in TTL_OPS or row.get("state") != TTL_OPS[op]
+            or row.get("candidate_review") != TTL_SCHEMA or not row.get("source_review")
+            or not row.get("release_limitations")):
+        return False
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        r = json.loads((root/"rebuild/oem-updated/ttl-source-review.json").read_text())
+        if (r["reference_sha256"] != reference or r["schema"] != TTL_SCHEMA
+                or r["operations"] != TTL_OPS or r["flash_allowed"] is not False
+                or r["scope"] != "ipv4_forward_configuration_and_rule_observation"
+                or r["hardware_uat"] != "not_run" or r["browser_uat"] != "not_run"
+                or set(r["source_sha256"]) != TTL_FILES or set(r["logs"]) != set(TTL_TESTS)):
+            return False
+        for name, digest in (r["source_sha256"] | r["logs"]).items():
+            path = root/name
+            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+                return False
+        for name, expected in TTL_TESTS.items():
+            lines = (root/name).read_text().splitlines()
+            if (tuple(line for line in lines if line.startswith("test_")) != expected
+                    or not lines or lines[-1] != "OK"
+                    or not any(re.fullmatch(rf"Ran {len(expected)} tests? in [0-9.]+s", line) for line in lines)):
+                return False
+        return current_stage_valid(root, r, reference, (
+            "files/www/assets/js/chunk-2d0d091d.e25d2087.js", "files/www/cgi-bin/webapi",
+            "files/usr/libexec/oem-updated/read-only-adapter", "files/usr/libexec/oem-updated/write-adapter"))
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+
+
 def check_candidate(manifest, acceptance):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
@@ -1640,6 +1707,7 @@ def check_candidate(manifest, acceptance):
                              or pppoe_action_review_valid(op, row, manifest["reference_sha256"])
                              or pppoe_discovery_review_valid(op, row, manifest["reference_sha256"])
                              or pppoe_status_review_valid(op, row, manifest["reference_sha256"])
+                             or ttl_review_valid(op, row, manifest["reference_sha256"])
                              or tunnel_inventory_review_valid(op, row, manifest["reference_sha256"])
                              or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
             blocked.append(op)
@@ -1658,7 +1726,7 @@ def main():
     verifier = check_candidate if a.candidate else check
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
-        current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)
+        current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
