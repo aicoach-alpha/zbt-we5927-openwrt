@@ -5,6 +5,7 @@ This runs AFTER building the one candidate image; it cannot authorize a flash,
 sign images, infer hardware availability or replace a physical 72-hour test.
 """
 from __future__ import annotations
+from html.parser import HTMLParser
 import hashlib
 import json
 from pathlib import Path
@@ -91,10 +92,36 @@ FEATURES={
 # entrypoint. Missing CSS or one JS file caused silent broken menus previously.
 # This adds no dependencies and never claims an external browser UAT passed.
 INDEX=(ROOT/UI/"veci2/index.html")
-REFERENCED_ASSETS=re.findall(
-    r'(?:src|href)="/veci2/([a-zA-Z0-9_.-]+[.](?:js|css))"',
-    INDEX.read_text(),
-)
+class NativeAssetParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.assets = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            attribute, extension = "src", ".js"
+        elif tag == "link" and "stylesheet" in (dict(attrs).get("rel") or "").lower().split():
+            attribute, extension = "href", ".css"
+        else:
+            return
+        urls = [value for key, value in attrs if key == attribute]
+        if len(urls) != 1 or not urls[0]:
+            raise RuntimeError("VECI_GUI_ASSET_URL_INVALID")
+        path = re.split(r"[?#]", urls[0], maxsplit=1)[0]
+        match = re.fullmatch(r"(?:/veci2/|\./)?([a-zA-Z0-9_.-]+)", path)
+        if not match or not path.endswith(extension):
+            raise RuntimeError("VECI_GUI_ASSET_URL_INVALID")
+        self.assets.append(match.group(1))
+
+
+def native_assets(html):
+    parser = NativeAssetParser()
+    parser.feed(html)
+    parser.close()
+    return parser.assets
+
+
+REFERENCED_ASSETS = native_assets(INDEX.read_text())
 if len(REFERENCED_ASSETS) != len(set(REFERENCED_ASSETS)) or len(REFERENCED_ASSETS)<20:
     raise RuntimeError("VECI_GUI_ASSET_MANIFEST_INVALID")
 FEATURES["ui_four_group_navigation"].extend(

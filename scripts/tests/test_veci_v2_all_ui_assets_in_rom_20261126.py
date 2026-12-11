@@ -19,6 +19,19 @@ class AllUiAssetsRomGate(unittest.TestCase):
   self.assertIn(("rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/services.js",
                  "www/veci2/services.js"),ui)
   self.assertEqual(len(mod.REFERENCED_ASSETS),len(set(mod.REFERENCED_ASSETS)))
+ def test_asset_urls_resolve_to_rom_files(self):
+  html = """<!-- <script src="unused.js"></script> -->
+   <script defer SRC = '/veci2/app.js?v=3'></script>
+   <link href="./app.css#local" rel="stylesheet">
+   <script src=services.js></script>"""
+  self.assertEqual(mod.native_assets(html), ["app.js", "app.css", "services.js"])
+
+ def test_unsupported_asset_paths_cannot_disappear_from_map(self):
+  for html in ('<script src="../outside.js"></script>', '<link rel="stylesheet">',
+               '<script src="one.js" src="two.js"></script>', '<script src="//host/a.js"></script>'):
+   with self.subTest(html=html), self.assertRaises(RuntimeError):
+    mod.native_assets(html)
+
  def test_missing_design_stylesheet_in_rom_is_hard_fail(self):
   with tempfile.TemporaryDirectory() as folder:
    rom=Path(folder)
