@@ -45,6 +45,21 @@ except (KeyError,IndexError,ValueError,TypeError):sys.exit(1)
    for inv,flag in (({},"0"),({"openvpn":{"instances":{"lab":{"running":True}}}},"1"),({"openvpn":{"instances":{"lab":{"running":False}}}},"0")):
     data=call("get_openvpn_status",SERVICE=json.dumps(inv));self.assertEqual(data["openvpn_status"],flag);self.assertEqual(data["tunnel_verified"],"false")
    self.assertEqual(call("get_openvpn_status",SERVICE='{"openvpn":3}')["code"],"-4")
+   for inv in (
+    {"openvpn":{"instances":False}},
+    {"openvpn":{"instances":[]}},
+    {"openvpn":{"instances":{"lab":{"running":"1"}}}},
+    {"openvpn":{"instances":{"lab":{"running":1}}}},
+    {"openvpn":{"instances":{"lab":{}}}},
+    {"openvpn":{"instances":{"lab":[]}}},
+   ):
+    with self.subTest(inventory=inv):
+     self.assertEqual(call("get_openvpn_status",SERVICE=json.dumps(inv))["code"],"-4")
+   for instances in ({}, {"a":{"running":False},"b":{"running":True}}):
+    data=call("get_openvpn_status",SERVICE=json.dumps({"openvpn":{"instances":instances}}))
+    self.assertEqual(data["code"],"1");self.assertEqual(data["openvpn_status"],"1" if instances else "0")
+    self.assertEqual(data["tunnel_verified"],"false")
+
 
  def test_ddns(self):self.check_status_contracts("ddns")
  def test_sqm(self):self.check_status_contracts("sqm")
