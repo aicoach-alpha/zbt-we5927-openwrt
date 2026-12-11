@@ -1,10 +1,11 @@
 """Offline module development lane. Does not issue acceptance or release approval."""
-import argparse, hashlib, json, os, re, subprocess, sys, time
+import argparse, hashlib, json, os, re, signal, subprocess, sys, time
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 import adapter_modules as modules
 import development_checkpoints as checkpoints
 import stage_modules
+import development_capacity as capacity
 
 # Only identical test sets on the same candidate and adapter may share a run.
 CLIENT_POLICY = ("test_oem_client_policy_writes.ClientPolicyWrites.test_client_policy_mutations_and_receipts",)
@@ -147,6 +148,32 @@ def plan(base, candidate):
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def bounded_test(command,cwd,env,seconds=180,native=False):
+    if native:
+        try:
+            with capacity.native_slot():
+                return bounded_test(command,cwd,env,seconds)
+        except capacity.ResourceBusy:
+            return -2,"DEVELOPMENT_RESOURCE_WAIT_TIMEOUT\n"
+    # Test time starts after the native fixture slot is acquired.
+    # Own a process group so a timeout cannot leave grandchildren holding
+    # the capture pipes or leaking into another development job.
+    with subprocess.Popen(command,cwd=cwd,env=env,stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE,text=True,start_new_session=True) as p:
+        try:
+            out,err=p.communicate(timeout=seconds)
+            return p.returncode,err+out
+        except subprocess.TimeoutExpired:
+            try:os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            out,err=p.communicate()
+            return -1,err+out+"\nDEVELOPMENT_GROUP_TIMEOUT\n"
+        except BaseException:
+            try:os.killpg(p.pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            p.communicate()
+            raise
+
 def run_group(candidate, output, name, ids):
     for test in ids:
         file=candidate/"scripts/tests"/(test.split(".")[0]+".py")
@@ -154,19 +181,14 @@ def run_group(candidate, output, name, ids):
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1")
     env["PYTHONPATH"]=os.pathsep.join((str(candidate/"scripts/tests"),str(candidate/"rebuild/oem-updated"),env.get("PYTHONPATH","")))
     started=time.monotonic()
-    try:
-        run=subprocess.run([sys.executable,"-m","unittest","-v",*ids],
-            cwd=candidate,env=env,capture_output=True,text=True,timeout=180)
-        log=run.stderr+run.stdout;rc=run.returncode
-    except subprocess.TimeoutExpired as e:
-        def as_text(x):return x.decode(errors="replace") if isinstance(x,bytes) else (x or "")
-        log=as_text(e.stderr)+as_text(e.stdout)+"\nDEVELOPMENT_GROUP_TIMEOUT\n";rc=-1
+    rc,log=bounded_test([sys.executable,"-m","unittest","-v",*ids],
+                        candidate,env,native=True)
     path=output/(name+".txt");path.write_text(log)
     actual=re.findall(r"^(test_\w+) \(([^)]+)\) \.\.\. ok$",log,re.M)
     actual_ids=[cls if cls.endswith("."+method) else cls+"."+method for method,cls in actual]
     row={"group":name,"test_ids":list(ids),"passed":len(actual),
          "ok":rc==0 and actual_ids==list(ids) and "\nOK\n" in log and "skipped" not in log,
-         "seconds":round(time.monotonic()-started,3),"log_sha256":digest(path),
+         "seconds":round(time.monotonic()-started,3),"exit_code":rc,"log_sha256":digest(path),
          "test_source_sha256":{t:digest(candidate/"scripts/tests"/(t.split(".")[0]+".py")) for t in ids},
          "adapter_sha256":digest(candidate/(modules.ADAPTER if name.startswith("read.") else modules.WRITE_ADAPTER))}
     return row
@@ -176,7 +198,7 @@ def run_selected(candidate, output, groups, workers, checkpoint_key=None):
     for name, ids in sorted(groups.items()):
         key = (name.split(".", 1)[0], tuple(ids))
         batches.setdefault(key, []).append(name)
-    with ThreadPoolExecutor(max_workers=workers) as pool:
+    with ThreadPoolExecutor(max_workers=capacity.capacity(workers)["effective_workers"]) as pool:
         jobs = [(names, pool.submit(run_group, candidate, output, names[0], ids))
                 for (_, ids), names in batches.items()]
         rows = []
@@ -212,10 +234,12 @@ def main():
     (output/"plan.json").write_text(json.dumps(info,indent=2)+"\n")
     if not a.run:
         print(json.dumps({"groups":info["groups"],"requires_review":info["requires_review"],"flash_allowed":False},indent=2));return 0
-    if info["requires_review"]:
-        print(json.dumps(info["requires_review"]));return 2
+    # Pending stage or an unrelated unknown group must not prevent execution
+    # of independently mapped groups. The final status still remains blocked.
     if not info["groups"]:
-        print("No adapter changes; no adapter tests selected.");return 0
+        print(json.dumps({"requires_review":info["requires_review"],
+                          "groups":[],"flash_allowed":False}))
+        return 2 if info["requires_review"] else 0
     for name,row in reused.items():
         (output/(name+".txt")).write_bytes((a.resume/(name+".txt")).read_bytes())
         (output/(name+".json")).write_text(json.dumps(row,indent=2)+"\n")
@@ -226,9 +250,11 @@ def main():
     result={"schema":"oem-adapter-development-result.v1","groups":rows,
             "all_selected_pass":bool(rows) and all(r["ok"] for r in rows),
             "reused_groups":sorted(reused),"executed_groups":sorted(pending),
+            "requires_review":info["requires_review"],
             "full_regression_run":False,"acceptance_modified":False,"flash_allowed":False}
     (output/"result.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,indent=2))
-    return 0 if result["all_selected_pass"] else 1
+    if not result["all_selected_pass"]:return 1
+    return 2 if info["requires_review"] else 0
 
 if __name__=="__main__":raise SystemExit(main())

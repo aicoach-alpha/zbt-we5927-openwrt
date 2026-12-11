@@ -160,3 +160,44 @@ Actual disk comment-only proof: all 109 stage files identical, 64/84
 migrated operations retain source evidence, 20 remain strict. Optimized
 repeated exact-byte AST/compile caching: 32.089s to 2.680s on this local
 fixture. No mutable acceptance result, path or timestamp cache.
+
+## Combined staging and adapter development lane (2026-12-12)
+
+A pending stage review must not prevent independent, mapped adapter tests.
+The adapter runner executes known independent groups and returns exit 2
+when a separate review is still required; an actual failed test returns 1.
+
+For an actual isolated source archive and actual packages built from the
+same verified vendor input, use:
+
+```sh
+python3 rebuild/oem-updated/staged_development.py BASE_ROOT CANDIDATE_ARCHIVE BASE_PACKAGE CANDIDATE_PACKAGE VENDOR_IMAGE EVIDENCE_DIR --run --workers 2 --checkpoint
+```
+
+Resume the same inputs in a new evidence directory with
+`--resume PREVIOUS_EVIDENCE_DIR`. The checkpoint binds every available
+candidate source byte, both stage inventories, plan, runner code and
+environment/tool identity. Individual successful logs and results are
+persisted after exact-input rechecking; failed, skipped, missing, timed
+out or modified logs cannot be reused. A changed runner, package, source
+or environment requires a new checkpoint. This is not an authenticated
+acceptance or release receipt.
+
+The registered client-inventory helper is classified as local only if its
+single call belongs to the client stage section, all remaining shared
+bytes match, and the actual package delta is within the reviewed boundary.
+The original client policy handler must remain byte-identical. Unknown
+runtime, backend, frontend or stage changes retain a separate review.
+Three adapter groups plus client inventory on exact PR35 09845960 selected
+five methods. Real initial execution5/5 passed; under host pressure two
+6-second native fixture calls timed out. Resume with one worker reused3
+and executed2, all passed. The PR35 source was independently restaged
+again and all109 files matched the existing package. The firmware image,
+source acceptance rows, signed evidence and hardware gate remain unchanged.
+
+The runner now caps parallelism by CPU count, load and CPU PSI, serializes
+native fixtures through a bounded cooperative per-user host lock, and
+uses bounded owned process groups for test timeout/cancellation. Stage-only
+tests can overlap a native fixture only on a healthy host. Internal native
+test timeouts are not increased. A busy lock returns a resource-wait
+failure which can be resumed, not an accepted result.
