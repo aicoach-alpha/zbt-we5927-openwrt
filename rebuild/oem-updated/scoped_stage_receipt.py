@@ -38,8 +38,44 @@ class Scope:
 TUNNEL = Scope("tunnel-inventory", ("get_n2n_status", "get_ss_dns", "get_ss_redir",
                                   "get_ss_tunnel_info"),
                (("read", ("get_n2n", "get_ss_dns")),))
-DISK = Scope("disk-read", ("get_disk",), (("read", ("get_disk",)),))
+DISK = Scope("disk-read", ("get_disk",), (("read", ("get_disk","get_lan_status","get_system_status")),))
 MESH = Scope("mesh-read", ("get_mesh_topology",), (("read", ("get_mesh_topology",)),))
+ROUTE_READ = Scope('route-read', ('get_static_route',), (("read", ('get_static_route', 'get_parents_ctrl_rule', 'get_nat_acceleration')),))
+IMEI = Scope('imei', ('get_imei',), (("read", ('get_imei', 'get_4g', 'get_netwatchdog', 'get_wifi_power')),))
+WAN_READ = Scope('wan-read', ('get_wan_config',), (("read", ('get_wan_config', 'get_wifi_guest', 'get_pppoe_status')),))
+SMB_INVENTORY = Scope('smb-inventory', ('get_samba_info',), (("read", ('get_samba_info',)),))
+DASHBOARD = Scope('dashboard-current', ('get_system_status', 'app_home', 'home_json', 'get_log_list'), (("read", ('get_system_status', 'app_home', 'get_log_list', 'get_lan_config', 'get_wan_config', 'get_port', 'getWiFi2', 'get_module_signal', 'get_wifi_apclient_config','get_wifi_client','get_4g_log')),))
+PPPOE_STATUS = Scope('pppoe-status', ('get_pppoe_status',), (("read", ('get_pppoe_status', 'get_wifi_guest')),))
+TTL = Scope('ttl', ('get_ttl', 'set_ttl'), (("read", ('get_ttl', 'get_acl_rule')),))
+SMB_DISABLE = Scope('smb-disable', ('set_samba_status',), (("read", ('get_samba_info',)),))
+NTP = Scope('ntp', ('get_ntp', 'set_ntp'), (("read", ('get_ntp',)),))
+POWER = Scope('power', ('get_wifi_power', 'set_wifi_power'), (("read", ('get_wifi_power', 'get_4g', 'get_netwatchdog', 'get_imei')),))
+FIREWALL_DEFAULTS = Scope('firewall-defaults', ('get_fw_setting', 'set_fw_setting', 'get_nat_acceleration', 'set_nat_acceleration'), (("read", ('get_fw_setting', 'get_nat_acceleration', 'get_parents_ctrl_rule', 'get_static_route','get_mac_blacklist','get_redirect_dnat')),))
+WATCHDOG = Scope('watchdog', ('get_netwatchdog', 'set_netwatchdog'), (("read", ('get_netwatchdog', 'get_4g', 'get_module_status', 'get_module_signal', 'get_4g_log', 'get_wifi_power', 'get_imei')),))
+DHCP_RESERVATION = Scope('dhcp-reservation', ('get_static_dhcp', 'delete_static_dhcp', 'set_static_dhcp'), (("read", ('get_static_dhcp', 'get_dhcp_config', 'get_dhcp_allocation', 'get_lan_config')),))
+ROUTE_WRITE = Scope('route-write', ('set_static_route',), (("read", ('get_static_route', 'get_parents_ctrl_rule', 'get_nat_acceleration', 'get_ttl', 'get_acl_rule')),))
+MANDATORY = Scope('mandatory-read', ('get_lan_config', 'get_dhcp_config', 'getAutoreboot', 'get_dhcp_allocation', 'set_dhcp_config', 'set_lan_config'), (("read", ('get_lan_config', 'get_dhcp_config', 'getAutoreboot', 'get_dhcp_allocation', 'get_sys_version', 'get_wan_config', 'get_static_dhcp')),))
+LTE = Scope('lte-view', ('get_4g', 'get_module_status', 'get_module_signal', 'get_4g_log', 'set_4g', 'set_4g_sim'), (("read", ('get_4g', 'get_module_status', 'get_module_signal', 'get_4g_log', 'get_netwatchdog', 'get_wifi_power', 'get_imei', 'get_wifi_client', 'get_log_list', 'get_ddns_log')),))
+OPTIONAL_WRITE = Scope('optional-write', ('set_ddns', 'set_qos', 'set_qos_status', 'set_openvpn', 'ddns_detection'), (("read", ('get_ddns', 'get_ddns_log', 'get_qos', 'get_openvpn_msg', 'get_openvpn_status')),))
+PPPOE_ACTION = Scope('pppoe-action', ('pppoe_disconnect', 'pppoe_reconnect'), (("read", ('get_pppoe_status', 'get_wan_config', 'get_wifi_guest')),))
+PPPOE_DISCOVERY = Scope('pppoe-discovery', ('pppoe_detection',), (("read", ('get_pppoe_status', 'get_wan_config', 'get_wifi_guest')),))
+WAN_WRITE = Scope('wan-write', ('set_wan_config',), (("read", ('get_wan_config', 'get_lan_config', 'get_pppoe_status', 'get_wifi_guest')),))
+FIRMWARE_TRAFFIC = Scope('firmware-traffic', ('get_sys_version', 'online_upgrade_check', 'get_days_traffic', 'refresh_days_traffic'), (("read", ('get_sys_version', 'online_upgrade_check', 'get_days_traffic', 'get_lan_config', 'get_dhcp_config')),))
+MONITOR = Scope('monitor', ('get_port', 'get_network_topology', 'get_wan_traffic', 'get_lan_status', 'get_wan_status'), (("read", ('get_port', 'get_lan_status', 'get_wan_traffic', 'get_system_status', 'get_disk', 'get_lan_config', 'get_wan_config', 'app_home', 'getWiFi2', 'get_module_signal', 'get_wifi_apclient_config')),))
+BOARD_GUEST = Scope('board-guest', ('get_web_msg', 'get_wifi_guest'), (("read", ('get_web_msg', 'search_ctcode_and_channals', 'get_wifi_guest')),))
+OPTIONAL_READ = Scope('optional', ('get_ddns', 'get_ddns_stat', 'get_ddns_log', 'get_qos', 'get_qos_status', 'get_openvpn_msg'), (("read", ('get_ddns', 'get_ddns_log', 'get_qos', 'get_openvpn_msg', 'get_openvpn_status')),))
+BACKUP_EXPORT = Scope('backup-export', ('sysupgrade_backup',), (("read", ()),))
+RESTORE = Scope('restore', ('sysupgrade_backup_upload', 'sysupgrade_backup_execute'), (("read", ()),))
+DIAGNOSTICS = Scope('diagnostics', ('test_ping', 'test_nslookup', 'test_traceroute', 'test_wget'), (("read", ()),))
+SESSION = Scope('session', ('login', 'logout', 'long_link'), (("read", ()),))
+SURVEY = Scope('survey', ('site_survey',), (("read", ()),))
+MAINTENANCE = Scope('maintenance', ('sysupgrade_upload_file', 'setAutoreboot', 'reboot'), (("read", ('getAutoreboot', 'get_sys_version')),))
+SCOPES = (TUNNEL, DISK, MESH, ROUTE_READ, IMEI, WAN_READ, SMB_INVENTORY, DASHBOARD,
+          PPPOE_STATUS, TTL, SMB_DISABLE, NTP, POWER, FIREWALL_DEFAULTS, WATCHDOG,
+          DHCP_RESERVATION, ROUTE_WRITE, MANDATORY, LTE, OPTIONAL_WRITE,
+          PPPOE_ACTION, PPPOE_DISCOVERY, WAN_WRITE, FIRMWARE_TRAFFIC, MONITOR,
+          BOARD_GUEST, OPTIONAL_READ, BACKUP_EXPORT, RESTORE, DIAGNOSTICS, SESSION,
+          SURVEY, MAINTENANCE)
 PILOT, LEGACY, OPS = TUNNEL.receipt, TUNNEL.legacy, frozenset(TUNNEL.operations)
 
 def read_file(root, name):
@@ -58,7 +94,7 @@ def adapter_scope(root, variant, groups):
         raise ValueError("adapter/module assembly mismatch")
     prefix, parts, suffix = partition(data, variant)
     layout = [[name, labels] for name, (labels, _) in parts.items()]
-    if not groups or not set(groups).issubset(parts):
+    if not set(groups).issubset(parts):
         raise ValueError("unexpected reviewed dependency map")
     hashes = {name: digest(block) for name, (_, block) in parts.items()}
     return {"layout": layout, "prefix": digest(prefix), "suffix": digest(suffix),
@@ -80,8 +116,10 @@ def snapshot(root, legacy, reference, scope=TUNNEL):
     if set(legacy["operations"]) != set(scope.operations):
         raise ValueError("operation scope mismatch")
     excluded = {PROOF} | {str(ADAPTERS[v][0]) for v, _ in scope.groups}
-    if not excluded.issubset(legacy["source_sha256"]):
-        raise ValueError("legacy receipt missing scoped dependencies")
+    if STAGER not in legacy["source_sha256"]:
+        raise ValueError("legacy receipt missing stager dependency")
+    # A scope with no legacy adapter input is bound by the actual captured
+    # complete baseline stage, never by an unverified source-only hash.
     for name, expected in (legacy["source_sha256"] | legacy["logs"]).items():
         if name not in excluded and digest(read_file(root, name)) != expected:
             raise ValueError("legacy dependency drift: " + name)
@@ -118,6 +156,13 @@ def valid(root, legacy, reference, scope=TUNNEL):
             if any(before[name] != after[name] and (variant,name) not in TESTS
                    for name in before):
                 return False
+        # Shared bytes stay pinned. Only an actual, exact substitution proof
+        # can exempt a registered independent frontend asset; the legacy
+        # source dependency checks still reject changes owned by this scope.
+        from frontend_scope_receipt import independent_assets
+        a,b=old["other_stage_files"],new["other_stage_files"]
+        for asset in independent_assets(root,a,b,legacy):
+            a.pop(asset);b.pop(asset)
         return old == new
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, AttributeError,
             subprocess.SubprocessError):

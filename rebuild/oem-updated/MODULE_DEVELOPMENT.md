@@ -69,3 +69,31 @@ while all six were invalid under the old global binding. This is not approval
 of the three modified modules or PR35. UI, shared dependencies and other
 unmigrated review scopes still require independently reviewed migration.
 Do not regenerate receipts merely to make the gate pass.
+
+## Expanded read and frontend dependency migration (2026-12-11)
+
+33 reviewed scopes now cover 84 operations. The exact existing source/log
+proofs and full 109-file staged baseline remain the input to capture.
+Write adapter bytes remain pinned even for mixed read/write scopes.
+The development registry has 42 of 82 adapter groups mapped.
+Actual PR35 package comparison preserved 67/84 scoped operations;
+17 remain affected (including shared fixture dependencies). No new
+operation has been promoted to source acceptance.
+
+For a registered isolated frontend component, run:
+
+```sh
+python3 rebuild/oem-updated/frontend_scope_receipt.py OLD_ROOT NEW_ROOT OLD_PACKAGE NEW_PACKAGE VENDOR_IMAGE
+```
+
+Review the emitted proof, and store it at
+`rebuild/oem-updated/frontend-scoped-change.json` in the candidate only
+alongside its independently captured current exact-stage receipt. Both
+packages must be real staged outputs. The proof accepts only exact
+replacement of the registered component with identical remaining bytes,
+complete affected asset sets, same stager and manifest, and fixed inventory.
+The actual staged disk-view fixture preserved 83/84 scoped operations;
+get_disk remained affected. This was a controlled comment-only test, not
+a feature acceptance or browser test. Shared staging changes, write adapter
+changes, unknown assets and unmigrated scopes remain strict. No receipt
+authorizes hardware, signing, browser or flash acceptance.

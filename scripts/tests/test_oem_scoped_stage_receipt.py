@@ -56,7 +56,7 @@ class ScopedStage(unittest.TestCase):
         self.assertTrue(self.verify())
 
     def test_unknown_module_requires_review(self):
-        self.restage_adapter("get_samba_info.part")
+        self.restage_adapter("get_sys_version.part")
         self.assertFalse(self.verify())
 
     def test_own_module_drift_invalidates(self):

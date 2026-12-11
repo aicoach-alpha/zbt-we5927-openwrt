@@ -1,0 +1,523 @@
+{
+  "adapters": {
+    "read": {
+      "all_module_hashes": {
+        "app_home": "82fc331dc3717b75b58cf4446abb36d8d0fe94ea2a825988b47f0ecf0036e79b",
+        "getAutoreboot": "8b1f5b667c16386338458f000b5fdc20da0e1e383e9a628a76446d568b74c478",
+        "getWiFi2": "ee62b7562a250868f72d63b679373c6e01db71a08b984b62618dadf6dee207bf",
+        "get_4g": "bae792665431b1f30c5a3a4c9c95bc29ba5f3132b1b2c66680f42f1319afff0f",
+        "get_4g_log": "d7b396d821abef0e8055ada607e4d3b8b3c318709f1f234e7436e374d679655e",
+        "get_acl_rule": "6a25f5e96695c6f2009e3f4dc40f4855feda3708c79c43099afb2be182207f56",
+        "get_arp": "76d29703ee1262421925c2331d8bee3b35fcd18754708c74837f485e9bbc5c4c",
+        "get_days_traffic": "f61b43d5a767a602fa440a3943c912b32a85c92817cf2c0eea4618344c830a24",
+        "get_ddns": "300256303cb00d0785281040473f8f3da5b0773a68861aa6d9b7eb91eaca5769",
+        "get_ddns_log": "fa198439dc6ddcdecb4ee4e2bca928c981439118a5400a34d7f4f12adec875fb",
+        "get_dhcp_allocation": "fe9bc16b6f34a4f5a6694652609cad2a49afe01ebab8e580d9f65a57dda91998",
+        "get_dhcp_config": "b32b76ade16dd53e5e113c49bb566bb2bf2065dccc5770aebddd681dae346b63",
+        "get_disk": "addeb8e053ca1d62b744846d9d8b27c92dd98881971bf74719f2a8d277988ef5",
+        "get_dmz": "10a9a88bfb78686c97e657044b80e9e5e935f09d23983d3abf4f13b4570a7257",
+        "get_fw_setting": "63ab0bf2d3e6f5437174697c445da429c1522fc112fd28fa79a3ae0df7ff2fe1",
+        "get_imei": "19ab1ab2f1f740fc8ed5787c4fb25a79e86508ebb29cf3e252b9d9fdb2f9b1d6",
+        "get_lan_config": "36be64889943e03c9d5c525d68b9cc246ed8e9e4622cafb64957f2448a4fd060",
+        "get_lan_status": "9e16a157d73dc4e3bfc20102e21cc9a391ded786da634485ddb5a4ace13158ec",
+        "get_log_list": "3eb0c23c180139924aae689facc37791f6d3d2239df8969edd3e19d9c9ed8c2b",
+        "get_mac_blacklist": "82c3bf3af53592b694a4d3df0d8ec4e0f3adada7a35614cf438b24322c87b655",
+        "get_mesh_topology": "d65aad1cd85587e232479535dd78d06f3278044bd940e360243628d00b4f00ca",
+        "get_module_signal": "c3983031881dd3f89c2a3940f1928405fd9c5bab5c3b76a0d3292a2500b92330",
+        "get_module_status": "d8523844f2b1549e3e8679fad68baa1496053b7b9e3c92f159e26905d3c48f43",
+        "get_mptcp_info": "0f478d10d2fb7af6ef03a5c3e3f87fc86c4151eef8f6e3b1baadea83813ac87e",
+        "get_n2n": "f3e0eef152ace6cd4bc89076268d044e78131cbb5ab201b264beee004fd085a8",
+        "get_nat_acceleration": "8ad034e4e4690ff6e9a66f8b37a863b7c27b9898ed6f741318e21e76b85d38b0",
+        "get_netwatchdog": "3e682dae4f0bdb117ddf7a7ed4a9463aa7510463e798bb05e82590ccc1fcc81a",
+        "get_ntp": "921cc972a319cecfdf40a4bfd842fb5b365f33c7a0dc2789d0fd74399091e52b",
+        "get_openvpn_msg": "dd119c15dd1dff80d5020dfa8e1c73be80533c41581d88145ae12717562ccb4f",
+        "get_openvpn_status": "623c3487f3a74c8ddeefa9f88e8526513277b515172b6dae889f3d4e4030fc1d",
+        "get_parents_ctrl_rule": "87ceb3670479f3d4124d0faf7d8842f356724f15815f158c634b63b1117300c5",
+        "get_port": "f7c20562ffe826211769ed9d88f09f6d063e2d67d590ff59d7cd620f87cb2916",
+        "get_pppoe_status": "28a0ef550bb6aaf5f5cc8c10573b1a69273d9f4695dd7bea52ecbb516350b5cc",
+        "get_pptp_msg": "d8d30c2a58e7a6279d9397bd620430aac8d911089dc833fd139069bed69fb66a",
+        "get_qos": "b6a7ccfd0b95600b57a006067d38ac5db4972678042fead2916f1e17c6b70cb8",
+        "get_redirect_dnat": "bb685c05b9b7408f5622a407a88f73c6dcc29d459421428cb36a285a556a2840",
+        "get_samba_info": "22f71835ff054c62df835f908851f467edac29e8004845320320136e2d250320",
+        "get_ss_dns": "5e8fcf07d6e344cbf94727e6f8def1a008d66b8b42184036efe515c0a2496573",
+        "get_static_dhcp": "f79bc061b5b39c954301a984983a2ba77f01f121259c55535b0a96296e7d8deb",
+        "get_static_route": "fc2520cdf3252157caa0241f921340c02aa2c27436ba8c58721ac23dd8294564",
+        "get_sys_version": "735913cff7eb12579ba6cf03ce0aad8463b5d0f5d2f57179e12142013a75f1de",
+        "get_system_status": "49cf20aaee06ca555fe81b1dad835d6bd88fcf1c50c6c4ba74adcea7ac3839d4",
+        "get_ttl": "32b4da7c30a74c516ee9c4abd2c7b40f0ed46e4ca852021e80dd97ae8b12e9ad",
+        "get_wan_config": "81c3adc58b65c54e5413ea216a7ec82d5c44a5f51929e73d3adbe001e51061a4",
+        "get_wan_traffic": "1e64c142084a13617fe6b9e5fd3e37f2f15720fdab49971b728a693b8d364b23",
+        "get_web_msg": "59df6e5419ac4b510923bcca7b0f21171e1fdc8adc9fa4560183f657b3991c88",
+        "get_wifi_apclient_config": "2a6edd0ddbfc6bf6ee95308f467c3840244b310fe21cc743a8cbe97823562074",
+        "get_wifi_client": "267d97f936481bd8c5fb22a99d3cac8f650a5a861b9a7a72e89c358493573031",
+        "get_wifi_guest": "44c70fcc5eb62788d65fc5e2a8732f1bc04fb107f323f75171090ab054c31a10",
+        "get_wifi_power": "1d32e341e86697f0e321c8fa6ac955cb6a40cbb670c39f78c6656736db37a703",
+        "online_upgrade_check": "6066930c8350ee4b76391da176e49f41a86c69a72bc1057def8974e9ca204e05",
+        "search_ctcode_and_channals": "0dec90934d1a3fd6ed70608e7cf2d64910a1ca73c6735e00989d7d9b54b6ca87"
+      },
+      "layout": [
+        [
+          "get_sys_version",
+          [
+            "get_sys_version"
+          ]
+        ],
+        [
+          "get_lan_config",
+          [
+            "get_lan_config"
+          ]
+        ],
+        [
+          "get_dhcp_config",
+          [
+            "get_dhcp_config"
+          ]
+        ],
+        [
+          "get_module_status",
+          [
+            "get_module_status"
+          ]
+        ],
+        [
+          "get_ntp",
+          [
+            "get_ntp"
+          ]
+        ],
+        [
+          "get_static_dhcp",
+          [
+            "get_static_dhcp"
+          ]
+        ],
+        [
+          "get_dmz",
+          [
+            "get_dmz"
+          ]
+        ],
+        [
+          "get_module_signal",
+          [
+            "get_module_signal"
+          ]
+        ],
+        [
+          "get_arp",
+          [
+            "get_arp"
+          ]
+        ],
+        [
+          "get_dhcp_allocation",
+          [
+            "get_dhcp_allocation"
+          ]
+        ],
+        [
+          "get_wan_config",
+          [
+            "get_wan_config"
+          ]
+        ],
+        [
+          "getWiFi2",
+          [
+            "getWiFi2"
+          ]
+        ],
+        [
+          "get_pppoe_status",
+          [
+            "get_pppoe_status"
+          ]
+        ],
+        [
+          "get_4g",
+          [
+            "get_4g"
+          ]
+        ],
+        [
+          "get_4g_log",
+          [
+            "get_4g_log"
+          ]
+        ],
+        [
+          "get_wifi_guest",
+          [
+            "get_wifi_guest"
+          ]
+        ],
+        [
+          "get_static_route",
+          [
+            "get_static_route"
+          ]
+        ],
+        [
+          "get_redirect_dnat",
+          [
+            "get_redirect_dnat"
+          ]
+        ],
+        [
+          "get_log_list",
+          [
+            "get_log_list"
+          ]
+        ],
+        [
+          "get_mesh_topology",
+          [
+            "get_mesh_topology"
+          ]
+        ],
+        [
+          "get_n2n",
+          [
+            "get_n2n",
+            "get_n2n_status"
+          ]
+        ],
+        [
+          "get_ss_dns",
+          [
+            "get_ss_dns",
+            "get_ss_redir",
+            "get_ss_tunnel_info"
+          ]
+        ],
+        [
+          "get_samba_info",
+          [
+            "get_samba_info"
+          ]
+        ],
+        [
+          "get_openvpn_msg",
+          [
+            "get_openvpn_msg"
+          ]
+        ],
+        [
+          "get_openvpn_status",
+          [
+            "get_openvpn_status"
+          ]
+        ],
+        [
+          "get_pptp_msg",
+          [
+            "get_pptp_msg",
+            "get_l2tp_msg",
+            "get_pptp_sl_status",
+            "get_l2tp_sl_status",
+            "get_pptp_status",
+            "get_l2tp_status"
+          ]
+        ],
+        [
+          "get_lan_status",
+          [
+            "get_lan_status",
+            "get_wan_status"
+          ]
+        ],
+        [
+          "get_system_status",
+          [
+            "get_system_status"
+          ]
+        ],
+        [
+          "get_wifi_client",
+          [
+            "get_wifi_client"
+          ]
+        ],
+        [
+          "get_fw_setting",
+          [
+            "get_fw_setting"
+          ]
+        ],
+        [
+          "get_port",
+          [
+            "get_port",
+            "get_network_topology"
+          ]
+        ],
+        [
+          "get_wan_traffic",
+          [
+            "get_wan_traffic"
+          ]
+        ],
+        [
+          "online_upgrade_check",
+          [
+            "online_upgrade_check"
+          ]
+        ],
+        [
+          "get_days_traffic",
+          [
+            "get_days_traffic",
+            "refresh_days_traffic"
+          ]
+        ],
+        [
+          "get_disk",
+          [
+            "get_disk"
+          ]
+        ],
+        [
+          "get_wifi_power",
+          [
+            "get_wifi_power"
+          ]
+        ],
+        [
+          "getAutoreboot",
+          [
+            "getAutoreboot"
+          ]
+        ],
+        [
+          "search_ctcode_and_channals",
+          [
+            "search_ctcode_and_channals"
+          ]
+        ],
+        [
+          "get_imei",
+          [
+            "get_imei"
+          ]
+        ],
+        [
+          "get_wifi_apclient_config",
+          [
+            "get_wifi_apclient_config",
+            "get_wifi_apclient_status"
+          ]
+        ],
+        [
+          "app_home",
+          [
+            "app_home"
+          ]
+        ],
+        [
+          "get_parents_ctrl_rule",
+          [
+            "get_parents_ctrl_rule",
+            "get_parents_ctrl_status"
+          ]
+        ],
+        [
+          "get_acl_rule",
+          [
+            "get_acl_rule",
+            "get_acl_status"
+          ]
+        ],
+        [
+          "get_mptcp_info",
+          [
+            "get_mptcp_info"
+          ]
+        ],
+        [
+          "get_ttl",
+          [
+            "get_ttl"
+          ]
+        ],
+        [
+          "get_ddns_log",
+          [
+            "get_ddns_log"
+          ]
+        ],
+        [
+          "get_ddns",
+          [
+            "get_ddns",
+            "get_ddns_stat"
+          ]
+        ],
+        [
+          "get_qos",
+          [
+            "get_qos",
+            "get_qos_status"
+          ]
+        ],
+        [
+          "get_mac_blacklist",
+          [
+            "get_mac_blacklist"
+          ]
+        ],
+        [
+          "get_netwatchdog",
+          [
+            "get_netwatchdog"
+          ]
+        ],
+        [
+          "get_nat_acceleration",
+          [
+            "get_nat_acceleration"
+          ]
+        ],
+        [
+          "get_web_msg",
+          [
+            "get_web_msg"
+          ]
+        ]
+      ],
+      "modules": {
+        "get_ddns": "300256303cb00d0785281040473f8f3da5b0773a68861aa6d9b7eb91eaca5769",
+        "get_ddns_log": "fa198439dc6ddcdecb4ee4e2bca928c981439118a5400a34d7f4f12adec875fb",
+        "get_openvpn_msg": "dd119c15dd1dff80d5020dfa8e1c73be80533c41581d88145ae12717562ccb4f",
+        "get_openvpn_status": "623c3487f3a74c8ddeefa9f88e8526513277b515172b6dae889f3d4e4030fc1d",
+        "get_qos": "b6a7ccfd0b95600b57a006067d38ac5db4972678042fead2916f1e17c6b70cb8"
+      },
+      "prefix": "7463404ca9175648a37146dbcbc69769558acc0285aa7a8e0bd35c30f1969c4f",
+      "suffix": "c8406dda3aa87bbb0d7d4720ec1ae3898a88fa33241fd251b17c2336edb2b34f"
+    }
+  },
+  "browser_uat": "not_run",
+  "flash_allowed": false,
+  "hardware_uat": "not_run",
+  "legacy_sha256": "4ef30ec52ecf6beb0d891e31ed3e2dd33505c6e0ef7d15a59bde9dc4e20cce1e",
+  "operations": [
+    "get_ddns",
+    "get_ddns_log",
+    "get_ddns_stat",
+    "get_openvpn_msg",
+    "get_qos",
+    "get_qos_status"
+  ],
+  "other_stage_files": {
+    "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
+    "development-manifest.json": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
+    "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
+    "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
+    "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
+    "files/usr/libexec/oem-updated/shared-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
+    "files/usr/libexec/oem-updated/shared-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
+    "files/usr/libexec/oem-updated/write-adapter": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "files/usr/share/rpcd/acl.d/oem-updated.json": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
+    "files/www/assets/fonts/element-icons.535877f5.woff": "ab40a58972be2ceab32e7e35dab3131b959aae63835d7bda1a79ae51f9a73c17",
+    "files/www/assets/fonts/element-icons.732389de.ttf": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",
+    "files/www/assets/fonts/iconfont.03c7d63a.ttf": "1b3a6c3fe345226c27c046038853e0fc370706aaf86ee2b5f5344c366cd1addd",
+    "files/www/assets/fonts/iconfont.6eba1ae9.eot": "ac932edf50803a141feecb989753059953874ef780abe393bc13fb377b9d4be0",
+    "files/www/assets/fonts/iconfont.70dd14d3.woff": "82fe9cadd316b9154d9a8cf2bfb82a98e674fe7b0ad269fab71bbbe58503f9b4",
+    "files/www/assets/img/404.c3eb83cb.png": "4b209ea0e26a294148b4007fa640f6b92acc7869ad55efb28220e057e940ab4c",
+    "files/www/assets/img/404_cloud.0f4bc32b.png": "98e7ac66d86036e26a821eb4882d8d040e48991f9ae200119cdefaf450a405e8",
+    "files/www/assets/img/ico-pc-off.db2a8736.png": "b74df6cdca25bb28536e97621336458482838a729ea939d629d2775a2bb3e56f",
+    "files/www/assets/img/ico-pc-on.412f2e7b.png": "637bdb5aa0123ee88fae29462a7bc43ba79dd5a82a8f0a965697e44aae71049a",
+    "files/www/assets/img/icon_internet.f0d50e79.png": "028c02d8e76821cf0a2fafa816388118eb4db84370778b5ef2cd5decedbaf359",
+    "files/www/assets/img/icon_internet_online.db11bda9.png": "f328d9dded7c6ae1755f8bb0bf62f5944344595d73aa10d8f76e346875439f9c",
+    "files/www/assets/img/icon_router1.ff44117e.png": "487eceb5049657b0c803aa5c462368c7c01dab74edafa6013ecd11edbb65facb",
+    "files/www/assets/img/iconfont.417328a2.svg": "ff0fea05143f006d81535dcc1dedb30d1a56349e46c67ea76565a11a8afb8f3c",
+    "files/www/assets/img/loading-0.a72011cc.gif": "07236f6814a40623bab43f2043860c97678bc7deedbf06feff92f0d6e6673bf5",
+    "files/www/assets/img/logoen-sl.0ebd53f8.png": "a420bd02dfde0dd82ed34b745a6f9009cdd87ffd5243b6f35a7643e527048bf3",
+    "files/www/assets/img/logoen.517e1906.png": "3ceef982747cfb97a4d42744d44dd800b2a63557908684ebdf80f6419f748438",
+    "files/www/assets/img/logoen.a683cccf.a683cccf.png": "1a3d35948d0034a7f723bbba5d6895353f0ec94eda69d27f04c1c24a5a3a65c4",
+    "files/www/assets/img/logozh-sl.f757690f.png": "bbe154e77d3c71636163a4238a494814c3836262fbe955f9f5e13a80b809a869",
+    "files/www/assets/img/on-off-mini.3a25f8f5.png": "5a4f32900135bc3650e5636ff98c12610a139e30b071a0c7475636371dcc9a6c",
+    "files/www/assets/js/404.1c322b4e.js": "5f3ccc255ca933367838b32f4d62df3a5ed5a111ac7425a414de9191083de996",
+    "files/www/assets/js/app.d4300432.js": "a5e970b904e62105551029911d8e8ca0a944bdf3c4739977eb60751e3f4e041b",
+    "files/www/assets/js/chunk-003dfc75.536cfc93.js": "aa61125ecf647b1bc71214be76c946826eb45516dfc1ca0cce2e6a383b93e595",
+    "files/www/assets/js/chunk-054410f4.4ba087eb.js": "184e2e7105b08c7560afdd7bcfc4584a79189bcf7d49ade40063d98705ab5571",
+    "files/www/assets/js/chunk-11ebab60.63b29ac3.js": "8c7803dc45e035226eca410c35fffcfd3a5a74d37f99ebc100d7b75c6d0d5fd6",
+    "files/www/assets/js/chunk-12754bef.04b0337d.js": "914937d9e2aa7049914d781d5ac1c2b75bf9dec53c5f7978ddec954b9d5c8d1e",
+    "files/www/assets/js/chunk-153df413.d4aab695.js": "77c9f4d7ec6fba0a7512ac1b586f96ffdf7e82dc68b38f84d3235de221fdac94",
+    "files/www/assets/js/chunk-1ef12905.aa3de63a.js": "4652c1fe0b8bcca4dd3dcfb6c2b80b3535e2c0502445515fc8276e26506bfa75",
+    "files/www/assets/js/chunk-25db5b9c.30ea3a80.js": "dcdd170a316ca0eb80964888eaae839fc2986a0efd3347c940dd2ddc3e155be2",
+    "files/www/assets/js/chunk-2d0a421e.a9021053.js": "282a1ac50dad30b9ff9cbd073649c89eba913617e03ac383d3fb7fc3e4dd4133",
+    "files/www/assets/js/chunk-2d0ac0aa.35b5718e.js": "7c566c7f21bca578c4b9f34bde8421c9592bc5a4acce187bf9f44d18961c621e",
+    "files/www/assets/js/chunk-2d0b2983.5d159001.js": "98de4d93f55bf6c929fdb01851518ab68010a543364629db3ad9bedd352e0acf",
+    "files/www/assets/js/chunk-2d0b2c80.76530190.js": "c6707425f957cb31cca648a1567cb88e31a407532dafb1361d2ebe4e8860f1a6",
+    "files/www/assets/js/chunk-2d0b3248.4daeafcc.js": "5e44a3c6f919b1728e6603ca3f9871f9b4a4b39a2ce8a90c0ba06d5615a38ef1",
+    "files/www/assets/js/chunk-2d0b9608.c9db3e27.js": "b44bb97ec82d617b698e44f5dee99e857345efbcbdd3c3fa631b75afa1af0aa0",
+    "files/www/assets/js/chunk-2d0c11c7.1bbced5d.js": "1f3e7dcbd1ccb95eca74892dc3e0edb455c3d7b0ad3bb44c4ea4795190b7e629",
+    "files/www/assets/js/chunk-2d0c4a94.805a5d25.js": "3a79348791ec7d971a39321c1bce62945674e630fbfc007c710f60ab22304c56",
+    "files/www/assets/js/chunk-2d0c8fa4.ea2af3a8.js": "e92f0b48707169935a9d3c4cf43c951127afe378d58769bdb0e07f3170115590",
+    "files/www/assets/js/chunk-2d0d091d.e25d2087.js": "48a346f72b5f1e45c7d263b5ec865f299458551184bb10435d6eaf7dbdadd73c",
+    "files/www/assets/js/chunk-2d0d5c3d.e0e941eb.js": "85798ebe2a091f9a9c49cafa139d954ba4c34a9a4ae901707bb00bb1b69813be",
+    "files/www/assets/js/chunk-2d0d6200.6fca3f4f.js": "59460d7281a50d628e58ed29c9809df273e04d171e6f540e32538534fe055666",
+    "files/www/assets/js/chunk-2d0dac93.ea499f5a.js": "f16eb0aaafc41597cad70eb87892466a94ace9b04609e2226850d38650cf4c5b",
+    "files/www/assets/js/chunk-2d0de517.2890033a.js": "2820827d72c6014ff76e83ee6e03e698949edcdcad188ed52cb0f61c441273ab",
+    "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js": "e0f0bfb62066aee8f32a0eaf23aea2bfeddbf02467e08de4212133d48aab6056",
+    "files/www/assets/js/chunk-2d20f743.9c6cf458.js": "1483509e8256d526179beccb8a7b7543873e040a18f8b7f063f94b077bb7ddef",
+    "files/www/assets/js/chunk-2d213e1f.23b815a9.js": "85470a8c45a2c11b838d92e4b26ad0f76391bb35cac88463203e4c5317b84067",
+    "files/www/assets/js/chunk-2d213e6a.55213edf.js": "b0ce59df6672405e4958a336e42b4aee1bae7f80c47ec915669b7cbcba2fb6f8",
+    "files/www/assets/js/chunk-2d21dbcb.d508d1ac.js": "c6fdcdff51adf4d5595943f1b07af76f285430dc24939b9c23dc717d6248c1b5",
+    "files/www/assets/js/chunk-2d2213f8.4e8313da.js": "b06d7f70da3860c6748915cf21923f58253da6b4d57e43c4db731b517baeaefc",
+    "files/www/assets/js/chunk-2d221b7a.ad6aa8b8.js": "96b4db929873f737fab573052f1efde560759b4d5c76ff36d09705605a779a8c",
+    "files/www/assets/js/chunk-2d22214c.d7f3740b.js": "73dd463dc7acf300cd392356867ca74d77e434f437a320a8a151a72c174f8a72",
+    "files/www/assets/js/chunk-2d224d12.c4bda38e.js": "9b9e80d7faa86f37cf12855876b87c8daf13c74bf3ae5179cdcd7339d8bcf87f",
+    "files/www/assets/js/chunk-2d225296.9ea3b9f6.js": "9a354b8c67e5f2bfa90237ee01bf430afa23380f1036585c0d4e228f87f5c1dc",
+    "files/www/assets/js/chunk-2d2266bc.9711a822.js": "6916a11d0a4c11d57a33a4578849924db25efb2b597258ab8584bf79746e61a7",
+    "files/www/assets/js/chunk-2d228ff9.2e04f036.js": "ece365c9f9c5b9a535b2c204ef32e2faea353406de8e6083399514421475217a",
+    "files/www/assets/js/chunk-2d229223.56e70bf7.js": "01fd381d405103824c5852587c88c60a6dfb0a260cce5ed96ea45e75924e3ac8",
+    "files/www/assets/js/chunk-2d22c110.8a7728fb.js": "03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861",
+    "files/www/assets/js/chunk-2d231577.451ed229.js": "b2b47e7475327d1c2951c5a4c9dcb630034302972cd21d5b2b866e9d60b447d0",
+    "files/www/assets/js/chunk-2d2389db.4b77ca4c.js": "ae524b59696bfa19252890d3ef28b7ff2cbbb5d98f29fa32f5b848a22028d544",
+    "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js": "dd46d00a234075fc7674105d365a6f15bc5cced253eaf7c222b887395b845eff",
+    "files/www/assets/js/chunk-34050672.a73844bb.js": "2024d63e6409f6f0e6bb983a69f0b4389be9580452e6ea24d94d5d608e662fd1",
+    "files/www/assets/js/chunk-34ba628c.50981a9d.js": "168c40eb3268bc4f21ac48538ef133fd9213aba58eaa9c9211dac6fcbfaad853",
+    "files/www/assets/js/chunk-35f2fde8.10293474.js": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923",
+    "files/www/assets/js/chunk-370d98c8.4e937c0e.js": "c73debca9182a26516fa1111f41c80233081ac66f286b1d607ad2f8936cbb3cb",
+    "files/www/assets/js/chunk-3f852184.f3bb6d12.js": "41740b66dc476599af3d245d760fc269c68a2bc6be41a0414b5e51239e8b27c1",
+    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": "3d7cf5a7f6efb5cfc6f86a901f1a50711bc3992cc776b4d8ca5deb4a15e8dd33",
+    "files/www/assets/js/chunk-5eec3b63.ab3cc2c2.js": "02a23a290401d1ceb1ec90273bdfbb85c191f0fe7fefb9f888d29af7d4567541",
+    "files/www/assets/js/chunk-65a398f0.81d8f32f.js": "7572ba78bee2aec1013722c7123542c9f829621a1f91355157d0b028f57e21a2",
+    "files/www/assets/js/chunk-67a9aa7e.bc7a8d2d.js": "0cb05e183cfa5ad6426768c4646195b9975adee243abf9f635fe3608b4716c89",
+    "files/www/assets/js/chunk-67c1125f.01200281.js": "935666016139f548554d52352e7e892e8e93a1d3093e4e44c093c11d18efb49a",
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": "386254e11618327a6e9f926841bc70921e49b8f3b2dbf64d2a0ab16736e0d102",
+    "files/www/assets/js/chunk-74ad2fa9.83e873d7.js": "b191e7313462362d11759955e0a274d5d088b3a4ae526a619a226c9751a1b4c2",
+    "files/www/assets/js/chunk-74b534eb.83542645.js": "2d67dbeb5cf8f56f5a0417ae5ea37c16b86b84f268720223934cdecb47213c61",
+    "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a",
+    "files/www/assets/js/chunk-cf453918.561907ef.js": "8eb761776b55c8c2a919fa7c203304997a874ab32150c1ab0bfbecd6b438f86e",
+    "files/www/assets/js/chunk-d5178aea.a4005ff5.js": "86409bcf1069f377caf14938ad8416ebaed6e63de7780daf1ff2baa84e387723",
+    "files/www/assets/js/chunk-f4abe284.0366174d.js": "b0c3eec3e2ee56e19130aa794816b9d97f048c3ee743be045f5fb02e07e03617",
+    "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
+    "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
+    "files/www/assets/js/home.5db31f8c.js": "0e9b822d82278c74cae53a621da67da23e4dfda7aff2d2ceb3ac39af89bcb08e",
+    "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
+    "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",
+    "files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
+    "files/www/cgi-bin/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "files/www/favicon.ico": "65aa32bfdbfbe9d6e8b804c8bad051e72a99840f943a20c83c547770272b04a6",
+    "files/www/index.html": "e08c06feced5ea1c92226a99db94d11b569d52257babae3f3c08daeba22c980f",
+    "files/www/manifest.json": "b82bf56a3755dac1d105dd982f5d95f0c195b457263ed10007614ee72b3f4951",
+    "files/www/menu_conf.json": "33fbea9848f5d6cce5adeb9a475def48732a5eec297adba75a921afedb9539ad",
+    "files/www/menu_conf1.json": "3f1bafa0f8fba4f38eb1124a092f7bfd50f6bb53011aee5fe0d1dc986ac12ca8",
+    "files/www/oem-tools/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
+    "files/www/oem-tools/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
+    "files/www/oem-tools/guest-check.js": "80756b35a41bcdccb6eae1b532ab775e1f4491b275a13c5e652a5eb4345d97d3",
+    "files/www/oem-tools/index.html": "8a1d69986566a8b47f455c99f305b89070ffa32c92a19944d20e840f2519aef8",
+    "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
+    "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
+    "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
+    "files/www/oem-tools/tools.js": "e6c7b4a8313f73715f37f572b0b21887ec1c08f1f08f76cd31f001ebc6ff8d0a",
+    "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
+    "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
+    "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
+  },
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "schema": "oem-scoped-source-receipt.v1"
+}

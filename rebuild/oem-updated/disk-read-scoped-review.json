@@ -386,7 +386,9 @@
         ]
       ],
       "modules": {
-        "get_disk": "addeb8e053ca1d62b744846d9d8b27c92dd98881971bf74719f2a8d277988ef5"
+        "get_disk": "addeb8e053ca1d62b744846d9d8b27c92dd98881971bf74719f2a8d277988ef5",
+        "get_lan_status": "9e16a157d73dc4e3bfc20102e21cc9a391ded786da634485ddb5a4ace13158ec",
+        "get_system_status": "49cf20aaee06ca555fe81b1dad835d6bd88fcf1c50c6c4ba74adcea7ac3839d4"
       },
       "prefix": "7463404ca9175648a37146dbcbc69769558acc0285aa7a8e0bd35c30f1969c4f",
       "suffix": "c8406dda3aa87bbb0d7d4720ec1ae3898a88fa33241fd251b17c2336edb2b34f"
