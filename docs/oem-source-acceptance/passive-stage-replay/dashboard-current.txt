@@ -1,0 +1,15 @@
+test_inventory_validation_and_lifecycle (test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle) ... ok
+test_client_logs (test_oem_client_logs.ClientLogs.test_client_logs) ... ok
+test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure) ... ok
+test_read_scope_and_gateway (test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway) ... ok
+test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed) ... ok
+test_parallel_pairs_and_partial_failure (test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure) ... ok
+test_ddns_log_requires_native_log_scope (test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope) ... ok
+test_down_interfaces_cpu_and_disk (test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk) ... ok
+test_egress_rate_and_route_change (test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change) ... ok
+test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 18.716s
+
+OK

@@ -55,6 +55,22 @@
       "legacy_sha256": "507889cf6ae6c05c50340495854fc4fdf940a025bbd134e5465e95c73fccc560",
       "scoped_sha256": "7bf9716d29ea9234a6d73329407f19f37ba9780f9197b21e408b6839cf9a162b"
     },
+    "route-read": {
+      "operations": [
+        "get_static_route"
+      ],
+      "exit_code": 0,
+      "test_ids": [
+        "test_oem_policy_reads.PolicyReads.test_policy_and_route",
+        "test_oem_route_staged_read.RouteStagedRead.test_staged_read_matches_native_inventory_contract",
+        "test_owner_routes_acceptance.NativeRoutingAcceptance.test_native_route_form_rpc_installation_and_least_privilege_acl",
+        "test_owner_routes_acceptance.NativeRoutingAcceptance.test_real_rpc_route_and_policy_crud_and_transaction_failure"
+      ],
+      "log_sha256": "58cda240089afb3953df3fe73208a2f743c24866f82fc01e3076cdd89f7f1346",
+      "legacy_sha256": "1d606a392d44aa646f0413538461fb8dab887e8f1c037ddac4737219d1d8fdb6",
+      "scoped_sha256": "376a379dac38e9166e0ecbed356229039e950f19ba06248729d2c1b143238a0a",
+      "dependency_sha256": "06f68997a9a64a7655031356e0d3ea128803420b33a1955d4c3b136c3793e8bc"
+    },
     "wan-read": {
       "operations": [
         "get_wan_config"
@@ -90,6 +106,31 @@
       "legacy_sha256": "3405892144b6a517b1dc953ada620e4f03ac44b58438ee862b9e86b3c19fd714",
       "scoped_sha256": "1bc003a7e60af352c363ebc395e00dfc060f9cb37aa3d649792f559575144b2d"
     },
+    "dashboard-current": {
+      "operations": [
+        "app_home",
+        "get_log_list",
+        "get_system_status",
+        "home_json"
+      ],
+      "exit_code": 0,
+      "test_ids": [
+        "test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle",
+        "test_oem_client_logs.ClientLogs.test_client_logs",
+        "test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure",
+        "test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway",
+        "test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed",
+        "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk",
+        "test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change",
+        "test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs"
+      ],
+      "log_sha256": "331bd5f4b8b3ca18116ff0e2da063f245067a02615b43653eb38df95a9f8cec5",
+      "legacy_sha256": "f3886f28fe7728e30d64c907ea3a822b7d47a61013bfa3eb3ae0d13467e9b831",
+      "scoped_sha256": "f762e283f0d591ae0766dbd90a3ec7e7737050e89c5954413dd8a997a1862109",
+      "dependency_sha256": "f420a47d773e7ffc99750c439d5480846a8bbf438bc4e70d0b787d15274f9207"
+    },
     "pppoe-status": {
       "operations": [
         "get_pppoe_status"
@@ -104,6 +145,29 @@
       "log_sha256": "ecd2b70bf00ba3f15555a48cf13403eb5909c6958f0d1aeea0f4d810d927c626",
       "legacy_sha256": "a8853610a3d0f1149ca3b7fd2aabf34c2b9f1d6865d5f109c57ddd2b7a1cfe3b",
       "scoped_sha256": "126bf942b044e302d3f922cd9be9f0f8f9b1d73561e5db474b61a33e79ebed70"
+    },
+    "imei": {
+      "operations": [
+        "get_imei"
+      ],
+      "exit_code": 0,
+      "test_ids": [
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_invalid_lte_protocol_fails_closed",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_missing_usb_interface",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_rndis_local_link_not_claimed_as_public_internet",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_detached_modem_allows_reset",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_renews_missing_local_gateway_first",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_skips_healthy_internet",
+        "test_lte_rndis_identity.RndisIdentity.test_cli_reports_usb_registration_binding_and_link",
+        "test_lte_rndis_identity.RndisIdentity.test_configured_network_must_belong_to_selected_modem",
+        "test_oem_imei_guard.ImeiGuard.test_masked_identity_and_late_response",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "log_sha256": "6f14d19d36cbb70010b03c3d25f8de2b91ad1dbfed235dd7555330efa2fa892f",
+      "legacy_sha256": "d0ef4295762e5be52296c7a9c49cd6a7e83e4b9ee57ffb6d4af063e9f28acf40",
+      "scoped_sha256": "d836e0146c21ec502afdca37b815442baad084d4eb46bb53caa4cad0dca9dddd",
+      "dependency_sha256": "bdf5f98c85e7254649a197ec77de9455ea2cdaffe8cbf89ae983205500c24d23"
     }
   },
   "hardware_uat": "not_run",
