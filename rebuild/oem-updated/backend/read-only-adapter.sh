@@ -1463,6 +1463,7 @@ case "$1" in
         json_add_string systime "$(date +%s)"
         json_add_string uptime "$uptime"
         json_add_string timezone "$timezone"
+        json_add_string utc_offset "$(date +%z)"
         json_close_object
         ;;
     *) error "operation not implemented" ;;
