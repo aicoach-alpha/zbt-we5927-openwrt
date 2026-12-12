@@ -719,7 +719,8 @@ async function refreshWifiActivation() {
     const data = await rpc('veci.v2.wifi','activationStatus',{},current,8500);
     if (sid !== current || generation !== wifiActivationGeneration) return;
     if (data.ok !== true) throw Error(data.error || 'Status aktivasi tidak tersedia');
-    const phase = String(data.phase || 'idle');
+    const phase = typeof data.phase === 'string' ? data.phase : '';
+    const eligible = phase === 'idle' && data.eligible === true;
     if (phase === 'prepared_next_reboot') {
       status.textContent = 'WPA2 AP tersimpan untuk boot berikutnya. Reboot MANUAL lewat LAN diperlukan; belum ada bukti AP berfungsi.';
     } else if (phase === 'enabled_unverified') {
@@ -730,12 +731,14 @@ async function refreshWifiActivation() {
     } else if (['preflight','saving'].includes(phase)) {
       status.textContent = 'Aktivasi masih diperiksa: ' + phase +
         '. Jangan reload radio atau jaringan.';
-    } else if (data.eligible === true) {
+    } else if (phase !== 'idle') {
+      status.textContent = 'Status aktivasi tidak dikenali. Periksa kembali kesiapan AP.';
+    } else if (eligible) {
       status.textContent = 'SSID dan WPA2 siap. Menyimpan konfigurasi untuk reboot manual memerlukan konfirmasi.';
     } else {
       status.textContent = 'AP sudah disiapkan atau WPA2 belum siap. Simpan keamanan lalu periksa status; jangan memaksa reload.';
     }
-    button.disabled = data.eligible !== true;
+    button.disabled = !eligible;
   } catch (error) {
     if (sid === current && generation === wifiActivationGeneration) status.textContent = 'Status aktivasi gagal dibaca: ' +
       String(error.message || 'unknown') + '. Jangan jalankan ulang otomatis.';
