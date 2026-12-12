@@ -1,0 +1,94 @@
+"""Independent development lanes; no acceptance promotion."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"rebuild/oem-updated"))
+import staged_development as s
+import adapter_development as a
+import stage_modules as m
+import development_checkpoints as c
+
+class StagedDevelopment(unittest.TestCase):
+    def setUp(self):
+        self.before=(ROOT/m.STAGER).read_bytes()
+    def local(self):
+        data=self.before.replace(b"def stage(image, out):",b"def render_inventory(client_code):\n    return client_code\n\ndef stage(image, out):",1)
+        return data.replace(b"client.write_text(client_code.replace(old,new))",b"client.write_text(render_inventory(client_code.replace(old,new)))",1)
+    def test_registered_helper_is_local(self):
+        r=s.local_helper_impact(self.before,self.local())
+        self.assertEqual(r["changed_modules"],["client"])
+        self.assertEqual(r["local_helpers"],["render_inventory"])
+        self.assertFalse(r["requires_shared_review"])
+        self.assertFalse(r["flash_allowed"])
+    def test_shared_or_multiple_helper_references_stay_strict(self):
+        for data in (b"# extra shared change\n"+self.local(),
+                     self.local().replace(b"data = image.read_bytes()",b"data = render_inventory(image.read_bytes())",1),
+                     self.local().replace(b"def render_inventory(client_code):",b"def render_inventory(client_code=''):",1)):
+            with self.subTest():
+                self.assertIn("shared-prefix",s.local_helper_impact(self.before,data)["requires_shared_review"])
+    def test_pending_stage_does_not_block_independent_adapter_tests(self):
+        info={"groups":{"read.fixture":("test_x.X.test_x",)},"requires_review":["separate stage review"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/"out"
+            argv=["adapter_development",str(ROOT),str(ROOT),str(out),"--run"]
+            with patch.object(sys,"argv",argv),patch.object(a,"plan",return_value=info),patch.object(a,"run_selected",return_value=[{"ok":True}]) as run:
+                self.assertEqual(a.main(),2);run.assert_called_once()
+            result=json.loads((out/"result.json").read_text())
+            self.assertTrue(result["all_selected_pass"])
+            self.assertEqual(result["requires_review"],info["requires_review"])
+            self.assertFalse(result["flash_allowed"])
+    def test_bounded_process_timeout(self):
+        code="import time; print('started',flush=True); time.sleep(10)"
+        rc,log=a.bounded_test([sys.executable,"-c",code],ROOT,dict(os.environ),seconds=0.4)
+        self.assertEqual(rc,-1);self.assertIn("started",log);self.assertIn("DEVELOPMENT_GROUP_TIMEOUT",log)
+    def test_checkpoint_only_exact_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp);i={"candidate":"exact","development_only":True}
+            name="test_x.X.test_x";log=p/(name+".txt");row=p/(name+".json")
+            (p/"checkpoint.json").write_text(json.dumps(i))
+            log.write_text("test_x (test_x.X.test_x) ... ok\n\nRan 1 test\n\nOK\n")
+            record={"test":name,"ok":True,"exit_code":0,"log_sha256":a.digest(log),"checkpoint_identity_sha256":c.canonical(i)}
+            row.write_text(json.dumps(record))
+            self.assertEqual(set(s.recover(p,i,[name])),{name})
+            log.write_text("failed\n");record["log_sha256"]=a.digest(log);row.write_text(json.dumps(record))
+            self.assertFalse(s.recover(p,i,[name]))
+            with self.assertRaises(ValueError):s.recover(p,dict(i,candidate="new"),[name])
+    def test_test_ids_deduplicated_across_lanes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r=Path(tmp);src=r/"scripts/tests";src.mkdir(parents=True)
+            (src/"test_x.py").write_text("fixture")
+            out=r/"out";out.mkdir();name="test_x.X.test_x"
+            log="test_x (test_x.X.test_x) ... ok\n\nRan 1 test\n\nOK\n"
+            plan={"groups":{"read.x":[name],"stage.x":[name]},"requires_review":[]}
+            with patch.object(a,"bounded_test",return_value=(0,log)) as run:
+                result=s.execute(r,r,out,plan,2)
+                run.assert_called_once();self.assertTrue(result["all_selected_pass"])
+                self.assertEqual(result["executed_tests"],[name])
+
+class Capacity(unittest.TestCase):
+    def test_high_load_and_pressure_serialize(self):
+        import development_capacity as cap
+        self.assertEqual(cap.choose(2,4,10,75)["effective_workers"],1)
+        self.assertEqual(cap.choose(2,4,1,25)["effective_workers"],1)
+        self.assertEqual(cap.choose(2,4,1,5)["effective_workers"],2)
+        self.assertEqual(cap.choose(1,4,1,5)["effective_workers"],1)
+    def test_native_slot_contended_then_released(self):
+        import development_capacity as cap
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)/"lock"
+            with cap.native_slot(directory=directory):
+                with self.assertRaises(cap.ResourceBusy):
+                    with cap.native_slot(wait=0.05,directory=directory):self.fail("double owner")
+            with cap.native_slot(wait=0.05,directory=directory):pass
+    def test_native_slot_released_on_exception(self):
+        import development_capacity as cap
+        with tempfile.TemporaryDirectory() as tmp:
+            directory=Path(tmp)/"lock"
+            with self.assertRaises(RuntimeError):
+                with cap.native_slot(directory=directory):raise RuntimeError("fixture")
+            with cap.native_slot(wait=0.05,directory=directory):pass

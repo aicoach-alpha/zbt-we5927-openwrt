@@ -338,8 +338,20 @@ CURRENT_STAGE_FILES = {CURRENT_STAGE, "rebuild/oem-updated/exact_stage_receipt.p
 
 def current_stage_valid(root, receipt, reference, components):
     proof = json.loads((root/CURRENT_STAGE).read_text())
-    return exact_stage_valid(proof, receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"],
-                             reference, components)
+    expected=receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
+    if exact_stage_valid(proof,expected,reference,components):
+        return True
+    # Only an already migrated, non-sensitive scope may reuse the exact
+    # semantic/output equivalence proof. Historical signed proofs stay pinned.
+    from scoped_stage_receipt import SCOPES, STRICT_STAGER_SCOPES
+    from stager_equivalence import equivalent_hash
+    matches=[s for s in SCOPES if s.name not in STRICT_STAGER_SCOPES
+             and (root/s.receipt).is_file() and (root/s.legacy).is_file()
+             and json.loads((root/s.legacy).read_text())==receipt]
+    if len(matches)!=1:
+        return False
+    actual=equivalent_hash(root,receipt,reference,proof)
+    return bool(actual and exact_stage_valid(proof,actual,reference,components))
 
 OPTIONAL_WRITE_FILES.update(CURRENT_STAGE_FILES)
 LTE_VIEW_FILES.update(CURRENT_STAGE_FILES)

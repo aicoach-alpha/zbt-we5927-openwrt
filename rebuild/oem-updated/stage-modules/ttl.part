@@ -1,0 +1,9 @@
+        # Use native revision and receipt-aware forwarding policy controls.
+        ttl_name="chunk-2d0d091d.e25d2087.js"
+        ttl_stock=(files/"www/assets/js"/ttl_name).read_text()
+        ttl_start=ttl_stock.index("var l=function()")
+        ttl_end=ttl_stock.index(',s=a,c=n("2877")',ttl_start)
+        ttl_component=ttl_stock[ttl_start:ttl_end]
+        if sha(ttl_component.encode())!="9185af83b432b62271c0f757d7fa3ceac05665bfc4628e44740d650bd981fc63":
+            raise ValueError("OEM TTL component changed")
+        edit_chunk(ttl_name,[(ttl_component,"var a="+(HERE/"frontend/ttl-view.js").read_text().strip()+",l=a.render,i=[]")])

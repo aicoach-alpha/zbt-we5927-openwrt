@@ -2,7 +2,7 @@
   "schema": "oem-exact-combined-stage.v1",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "manifest_sha256": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",
-  "source_stage_sha256": "768b26bc1b3b87f5a3ce539f6d159c11c40b3e8a08f88702e1e4ea7ecb9a9f24",
+  "source_stage_sha256": "689f70aaceec72e8ad3a9a9afbde4acc0c2307613adc23aba30ceb96a1e89972",
   "files": {
     "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
     "development-manifest.json": "6e4b9425ae391ed8344200eaa74b82e20f98a9665f1b1cea72dd2efa080cd144",

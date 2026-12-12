@@ -1,0 +1,19 @@
+        # Guest remains optional; the legacy GET configuration form is retired.
+        guest_name = "chunk-2d0c11c7.1bbced5d.js"
+        stock = (files / "www/assets/js" / guest_name).read_text()
+        start = stock.index("var i=function()")
+        end = stock.index(',o=a,u=s("2877")', start)
+        component = stock[start:end]
+        if sha(component.encode()) != "5ac1c83f0c347983ba7200060fbb85444e673ac75f37133a1ed5a06d1ad7a8b8":
+            raise ValueError("OEM guest component changed")
+        guest_view = (HERE / "frontend/guest-view.js").read_text().strip()
+        edit_chunk(guest_name, [(component, "var a=" + guest_view + ",i=a.render,n=[]")])
+        voice_name = "chunk-2d0d6200.6fca3f4f.js"
+        voice = (files / "www/assets/js" / voice_name).read_text()
+        start = voice.index("var i=function")
+        end = voice.index(",s=c,a=n(", start)
+        original_component = voice[start:end]
+        if sha(original_component.encode()) != "582fce02d37e159f71d6ce9458af04a7ea6de6b171b382cb9578ce520dbb89d7":
+            raise ValueError("OEM voice component changed")
+        edit_chunk(voice_name, [(original_component,
+            'var i=function(){return this.$createElement("p","Voice service unavailable on this profile.")},o=[],c={}')])

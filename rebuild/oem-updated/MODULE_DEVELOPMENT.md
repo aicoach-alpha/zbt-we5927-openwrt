@@ -97,3 +97,107 @@ get_disk remained affected. This was a controlled comment-only test, not
 a feature acceptance or browser test. Shared staging changes, write adapter
 changes, unknown assets and unmigrated scopes remain strict. No receipt
 authorizes hardware, signing, browser or flash acceptance.
+
+## Write and staging architecture expansion (2026-12-12)
+
+All 82 adapter groups now have explicit development test IDs (56 unique
+methods). Registration is a test selection contract, not evidence of a
+successful execution. The exact assembly cache keys the full inventory of
+file names and bytes, not timestamps, paths, or acceptance decisions.
+
+23 existing reviewed scopes (59 operations) now bind write groups as well as
+read groups. Migration captures intact historical receipts against the same
+actual package; it does not promote any operation. Same-provider and
+cross-fixture write groups are explicitly included. Ten scopes, including
+maintenance, session, restore, externally bound PPPoE CI and security-related
+reviews, retain the strict complete write-adapter dependency. Shared prefix,
+suffix, layout, and unregistered changes remain fail-closed.
+
+Actual comment-only NTP writer restage: 109 files, exactly one writer delta,
+51/84 scoped operations retained, 33 correctly affected; the isolated NTP
+and schedule adapter fixture passed. This is not a live router test.
+
+The stager has 23 ordered byte-exact source fragments under stage-modules.
+Use stage_modules.py verify to check source assembly. Edit the relevant part
+then assemble to a new output path and review before replacing the generated
+stage_variant.py. The original stager bytes remain unchanged by this
+architecture migration. The impact planner requires real staging for changed
+components and refuses shared or unmapped changes. verify_output_impact
+compares actual package inventories and rejects unexpected output deltas.
+A comment-only disk stager change was restaged and all 109 files matched.
+This does not relax historical global stager receipt checks: source acceptance
+migration for changed staging code still requires independent review.
+
+## Semantic-preserving stager equivalence (2026-12-12)
+
+A non-behavioral local stager edit must not require broad native replay
+solely because the original Python file digest changed. Generate the proof
+only from the original accepted actual stage and a newly staged actual
+candidate:
+
+```sh
+python3 rebuild/oem-updated/stager_equivalence.py OLD_ROOT NEW_ROOT OLD_PACKAGE NEW_PACKAGE VENDOR_IMAGE
+```
+
+The candidate must have byte-exact stage-module assembly. Capture checks the
+original historical exact-stage receipt, both actual packages, identical AST
+(including type comments), local component boundaries and identical complete
+stage inventories. Store the generated proof as
+`rebuild/oem-updated/stager-equivalence.json` alongside the candidate's new
+exact-stage receipt, not in place of historical receipts. Every consumer
+rechecks old source digest, historical proof digest when present, exact
+current source and package receipt, AST and component assembly. Missing,
+stale, changed-output or behavior-changing proof fails closed.
+The candidate CLI continues to check the actual complete package.
+
+Eight sensitive scopes (maintenance, session, restore, backup-export,
+firmware-traffic, diagnostics and the two PPPoE native CI-bound scopes)
+remain strict. Unmigrated legacy validators and signed/release conditions
+are unchanged. This mechanism deliberately does not authorize substantive
+stager edits, shared code changes, or acceptance promotion.
+
+Actual disk comment-only proof: all 109 stage files identical, 64/84
+migrated operations retain source evidence, 20 remain strict. Optimized
+repeated exact-byte AST/compile caching: 32.089s to 2.680s on this local
+fixture. No mutable acceptance result, path or timestamp cache.
+
+## Combined staging and adapter development lane (2026-12-12)
+
+A pending stage review must not prevent independent, mapped adapter tests.
+The adapter runner executes known independent groups and returns exit 2
+when a separate review is still required; an actual failed test returns 1.
+
+For an actual isolated source archive and actual packages built from the
+same verified vendor input, use:
+
+```sh
+python3 rebuild/oem-updated/staged_development.py BASE_ROOT CANDIDATE_ARCHIVE BASE_PACKAGE CANDIDATE_PACKAGE VENDOR_IMAGE EVIDENCE_DIR --run --workers 2 --checkpoint
+```
+
+Resume the same inputs in a new evidence directory with
+`--resume PREVIOUS_EVIDENCE_DIR`. The checkpoint binds every available
+candidate source byte, both stage inventories, plan, runner code and
+environment/tool identity. Individual successful logs and results are
+persisted after exact-input rechecking; failed, skipped, missing, timed
+out or modified logs cannot be reused. A changed runner, package, source
+or environment requires a new checkpoint. This is not an authenticated
+acceptance or release receipt.
+
+The registered client-inventory helper is classified as local only if its
+single call belongs to the client stage section, all remaining shared
+bytes match, and the actual package delta is within the reviewed boundary.
+The original client policy handler must remain byte-identical. Unknown
+runtime, backend, frontend or stage changes retain a separate review.
+Three adapter groups plus client inventory on exact PR35 09845960 selected
+five methods. Real initial execution5/5 passed; under host pressure two
+6-second native fixture calls timed out. Resume with one worker reused3
+and executed2, all passed. The PR35 source was independently restaged
+again and all109 files matched the existing package. The firmware image,
+source acceptance rows, signed evidence and hardware gate remain unchanged.
+
+The runner now caps parallelism by CPU count, load and CPU PSI, serializes
+native fixtures through a bounded cooperative per-user host lock, and
+uses bounded owned process groups for test timeout/cancellation. Stage-only
+tests can overlap a native fixture only on a healthy host. Internal native
+test timeouts are not increased. A busy lock returns a resource-wait
+failure which can be resumed, not an accepted result.

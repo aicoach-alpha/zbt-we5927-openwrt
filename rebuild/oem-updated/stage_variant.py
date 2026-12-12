@@ -95,31 +95,6 @@ def route_oem_cgi(www):
                 subprocess.run(["node", "--check", str(path)], check=True)
     return count
 
-def render_inventory(client_code):
-    """Replace stock inventory reads while retaining the policy handler."""
-    for anchor in ("get_wifi_client:function()", "operate:function(t)"):
-        if client_code.count(anchor) != 1:
-            raise ValueError("OEM client method anchor changed")
-    first=client_code.index("get_wifi_client:function()")
-    last=client_code.index("operate:function(t)",first)
-    original = client_code[first:last].replace("/cgi-bin/webapi?", "/webapi?")
-    if sha(original.encode()) != "d7b9dfbcdf75c32bb6983d59304293bc3e9e407b58afc803feee6f38016fdf7a":
-        raise ValueError("OEM inventory read methods changed")
-    methods = (HERE / "frontend/client-inventory-methods.js").read_text().strip()
-    client_code = client_code[:first] + methods + "," + client_code[last:]
-    replacements=(
-        ('client_list:"",client_map:', 'client_list:[],client_status:"Wi-Fi inventory not checked",client_map:'),
-        ('arp_list:"",arp_map:', 'arp_list:[],arp_status:"ARP inventory not checked",arp_map:'),
-        ('i("page-loading"),"1"==t.client_show', 'i("page-loading"),i("p",{attrs:{role:"status"}},[t._v(t.client_status)]),"1"==t.client_show'),
-        ('i("div",{staticClass:"table-title"},[t._v(" "+t._s(t.info2.title)+": ")])',
-         'i("div",{staticClass:"table-title"},[t._v(" "+t._s(t.info2.title)+": ")]),i("p",{attrs:{role:"status"}},[t._v(t.arp_status)])'),
-        ('created:function(){var t=this;this.get_wifi_client(),this.$bus.emit("changeTab",5),this.get_arp(),this.speed_timer=setInterval((function(){t.get_wifi_client(),t.get_arp()}),2e3)},activated:function(){var t=this;this.$bus.emit("changeTab",5),this.speed_timer=setInterval((function(){t.get_wifi_client(),t.get_arp()}),2e3)},deactivated:function(){clearInterval(this.speed_timer)},beforeDestroy:function(){clearInterval(this.speed_timer)}',
-         'created:function(){this.$bus.emit("changeTab",5);this.startInventory()},activated:function(){this.$bus.emit("changeTab",5);this.startInventory()},deactivated:function(){this.stopInventory()},beforeDestroy:function(){this.stopInventory()}'))
-    for before,after in replacements:
-        if client_code.count(before)!=1:raise ValueError("OEM client inventory anchor changed")
-        client_code=client_code.replace(before,after)
-    return client_code
-
 def stage(image, out):
     data = image.read_bytes()
     image_digest = sha(data)
@@ -220,7 +195,28 @@ def stage(image, out):
         new = 'operate:function(t){var e=this;if(!/^[0-9a-f]{64}$/.test(t.revision||"")||["ACCEPT","REJECT"].indexOf(t.operation)<0)return;var i="REJECT"==t.operation?"ACCEPT":"REJECT";if(!window.confirm(i==="REJECT"?"Block this client from WAN? Software flow offload will be disabled.":"Remove this client from the WAN block list?"))return;this.$req.post("/webapi?op=set_wifi_client",{macaddr:t.macaddr,operation:i,revision:t.revision,confirmation:i==="REJECT"?"BLOCK_CLIENT":"UNBLOCK_CLIENT"}).then(function(r){if(!r||r.code!=="1")throw Error("Client policy rejected");e.get_wifi_client()}).catch(function(){e.$message.error("Client policy unavailable or changed; refresh.");e.get_wifi_client()})}'
         if client_code.count(old)!=1:
             raise ValueError("OEM client policy anchor changed")
-        client.write_text(render_inventory(client_code.replace(old,new)))
+        for anchor in ("get_wifi_client:function()", "operate:function(t)"):
+            if client_code.count(anchor) != 1:
+                raise ValueError("OEM client method anchor changed")
+        first=client_code.index("get_wifi_client:function()")
+        last=client_code.index("operate:function(t)",first)
+        original_methods = client_code[first:last].replace("/cgi-bin/webapi?", "/webapi?")
+        if sha(original_methods.encode()) != "d7b9dfbcdf75c32bb6983d59304293bc3e9e407b58afc803feee6f38016fdf7a":
+            raise ValueError("OEM inventory read methods changed")
+        methods = (HERE / "frontend/client-inventory-methods.js").read_text().strip()
+        client_code = client_code[:first] + methods + "," + client_code[last:]
+        replacements=(
+            ('client_list:"",client_map:', 'client_list:[],client_status:"Wi-Fi inventory not checked",client_map:'),
+            ('arp_list:"",arp_map:', 'arp_list:[],arp_status:"ARP inventory not checked",arp_map:'),
+            ('i("page-loading"),"1"==t.client_show', 'i("page-loading"),i("p",{attrs:{role:"status"}},[t._v(t.client_status)]),"1"==t.client_show'),
+            ('i("div",{staticClass:"table-title"},[t._v(" "+t._s(t.info2.title)+": ")])',
+             'i("div",{staticClass:"table-title"},[t._v(" "+t._s(t.info2.title)+": ")]),i("p",{attrs:{role:"status"}},[t._v(t.arp_status)])'),
+            ('created:function(){var t=this;this.get_wifi_client(),this.$bus.emit("changeTab",5),this.get_arp(),this.speed_timer=setInterval((function(){t.get_wifi_client(),t.get_arp()}),2e3)},activated:function(){var t=this;this.$bus.emit("changeTab",5),this.speed_timer=setInterval((function(){t.get_wifi_client(),t.get_arp()}),2e3)},deactivated:function(){clearInterval(this.speed_timer)},beforeDestroy:function(){clearInterval(this.speed_timer)}',
+             'created:function(){this.$bus.emit("changeTab",5);this.startInventory()},activated:function(){this.$bus.emit("changeTab",5);this.startInventory()},deactivated:function(){this.stopInventory()},beforeDestroy:function(){this.stopInventory()}'))
+        for before,after in replacements:
+            if client_code.count(before)!=1:raise ValueError("OEM client inventory anchor changed")
+            client_code=client_code.replace(before,after)
+        client.write_text(client_code.replace(old,new))
         subprocess.run(["node","--check",str(client)],check=True)
         # Replace the vendor's state-changing GET calls with authenticated
         # POST, confirmation, and the current native network revision.

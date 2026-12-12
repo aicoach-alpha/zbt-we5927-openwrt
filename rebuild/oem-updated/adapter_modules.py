@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,14 +63,30 @@ def export_modules(data, directory, variant="read"):
     (directory/"layout.json").write_text(json.dumps({"schema":"oem-adapter-module-layout.v1","variant":variant,"modules":rows},indent=2)+"\n")
 
 def assemble(directory, variant="read"):
-    if directory.is_symlink() or any(p.is_symlink() or not p.is_file() for p in directory.iterdir()):
+    # Every call reads the exact current bytes; only deterministic assembly and
+    # syntax validation of identical inventories are memoized. No path/mtime
+    # cache, and no mutable acceptance result is reused.
+    if directory.is_symlink():
         raise ValueError("unexpected module inventory")
-    layout = json.loads((directory/"layout.json").read_text())
+    files=sorted(directory.iterdir())
+    if any(p.is_symlink() or not p.is_file() for p in files):
+        raise ValueError("unexpected module inventory")
+    snapshot=tuple((p.name,p.read_bytes()) for p in files)
+    if {p.name for p in directory.iterdir()}!={name for name,_ in snapshot}:
+        raise ValueError("module inventory changed during read")
+    return _assemble_snapshot(variant,snapshot)
+
+@lru_cache(maxsize=8)
+def _assemble_snapshot(variant,snapshot):
+    files=dict(snapshot)
+    if not {"layout.json","shared-prefix.part","shared-suffix.part"}.issubset(files):
+        raise ValueError("missing module inventory")
+    layout = json.loads(files["layout.json"])
     if layout["schema"] != "oem-adapter-module-layout.v1" or layout["variant"]!=variant:
         raise ValueError("unsupported layout")
     expected = {"layout.json","shared-prefix.part","shared-suffix.part"}
     seen = set()
-    data = (directory/"shared-prefix.part").read_bytes()
+    data = files["shared-prefix.part"]
     for row in layout["modules"]:
         ops = row["operations"]
         if not ops or not all(isinstance(n,str) and NAME.fullmatch(n) for n in ops):
@@ -78,12 +95,13 @@ def assemble(directory, variant="read"):
         if row["file"] != file or file in expected or seen.intersection(ops) or len(ops)!=len(set(ops)):
             raise ValueError("invalid or duplicate module")
         expected.add(file); seen.update(ops)
-        block = (directory/file).read_bytes()
+        if file not in files: raise ValueError("missing module: "+file)
+        block = files[file]
         if not block.startswith(("    "+"|".join(ops)+")\n").encode()) or not block.endswith(b"        ;;\n"):
             raise ValueError("module labels or terminator changed")
         data += block
-    data += (directory/"shared-suffix.part").read_bytes()
-    if any(p.is_symlink() or not p.is_file() for p in directory.iterdir()) or {p.name for p in directory.iterdir()} != expected:
+    data += files["shared-suffix.part"]
+    if set(files) != expected:
         raise ValueError("unexpected module inventory")
     prefix, parts, suffix = partition(data, variant)
     if [labels for labels, _ in parts.values()] != [r["operations"] for r in layout["modules"]]:

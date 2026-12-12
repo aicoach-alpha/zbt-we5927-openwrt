@@ -70,12 +70,40 @@ DIAGNOSTICS = Scope('diagnostics', ('test_ping', 'test_nslookup', 'test_tracerou
 SESSION = Scope('session', ('login', 'logout', 'long_link'), (("read", ()),))
 SURVEY = Scope('survey', ('site_survey',), (("read", ()),))
 MAINTENANCE = Scope('maintenance', ('sysupgrade_upload_file', 'setAutoreboot', 'reboot'), (("read", ('getAutoreboot', 'get_sys_version')),))
+# Reviewed write dependency closures; other scopes retain full writer bytes.
+def _with_write(scope, groups):
+    return Scope(scope.name, scope.operations, scope.groups + (("write", groups),))
+
+TUNNEL = _with_write(TUNNEL, ('set_pptp', 'set_openvpn'))
+DISK = _with_write(DISK, ())
+MESH = _with_write(MESH, ())
+ROUTE_READ = _with_write(ROUTE_READ, ('set_static_route', 'set_ttl'))
+IMEI = _with_write(IMEI, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+WAN_READ = _with_write(WAN_READ, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+SMB_INVENTORY = _with_write(SMB_INVENTORY, ('set_samba_status',))
+DASHBOARD = _with_write(DASHBOARD, ('set_4g', 'set_4g_sim', 'set_netwatchdog', 'set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+PPPOE_STATUS = _with_write(PPPOE_STATUS, ('pppoe_disconnect', 'set_lan_config', 'set_wifi_guest'))
+TTL = _with_write(TTL, ('set_ttl', 'set_static_route', 'set_fw_setting'))
+SMB_DISABLE = _with_write(SMB_DISABLE, ('set_samba_status',))
+NTP = _with_write(NTP, ('set_ntp', 'setAutoreboot'))
+POWER = _with_write(POWER, ('setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+WATCHDOG = _with_write(WATCHDOG, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+DHCP_RESERVATION = _with_write(DHCP_RESERVATION, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+ROUTE_WRITE = _with_write(ROUTE_WRITE, ('set_static_route', 'set_ttl', 'set_fw_setting'))
+MANDATORY = _with_write(MANDATORY, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setAutoreboot', 'set_ntp'))
+LTE = _with_write(LTE, ('set_4g', 'set_4g_sim', 'set_netwatchdog'))
+OPTIONAL_WRITE = _with_write(OPTIONAL_WRITE, ('set_ddns', 'set_qos', 'set_openvpn', 'ddns_detection', 'pppoe_disconnect'))
+WAN_WRITE = _with_write(WAN_WRITE, ('set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp'))
+MONITOR = _with_write(MONITOR, ('set_4g', 'set_4g_sim', 'set_netwatchdog', 'set_lan_config', 'pppoe_disconnect', 'set_dhcp_config', 'set_static_dhcp', 'delete_static_dhcp', 'setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+BOARD_GUEST = _with_write(BOARD_GUEST, ('setWiFi2', 'set_wifi_apclient', 'set_wifi_power', 'set_wifi_guest'))
+OPTIONAL_READ = _with_write(OPTIONAL_READ, ('set_ddns', 'set_qos', 'set_openvpn', 'ddns_detection', 'pppoe_disconnect'))
 SCOPES = (TUNNEL, DISK, MESH, ROUTE_READ, IMEI, WAN_READ, SMB_INVENTORY, DASHBOARD,
           PPPOE_STATUS, TTL, SMB_DISABLE, NTP, POWER, FIREWALL_DEFAULTS, WATCHDOG,
           DHCP_RESERVATION, ROUTE_WRITE, MANDATORY, LTE, OPTIONAL_WRITE,
           PPPOE_ACTION, PPPOE_DISCOVERY, WAN_WRITE, FIRMWARE_TRAFFIC, MONITOR,
           BOARD_GUEST, OPTIONAL_READ, BACKUP_EXPORT, RESTORE, DIAGNOSTICS, SESSION,
           SURVEY, MAINTENANCE)
+STRICT_STAGER_SCOPES = frozenset(("maintenance","session","restore","backup-export","firmware-traffic","diagnostics","pppoe-action","pppoe-discovery"))
 PILOT, LEGACY, OPS = TUNNEL.receipt, TUNNEL.legacy, frozenset(TUNNEL.operations)
 
 def read_file(root, name):
@@ -101,9 +129,13 @@ def adapter_scope(root, variant, groups):
             "modules": {name: hashes[name] for name in groups},
             "all_module_hashes": hashes}
 
-def current(root, legacy, reference):
+def current(root, legacy, reference, allow_equivalence=False):
     proof = load(root, PROOF)
-    if not exact_valid(proof, legacy["source_sha256"][STAGER], reference, BACKEND):
+    expected=legacy["source_sha256"][STAGER]
+    if allow_equivalence:
+        from stager_equivalence import equivalent_hash
+        expected=equivalent_hash(root,legacy,reference,proof) or expected
+    if not exact_valid(proof, expected, reference, BACKEND):
         raise ValueError("invalid current stage")
     for dest, source in BACKEND.items():
         if proof["files"].get(dest) != digest(read_file(root, source)):
@@ -120,10 +152,14 @@ def snapshot(root, legacy, reference, scope=TUNNEL):
         raise ValueError("legacy receipt missing stager dependency")
     # A scope with no legacy adapter input is bound by the actual captured
     # complete baseline stage, never by an unverified source-only hash.
+    allow_equivalence=scope.name not in STRICT_STAGER_SCOPES
+    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence)
+    from stager_equivalence import equivalent_hash
+    if allow_equivalence and equivalent_hash(root,legacy,reference,proof):
+        excluded.add(STAGER)
     for name, expected in (legacy["source_sha256"] | legacy["logs"]).items():
         if name not in excluded and digest(read_file(root, name)) != expected:
             raise ValueError("legacy dependency drift: " + name)
-    proof = current(root, legacy, reference)
     excluded_stage = {ADAPTERS[v][2] for v, _ in scope.groups}
     return {"schema": SCHEMA, "reference_sha256": reference,
             "operations": sorted(scope.operations),

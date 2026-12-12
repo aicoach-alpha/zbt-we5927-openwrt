@@ -1,0 +1,221 @@
+        routed = route_oem_cgi(files / "www")
+        if routed < 100:
+            raise ValueError("incomplete OEM CGI route inventory")
+        code = app.read_text()
+        # JS syntax validation is mandatory at staging.
+        subprocess.run(["node", "--check", str(app)], check=True)
+        cgi = files / "www/cgi-bin/webapi"
+        cgi.parent.mkdir()
+        shutil.copyfile(HERE / "backend/webapi", cgi)
+        cgi.chmod(0o755)
+        adapter = files / "usr/libexec/oem-updated/read-only-adapter"
+        adapter.parent.mkdir(parents=True)
+        shutil.copyfile(HERE / "backend/read-only-adapter.sh", adapter)
+        adapter.chmod(0o755)
+        writer = adapter.parent / "write-adapter"
+        shutil.copyfile(HERE / "backend/write-adapter.sh", writer)
+        writer.chmod(0o755)
+        diagnostics = adapter.parent / "diagnostics-adapter"
+        shutil.copyfile(HERE / "backend/diagnostics-adapter.sh", diagnostics)
+        diagnostics.chmod(0o755)
+        home_adapter = adapter.parent / "home-adapter"
+        shutil.copyfile(HERE / "backend/home-adapter.sh", home_adapter)
+        home_adapter.chmod(0o755)
+        backup = adapter.parent / "shared-backup"
+        shutil.copyfile(HERE.parent / "veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup", backup)
+        backup.chmod(0o755)
+        shared = HERE.parent / "veci-v2/packages/veci-v2-ui/files/www"
+        # Reuse native controls, not the complete VeCI frontend or a second backend.
+        tools = files / "www/oem-tools"
+        tools.mkdir()
+        for name in ("sms-codec.js", "sms-center.js", "backup.js", "dns-settings.js", "guest-check.js", "uplink.js"):
+            shutil.copyfile(shared / "veci2" / name, tools / name)
+        # SMS UI is now canonical; do not fork or rewrite the shared module.
+        if (tools / "sms-center.js").read_bytes() != (shared / "veci2/sms-center.js").read_bytes():
+            raise ValueError("SMS frontend source divergence")
+        for name in ("tools.js", "tools.css", "wifi-observation.js"):
+            shutil.copyfile(HERE / "frontend" / name, tools / name)
+        # Extract only the reviewed panels and keep the OEM root landing intact.
+        native_html = (shared / "veci2/index.html").read_text()
+        def panel(marker):
+            start = native_html.index(marker)
+            begin = native_html.rindex("<article ", 0, start)
+            end = native_html.index("</article>", start) + len("</article>")
+            return native_html[begin:end]
+        sms_panel = panel('id="sms-status"')
+        backup_panel = panel('id="backup-export"')
+        dns_panel = panel('id="dns-form"')
+        guest_panel = panel('id="guest-status-read"')
+        uplink_panel = panel('id="uplink-refresh"')
+        (tools / "index.html").write_text(
+            '<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>OEM Updated — Services</title><link rel="stylesheet" href="tools.css"><body>'
+            '<header><h1>OEM Updated — Services</h1><a href="/">Kembali ke OEM</a></header>'
+            '<form id="login"><h2>Login router</h2><p>Login ulang untuk kontrol privat.</p>'
+            '<label>Username<input id="username" autocomplete="username" required></label>'
+            '<label>Password<input id="password" type="password" autocomplete="current-password" required></label>'
+            '<button id="login-button">Login</button><p id="login-result" role="status"></p></form>'
+            '<main id="tools" hidden><button id="logout">Logout</button>'
+            '<button id="sms-refresh">Refresh SMS status</button><button id="dns-refresh">Refresh DNS</button>'
+            + sms_panel + dns_panel +
+            '<article><h2>DHCP LAN</h2><p>Rentang menggunakan offset alamat dari subnet LAN, akhir eksklusif.</p>'
+            '<button id="dhcp-refresh" type="button">Baca konfigurasi</button><form id="dhcp-form">'
+            '<label>DHCP<select id="dhcp-enabled"><option value="1">Aktif</option><option value="0">Nonaktif</option></select></label>'
+            '<label>Offset awal<input id="dhcp-start" type="number" min="1" max="99999" required></label>'
+            '<label>Offset akhir eksklusif<input id="dhcp-end" type="number" min="2" max="99999" required></label>'
+            '<label>Masa sewa<input id="dhcp-lease" maxlength="12" placeholder="12h" required></label>'
+            '<button id="dhcp-save" disabled>Simpan dan terapkan</button></form><p id="dhcp-result" role="status"></p></article>'
+            '<article><h2>Traffic lokal — 24 jam terakhir</h2><p>Hanya interval yang terukur, data di RAM; reset saat reboot. Bukan kuota operator.</p>'
+            '<button id="traffic-refresh" type="button">Baca traffic terukur</button><pre id="traffic-result" class="result" role="status"></pre>'
+            '<button id="internet-check" type="button">Uji koneksi internet LTE</button><p id="internet-result" role="status"></p></article>'
+            + guest_panel +
+            '<article><h2>Captive portal guest (addon opsional)</h2><p>Kontrol profil captive portal existing saja, terpisah dari Guest WPA2 native.</p>'
+            '<button id="guest-refresh" type="button">Baca status</button>'
+            '<button id="guest-enable" type="button" disabled>Aktifkan saat boot berikutnya</button>'
+            '<button id="guest-disable" type="button" disabled>Nonaktifkan saat boot berikutnya</button>'
+            '<p id="guest-result" role="status"></p></article>'
+            '<article><h2>Firewall &amp; NAT</h2><p>WAN management remains blocked. Software offload only.</p>'
+            '<button id="fw-refresh" type="button">Baca konfigurasi</button>'
+            '<form id="fw-form"><label><input id="fw-drop" type="checkbox">Drop invalid packets</label>'
+            '<label><input id="fw-syn" type="checkbox">SYN flood protection</label>'
+            '<button id="fw-save" disabled>Simpan firewall</button></form>'
+            '<form id="offload-form"><label><input id="fw-offload" type="checkbox">Software flow offload</label>'
+            '<button id="offload-save" disabled>Simpan NAT offload</button></form>'
+            '<p id="fw-result" role="status"></p></article>'
+            '<article><h2>MAC access control (LAN to WAN)</h2><p>Blocks forwarded LAN traffic to WAN; router management remains available. Software offload is disabled when a block list is configured.</p>'
+            '<button id="mac-refresh" type="button">Baca daftar</button><form id="mac-form">'
+            '<label>MAC address, satu per baris<textarea id="mac-list" rows="5" maxlength="288"></textarea></label>'
+            '<button id="mac-save" disabled>Simpan daftar</button></form><p id="mac-result" role="status"></p></article>'
+            '<article><h2>Observasi Wi-Fi 2.4 GHz</h2><p>Jumlah station dari iw dan hostapd, bukan uji konektivitas client.</p>'
+            '<button id="wifi-observation-refresh" type="button">Baca observasi</button>'
+            '<pre id="wifi-observation-result" role="status"></pre></article>'
+            '<article><h2>Wi-Fi transmit power</h2><p>Power dBm, or auto. Manual setting must be within the current regulatory limit. No live radio restart.</p>'
+            '<button id="power-refresh" type="button">Baca power</button><form id="power-form">'
+            '<label>Power (auto atau dBm)<input id="power-value" required maxlength="4"></label>'
+            '<button id="power-save" disabled>Simpan untuk boot berikutnya</button></form><p id="power-result" role="status"></p></article>'
+            '<article><h2>Scheduled reboot (optional)</h2><p>Disabled by default. Enabling this schedule will interrupt connections at the selected time.</p>'
+            '<button id="schedule-refresh" type="button">Baca jadwal</button><form id="schedule-form">'
+            '<label><input id="schedule-enabled" type="checkbox">Enable scheduled reboot</label>'
+            '<label>Hour<input id="schedule-hour" type="number" min="0" max="23" required></label>'
+            '<label>Minute<input id="schedule-minute" type="number" min="0" max="59" required></label>'
+            '<label>Days (0 Sunday to 6 Saturday, comma separated)<input id="schedule-days" required maxlength="13"></label>'
+            '<button id="schedule-save" disabled>Simpan jadwal</button></form><p id="schedule-result" role="status"></p></article>'
+            '<article><h2>Optional services: DDNS / SQM</h2><p>Requires an installed compatible addon. SQM profiles can be created disabled; DDNS requires an existing profile. Settings are saved for next boot; no automatic restart. SQM requires offload disabled.</p>'
+            '<button id="optional-refresh" type="button">Baca status addon</button>'
+            '<p id="ddns-result" role="status"></p><button id="ddns-toggle" disabled>Toggle DDNS</button>'
+            '<button id="ddns-check" disabled>Check DNS lookup</button><pre id="ddns-lookup-result" class="result"></pre>'
+            '<p id="sqm-result" role="status"></p><button id="sqm-toggle" disabled>Toggle SQM</button>'
+            '<form id="sqm-form"><label>Interface<select id="sqm-interface"><option>usb0</option><option>eth0.2</option><option>pppoe-wan</option></select></label>'
+            '<label>Download (kbit/s)<input id="sqm-download" type="number" min="64" max="2000000" required></label>'
+            '<label>Upload (kbit/s)<input id="sqm-upload" type="number" min="64" max="2000000" required></label>'
+            '<label>Queue<select id="sqm-queue"><option value="cake:piece_of_cake.qos">CAKE simple</option><option value="cake:layer_cake.qos">CAKE layered</option><option value="fq_codel:simple.qos">FQ-CoDel</option></select></label>'
+            '<button id="sqm-save" disabled>Save disabled profile</button></form></article>'
+            '<article><h2>IPv4 forwarding TTL (optional)</h2><p>Default disabled. Scope: LAN to WAN forwarding only, not locally originated traffic. Flow offload must be disabled.</p>'
+            '<button id="ttl-refresh" type="button">Baca TTL</button><form id="ttl-form">'
+            '<label><input id="ttl-enabled" type="checkbox">Enable forwarding TTL policy</label>'
+            '<label>TTL (1–255)<input id="ttl-value" type="number" min="1" max="255"></label>'
+            '<button id="ttl-save" disabled>Simpan TTL</button></form><p id="ttl-result" role="status"></p></article>'
+            '<article><h2>Ethernet PPPoE profile</h2><p>Save for next manual activation. LTE settings are preserved. Credentials are never returned to the browser.</p>'
+            '<button id="pppoe-refresh" type="button">Baca status PPPoE</button><form id="pppoe-profile" autocomplete="off">'
+            '<label>Account<input id="pppoe-account" maxlength="128" required autocomplete="off"></label>'
+            '<label>Password<input id="pppoe-secret" type="password" maxlength="128" required autocomplete="new-password"></label>'
+            '<label>Service (optional)<input id="pppoe-service" maxlength="64"></label>'
+            '<label>Access concentrator (optional)<input id="pppoe-ac" maxlength="64"></label>'
+            '<button id="pppoe-save" disabled>Save PPPoE profile</button></form><p id="pppoe-result" role="status"></p></article>'
+            '<article><h2>Managed LAN to WAN ACL</h2><p>Eight optional MAC block slots. No global firewall switch. Enabling a deny rule disables flow offload.</p>'
+            '<button id="acl-refresh" type="button">Read managed rules</button><pre id="acl-result" role="status"></pre>'
+            '<form id="acl-form"><label>Slot<select id="acl-slot"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>'
+            '<label>Client MAC<input id="acl-mac" maxlength="17" placeholder="aa:bb:cc:dd:ee:ff"></label>'
+            '<label><input id="acl-enabled" type="checkbox">Enable block</label>'
+            '<button id="acl-save" disabled>Save slot</button><button id="acl-toggle" type="button" disabled>Change enabled state</button><button id="acl-delete" type="button" disabled>Delete slot</button></form></article>'
+            + uplink_panel +
+            '<article><h2>Scheduled internet access (UTC)</h2><p>Eight optional per-device LAN-to-WAN block intervals; existing connections may not be interrupted. Overnight interval requires two slots. No global switch.</p>'
+            '<button id="parent-refresh" type="button">Read schedules</button><pre id="parent-result" role="status"></pre>'
+            '<form id="parent-form"><label>Slot<select id="parent-slot"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>'
+            '<label>MAC<input id="parent-mac" maxlength="17"></label><label>Block start UTC<input id="parent-start" type="time" required></label><label>Block end UTC<input id="parent-stop" type="time" required></label>'
+            '<label>Days (UTC)<select id="parent-days" multiple required><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>'
+            '<label><input id="parent-enabled" type="checkbox">Enable schedule</label><button id="parent-save" disabled>Save schedule</button><button id="parent-toggle" type="button" disabled>Change enabled state</button><button id="parent-delete" type="button" disabled>Delete schedule</button></form></article>'
+            '<article><h2>Optional OpenVPN client / storage</h2><p>OpenVPN requires an installed, preconfigured native TLS client. No key upload or automatic network restart. SMB inventory only; no public share setup.</p>'
+            '<button id="vpn-refresh" type="button">Read OpenVPN</button><p id="vpn-result" role="status"></p>'
+            '<button id="vpn-toggle" type="button" disabled>Change OpenVPN startup</button>'
+            '<button id="smb-refresh" type="button">Read SMB availability</button><p id="smb-result" role="status"></p></article>'
+            '<article><h2>Optional tunnel inventory</h2><p>Existing named N2N and Shadowsocks profiles only. No credentials or tunnel setup. Configured profiles do not prove working tunnels.</p>'
+            '<button id="tunnel-refresh" type="button">Read optional profiles</button><pre id="tunnel-result" role="status"></pre></article>'
+            '<article><h2>Native mesh observation</h2><p>Passive driver inventory only. No mesh configuration or WPS script. Observed stations do not establish a working topology.</p>'
+            '<button id="mesh-refresh" type="button">Read mesh interfaces</button><pre id="mesh-result" role="status"></pre></article>'
+            '<article><h2>Manual reboot</h2><p>Explicit owner action only. All connections will be interrupted. Firmware verification and restore must be idle. No automatic retry.</p>'
+            '<button id="reboot-check" type="button">Check availability</button><button id="reboot-now" type="button" disabled>Reboot router now</button><p id="reboot-result" role="status"></p></article>'
+            '<article><h2>Legacy VPN startup retirement</h2><p>Existing named PPTP, L2TP and N2N profiles only. Disable startup without altering credentials or live connections. Enabling and provisioning are not supported.</p>'
+            '<button id="legacy-vpn-refresh" type="button">Read profiles</button><label>Profile<select id="legacy-vpn-profile"></select></label>'
+            '<button id="legacy-vpn-disable" type="button" disabled>Disable at next boot</button><p id="legacy-vpn-result" role="status"></p></article>'
+            '<article><h2>Optional SMB startup</h2><p>Disable an existing Samba4 or ksmbd service at next boot. No share creation, credential changes or live restart.</p>'
+            '<button id="smb-startup-refresh" type="button">Read startup state</button><button id="smb-startup-disable" type="button" disabled>Disable startup</button><p id="smb-startup-result" role="status"></p></article>'
+            '<article><h2>Factory reset readiness</h2><p>Read-only preflight. Factory reset remains locked until recovery and initial configuration are verified.</p>'
+            '<button id="reset-check" type="button">Check readiness</button><pre id="reset-result" role="status"></pre></article>'
+            + backup_panel +
+            '<article><h2>Firmware verification (no install)</h2><form id="firmware-form">'
+            '<label>Firmware BIN<input id="firmware-image" type="file" accept=".bin" required></label>'
+            '<label>Expected SHA-256<input id="firmware-sha" maxlength="64" required></label>'
+            '<button id="firmware-submit">Verify only</button></form><p id="firmware-result" role="status"></p></article></main>'
+            '<script src="sms-codec.js"></script><script src="sms-center.js"></script>'
+            '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="wifi-observation.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script></body></html>')
+        from frontend.service_navigation import add_navigation
+        service_page = tools / "index.html"
+        service_page.write_text(add_navigation(service_page.read_text()))
+        landing = files / "www/index.html"
+        html = landing.read_text()
+        if html.count("</body>") != 1:
+            raise ValueError("OEM landing link anchor changed")
+        landing.write_text(html.replace("</body>", '<a href="/oem-tools/" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:#2468a5;color:white;padding:8px;border-radius:4px">SMS / DNS / Backup</a></body>'))
+        (cgi.parent / "veci2-backup").write_text("#!/bin/sh\nexec /usr/libexec/oem-updated/shared-backup\n")
+        (cgi.parent / "veci2-backup").chmod(0o755)
+        shutil.copyfile(shared / "cgi-bin/veci2-restore", cgi.parent / "veci2-restore")
+        (cgi.parent / "veci2-restore").chmod(0o755)
+        verify = adapter.parent / "shared-verify"
+        shutil.copyfile(shared / "cgi-bin/veci2-verify", verify)
+        verify.chmod(0o755)
+        verify_gate = cgi.parent / "oem-verify"
+        shutil.copyfile(HERE / "backend/verify-only.sh", verify_gate)
+        verify_gate.chmod(0o755)
+        for script in (cgi, adapter, writer, diagnostics, home_adapter, backup, verify, verify_gate, cgi.parent / "veci2-backup", cgi.parent / "veci2-restore"):
+            subprocess.run(["sh", "-n", str(script)], check=True)
+        acl = files / "usr/share/rpcd/acl.d/oem-updated.json"
+        acl.parent.mkdir(parents=True)
+        acl.write_text(json.dumps({"oem-updated-read": {
+            "description": "Authenticated OEM read-only development API",
+            "read": {"ubus": {"oem.updated": ["read"]}}},
+            "oem-updated-write": {"description": "Authenticated OEM configuration API",
+                "write": {"ubus": {"oem.updated": ["write"]}}},
+            "oem-password-admin": {
+                "description": "Rotate root password after current credential verification",
+                "write": {"ubus": {"rpc-sys": ["password_set"]}}}}, indent=2)+"\n")
+        defaults = files / "etc/uci-defaults/97-oem-updated-https"
+        defaults.parent.mkdir(parents=True)
+        shutil.copyfile(HERE / "backend/97-oem-updated-https", defaults)
+        defaults.chmod(0o755)
+        subprocess.run(["sh", "-n", str(defaults)], check=True)
+        (pkg / "Makefile").write_text(MAKEFILE)
+        m.update({"reference_sha256":image_digest, "original_asset_digest":asset_digest,
+                  "transport_patch": {"path":APP, "before":sha(original.encode()),
+                                      "after":sha(code.encode()), "cgi_routes_rewritten":routed},
+                  "backend_ready":False, "flash_allowed":False,
+                  "openwrt_pin":OPENWRT_BASE})
+        from frontend.legacy_request_audit import audit
+        m["retired_literal_operation_audit"] = {
+            "operations": audit(files / "www"),
+            "literal_requests_found": 0,
+            "browser_uat": "not_run",
+        }
+        (pkg / "development-manifest.json").write_text(json.dumps(m, indent=2)+"\n")
+        shutil.copytree(pkg, out)
+    print("OEM_UPDATED_PACKAGE_STAGED=YES")
+    print("OEM_UI_TRANSPORT_PATCH=PASS")
+    print("FIRMWARE_BUILT=NO")
+    print("FLASH_ALLOWED=NO")
+
+if __name__ == "__main__":
+    p=argparse.ArgumentParser()
+    p.add_argument("image",type=Path)
+    p.add_argument("out",type=Path)
+    a=p.parse_args()
+    stage(a.image,a.out)
