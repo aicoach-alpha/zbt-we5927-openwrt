@@ -9,6 +9,6 @@ test_traffic_history_gap_and_counter_reset (test_owner_24x7_observability_native
 test_native_view_keeps_unknown_traffic_and_health_separate (test_owner_24x7_observability_native.Native24x7Observability.test_native_view_keeps_unknown_traffic_and_health_separate) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 1.525s
+Ran 9 tests in 0.803s
 
 OK
