@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 import stat
 import subprocess
 from pathlib import Path
@@ -29,6 +30,24 @@ def replace_once(data, before, after):
     return data.replace(before, after)
 
 
+def package_modes(package):
+    """Enumerate every entry, including empty directories, without following links."""
+    def fail(error):
+        raise error
+
+    if not stat.S_ISDIR(package.lstat().st_mode):
+        raise ValueError("package root must be a directory")
+    modes = {".": package.lstat().st_mode}
+    for directory, directories, files in os.walk(package, onerror=fail):
+        for name in directories + files:
+            path = Path(directory) / name
+            mode = path.lstat().st_mode
+            if not (stat.S_ISREG(mode) or stat.S_ISDIR(mode)):
+                raise ValueError("unexpected staged entry: " + str(path))
+            modes[path.relative_to(package).as_posix()] = mode
+    return modes
+
+
 def checked_inventory(package, revision):
     proof = json.loads(committed(revision, PROOF))
     stager = committed(revision, "rebuild/oem-updated/stage_variant.py")
@@ -44,13 +63,13 @@ def checked_inventory(package, revision):
 def verify(base, clock, vendor):
     if digest(vendor.read_bytes()) != REFERENCE:
         raise ValueError("wrong stock reference")
+    layout = package_modes(base)
+    if layout != package_modes(clock):
+        raise ValueError("package entry type, path or mode differs")
     old = checked_inventory(base, BASE)
     new = checked_inventory(clock, CLOCK)
     if old.keys() != new.keys():
         raise ValueError("package inventory differs")
-    for name in old:
-        if stat.S_IMODE((base/name).stat().st_mode) != stat.S_IMODE((clock/name).stat().st_mode):
-            raise ValueError("file mode changed: " + name)
     changes = sorted(name for name in old if new[name] != old[name])
     if set(changes) != {APP, READ, MANIFEST}:
         raise ValueError("unexpected staged changes")
@@ -68,7 +87,7 @@ def verify(base, clock, vendor):
         if expected != (clock/name).read_bytes():
             raise ValueError("unexpected bytes outside reviewed edits: " + name)
     return {"baseline": BASE, "candidate": CLOCK, "vendor_sha256": REFERENCE,
-            "checked_files": len(old), "changed": {p: [old[p], new[p]] for p in changes},
+            "checked_entries": len(layout), "checked_files": len(old), "changed": {p: [old[p], new[p]] for p in changes},
             "scope": "offline OEM footer package comparison", "flash_allowed": False}
 
 
