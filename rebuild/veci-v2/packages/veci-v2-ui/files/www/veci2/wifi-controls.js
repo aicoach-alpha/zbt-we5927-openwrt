@@ -81,7 +81,10 @@
       if (gen === generation && sid === session) controls.disabled = false;
     }
   }
-  panel.addEventListener('toggle', () => { if (panel.open) run(); });
+  panel.addEventListener('toggle', () => {
+    if (panel.open) run();
+    else clearPanel();
+  });
   el('stations-refresh').addEventListener('click', () => run());
   el('station-acl').addEventListener('submit', event => {
     event.preventDefault();
@@ -103,11 +106,14 @@
   el('wifi-scan').addEventListener('click', () => {
     if (window.confirm('Mulai survei pasif? Radio dapat meninggalkan kanal sebentar.')) run('survey');
   });
-  globalThis.VeciWifiControls = {reset() {
+  function clearPanel() {
     ++generation;
-    panel.open = false;
     controls.disabled = true;
     access.addresses.value = security.key.value = '';
     for (const id of ['station-list', 'scan-results', 'wifi-extra-status']) el(id).textContent = '';
+  }
+  globalThis.VeciWifiControls = {reset() {
+    panel.open = false;
+    clearPanel();
   }};
 })();
