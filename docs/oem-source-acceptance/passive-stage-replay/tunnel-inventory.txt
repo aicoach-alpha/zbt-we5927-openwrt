@@ -1,0 +1,8 @@
+test_public_profile_inventory_serialization (test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization) ... ok
+test_inventory_ui_executes_get_only_and_clears_on_session_change (test_oem_tunnel_inventory_scope.TunnelStage.test_inventory_ui_executes_get_only_and_clears_on_session_change) ... ok
+test_read_only_routes_and_visible_inventory (test_oem_tunnel_inventory_scope.TunnelStage.test_read_only_routes_and_visible_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.941s
+
+OK

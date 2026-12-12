@@ -1,15 +1,23 @@
     get_redirect_dnat)
         native="$(native_read veci.v2.firewall status)" || error "firewall provider unavailable"
-        (json_load "$native" && json_get_type typ forwards && [ "$typ" = array ]) || error "forward inventory invalid"
+        # Validate the complete array before emitting any observation.
+        count="$(json_load "$native" && json_get_type typ forwards && [ "$typ" = array ] &&
+            json_select forwards && json_get_keys keys &&
+            set -- $keys && [ "$#" -le 128 ] &&
+            for key in "$@"; do
+                json_get_type typ "$key" && [ "$typ" = object ] || exit 1
+            done && printf '%s' "$#")" || error "forward inventory invalid"
         revision="$(field '@.revision')" || error "firewall revision unavailable"
+        case "$revision" in ''|*[!0-9a-f]*) error "invalid firewall revision";; esac
+        [ "${#revision}" -eq 64 ] || error "invalid firewall revision"
         success "firewall redirect get success"
         json_add_string revision "$revision"
         json_add_array data
         idx=0; seen=" "
-        while [ "$idx" -lt 128 ]; do
+        while [ "$idx" -lt "$count" ]; do
             name="$(field "@.forwards[$idx].name" || true)"
             index="$(field "@.forwards[$idx].index" || true)"
-            [ -n "$name$index" ] || break
+            [ -n "$name$index" ] || error "invalid forward identity"
             if [ -n "$index" ]; then
                 case "$index" in 0|[1-9]|[1-9][0-9]|1[01][0-9]|12[0-7]) ;; *) error "invalid firewall index";; esac
                 case "$seen" in *" $index "*) error "duplicate firewall index";; esac

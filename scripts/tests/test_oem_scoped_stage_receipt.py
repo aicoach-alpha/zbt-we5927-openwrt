@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/"rebuild/oem-updated"))
+from oem_receipt_fixture import baseline_root
 from adapter_modules import ADAPTER, MODULES, WRITE_MODULES, assemble, digest
 from exact_stage_receipt import BACKEND, PROOF
 from scoped_stage_receipt import LEGACY, PILOT, OPS, STAGED_ADAPTER, TUNNEL, DISK, MESH, valid
@@ -22,19 +23,20 @@ class ScopedStage(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
-        self.receipt = json.loads((ROOT/LEGACY).read_text())
-        self.acceptance = json.loads((ROOT/"rebuild/oem-updated/operation-acceptance.json").read_text())
+        base = baseline_root()
+        self.receipt = json.loads((base/LEGACY).read_text())
+        self.acceptance = json.loads((base/"rebuild/oem-updated/operation-acceptance.json").read_text())
         self.ref = self.acceptance["reference_sha256"]
         paths = set(BACKEND.values())
         for spec,_ in REVIEWS:
-            review=json.loads((ROOT/spec.legacy).read_text())
+            review=json.loads((base/spec.legacy).read_text())
             paths.update(set(review["source_sha256"]) | set(review["logs"]) | {spec.legacy,spec.receipt})
         for name in paths:
             out = self.root/name
             out.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(ROOT/name,out)
-        shutil.copytree(ROOT/MODULES,self.root/MODULES)
-        shutil.copytree(ROOT/WRITE_MODULES,self.root/WRITE_MODULES)
+            shutil.copyfile(base/name,out)
+        shutil.copytree(base/MODULES,self.root/MODULES)
+        shutil.copytree(base/WRITE_MODULES,self.root/WRITE_MODULES)
         self.assertTrue(self.verify())
 
     def verify(self):
@@ -103,7 +105,7 @@ class ScopedStage(unittest.TestCase):
 
     def test_release_gate_unchanged(self):
         manifest = {"reference_sha256":self.ref,"operations":dict.fromkeys(self.acceptance["operations"])}
-        candidate = check_candidate(manifest,self.acceptance)
+        candidate = check_candidate(manifest,self.acceptance,root=baseline_root())
         self.assertEqual(len(candidate[1]),39)
         self.assertTrue(ALL_OPS.isdisjoint(candidate[1]))
         self.assertTrue(ALL_OPS.issubset(check(manifest,self.acceptance)[1]))
