@@ -3,7 +3,7 @@
         client = files / "www/assets/js/chunk-2d0c8fa4.ea2af3a8.js"
         client_code = client.read_text()
         old = 'operate:function(t){var e=this;console.log(t.operation);var i="REJECT"==t.operation?"ACCEPT":"REJECT";this.proxy_req("post","/webapi?op=set_wifi_client",{macaddr:t.macaddr,operation:i},(function(t){e.get_wifi_client()}),!0)}'
-        new = 'operate:function(t){var e=this;if(!/^[0-9a-f]{64}$/.test(t.revision||"")||["ACCEPT","REJECT"].indexOf(t.operation)<0)return;var i="REJECT"==t.operation?"ACCEPT":"REJECT";if(!window.confirm(i==="REJECT"?"Block this client from WAN? Software flow offload will be disabled.":"Remove this client from the WAN block list?"))return;this.$req.post("/webapi?op=set_wifi_client",{macaddr:t.macaddr,operation:i,revision:t.revision,confirmation:i==="REJECT"?"BLOCK_CLIENT":"UNBLOCK_CLIENT"}).then(function(r){if(!r||r.code!=="1")throw Error("Client policy rejected");e.get_wifi_client()}).catch(function(){e.$message.error("Client policy unavailable or changed; refresh.");e.get_wifi_client()})}'
+        new = 'operate:function(t){return this.applyClientPolicy(t)}'
         if client_code.count(old)!=1:
             raise ValueError("OEM client policy anchor changed")
         for anchor in ("get_wifi_client:function()", "operate:function(t)"):
