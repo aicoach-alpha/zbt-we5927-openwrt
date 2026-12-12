@@ -15,12 +15,23 @@ permissions:
 jobs:
   source-gate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Validate isolated source and staging guards
+      - name: Provision pinned native UCI and libubox for offline tests
+        shell: bash
         run: |
-          set -eu
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake pkg-config libjson-c-dev busybox
+          bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/veci-host-test-tools"
+      - name: Validate isolated source and staging guards
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          test -x "$VECI_HOST_UCI"
+          test -x "$VECI_LIBUBOX_PREFIX/bin/jshn"
           python3 -m py_compile rebuild/oem-updated/stage_oem_ui.py
           sh -n rebuild/oem-updated/backend/read-only-adapter.sh
           python3 -m unittest discover -s scripts/tests -p 'test_oem_*.py' -v

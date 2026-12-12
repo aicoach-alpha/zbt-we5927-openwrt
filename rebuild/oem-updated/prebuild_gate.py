@@ -143,10 +143,9 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != FIRMWARE_TRAFFIC_FILES
                 or set(r["logs"]) != set(FIRMWARE_TRAFFIC_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import FIRMWARE_TRAFFIC, dependencies_valid
+        if not dependencies_valid(root,r,reference,FIRMWARE_TRAFFIC):
+            return False
         for name,count in FIRMWARE_TRAFFIC_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -175,10 +174,9 @@ def monitor_review_valid(op, row, reference, root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != MONITOR_FILES or set(r["logs"]) != set(MONITOR_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import MONITOR, dependencies_valid
+        if not dependencies_valid(root,r,reference,MONITOR):
+            return False
         for name,count in MONITOR_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -209,10 +207,9 @@ def board_guest_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != BOARD_GUEST_FILES
                 or set(r["logs"]) != set(BOARD_GUEST_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import BOARD_GUEST, dependencies_valid
+        if not dependencies_valid(root,r,reference,BOARD_GUEST):
+            return False
         for name,count in BOARD_GUEST_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -249,10 +246,9 @@ def mandatory_read_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != MANDATORY_READ_FILES
                 or set(r["logs"]) != set(MANDATORY_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import MANDATORY, dependencies_valid
+        if not dependencies_valid(root,r,reference,MANDATORY):
+            return False
         for name,count in MANDATORY_READ_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -282,10 +278,9 @@ def optional_review_valid(op, row, reference, root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != OPTIONAL_FILES or set(r["logs"]) != set(OPTIONAL_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import OPTIONAL_READ, dependencies_valid
+        if not dependencies_valid(root,r,reference,OPTIONAL_READ):
+            return False
         for name,count in OPTIONAL_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -313,10 +308,9 @@ def optional_write_review_valid(op, row, reference, root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != OPTIONAL_WRITE_FILES or set(r["logs"]) != set(OPTIONAL_WRITE_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import OPTIONAL_WRITE, dependencies_valid
+        if not dependencies_valid(root,r,reference,OPTIONAL_WRITE):
+            return False
         for name,count in OPTIONAL_WRITE_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -363,10 +357,9 @@ def lte_view_review_valid(op, row, reference, root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != LTE_VIEW_FILES or set(r["logs"]) != set(LTE_VIEW_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import LTE, dependencies_valid
+        if not dependencies_valid(root,r,reference,LTE):
+            return False
         for name,count in LTE_VIEW_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -408,10 +401,9 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != DHCP_RESERVATION_FILES
                 or set(r["logs"]) != set(DHCP_RESERVATION_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import DHCP_RESERVATION, dependencies_valid
+        if not dependencies_valid(root,r,reference,DHCP_RESERVATION):
+            return False
         for name,count in DHCP_RESERVATION_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -443,10 +435,9 @@ def route_read_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != ROUTE_READ_FILES
                 or set(r["logs"]) != set(ROUTE_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import ROUTE_READ, dependencies_valid
+        if not dependencies_valid(root,r,reference,ROUTE_READ):
+            return False
         for name,count in ROUTE_READ_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -481,10 +472,9 @@ def maintenance_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != MAINTENANCE_FILES
                 or set(r["logs"]) != set(MAINTENANCE_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import MAINTENANCE, dependencies_valid
+        if not dependencies_valid(root,r,reference,MAINTENANCE):
+            return False
         for name,count in MAINTENANCE_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -539,10 +529,9 @@ def route_write_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != ROUTE_WRITE_FILES
                 or set(r["logs"]) != set(ROUTE_WRITE_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import ROUTE_WRITE, dependencies_valid
+        if not dependencies_valid(root,r,reference,ROUTE_WRITE):
+            return False
         for name,count in ROUTE_WRITE_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -575,10 +564,9 @@ def backup_export_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != BACKUP_EXPORT_FILES
                 or set(r["logs"]) != set(BACKUP_EXPORT_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import BACKUP_EXPORT, dependencies_valid
+        if not dependencies_valid(root,r,reference,BACKUP_EXPORT):
+            return False
         for name,count in BACKUP_EXPORT_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -610,10 +598,9 @@ def power_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != POWER_FILES
                 or set(r["logs"]) != set(POWER_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import POWER, dependencies_valid
+        if not dependencies_valid(root,r,reference,POWER):
+            return False
         for name,count in POWER_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -648,10 +635,9 @@ def restore_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != RESTORE_FILES
                 or set(r["logs"]) != set(RESTORE_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import RESTORE, dependencies_valid
+        if not dependencies_valid(root,r,reference,RESTORE):
+            return False
         for name,count in RESTORE_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -684,10 +670,9 @@ def watchdog_review_valid(op, row, reference, root=None):
                 or set(r["source_sha256"]) != WATCHDOG_FILES
                 or set(r["logs"]) != set(WATCHDOG_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import WATCHDOG, dependencies_valid
+        if not dependencies_valid(root,r,reference,WATCHDOG):
+            return False
         for name,count in WATCHDOG_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -720,10 +705,9 @@ def session_review_valid(op, row, reference, root=None):
                 or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != SESSION_FILES or set(r["logs"]) != set(SESSION_LOGS)):
             return False
-        for name,digest in (r["source_sha256"] | r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import SESSION, dependencies_valid
+        if not dependencies_valid(root,r,reference,SESSION):
+            return False
         for name,count in SESSION_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -749,10 +733,9 @@ def survey_review_valid(op, row, reference, root=None):
             or r["scope"]!="bounded_2g_survey_source_only" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
             or set(r["source_sha256"])!=SURVEY_FILES or set(r["logs"])!=SURVEY_LOGS):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import SURVEY, dependencies_valid
+        if not dependencies_valid(root,r,reference,SURVEY):
+            return False
         for name,count in (("docs/source-acceptance/wifi_survey_channel.txt",4),("docs/oem-source-acceptance/survey-review-20261203/adapter.txt",1)):
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
@@ -780,9 +763,9 @@ def wan_read_review_valid(op, row, reference, root=None):
             or r["scope"]!="guarded_wan_read_source_only" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
             or set(r["source_sha256"])!=WAN_READ_FILES or set(r["logs"])!=set(WAN_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        from scoped_stage_receipt import WAN_READ, dependencies_valid
+        if not dependencies_valid(root,r,reference,WAN_READ):
+            return False
         for name,count in WAN_READ_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
@@ -808,9 +791,9 @@ def imei_review_valid(op, row, reference, root=None):
             or r["scope"]!="masked_cached_identity_read_only_source" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
             or set(r["source_sha256"])!=IMEI_FILES or set(r["logs"])!=set(IMEI_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        from scoped_stage_receipt import IMEI, dependencies_valid
+        if not dependencies_valid(root,r,reference,IMEI):
+            return False
         for name,count in IMEI_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
@@ -836,9 +819,9 @@ def smb_inventory_review_valid(op, row, reference, root=None):
             or r["scope"]!="read_only_smb_inventory_source" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
             or set(r["source_sha256"])!=SMB_INVENTORY_FILES or set(r["logs"])!=set(SMB_INVENTORY_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return False
+        from scoped_stage_receipt import SMB_INVENTORY, dependencies_valid
+        if not dependencies_valid(root,r,reference,SMB_INVENTORY):
+            return False
         for name,count in SMB_INVENTORY_LOGS.items():
             log=(root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
@@ -964,10 +947,9 @@ def diagnostic_review_valid(op, row, reference, root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=DIAGNOSTIC_FILES or set(r["logs"])!=set(DIAGNOSTIC_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import DIAGNOSTICS, dependencies_valid
+        if not dependencies_valid(root,r,reference,DIAGNOSTICS):
+            return False
         for name,count in DIAGNOSTIC_LOGS.items():
             log=(root/name).read_text()
             if name.endswith("/ui.txt"):
@@ -1020,10 +1002,9 @@ def ntp_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=NTP_FILES or set(r["logs"])!=set(NTP_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import NTP, dependencies_valid
+        if not dependencies_valid(root,r,reference,NTP):
+            return False
         for name,count in NTP_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1074,10 +1055,9 @@ def firewall_defaults_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=FIREWALL_DEFAULTS_FILES or set(r["logs"])!=set(FIREWALL_DEFAULTS_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import FIREWALL_DEFAULTS, dependencies_valid
+        if not dependencies_valid(root,r,reference,FIREWALL_DEFAULTS):
+            return False
         for name,count in FIREWALL_DEFAULTS_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1130,10 +1110,9 @@ def dashboard_current_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=DASHBOARD_CURRENT_FILES or set(r["logs"])!=set(DASHBOARD_CURRENT_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import DASHBOARD, dependencies_valid
+        if not dependencies_valid(root,r,reference,DASHBOARD):
+            return False
         for name,count in DASHBOARD_CURRENT_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1183,10 +1162,9 @@ def smb_disable_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=SMB_DISABLE_FILES or set(r["logs"])!={SMB_DISABLE_LOG,SMB_DISABLE_WRITE_LOG}):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import SMB_DISABLE, dependencies_valid
+        if not dependencies_valid(root,r,reference,SMB_DISABLE):
+            return False
         log=(root/SMB_DISABLE_LOG).read_text()
         write=(root/SMB_DISABLE_WRITE_LOG).read_text()
         expected=(
@@ -1242,10 +1220,9 @@ def wan_write_review_valid(op,row,reference,root=None):
                 or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=WAN_WRITE_FILES or set(r["logs"])!=WAN_WRITE_LOGS):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import WAN_WRITE, dependencies_valid
+        if not dependencies_valid(root,r,reference,WAN_WRITE):
+            return False
         run=json.loads((root/(WAN_WRITE_DIR+"run.json")).read_text())
         if (run["databaseId"]!=48467587574 or run["headSha"]!=WAN_WRITE_CI_COMMIT
                 or run["status"]!="completed" or run["conclusion"]!="success"):
@@ -1299,10 +1276,9 @@ def disk_read_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=DISK_READ_FILES or set(r["logs"])!=set(DISK_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import DISK, dependencies_valid
+        if not dependencies_valid(root,r,reference,DISK):
+            return False
         for name,count in DISK_READ_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1344,10 +1320,9 @@ def mesh_read_review_valid(op,row,reference,root=None):
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=MESH_READ_FILES or set(r["logs"])!=set(MESH_READ_LOGS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import MESH, dependencies_valid
+        if not dependencies_valid(root,r,reference,MESH):
+            return False
         for name,count in MESH_READ_LOGS.items():
             log=(root/name).read_text()
             if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1435,10 +1410,9 @@ def pppoe_action_review_valid(op,row,reference,root=None):
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=PPPOE_ACTION_FILES or set(r["logs"])!=PPPOE_ACTION_LOGS):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import PPPOE_ACTION, dependencies_valid
+        if not dependencies_valid(root,r,reference,PPPOE_ACTION):
+            return False
         if not pppoe_native_ci_valid(root, r):
             return False
         for filename,expected in (("pppoe-ui.txt","test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok"),("pppoe-gateway.txt","test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok")):
@@ -1469,10 +1443,9 @@ def pppoe_discovery_review_valid(op,row,reference,root=None):
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=PPPOE_DISCOVERY_FILES or set(r["logs"])!=PPPOE_DISCOVERY_LOGS):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import PPPOE_DISCOVERY, dependencies_valid
+        if not dependencies_valid(root,r,reference,PPPOE_DISCOVERY):
+            return False
         if not pppoe_native_ci_valid(root, r):
             return False
         for filename,expected in (("pppoe-ui.txt","test_action_confirmation_and_pending_receipts (test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts) ... ok"),("pppoe-gateway.txt","test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok")):
@@ -1532,10 +1505,9 @@ def pppoe_status_review_valid(op,row,reference,root=None):
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=PPPOE_STATUS_FILES or set(r["logs"])!=set(PPPOE_STATUS_TESTS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import PPPOE_STATUS, dependencies_valid
+        if not dependencies_valid(root,r,reference,PPPOE_STATUS):
+            return False
         for name,expected in PPPOE_STATUS_TESTS.items():
             log=(root/name).read_text()
             if tuple(x for x in log.splitlines() if x.startswith("test_"))!=expected or f"Ran {len(expected)} test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -1582,10 +1554,9 @@ def tunnel_inventory_review_valid(op,row,reference,root=None):
                 or r["browser_uat"]!="not_run" or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False
                 or set(r["source_sha256"])!=TUNNEL_INVENTORY_FILES or set(r["logs"])!=set(TUNNEL_INVENTORY_TESTS)):
             return False
-        for name,digest in (r["source_sha256"]|r["logs"]).items():
-            path=root/name
-            if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
-                return False
+        from scoped_stage_receipt import TUNNEL, dependencies_valid
+        if not dependencies_valid(root,r,reference,TUNNEL):
+            return False
         for name,expected in TUNNEL_INVENTORY_TESTS.items():
             log=(root/name).read_text()
             if (tuple(x for x in log.splitlines() if x.startswith("test_"))!=expected
@@ -1647,10 +1618,9 @@ def ttl_review_valid(op, row, reference, root=None):
                 or r["hardware_uat"] != "not_run" or r["browser_uat"] != "not_run"
                 or set(r["source_sha256"]) != TTL_FILES or set(r["logs"]) != set(TTL_TESTS)):
             return False
-        for name, digest in (r["source_sha256"] | r["logs"]).items():
-            path = root/name
-            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
-                return False
+        from scoped_stage_receipt import TTL, dependencies_valid
+        if not dependencies_valid(root,r,reference,TTL):
+            return False
         for name, expected in TTL_TESTS.items():
             lines = (root/name).read_text().splitlines()
             if (tuple(line for line in lines if line.startswith("test_")) != expected
@@ -1727,6 +1697,8 @@ def main():
     counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
     if a.candidate:
         current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
+        from scoped_stage_receipt import SCOPES
+        current_ops.update(op for scope in SCOPES for op in scope.operations)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
