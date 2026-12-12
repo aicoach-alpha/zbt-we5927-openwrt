@@ -61,6 +61,7 @@
         return data;
       }
       const data = await call(method, args);
+      if (method === 'setAuth' && sid === session) void globalThis.VeciWifiActivation?.refresh?.();
       if (gen !== generation || sid !== session) return;
       if (method === 'survey') {
         el('scan-results').textContent = data.networks.map(n => (n.ssid || '(tersembunyi)') + ' · ' +
@@ -71,7 +72,6 @@
         render(info);
       }
       status.textContent = method.startsWith('set') ? 'Tersimpan untuk Wi-Fi berikutnya dimulai.' : '';
-      if (method === 'setAuth') void globalThis.VeciWifiActivation?.refresh?.();
     } catch (error) {
       if (gen === generation && sid === session) {
         output.textContent = '';

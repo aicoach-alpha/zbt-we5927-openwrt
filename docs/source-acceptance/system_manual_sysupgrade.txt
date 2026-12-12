@@ -8,6 +8,6 @@ test_updates_only_in_updates_page (test_veci_single_firmware_update_ui.NativeUXG
 test_manual_and_release_identity (test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 4.991s
+Ran 8 tests in 4.832s
 
 OK
