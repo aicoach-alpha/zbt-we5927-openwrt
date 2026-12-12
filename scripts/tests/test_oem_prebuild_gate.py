@@ -6,11 +6,16 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[2] / "rebuild/oem-updated"
 sys.path.insert(0, str(BASE))
-from prebuild_gate import check, check_candidate, retired_review_valid
+from prebuild_gate import check, check_candidate as actual_check_candidate, retired_review_valid
+from oem_receipt_fixture import baseline_root
+
+def check_candidate(manifest, acceptance):
+    return actual_check_candidate(manifest, acceptance, root=baseline_root())
 
 class PrebuildGate(unittest.TestCase):
     def setUp(self):
-        self.a = json.loads((BASE / "operation-acceptance.json").read_text())
+        self.base = baseline_root() / "rebuild/oem-updated"
+        self.a = json.loads((self.base / "operation-acceptance.json").read_text())
         self.m = {"reference_sha256": self.a["reference_sha256"],
                   "operations": dict.fromkeys(self.a["operations"])}
 
@@ -36,7 +41,7 @@ class PrebuildGate(unittest.TestCase):
             for name in TTL_FILES | set(TTL_TESTS) | {receipt}:
                 dest = root / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(BASE.parents[1] / name, dest)
+                shutil.copyfile(self.base.parents[1] / name, dest)
             for op in TTL_OPS:
                 self.assertTrue(ttl_review_valid(op, self.a["operations"][op], reference, root))
                 self.assertIn(op, release_blockers)
@@ -67,7 +72,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in DISK_READ_FILES|set(DISK_READ_LOGS)|{"rebuild/oem-updated/disk-read-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(disk_read_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(disk_read_review_valid(op,row,"wrong-reference",root))
             self.assertFalse(disk_read_review_valid("set_disk",row,self.a["reference_sha256"],root))
@@ -88,7 +93,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in TUNNEL_INVENTORY_FILES|set(TUNNEL_INVENTORY_TESTS)|{"rebuild/oem-updated/tunnel-inventory-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(tunnel_inventory_review_valid("get_n2n_status",row,self.a["reference_sha256"],root))
             self.assertFalse(tunnel_inventory_review_valid("set_n2n",row,self.a["reference_sha256"],root))
             self.assertFalse(tunnel_inventory_review_valid("get_n2n_status",row,"wrong-reference",root))
@@ -107,7 +112,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in MESH_READ_FILES|set(MESH_READ_LOGS)|{"rebuild/oem-updated/mesh-read-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(mesh_read_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(mesh_read_review_valid(op,row,"wrong-reference",root))
             self.assertFalse(mesh_read_review_valid("mesh_botton",row,self.a["reference_sha256"],root))
@@ -125,7 +130,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in PPPOE_STATUS_FILES|set(PPPOE_STATUS_TESTS)|{"rebuild/oem-updated/pppoe-status-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(pppoe_status_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(pppoe_status_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
             self.assertFalse(pppoe_status_review_valid(op,row,"wrong-reference",root))
@@ -149,7 +154,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in PPPOE_DISCOVERY_FILES|PPPOE_DISCOVERY_LOGS|{"rebuild/oem-updated/pppoe-discovery-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(pppoe_discovery_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(pppoe_discovery_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
             log=root/"docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt"
@@ -179,7 +184,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in PPPOE_ACTION_FILES|PPPOE_ACTION_LOGS|{"rebuild/oem-updated/pppoe-action-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(pppoe_action_review_valid("pppoe_reconnect",row,self.a["reference_sha256"],root))
             self.assertFalse(pppoe_action_review_valid("pppoe_detection",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/backend/write-adapter.sh"
@@ -197,7 +202,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in WAN_WRITE_FILES|WAN_WRITE_LOGS|{"rebuild/oem-updated/wan-write-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(wan_write_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(wan_write_review_valid(op,row,"wrong-reference",root))
             self.assertFalse(wan_write_review_valid("get_wan_config",row,self.a["reference_sha256"],root))
@@ -216,7 +221,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in SMB_DISABLE_FILES|{SMB_DISABLE_LOG,SMB_DISABLE_WRITE_LOG,"rebuild/oem-updated/smb-disable-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             self.assertTrue(smb_disable_review_valid(op,row,self.a["reference_sha256"],root))
             self.assertFalse(smb_disable_review_valid(op,row,"wrong-reference",root))
             self.assertFalse(smb_disable_review_valid("set_samba_info",row,self.a["reference_sha256"],root))
@@ -234,7 +239,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in DASHBOARD_CURRENT_FILES|set(DASHBOARD_CURRENT_LOGS)|{"rebuild/oem-updated/dashboard-current-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             for op in ops:
                 row=self.a["operations"][op]
                 self.assertTrue(dashboard_current_review_valid(op,row,self.a["reference_sha256"],root))
@@ -253,7 +258,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in FIREWALL_DEFAULTS_FILES|set(FIREWALL_DEFAULTS_LOGS)|{"rebuild/oem-updated/firewall-defaults-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             for op in ops:
                 row=self.a["operations"][op]
                 self.assertTrue(firewall_defaults_review_valid(op,row,self.a["reference_sha256"],root))
@@ -272,7 +277,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in NTP_FILES|set(NTP_LOGS)|{"rebuild/oem-updated/ntp-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             for op in ops:
                 row=self.a["operations"][op]
                 self.assertTrue(ntp_review_valid(op,row,self.a["reference_sha256"],root))
@@ -291,7 +296,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in DIAGNOSTIC_FILES|set(DIAGNOSTIC_LOGS)|{"rebuild/oem-updated/diagnostics-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             for op in ops:
                 row=self.a["operations"][op]
                 self.assertTrue(diagnostic_review_valid(op,row,self.a["reference_sha256"],root))
@@ -330,8 +335,8 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(release))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(retired_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(retired_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(retired_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(retired_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
             row["state"]="REVIEWED_DISABLED_PASS"
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         self.assertTrue(ops.issubset(check_candidate(self.m,self.a)[1]))
@@ -343,7 +348,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in REVIEW_SOURCE_FILES|set(REVIEW_LOGS)|{"rebuild/oem-updated/retired-actions-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["set_port"]
             self.assertTrue(retired_review_valid("set_port",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/backend/webapi"
@@ -358,13 +363,13 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(local_ui_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(local_ui_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(local_ui_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(local_ui_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in LOCAL_UI_FILES|set(LOCAL_UI_LOGS)|{"rebuild/oem-updated/local-ui-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["language_get"]
             self.assertTrue(local_ui_review_valid("language_get",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/smb-view.js"
@@ -379,13 +384,13 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(firmware_traffic_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(firmware_traffic_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(firmware_traffic_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(firmware_traffic_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in FIRMWARE_TRAFFIC_FILES|set(FIRMWARE_TRAFFIC_LOGS)|{"rebuild/oem-updated/firmware-traffic-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_days_traffic"]
             self.assertTrue(firmware_traffic_review_valid("get_days_traffic",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/traffic-view.js"
@@ -400,13 +405,13 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(monitor_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(monitor_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(monitor_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(monitor_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in MONITOR_FILES|set(MONITOR_LOGS)|{"rebuild/oem-updated/monitor-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_port"]
             self.assertTrue(monitor_review_valid("get_port",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/backend/read-only-adapter.sh"
@@ -423,7 +428,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in BOARD_GUEST_FILES|set(BOARD_GUEST_LOGS)|{"rebuild/oem-updated/board-guest-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,dest)
+                shutil.copyfile(self.base.parents[1]/name,dest)
             row=self.a["operations"]["get_wifi_guest"]
             self.assertTrue(board_guest_review_valid("get_wifi_guest",row,self.a["reference_sha256"],root))
             self.assertFalse(board_guest_review_valid("get_wifi_guest",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -441,7 +446,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in MANDATORY_READ_FILES|set(MANDATORY_READ_LOGS)|{"rebuild/oem-updated/mandatory-read-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_dhcp_config"]
             self.assertTrue(mandatory_read_review_valid("get_dhcp_config",row,self.a["reference_sha256"],root))
             self.assertFalse(mandatory_read_review_valid("get_dhcp_config",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -457,13 +462,13 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(optional_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(optional_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(optional_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(optional_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in OPTIONAL_FILES|set(OPTIONAL_LOGS)|{"rebuild/oem-updated/optional-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_ddns"]
             self.assertTrue(optional_review_valid("get_ddns",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/optional-view.js"
@@ -478,13 +483,13 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
         for op in ops:
             row=self.a["operations"][op]
-            self.assertFalse(optional_write_review_valid(op,row,"wrong_reference"))
-            self.assertFalse(optional_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertFalse(optional_write_review_valid(op,row,"wrong_reference", self.base.parents[1]))
+            self.assertFalse(optional_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in OPTIONAL_WRITE_FILES|set(OPTIONAL_WRITE_LOGS)|{"rebuild/oem-updated/optional-write-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["set_ddns"]
             self.assertTrue(optional_write_review_valid("set_ddns",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/tools.js"
@@ -501,7 +506,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in LTE_VIEW_FILES|set(LTE_VIEW_LOGS)|{"rebuild/oem-updated/lte-view-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["set_4g_sim"]
             self.assertTrue(lte_view_review_valid("set_4g_sim",row,self.a["reference_sha256"],root))
             self.assertFalse(lte_view_review_valid("set_4g_sim",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -521,7 +526,7 @@ class PrebuildGate(unittest.TestCase):
                 receipt="rebuild/oem-updated/"+name+"-source-review.json"
                 for f in files|set(logs)|{receipt}:
                     target=root/f;target.parent.mkdir(parents=True,exist_ok=True)
-                    shutil.copyfile(BASE.parents[1]/f,target)
+                    shutil.copyfile(self.base.parents[1]/f,target)
                 row=self.a["operations"][op]
                 self.assertTrue(validate(op,row,self.a["reference_sha256"],root))
                 f=next(reversed(logs))
@@ -543,7 +548,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in DHCP_RESERVATION_FILES|set(DHCP_RESERVATION_LOGS)|{"rebuild/oem-updated/dhcp-reservation-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["delete_static_dhcp"]
             self.assertTrue(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))
             self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -576,7 +581,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in MAINTENANCE_FILES|set(MAINTENANCE_LOGS)|{"rebuild/oem-updated/maintenance-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["sysupgrade_upload_file"]
             self.assertTrue(maintenance_review_valid("sysupgrade_upload_file",row,self.a["reference_sha256"],root))
             self.assertFalse(maintenance_review_valid("sysupgrade_upload_file",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -591,12 +596,12 @@ class PrebuildGate(unittest.TestCase):
         self.assertNotIn(op,check_candidate(self.m,self.a)[1])
         self.assertIn(op,check(self.m,self.a)[1])
         row=self.a["operations"][op]
-        self.assertFalse(route_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        self.assertFalse(route_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in ROUTE_WRITE_FILES|set(ROUTE_WRITE_LOGS)|{"rebuild/oem-updated/route-write-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             self.assertTrue(route_write_review_valid(op,row,self.a["reference_sha256"],root))
             path=root/"scripts/tests/test_oem_route_staged_write.py"
             path.write_text(path.read_text()+"\n# drift\n")
@@ -611,7 +616,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in BACKUP_EXPORT_FILES|set(BACKUP_EXPORT_LOGS)|{"rebuild/oem-updated/backup-export-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["sysupgrade_backup"]
             self.assertTrue(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))
             self.assertFalse(backup_export_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
@@ -630,7 +635,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for f in POWER_FILES|set(POWER_LOGS)|{"rebuild/oem-updated/power-source-review.json"}:
                 dest=root/f;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/f,dest)
+                shutil.copyfile(self.base.parents[1]/f,dest)
             row=self.a["operations"]["set_wifi_power"]
             self.assertTrue(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
             self.assertFalse(power_review_valid("set_wifi_power",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -648,7 +653,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in RESTORE_FILES|set(RESTORE_LOGS)|{"rebuild/oem-updated/restore-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["sysupgrade_backup_execute"]
             self.assertTrue(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
             self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -662,8 +667,8 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(set(WATCHDOG_OPS).issubset(check(self.m,self.a)[1]))
         for op in WATCHDOG_OPS:
             row=self.a["operations"][op]
-            self.assertTrue(watchdog_review_valid(op,row,self.a["reference_sha256"]))
-            self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertTrue(watchdog_review_valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
+            self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
 
     def test_active_lease_read_source_only(self):
         from prebuild_gate import mandatory_read_review_valid
@@ -671,8 +676,8 @@ class PrebuildGate(unittest.TestCase):
         self.assertNotIn(op,check_candidate(self.m,self.a)[1])
         self.assertIn(op,check(self.m,self.a)[1])
         row=self.a["operations"][op]
-        self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"]))
-        self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
+        self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
 
     def test_guarded_dhcp_pool_write_is_source_only(self):
         from prebuild_gate import mandatory_read_review_valid
@@ -680,8 +685,8 @@ class PrebuildGate(unittest.TestCase):
         self.assertNotIn(op,check_candidate(self.m,self.a)[1])
         self.assertIn(op,check(self.m,self.a)[1])
         row=self.a["operations"][op]
-        self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"]))
-        self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+        self.assertTrue(mandatory_read_review_valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
+        self.assertFalse(mandatory_read_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         self.assertNotIn("set_lan_config",check_candidate(self.m,self.a)[1])
         self.assertIn("set_lan_config",check(self.m,self.a)[1])
         self.assertNotIn("set_wan_config",check_candidate(self.m,self.a)[1])
@@ -700,12 +705,12 @@ class PrebuildGate(unittest.TestCase):
         self.assertNotIn("change_password",check_candidate(self.m,self.a)[1])
         self.assertIn("change_password",check(self.m,self.a)[1])
         from prebuild_gate import password_review_valid
-        self.assertFalse(password_review_valid("change_password", self.a["operations"]["change_password"], "other"))
+        self.assertFalse(password_review_valid("change_password", self.a["operations"]["change_password"], "other", self.base.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in SESSION_FILES|set(SESSION_LOGS)|{"rebuild/oem-updated/session-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["login"]
             self.assertTrue(session_review_valid("login",row,self.a["reference_sha256"],root))
             self.assertFalse(session_review_valid("login",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -722,7 +727,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in SURVEY_FILES|SURVEY_LOGS|{"rebuild/oem-updated/survey-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["site_survey"]
             self.assertTrue(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))
             self.assertFalse(survey_review_valid("site_survey",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
@@ -745,7 +750,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in WAN_READ_FILES|set(WAN_READ_LOGS)|{"rebuild/oem-updated/wan-read-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_wan_config"]
             self.assertTrue(wan_read_review_valid("get_wan_config",row,self.a["reference_sha256"],root))
             self.assertFalse(wan_read_review_valid("set_wan_config",row,self.a["reference_sha256"],root))
@@ -762,7 +767,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in IMEI_FILES|set(IMEI_LOGS)|{"rebuild/oem-updated/imei-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_imei"]
             self.assertTrue(imei_review_valid("get_imei",row,self.a["reference_sha256"],root))
             self.assertFalse(imei_review_valid("set_imei",row,self.a["reference_sha256"],root))
@@ -788,7 +793,7 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in SMB_INVENTORY_FILES|set(SMB_INVENTORY_LOGS)|{"rebuild/oem-updated/smb-inventory-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(BASE.parents[1]/name,target)
+                shutil.copyfile(self.base.parents[1]/name,target)
             row=self.a["operations"]["get_samba_info"]
             self.assertTrue(smb_inventory_review_valid("get_samba_info",row,self.a["reference_sha256"],root))
             self.assertFalse(smb_inventory_review_valid("set_samba_status",row,self.a["reference_sha256"],root))

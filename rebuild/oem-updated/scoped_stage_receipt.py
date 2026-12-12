@@ -129,12 +129,17 @@ def adapter_scope(root, variant, groups):
             "modules": {name: hashes[name] for name in groups},
             "all_module_hashes": hashes}
 
-def current(root, legacy, reference, allow_equivalence=False):
+def current(root, legacy, reference, allow_equivalence=False, replay_scope=None):
     proof = load(root, PROOF)
     expected=legacy["source_sha256"][STAGER]
     if allow_equivalence:
         from stager_equivalence import equivalent_hash
         expected=equivalent_hash(root,legacy,reference,proof) or expected
+    if replay_scope is not None:
+        from passive_stage_replay import scope_valid
+        if not scope_valid(root,legacy,replay_scope,reference,proof):
+            raise ValueError("invalid passive stage replay")
+        expected=digest(read_file(root,STAGER))
     if not exact_valid(proof, expected, reference, BACKEND):
         raise ValueError("invalid current stage")
     for dest, source in BACKEND.items():
@@ -142,7 +147,7 @@ def current(root, legacy, reference, allow_equivalence=False):
             raise ValueError("current stage/source mismatch")
     return proof
 
-def snapshot(root, legacy, reference, scope=TUNNEL):
+def snapshot(root, legacy, reference, scope=TUNNEL, replay_scope=None):
     # Every non-scoped dependency, including the original test and log bytes,
     # is still pinned by the legacy receipt. No blanket digest rewrite.
     if set(legacy["operations"]) != set(scope.operations):
@@ -153,9 +158,9 @@ def snapshot(root, legacy, reference, scope=TUNNEL):
     # A scope with no legacy adapter input is bound by the actual captured
     # complete baseline stage, never by an unverified source-only hash.
     allow_equivalence=scope.name not in STRICT_STAGER_SCOPES
-    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence)
+    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence,replay_scope=replay_scope)
     from stager_equivalence import equivalent_hash
-    if allow_equivalence and equivalent_hash(root,legacy,reference,proof):
+    if replay_scope is not None or (allow_equivalence and equivalent_hash(root,legacy,reference,proof)):
         excluded.add(STAGER)
     for name, expected in (legacy["source_sha256"] | legacy["logs"]).items():
         if name not in excluded and digest(read_file(root, name)) != expected:
@@ -181,7 +186,15 @@ def capture(root, package, legacy, reference, scope=TUNNEL):
 def valid(root, legacy, reference, scope=TUNNEL):
     try:
         old = load(root, scope.receipt)
-        new = snapshot(root, legacy, reference, scope)
+        from passive_stage_replay import REPLAY, ELIGIBLE, CLIENT, scope_valid
+        # A replay is applicable only to a named, registered passive scope.
+        # Never use this path for a strict scope or an unregistered write.
+        replay_scope=None
+        if scope.name in ELIGIBLE and (root/REPLAY).is_file():
+            candidate_proof=load(root,PROOF)
+            if scope_valid(root,legacy,scope,reference,candidate_proof):
+                replay_scope=scope
+        new = snapshot(root, legacy, reference, scope,replay_scope=replay_scope)
         for variant, _ in scope.groups:
             before = old["adapters"][variant].pop("all_module_hashes")
             after = new["adapters"][variant].pop("all_module_hashes")
@@ -197,6 +210,12 @@ def valid(root, legacy, reference, scope=TUNNEL):
         # source dependency checks still reject changes owned by this scope.
         from frontend_scope_receipt import independent_assets
         a,b=old["other_stage_files"],new["other_stage_files"]
+        if replay_scope is not None:
+            # Only this exact independent client asset can differ. Adapter
+            # closure, all other files, source hashes and old logs still match.
+            if CLIENT not in a or CLIENT not in b or a[CLIENT]==b[CLIENT]:
+                return False
+            a.pop(CLIENT);b.pop(CLIENT)
         for asset in independent_assets(root,a,b,legacy):
             a.pop(asset);b.pop(asset)
         return old == new

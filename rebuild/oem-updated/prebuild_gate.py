@@ -351,7 +351,17 @@ def current_stage_valid(root, receipt, reference, components):
     if len(matches)!=1:
         return False
     actual=equivalent_hash(root,receipt,reference,proof)
-    return bool(actual and exact_stage_valid(proof,actual,reference,components))
+    if actual and exact_stage_valid(proof,actual,reference,components):
+        return True
+    from passive_stage_replay import ELIGIBLE, scope_valid
+    from scoped_stage_receipt import valid as scoped_valid
+    scope=matches[0]
+    # Never infer acceptance from an impact plan or a package delta alone.
+    # The fresh replay, legacy dependencies and scoped adapter must all agree.
+    return bool(scope.name in ELIGIBLE
+                and scope_valid(root,receipt,scope,reference,proof)
+                and scoped_valid(root,receipt,reference,scope)
+                and exact_stage_valid(proof,hashlib.sha256((root/"rebuild/oem-updated/stage_variant.py").read_bytes()).hexdigest(),reference,components))
 
 OPTIONAL_WRITE_FILES.update(CURRENT_STAGE_FILES)
 LTE_VIEW_FILES.update(CURRENT_STAGE_FILES)
@@ -1646,7 +1656,7 @@ def ttl_review_valid(op, row, reference, root=None):
         return False
 
 
-def check_candidate(manifest, acceptance):
+def check_candidate(manifest, acceptance, root=None):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
     blocked = []
@@ -1656,42 +1666,42 @@ def check_candidate(manifest, acceptance):
                 or not row.get("evidence") or row.get("limitations")
                 or ((row["state"] == "SOURCE_COMPLETE" or row.get("candidate_review")
                      or row.get("release_limitations"))
-                    and not (retired_review_valid(op, row, manifest["reference_sha256"])
-                             or local_ui_review_valid(op, row, manifest["reference_sha256"])
-                             or firmware_traffic_review_valid(op, row, manifest["reference_sha256"])
-                             or monitor_review_valid(op, row, manifest["reference_sha256"])
-                             or board_guest_review_valid(op, row, manifest["reference_sha256"])
-                             or mandatory_read_review_valid(op, row, manifest["reference_sha256"])
-                             or optional_review_valid(op, row, manifest["reference_sha256"])
-                             or optional_write_review_valid(op, row, manifest["reference_sha256"])
-                             or lte_view_review_valid(op, row, manifest["reference_sha256"])
-                             or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"])
-                             or route_read_review_valid(op, row, manifest["reference_sha256"])
-                             or maintenance_review_valid(op, row, manifest["reference_sha256"])
-                             or route_write_review_valid(op, row, manifest["reference_sha256"])
-                             or backup_export_review_valid(op, row, manifest["reference_sha256"])
-                             or power_review_valid(op, row, manifest["reference_sha256"])
-                             or restore_review_valid(op, row, manifest["reference_sha256"])
-                             or watchdog_review_valid(op, row, manifest["reference_sha256"])
-                             or session_review_valid(op, row, manifest["reference_sha256"])
-                             or survey_review_valid(op, row, manifest["reference_sha256"])
-                             or wan_read_review_valid(op, row, manifest["reference_sha256"])
-                             or imei_review_valid(op, row, manifest["reference_sha256"])
-                             or password_review_valid(op, row, manifest["reference_sha256"])
-                             or diagnostic_review_valid(op, row, manifest["reference_sha256"])
-                             or ntp_review_valid(op, row, manifest["reference_sha256"])
-                             or firewall_defaults_review_valid(op, row, manifest["reference_sha256"])
-                             or dashboard_current_review_valid(op, row, manifest["reference_sha256"])
-                             or smb_disable_review_valid(op, row, manifest["reference_sha256"])
-                             or wan_write_review_valid(op, row, manifest["reference_sha256"])
-                             or disk_read_review_valid(op, row, manifest["reference_sha256"])
-                             or mesh_read_review_valid(op, row, manifest["reference_sha256"])
-                             or pppoe_action_review_valid(op, row, manifest["reference_sha256"])
-                             or pppoe_discovery_review_valid(op, row, manifest["reference_sha256"])
-                             or pppoe_status_review_valid(op, row, manifest["reference_sha256"])
-                             or ttl_review_valid(op, row, manifest["reference_sha256"])
-                             or tunnel_inventory_review_valid(op, row, manifest["reference_sha256"])
-                             or smb_inventory_review_valid(op, row, manifest["reference_sha256"])))):
+                    and not (retired_review_valid(op, row, manifest["reference_sha256"], root)
+                             or local_ui_review_valid(op, row, manifest["reference_sha256"], root)
+                             or firmware_traffic_review_valid(op, row, manifest["reference_sha256"], root)
+                             or monitor_review_valid(op, row, manifest["reference_sha256"], root)
+                             or board_guest_review_valid(op, row, manifest["reference_sha256"], root)
+                             or mandatory_read_review_valid(op, row, manifest["reference_sha256"], root)
+                             or optional_review_valid(op, row, manifest["reference_sha256"], root)
+                             or optional_write_review_valid(op, row, manifest["reference_sha256"], root)
+                             or lte_view_review_valid(op, row, manifest["reference_sha256"], root)
+                             or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"], root)
+                             or route_read_review_valid(op, row, manifest["reference_sha256"], root)
+                             or maintenance_review_valid(op, row, manifest["reference_sha256"], root)
+                             or route_write_review_valid(op, row, manifest["reference_sha256"], root)
+                             or backup_export_review_valid(op, row, manifest["reference_sha256"], root)
+                             or power_review_valid(op, row, manifest["reference_sha256"], root)
+                             or restore_review_valid(op, row, manifest["reference_sha256"], root)
+                             or watchdog_review_valid(op, row, manifest["reference_sha256"], root)
+                             or session_review_valid(op, row, manifest["reference_sha256"], root)
+                             or survey_review_valid(op, row, manifest["reference_sha256"], root)
+                             or wan_read_review_valid(op, row, manifest["reference_sha256"], root)
+                             or imei_review_valid(op, row, manifest["reference_sha256"], root)
+                             or password_review_valid(op, row, manifest["reference_sha256"], root)
+                             or diagnostic_review_valid(op, row, manifest["reference_sha256"], root)
+                             or ntp_review_valid(op, row, manifest["reference_sha256"], root)
+                             or firewall_defaults_review_valid(op, row, manifest["reference_sha256"], root)
+                             or dashboard_current_review_valid(op, row, manifest["reference_sha256"], root)
+                             or smb_disable_review_valid(op, row, manifest["reference_sha256"], root)
+                             or wan_write_review_valid(op, row, manifest["reference_sha256"], root)
+                             or disk_read_review_valid(op, row, manifest["reference_sha256"], root)
+                             or mesh_read_review_valid(op, row, manifest["reference_sha256"], root)
+                             or pppoe_action_review_valid(op, row, manifest["reference_sha256"], root)
+                             or pppoe_discovery_review_valid(op, row, manifest["reference_sha256"], root)
+                             or pppoe_status_review_valid(op, row, manifest["reference_sha256"], root)
+                             or ttl_review_valid(op, row, manifest["reference_sha256"], root)
+                             or tunnel_inventory_review_valid(op, row, manifest["reference_sha256"], root)
+                             or smb_inventory_review_valid(op, row, manifest["reference_sha256"], root)))):
             blocked.append(op)
     gates = acceptance.get("candidate_gates", {})
     if set(gates) != CANDIDATE_GATES:
