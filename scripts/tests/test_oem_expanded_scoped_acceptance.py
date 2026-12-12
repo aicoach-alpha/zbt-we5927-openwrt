@@ -7,6 +7,7 @@ from pathlib import Path
 
 import test_oem_scoped_stage_receipt as fixture
 ROOT=fixture.ROOT
+from oem_receipt_fixture import baseline_root
 from scoped_stage_receipt import SCOPES, TUNNEL, DISK, FIREWALL_DEFAULTS, IMEI, POWER, WATCHDOG
 from adapter_modules import MODULES, WRITE_MODULES
 from exact_stage_receipt import BACKEND, PROOF
@@ -18,19 +19,20 @@ class ExpandedScopes(unittest.TestCase):
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
-        self.acceptance=json.loads((ROOT/"rebuild/oem-updated/operation-acceptance.json").read_text())
+        base=baseline_root()
+        self.acceptance=json.loads((base/"rebuild/oem-updated/operation-acceptance.json").read_text())
         self.ref=self.acceptance["reference_sha256"]
         self.reviews=[(s,getattr(gate,("diagnostic" if s.name=="diagnostics" else s.name.replace("-","_"))+"_review_valid")) for s in SCOPES]
         paths=set(BACKEND.values()) | {PROOF}
         for s,_ in self.reviews:
-            legacy=json.loads((ROOT/s.legacy).read_text())
+            legacy=json.loads((base/s.legacy).read_text())
             paths.update(set(legacy["source_sha256"])|set(legacy["logs"])|{s.legacy,s.receipt})
         for name in paths:
             target=self.root/name
             target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(ROOT/name,target)
-        shutil.copytree(ROOT/MODULES,self.root/MODULES)
-        shutil.copytree(ROOT/WRITE_MODULES,self.root/WRITE_MODULES)
+            shutil.copyfile(base/name,target)
+        shutil.copytree(base/MODULES,self.root/MODULES)
+        shutil.copytree(base/WRITE_MODULES,self.root/WRITE_MODULES)
 
     def result(self):
         return {op:verify(op,self.acceptance["operations"][op],self.ref,self.root)

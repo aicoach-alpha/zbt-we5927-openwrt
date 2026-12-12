@@ -18,6 +18,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch immutable historical regression fixture
+        run: |
+          git cat-file -e 76afacd68b890156abca9476fe99958577cacecf^{commit} || git fetch --no-tags --depth=1 origin 76afacd68b890156abca9476fe99958577cacecf
       - name: Provision pinned native UCI and libubox for offline tests
         shell: bash
         run: |

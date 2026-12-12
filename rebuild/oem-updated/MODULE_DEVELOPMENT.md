@@ -201,3 +201,48 @@ uses bounded owned process groups for test timeout/cancellation. Stage-only
 tests can overlap a native fixture only on a healthy host. Internal native
 test timeouts are not increased. A busy lock returns a resource-wait
 failure which can be resumed, not an accepted result.
+
+## Historical regression isolation and actual passive stage replay
+
+Historical positive/negative receipt regressions now use the reviewed
+immutable commit 76afacd68b890156abca9476fe99958577cacecf. The test fixture
+is extracted from Git, not populated with the current candidate's changed
+source. Missing fixture Git objects fail explicitly. The current candidate
+is evaluated separately with the actual root; the prebuild CLI never
+selects the historical fixture. Source integration CI therefore tests
+validator behavior without confusing historical evidence with candidate
+acceptance. Actual candidate blockers are reported separately.
+
+For an isolated, actual client stage module edit, six named passive source
+scopes (disk, mesh, tunnel inventory, WAN read, SMB inventory and PPPoE
+status) can obtain a fresh scoped replay. The tool compares actual complete
+packages and checked-in exact stage proofs, checks historical evidence
+and source identity, and runs every named historical test for the chosen
+scopes against the current actual candidate package. It writes fresh
+logs and a separate replay receipt to a new evidence directory:
+
+```sh
+python3 rebuild/oem-updated/passive_stage_replay.py BASE_ROOT CANDIDATE_ROOT BASE_PACKAGE CANDIDATE_PACKAGE VENDOR_IMAGE EVIDENCE_DIR --scopes disk-read mesh-read tunnel-inventory smb-inventory wan-read pppoe-status
+```
+
+The receipt is stored at rebuild/oem-updated/passive-stage-replay.json and
+logs in docs/oem-source-acceptance/passive-stage-replay/ only after actual
+execution. The validator continues to require the original receipts/logs,
+scoped adapter closure, all unrelated package bytes, exact stage identity
+and real passing named test logs. No source receipt or log is rewritten.
+Strict/security/write/release acceptance is unchanged.
+
+For a subsequent candidate differing only in the allowed stage component,
+use the same command with --reuse-from PRIOR_ROOT --reuse-package PRIOR_PACKAGE.
+The previous actual package, original replay and current actual package
+must all validate, and the scope-specific input fingerprints must be
+identical. Reused logs carry explicit prior-stage and original-test-stage
+provenance; no test is claimed to have run on the current candidate.
+Unknown or changed scope dependencies require fresh review.
+
+Actual PR35 cc34fdc2: 26/26 named tests passed in six passive scopes on
+pkg1215; nine previously reviewed source operations revalidated, current
+candidate blocked 135 -> 126, three candidate gates and 158+5 release
+blockers unchanged. Controlled reuse on the earlier real b78f4596
+pkg1115-fixed: six scopes / 26 logs reused, zero test executions on that
+comparison candidate. Both actual packages and complete inventories verified.
