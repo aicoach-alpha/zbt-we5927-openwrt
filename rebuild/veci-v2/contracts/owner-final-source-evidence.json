@@ -61,14 +61,14 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/addon_signed_package_manager.txt",
-        "log_sha256": "bdbb06a8805ac48fc5c3412ae80c274779afe8d3b6d7fcea985f1e1e306e543b"
+        "log_sha256": "9c4271ca8f92f23dd6604a0607cb3a98373979840a8dc916811b9e234ee02c2e"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-package-manager/veci2-apk": "240e4043e57e7c5853b767dc26e01ccfcd88fc116eefde3892846c6c947aa2fc",
         "rebuild/veci-v2/packages/veci-v2-package-manager/veci2-apk-acl.json": "899e1380f23f9ab64d32cd5fd7803c2f49a4c0f391cb57eb50d61a19f2b8f858",
         "rebuild/veci-v2/packages/veci-v2-package-manager/Makefile": "2f6152a1548a5b1ed912c841ed251fc901ca592731c2a6471bca9d705be28cc4",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
         "scripts/tests/test_veci_v2_rebuild.py": "43f915b600518b60513ab0f8e93df031c46a0a3f7dc0c290de6afa165f9384b5",
         "scripts/tests/test_veci_compiled_apk_gate.py": "1f233652beff112f49a789b4c23a9e5075a5f1fb8cab925ae6b716afe7d51985"
@@ -98,14 +98,14 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/dashboard_status.txt",
-        "log_sha256": "cf63966e8693d50e04ba33dad8610e6f2f6569686ef93d460648a53d704538af"
+        "log_sha256": "21d30575d5d445a5140bfbd9d28ac11d672573b4dd2b35d5cd9286924fc37237"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "scripts/tests/test_veci_v2_rebuild.py": "43f915b600518b60513ab0f8e93df031c46a0a3f7dc0c290de6afa165f9384b5",
         "scripts/tests/test_cellular_link_status_truth.py": "74ceb42e0c2181e4b736dcf0f5ad700235728dafffa30f751e4dccdd80f275f5",
@@ -143,7 +143,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/dhcp_dns_static_leases.txt",
-        "log_sha256": "40a58021f4aaba654fe8ee6014096d74fb69c2f75cd4336c9b25a4a14370ffc1"
+        "log_sha256": "9aec4c8bb52e42d2171f4bf4d695f027b200acf6d06b2f9760c7bf9ea4bd317f"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -152,7 +152,7 @@
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases": "8281a163f86167b27f582ba7fdc6719dae7c9a06df665d0d5391e48fbe0d360e",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
         "scripts/tests/test_owner_dhcp_dns_acceptance.py": "a06a08f6f3d46575271ba04adecd2038ee1cb6acaffd6fa21612bbc1f659637f",
@@ -180,13 +180,13 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/ethernet_port_status.txt",
-        "log_sha256": "2dd4dd8cfbdf407cb69752f6be76610064a89dca0b2271c63f26fc6969bb1a1e"
+        "log_sha256": "9bdb10fc92d387356c7995f5811ca68658eef0eee8b0c0efb8d8c3d6d3a4c7fd"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "scripts/tests/test_veci_v2_rebuild.py": "43f915b600518b60513ab0f8e93df031c46a0a3f7dc0c290de6afa165f9384b5"
       },
@@ -257,7 +257,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/firmware_24x7_observability.txt",
-        "log_sha256": "fd66327837636662650c74de6ef5b850dc440a9fe000df8f74d7af86def4d5de"
+        "log_sha256": "cdf6b99acf96fc75b5e6797fb6fa3675b57812d11e22b7d7172dcbd629683af8"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -268,7 +268,7 @@
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/observability.js": "1266bb1978d61cf9e3a68971b04fc51a637f3c70183dfc6ae33fdf5ef4df64c4",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "scripts/veci-link-wired-monitor.py": "64e0a06afe538d2457214f18db93d8f3e652634d5ba2c7198dd7d9f3764819f4",
         "scripts/veci-link-analyze.py": "6281c674bed086582e8bec28a4c917f3448b2be7fb84acc1a443f084bc5911af",
         "scripts/tests/test_owner_24x7_observability_native.py": "2b584e4cd0eab8568b5255957d8a4971d920b3625cdfbcdad37cb56c25aeda75",
@@ -470,14 +470,14 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/interface_wan_lan.txt",
-        "log_sha256": "2243eacba5d4f4ab098b009a460a68f6bf0b12e1ab75b0b1fabdffbfa87b371d"
+        "log_sha256": "5fdec4062aca7ecd8ba3f815909c40d8b014d4e0499eb0f7b17c1c8abe2b5553"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js": "fb0e8b5bc41a70dad017c0bdb99206992f0a6516d023f35d8ac832b01393b1f7",
         "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
@@ -511,7 +511,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/ipv6_ra_dhcpv6.txt",
-        "log_sha256": "9c01afe63eb803329e07df5732165327f82ca5363bb8abe289e6db0fd9ed79c8"
+        "log_sha256": "93cf4aa95853c40280945589cc262ebb276be2f8bd5e8398035347d09a2da81c"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -522,7 +522,7 @@
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/libexec/rpcd/veci2-ipv6": "038862684426c507120a1e40b22d2f7016fcc57da08ce542c53bd73667c7329b",
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/libexec/rpcd/veci2-ra": "0c1797aabfd2c7e343e42afe5d96dae74e418bc2d3a637e1b010be264369c273",
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/share/rpcd/acl.d/veci-v2-ipv6.json": "eb74a43c6b3cb8364ee7ada9c910c7840f5b6d08314b1821020ea7158c89a455",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/ipv6-ra.js": "0b0a010ed70e4f5b430c81b981f1cac8cd9a5865adc3d75f39a3fc8b3a032ac6",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "scripts/tests/test_owner_ipv6_native_acceptance.py": "6626c148d389271f9071142e06b3c0897602a5ddac40bb5a75f78db777dbe0d7",
@@ -708,11 +708,11 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/router_login_and_permissions.txt",
-        "log_sha256": "c854c33eadd11c711fce0d71524f39bf00c45af4bb1b9d96f763bfc76b1f10a5"
+        "log_sha256": "9631e3aabd3525df467ce9093f36217a3506af9dec242fe21da8f6966140e3b2"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
         "scripts/tests/test_owner_auth_acceptance.py": "4464bc0d258709f3561d93a8539df25cf7e50af5c1a62ef5214f19918b1e79a9",
@@ -967,14 +967,14 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/static_routes_policy.txt",
-        "log_sha256": "b151e354ae897608200fe156e371feb969b44c653e0cbf786176f4f824071f06"
+        "log_sha256": "0f39e9bd6387eab51080704ea9ca8d7fefb6667cf771ad87915a499a42da0580"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes": "cffcc7b124b806c0182a5770e1ee1f836e274eb7265571136607b566c2687c23",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json": "f4ceaff61b58e31ac7c93484055d88bce670da1799fdd1aa81ea0b38257efa18",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js": "a6ee9fb3134c3012fe1e9531b58f7ef0aa0c60886cb9bda83c403ee948034849",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "scripts/tests/test_owner_routes_acceptance.py": "abfa936334f48d9677b083a92bcc1ed62e1342298315ea6139f840f2c4d5f903",
@@ -1004,7 +1004,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_access_ssh_https.txt",
-        "log_sha256": "fc42e449f096e77c5b4271df3b0a4c3161eba11d0436be97d1aa44342089803a"
+        "log_sha256": "64f247a45cd02c1fed7b5770f893134f1a6c77546edfeff655ae1ffc8a7a0243"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1013,7 +1013,7 @@
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/access.js": "1c51b4c95a651b9373fa23c6e5fef39299bd9c6dd73a80451aefe5c0753c3e77",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "scripts/tests/test_owner_access_acceptance.py": "218572960927bd122cd8bda101e1b1a49ef69c1810abcc32bd55196e91e2e9c9",
         "scripts/tests/fixtures/uci_access_sandbox.py": "dbb03ce1e5fdeea0ae9b3aed1a3677d8249336c137d5a036abd5314056a3a116",
         "scripts/uat/test-access-host.py": "e7a66da6a9298c0d95774507d3826872180b79b2a920bbb7068102a4062d8f3d"
@@ -1045,7 +1045,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_backup_restore.txt",
-        "log_sha256": "f7344f64d311296c409cd2169e67476b031bc54742d22b2e83361e419fd4806b"
+        "log_sha256": "29082e4770789280f9682b1152d1ba8b7ee754a153e65c583c31118d6ad53d7c"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1056,7 +1056,7 @@
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
         "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
       },
@@ -1089,12 +1089,12 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_cron_scheduler.txt",
-        "log_sha256": "61842644ec20c7eaa3ccdeedc486d9ff796fc93f63434f37fdb9d8abd9401f70"
+        "log_sha256": "7806768f8a86c22b8e85ca9c1405d1620cfa281b549d79949663256929097682"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron.awk": "3014e3bbbe1de66f01c29e2792049d4931f36a4463c5bbe51108b18620aafeff",
@@ -1132,7 +1132,7 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_ipv6_guarded_settings_toggle.txt",
-        "log_sha256": "0cbc5324e93f5075c02b3752c2f6d57e0b96ed3ec7b0838bfdf540cb0a56450e"
+        "log_sha256": "beb4b94124ce3c33d6273bcce2f2db982c288e69caeb38048fc728fe99db4781"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
@@ -1143,8 +1143,8 @@
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/libexec/rpcd/veci2-ipv6": "038862684426c507120a1e40b22d2f7016fcc57da08ce542c53bd73667c7329b",
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/libexec/rpcd/veci2-ra": "0c1797aabfd2c7e343e42afe5d96dae74e418bc2d3a637e1b010be264369c273",
         "rebuild/veci-v2/packages/veci-v2-ipv6/files/usr/share/rpcd/acl.d/veci-v2-ipv6.json": "eb74a43c6b3cb8364ee7ada9c910c7840f5b6d08314b1821020ea7158c89a455",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "scripts/tests/test_owner_ipv6_native_acceptance.py": "6626c148d389271f9071142e06b3c0897602a5ddac40bb5a75f78db777dbe0d7",
         "scripts/tests/test_veci_v2_ipv6_simple_menu.py": "af915af07a85e972b567e979d147fbfecdb7f52b5c0316e6f57157706b790f55",
@@ -1284,16 +1284,16 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_manual_sysupgrade.txt",
-        "log_sha256": "6c0685aa66144041ef3f6c5c6024f942f95630c659a2b4e91b25d2ef94ba5add"
+        "log_sha256": "603accf1a0b000541e7cbadb819ecd9b05949ef22557d3ecba584b5c91629d6c"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image": "4c674c92aba523f35af0501315fb7e817a0039c0b0bc30305525736732bff19d",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy": "90eb2f545a7c2377e48365bb5bfe046b1eb104476d4d49e08f53598136f1218e",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "scripts/tests/test_verify_veci_image.py": "2c3e1ba1e16bb1567a3de2e042e44fd58d21e512ad2787969bc5078c20ead5de",
         "scripts/tests/test_veci_update_policy.py": "d989fb51592d63731d0b7c3eecd9a51e099385339da91894d2b05c0c5f401db6",
         "scripts/tests/test_veci_single_firmware_update_ui.py": "3cfd99b13f701935003dd473f779b7c0c77e801d5515234dff25b8801d6ce396",
@@ -1362,14 +1362,14 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/system_signed_github_ota.txt",
-        "log_sha256": "047e37d7057deab3d74dc02c1787ca66cc4c34bb82b82497913e72f09b6e22dc"
+        "log_sha256": "8f67e5aab00aa638469cb630d7a03545e1a8aa019098a752c3928b2e5ab259aa"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image": "4c674c92aba523f35af0501315fb7e817a0039c0b0bc30305525736732bff19d",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy": "90eb2f545a7c2377e48365bb5bfe046b1eb104476d4d49e08f53598136f1218e",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "rebuild/veci-v2/ci/stage-v2-source.sh": "864a4a69bbd012645934a5b4db0e6fd928ed972ed58019bc9ca0e02606a16e32",
         "scripts/tests/test_veci_v2_firmware_channel.py": "619af3d633cea9fd0f7763e0d821b5b854dd21a2f1199c15f1b8ed433d1e93e8",
         "scripts/tests/test_verify_veci_image.py": "2c3e1ba1e16bb1567a3de2e042e44fd58d21e512ad2787969bc5078c20ead5de",
@@ -1474,13 +1474,13 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/ui_four_group_navigation.txt",
-        "log_sha256": "03f4ee2e85264c9bebc3f758c2d74f816112bed150f0e0e8a5fe592fb9af1d7b"
+        "log_sha256": "baab42700d4ee6cb3d12c99e0d1fa14ca9856327e6d9e2b77b9e21f32e1438be"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/veci-design.css": "70cd900592f4f6c4b3cc2dbba2c259bed543009b2c7e598fb7cbbfadf5da1670",
         "scripts/tests/test_veci_v2_contract.py": "a59f4edb7e2de31b742b2e3bc6719c3dcfd31d1f978de8f7f6c5157923cc708c",
         "scripts/tests/test_veci_ui_sessions.py": "a5d9bc884e4837b9501df77ea2903380ea99f471f10606471090d4ff00152b10",
@@ -1521,18 +1521,18 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/wifi_ap_2g.txt",
-        "log_sha256": "01c09e8ff5491367c035142309dd937fad9503c42e47ecd21238c0fdfdac74c9"
+        "log_sha256": "b43b7ff0bf8451e0ae1c5d04aa426788082abdf56ce8b70b671cb435023f9dc0"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "ebb4cc3191718402fb7a98b523ee665d713bdc4517bfe42512b322d16db31677",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
         "scripts/uat/test-wifi-name-host.py": "76d7f0d932668216f15f4d6dc3c4bbb9690624d1e99211d9c1b39dc26629c465",
         "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
@@ -1570,18 +1570,18 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/wifi_clients_access_control.txt",
-        "log_sha256": "01c09e8ff5491367c035142309dd937fad9503c42e47ecd21238c0fdfdac74c9"
+        "log_sha256": "b43b7ff0bf8451e0ae1c5d04aa426788082abdf56ce8b70b671cb435023f9dc0"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "ebb4cc3191718402fb7a98b523ee665d713bdc4517bfe42512b322d16db31677",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
         "scripts/uat/test-wifi-name-host.py": "76d7f0d932668216f15f4d6dc3c4bbb9690624d1e99211d9c1b39dc26629c465",
         "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
@@ -1619,18 +1619,18 @@
         "exit_code": 0,
         "hardware_uat": "not_run",
         "log_file": "docs/source-acceptance/wifi_survey_channel.txt",
-        "log_sha256": "01c09e8ff5491367c035142309dd937fad9503c42e47ecd21238c0fdfdac74c9"
+        "log_sha256": "b43b7ff0bf8451e0ae1c5d04aa426788082abdf56ce8b70b671cb435023f9dc0"
       },
       "scope": "source_verified_no_hardware_uat",
       "source_sha256": {
         "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
-        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "8904a72ed920bc190fddc6056354043bbe4dc8771686098aeac454ee3f3ff605",
+        "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "f6f7b8e0219a8ac6c3336b87eee7b67dc1c7ae9e011b3dbf564cd354abacabe8",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
         "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
         "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "ebb4cc3191718402fb7a98b523ee665d713bdc4517bfe42512b322d16db31677",
-        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "445ca0c230037e6bf2427afc10ebf8028dec162069970468b514d4e5183870cf",
+        "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "9a9365075a0fd5070990df70576cf13b9f379b51359bab585d22fb34e67b1ec0",
         "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
         "scripts/uat/test-wifi-name-host.py": "76d7f0d932668216f15f4d6dc3c4bbb9690624d1e99211d9c1b39dc26629c465",
         "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",

@@ -6,6 +6,6 @@ test_updates_failures_distinguish_no_network_from_bad_manifest (test_veci_single
 test_manual_and_release_identity (test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 4.454s
+Ran 6 tests in 4.959s
 
 OK

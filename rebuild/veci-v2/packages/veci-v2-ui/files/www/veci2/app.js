@@ -313,6 +313,7 @@ function showLogin() {
   globalThis.VeciAccess?.reset();
   globalThis.VeciRa?.reset?.();
   globalThis.VeciWifiControls?.reset?.();
+  ++wifiActivationGeneration;
   wifiActivationBusy = false;
   el('wifi-activate-ap').disabled = true;
   el('wifi-activate-status').textContent = 'Login diperlukan.';
@@ -706,15 +707,17 @@ async function refreshHealth() {
 // A single opt-in activation path. Credential saves never reload radio.
 // Source-only until on-router and browser UAT; never promise external beacon.
 let wifiActivationBusy = false;
+let wifiActivationGeneration = 0;
 async function refreshWifiActivation() {
   if (!sid || wifiActivationBusy) return;
+  const generation = ++wifiActivationGeneration;
   const current = sid;
   const button = el('wifi-activate-ap');
   const status = el('wifi-activate-status');
   button.disabled = true;
   try {
     const data = await rpc('veci.v2.wifi','activationStatus',{},current,8500);
-    if (sid !== current) return;
+    if (sid !== current || generation !== wifiActivationGeneration) return;
     if (data.ok !== true) throw Error(data.error || 'Status aktivasi tidak tersedia');
     const phase = String(data.phase || 'idle');
     if (phase === 'prepared_next_reboot') {
@@ -734,7 +737,7 @@ async function refreshWifiActivation() {
     }
     button.disabled = data.eligible !== true;
   } catch (error) {
-    if (sid === current) status.textContent = 'Status aktivasi gagal dibaca: ' +
+    if (sid === current && generation === wifiActivationGeneration) status.textContent = 'Status aktivasi gagal dibaca: ' +
       String(error.message || 'unknown') + '. Jangan jalankan ulang otomatis.';
   }
 }
@@ -748,6 +751,7 @@ async function requestWifiActivation() {
     'radio restart atau reboot otomatis. ' +
     'Reboot manual terpisah lewat kabel LAN diperlukan sesudahnya.'
   )) return;
+  const generation = ++wifiActivationGeneration;
   wifiActivationBusy = true;
   button.disabled = true;
   const current = sid;
@@ -756,20 +760,21 @@ async function requestWifiActivation() {
   try {
     const response = await rpc('veci.v2.wifi','activateAp',
       {confirmation:'PREPARE_WPA2_AP_NEXT_BOOT'},current,10000);
-    if (sid !== current) return;
+    if (sid !== current || generation !== wifiActivationGeneration) return;
     if (response.ok !== true || response.queued !== true)
       throw Error(response.error || 'Permintaan ditolak');
     status.textContent = 'Permintaan diterima. Tidak ada aktivasi radio otomatis; memeriksa hasil simpan...';
     for (let attempt = 0; attempt < 5; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 1000));
-      if (sid !== current) return;
+      if (sid !== current || generation !== wifiActivationGeneration) return;
       let outcome;
       try { outcome = await rpc('veci.v2.wifi','activationStatus',{},current,8500); }
       catch (error) {
+        if (sid !== current || generation !== wifiActivationGeneration) return;
         status.textContent = 'Koneksi GUI terputus saat aktivasi. Jangan mengulangi perintah; periksa router lewat kabel LAN.';
         return;
       }
-      if (sid !== current) return;
+      if (sid !== current || generation !== wifiActivationGeneration) return;
       if (outcome.ok !== true) throw Error(outcome.error || 'Status tidak tersedia');
       const phase = String(outcome.phase || 'idle');
       if (phase === 'prepared_next_reboot') {
@@ -785,11 +790,13 @@ async function requestWifiActivation() {
     }
     status.textContent = 'Hasil penyimpanan belum terkonfirmasi. Jangan kirim permintaan kedua.';
   } catch (error) {
-    if (sid === current) status.textContent = 'Aktivasi tidak terkonfirmasi: ' +
+    if (sid === current && generation === wifiActivationGeneration) status.textContent = 'Aktivasi tidak terkonfirmasi: ' +
       String(error.message || 'unknown') + '. Periksa status sebelum bertindak lagi.';
   } finally {
-    wifiActivationBusy = false;
-    if (sid === current) void refreshWifiActivation();
+    if (generation === wifiActivationGeneration) {
+      wifiActivationBusy = false;
+      if (sid === current) void refreshWifiActivation();
+    }
   }
 }
 
