@@ -20,7 +20,16 @@ handle_submit:function(){
     if(!result||result.code!=='1'||typeof result.data!=='string')throw Error();
     if(tool==='wget'){
       if(result.source!=='usb0_https'||typeof result.verified!=='boolean'||result.arbitrary_url_supported!==false)throw Error();
-      this.log_info=[result.verified?'LTE HTTPS verified.':'LTE HTTPS unverified.',result.data];
+      const explanations={
+        verified_public_https_and_dns:'DNS dan HTTPS publik melalui LTE berhasil.',
+        hostname_dns_or_endpoint_unavailable:'HTTPS lewat alamat IP berhasil. Pemeriksaan nama host atau endpoint belum berhasil.',
+        modem_connected_public_unavailable:'Modem merespons secara lokal. HTTPS publik belum berhasil. Periksa kuota atau layanan data operator.',
+        public_and_modem_unavailable:'Modem lokal dan HTTPS publik belum dapat dikonfirmasi.',
+        lte_interface_unavailable:'Antarmuka LTE belum tersedia.'
+      };
+      if(!Object.prototype.hasOwnProperty.call(explanations,result.reason) ||
+          result.verified !== (result.reason==='verified_public_https_and_dns'))throw Error();
+      this.log_info=[explanations[result.reason]];
     }else{
       if(!Number.isInteger(result.exit_code)||result.exit_code<0||result.exit_code>255)throw Error();
       this.log_info=['Exit code: '+result.exit_code,...result.data.split('\n')];
