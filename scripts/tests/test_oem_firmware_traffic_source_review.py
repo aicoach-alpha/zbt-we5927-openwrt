@@ -10,12 +10,14 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const c=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'));
 (async()=>{
  for (const x of [{code:'-6',release_status:'unverified',install_allowed:false,catalog_verified:false},{code:'-6',release_status:'unverified',install_allowed:true,catalog_verified:false},{code:'-6',release_status:'unverified',install_allowed:false,catalog_verified:true},{code:'-6',release_status:'unverified',install_allowed:false,catalog_verified:false,url:'unexpected'},null]){
-  const calls=[],v={...c.data(),$bus:{emit(){}},$req:{get:async p=>{calls.push(p);return p.includes('get_sys_version')?{code:'1',sysversion:'25.12.6'}:x;},post(){throw Error('mutation forbidden')}}};
+  for(const rejected of [false,true]) {
+  const calls=[],v={...c.data(),$bus:{emit(){}},$req:{get:async p=>{calls.push(p);if(p.includes('get_sys_version'))return {code:'1',sysversion:'25.12.6'};if(rejected)throw x;return x;},post(){throw Error('mutation forbidden')}}};
   c.created.call(v);await Promise.resolve();await Promise.resolve();
   assert.deepEqual(calls,['/webapi?op=get_sys_version','/webapi?op=online_upgrade_check']);
   assert.equal(v.version,'25.12.6');
   assert.equal(v.catalog.includes('Belum ada katalog'),!!x&&x.install_allowed===false&&x.catalog_verified===false&&!x.url);
   const html=JSON.stringify(c.render.call(v,(...a)=>a));assert(html.includes('/oem-tools/#firmware-image')&&html.includes('terkunci'));assert(!html.includes('url_upgrade')&&!html.includes('online_upgrade_apply'));
+  }
  }
 })().catch(e=>{console.error(e);process.exit(1)});
 """
