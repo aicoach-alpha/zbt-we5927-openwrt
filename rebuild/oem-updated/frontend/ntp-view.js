@@ -5,11 +5,11 @@
  deactivated(){this.invalidate();},
  beforeDestroy(){this.invalidate();},
  methods:{
-  invalidate(){this.epoch++;this.snapshot=null;this.primary='';this.secondary='';this.busy=false;},
+  invalidate(){this.epoch++;this.message='';this.snapshot=null;this.primary='';this.secondary='';this.busy=false;},
   refresh(){
    if(this.busy)return;
    this.invalidate();const epoch=this.epoch;this.busy=true;
-   return Promise.resolve().then(()=>this.$req.get('/webapi?op=get_ntp')).then(r=>{
+   return Promise.resolve().then(()=>{if(epoch===this.epoch)return this.$req.get('/webapi?op=get_ntp');}).then(r=>{
     if(epoch!==this.epoch)return;
     const flag=v=>v==='0'||v==='1';
     if(!r||r.code!=='1'||!flag(r.enable_ntp_client)||!flag(r.enable_ntp_server)||typeof r.timezone!=='string'||!r.timezone||typeof r.server_primary!=='string'||typeof r.server_secondary!=='string')throw Error('Invalid NTP state');

@@ -19,6 +19,9 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
  await v.refresh();const canceled=v.save();v.invalidate();await canceled;assert.equal(posts.length,1);
  response=row;await v.refresh();v.primary='pool.example.com';let save=v.save();await Promise.resolve();resolve({code:'1'});await save;assert.equal(v.snapshot,null);assert(v.message.includes('not confirmed'));
  await v.refresh();v.primary='pool.example.com';save=v.save();await Promise.resolve();response={...row,server_primary:'pool.example.com',enable_ntp_client:'1'};resolve({code:'1'});await save;assert.equal(v.snapshot.client,'1');assert.equal(v.primary,'pool.example.com');assert(v.message.includes('read back'));
+ let reads=0;const get=v.$req.get;v.$req.get=async()=>{reads++;return response};
+ const abandoned=v.refresh();c.deactivated.call(v);await abandoned;
+ assert.equal(reads,0);assert.equal(v.message,'');v.$req.get=get;
  response={code:'-4'};await v.refresh();assert.equal(v.snapshot,null);
  v.$req.get=()=>new Promise(r=>resolve=r);const q=v.refresh();await Promise.resolve();v.invalidate();resolve(row);await q;assert.equal(v.snapshot,null);
 })().catch(e=>{console.error(e);process.exit(1)});

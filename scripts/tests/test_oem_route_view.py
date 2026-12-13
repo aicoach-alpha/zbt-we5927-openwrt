@@ -16,7 +16,12 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
  resolve({code:'1'});await p;assert.equal(v.busy,false);
  const del=v.remove(row);await Promise.resolve();assert.equal(posts.length,2);assert.equal(posts[1][1].confirmation,'DELETE_ROUTE');
  resolve({code:'-4'});await del;assert.equal(v.revision,'');
- response={code:'-4'};await v.refresh();assert.equal(v.rows.length,0);assert.equal(v.revision,'');v.save();assert.equal(posts.length,2);
+ await v.refresh();const canceled=v.remove(row);c.deactivated.call(v);await canceled;assert.equal(posts.length,2);assert.equal(v.revision,'');
+ c.activated.call(v);await v._reading;const sent=v.remove(row);await Promise.resolve();assert.equal(posts.length,3);
+ c.deactivated.call(v);c.activated.call(v);assert(v.busy);assert.equal(v.revision,'');
+ response={...response,revision:'b'.repeat(64)};resolve({code:'1'});await sent;
+ assert.equal(v.revision,response.revision);assert.equal(v.busy,false);assert.equal(v.message,'');
+ response={code:'-4'};await v.refresh();assert.equal(v.rows.length,0);assert.equal(v.revision,'');v.save();assert.equal(posts.length,3);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(['node','-e',js,str(P)],check=True,timeout=5)
