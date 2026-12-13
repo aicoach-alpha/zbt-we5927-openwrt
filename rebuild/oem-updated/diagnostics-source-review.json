@@ -12,7 +12,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b731080f765b47d6fb86cea216efb8e5867759b58f82b4fbd9e536c4dd30c0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f4576d43fdeb82816fcca1e9aec0007ae9969c2232ed33cfaabf348c52e33d84",
     "rebuild/oem-updated/backend/diagnostics-adapter.sh": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/check_build_config.py": "1ff0184b773dde56139b12032b95d8fd8180d7df2cfce9849a52d0ce7930909f",
@@ -29,11 +29,11 @@
     "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py": "be49941870eee38ac5cf9b77a35a111586db79c79be17cb1b43757ed8bd02743"
   },
   "logs": {
-    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "b262b91e14804ee162e0115420d6b81eea664ed2df33085be5758a38eb6e03ff",
-    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "c403f8899c270dcb499d81c4810f0d4eb891f3cefd1e4e6c42e3e25c0a22fdaa",
-    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "c343150fc68a33b27bdde7a1f0645243f85ea2eb75af10cff2afc37623352eb2",
-    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "19ee504c11f7b1ac88fd3b42681a689a831af668d159cce2864a4504a36d680f",
-    "docs/oem-source-acceptance/diagnostics-20261209/ui.txt": "a81a62904f43c77c9ede3e4f4219d467c45229f019b4fb71d994d49a32134686"
+    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "2838fbd0b17112e166ceb93e529dc39959771641e5dd59e63904d9cb7886985c",
+    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "040373fe13d3065b9adb42fc6d783c8fed7347b9a5768f8c1baed4b8d9cf56e0",
+    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "b3e732ab2481323be010bc25733a72d707ac453e1aca6aacb903409d2a59e757",
+    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "83f9455c5055bf4eca3a959be118a5adba3c4eb21249d1a8fad803444c5814df",
+    "docs/oem-source-acceptance/diagnostics-20261209/ui.txt": "c0cc34c25d20502179821d74ac2e4ccc633a7dde53b0c142ad39985865cfa132"
   },
-  "source_base_commit": "ea520fa276067d44e57c8300c1744a0afabf7d57"
+  "source_base_commit": "7a2991a98990d672d6e70a8b11d70bd1e192b438"
 }

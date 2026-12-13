@@ -5,7 +5,7 @@
     "get_web_msg",
     "get_wifi_guest"
   ],
-  "legacy_sha256": "4e2fcfa89cd28457a38bb70179a646f89984dbb312021d182e4b4f8bfee04cd8",
+  "legacy_sha256": "c38e4f21f81edf97f829e76ee8071d182183b049981d5cb1b35d0b4ae865e00c",
   "adapters": {
     "read": {
       "layout": [
@@ -698,7 +698,7 @@
     "files/www/assets/js/chunk-2d2266bc.9711a822.js": "6916a11d0a4c11d57a33a4578849924db25efb2b597258ab8584bf79746e61a7",
     "files/www/assets/js/chunk-2d228ff9.2e04f036.js": "ece365c9f9c5b9a535b2c204ef32e2faea353406de8e6083399514421475217a",
     "files/www/assets/js/chunk-2d229223.56e70bf7.js": "01fd381d405103824c5852587c88c60a6dfb0a260cce5ed96ea45e75924e3ac8",
-    "files/www/assets/js/chunk-2d22c110.8a7728fb.js": "03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861",
+    "files/www/assets/js/chunk-2d22c110.8a7728fb.js": "f246e11e1eb73065aebd05e8cd4a2b8d20c93321e57dff45045de4ba01a6c134",
     "files/www/assets/js/chunk-2d231577.451ed229.js": "b2b47e7475327d1c2951c5a4c9dcb630034302972cd21d5b2b866e9d60b447d0",
     "files/www/assets/js/chunk-2d2389db.4b77ca4c.js": "ae524b59696bfa19252890d3ef28b7ff2cbbb5d98f29fa32f5b848a22028d544",
     "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js": "dd46d00a234075fc7674105d365a6f15bc5cced253eaf7c222b887395b845eff",
@@ -707,7 +707,7 @@
     "files/www/assets/js/chunk-35f2fde8.10293474.js": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923",
     "files/www/assets/js/chunk-370d98c8.4e937c0e.js": "c73debca9182a26516fa1111f41c80233081ac66f286b1d607ad2f8936cbb3cb",
     "files/www/assets/js/chunk-3f852184.f3bb6d12.js": "41740b66dc476599af3d245d760fc269c68a2bc6be41a0414b5e51239e8b27c1",
-    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": "3d7cf5a7f6efb5cfc6f86a901f1a50711bc3992cc776b4d8ca5deb4a15e8dd33",
+    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": "c14988ef8823400665133985a7bb778522325f2f0c3dbe485d237ca887a44d89",
     "files/www/assets/js/chunk-5eec3b63.ab3cc2c2.js": "02a23a290401d1ceb1ec90273bdfbb85c191f0fe7fefb9f888d29af7d4567541",
     "files/www/assets/js/chunk-65a398f0.81d8f32f.js": "7572ba78bee2aec1013722c7123542c9f829621a1f91355157d0b028f57e21a2",
     "files/www/assets/js/chunk-67a9aa7e.bc7a8d2d.js": "0cb05e183cfa5ad6426768c4646195b9975adee243abf9f635fe3608b4716c89",
