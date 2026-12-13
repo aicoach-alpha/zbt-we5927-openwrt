@@ -1,0 +1,9 @@
+test_discovery_and_status_never_create_session (test_native_pppoe_provider.NativePppoeProvider.test_discovery_and_status_never_create_session) ... ok
+test_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok
+test_stage_and_gateway (test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway) ... ok
+test_status_truth_and_lifecycle (test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 6.468s
+
+OK

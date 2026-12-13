@@ -1,0 +1,8 @@
+test_stage_and_gateway (test_oem_mesh_exact_scope.MeshScope.test_stage_and_gateway) ... ok
+test_native_mesh_export_and_fail_closed (test_oem_mesh_view_staged.MeshView.test_native_mesh_export_and_fail_closed) ... ok
+test_mesh_driver_inventory (test_oem_network_reads.NetworkReads.test_mesh_driver_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.267s
+
+OK

@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import sys
 from pathlib import Path
 
@@ -30,7 +31,29 @@ ELIGIBLE={
  "smb-inventory":("get_samba_info",),
  "wan-read":("get_wan_config",),
  "pppoe-status":("get_pppoe_status",),
+ "route-read":("get_static_route",),
+ "imei":("get_imei",),
+ "dashboard-current":("get_system_status","app_home","home_json","get_log_list"),
+ "monitor":("get_port","get_network_topology","get_wan_traffic","get_lan_status","get_wan_status"),
 }
+# Monitor predates the combined stage receipt. Anchor the reviewed combined
+# stage and its exact migrated scope to the immutable, CI-verified baseline.
+MONITOR_BASELINE_PROOF="f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e"
+MONITOR_BASELINE_SCOPE="db91c4496223f3036a8d04dc62c9ffb7b94225ae1b2ef1316f657eb382c9725a"
+NEW_SCOPES=frozenset(("route-read","imei","dashboard-current","monitor"))
+EXTRA_TESTS={"dashboard-current":("test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle",)}
+CLIENT_DEPENDENT=frozenset(("dashboard-current",))
+
+def historical_stage_hash(root,legacy,scope):
+    if PROOF in legacy["source_sha256"]:
+        return legacy["source_sha256"][PROOF]
+    if scope.name=="monitor" and sha(read(root,scope.receipt))==MONITOR_BASELINE_SCOPE:
+        return MONITOR_BASELINE_PROOF
+    raise ValueError("no reviewed combined baseline for scope")
+
+def fingerprint(value):
+    return sha(json.dumps(value,sort_keys=True,separators=(",",":")).encode())
+
 
 def read(root,name):
     p=root/name
@@ -58,7 +81,16 @@ def parse_log(log):
         raise ValueError("incomplete replay log")
     return actual
 
-def required_tests(root,legacy):
+def check_extra_inputs(root,legacy,scope):
+    if scope.name=="imei":
+        native="source/we5927-lte/files/usr/sbin/we5927-lte"
+        compatibility="files/usr/sbin/we5927-lte"
+        # The RNDIS test executes the compatibility copy; pin it to the
+        # reviewed native source, rather than relying on a partial archive.
+        if sha(read(root,native))!=legacy["source_sha256"][native] or read(root,compatibility)!=read(root,native):
+            raise ValueError("IMEI/RNDIS compatibility source differs from reviewed native source")
+
+def required_tests(root,legacy,scope=None):
     out=[]
     for name,digest in sorted(legacy["logs"].items()):
         raw=read(root,name)
@@ -69,6 +101,11 @@ def required_tests(root,legacy):
                 raise ValueError("replay test source drift: "+source)
             if test not in out:out.append(test)
     if not out:raise ValueError("no replay tests")
+    if scope is not None:
+        check_extra_inputs(root,legacy,scope)
+        for test in EXTRA_TESTS.get(scope.name,()):
+            read(root,"scripts/tests/"+test.split(".")[0]+".py")
+            if test not in out:out.append(test)
     return sorted(out)
 
 def stage_delta(root,historic_source,historic_text,current,reference):
@@ -108,7 +145,7 @@ def scope_valid(root,legacy,scope,reference,current):
                 or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run"
                 or r["flash_allowed"] is not False
                 or sha(old)!=legacy["source_sha256"][str(STAGER)]
-                or sha(historical)!=legacy["source_sha256"][PROOF]
+                or sha(historical)!=historical_stage_hash(root,legacy,scope)
                 or r["after_stage_sha256"]!=sha(read(root,PROOF))
                 or r["client_source_sha256"]!=sha(read(root,CLIENT_SOURCE))
                 or r["changed_assets"]!=stage_delta(root,old,historical,current,reference)
@@ -124,12 +161,35 @@ def scope_valid(root,legacy,scope,reference,current):
                     or any(not isinstance(reuse[k],str) or not re.fullmatch(r"[0-9a-f]{64}",reuse[k])
                            for k in ("prior_receipt_sha256","prior_stage_sha256","original_test_stage_sha256"))):
                 return False
-        expected=required_tests(root,legacy)
+        expected=required_tests(root,legacy,scope)
+        bound=row.get("dependency_sha256")
+        # Old six-scope, actual fresh evidence remains readable. Any new
+        # scope or rebound evidence must carry a checked dependency binding.
+        if bound is not None or scope.name in NEW_SCOPES or reuse is not None:
+            if bound!=fingerprint(dependency_identity(root,scope,legacy,current)):
+                return False
         log=read(root,LOG_DIR+"/"+scope.name+".txt")
         return (row["test_ids"]==expected and row["log_sha256"]==sha(log)
                 and sorted(parse_log(log.decode()))==expected)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError,UnicodeError):
         return False
+
+def write_receipt(output,record):
+    # Atomic publication: retain the last valid receipt even if a later
+    # native test is interrupted while updating the evidence directory.
+    path=output/"passive-stage-replay.json"
+    temp=output/".passive-stage-replay.json.tmp"
+    with temp.open("w") as f:
+        f.write(json.dumps(record,indent=2)+"\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(temp,path)
+
+def terminate(signum,frame):
+    # The owned bounded_test process group is cleaned by its BaseException
+    # handler; the native slot context manager also releases its lock.
+    raise SystemExit(128+signum)
+
 
 def run(base,root,old_package,new_package,vendor,output,scope_names):
     """Run historical named tests against actual exact candidate package.
@@ -140,7 +200,7 @@ def run(base,root,old_package,new_package,vendor,output,scope_names):
     from scoped_stage_receipt import SCOPES, valid as scoped_valid
     from adapter_development import bounded_test
     from exact_stage_receipt import inventory
-    if not scope_names or set(scope_names)-set(ELIGIBLE):
+    if set(scope_names)-set(ELIGIBLE):
         raise ValueError("unregistered passive scope")
     old=capture(old_package,vendor,base);new=capture(new_package,vendor,root)
     if old!=load(base,PROOF) or new!=load(root,PROOF):
@@ -154,21 +214,39 @@ def run(base,root,old_package,new_package,vendor,output,scope_names):
        "after_stage_sha256":sha(read(root,PROOF)),"client_source_sha256":sha(read(root,CLIENT_SOURCE)),
        "changed_assets":delta,"scopes":{},"hardware_uat":"not_run","browser_uat":"not_run","flash_allowed":False}
     output.mkdir(parents=True,exist_ok=False)
-    env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",VECI_TEST_OEM_STAGED=str(new_package))
+    if (root/REPLAY).is_file():
+        previous=load(root,REPLAY)
+        for scope in SCOPES:
+            if scope.name not in ELIGIBLE or scope.name in scope_names:
+                continue
+            legacy=load(root,scope.legacy)
+            if scope_valid(root,legacy,scope,REFERENCE,new) and scoped_valid(root,legacy,REFERENCE,scope):
+                r["scopes"][scope.name]=previous["scopes"][scope.name]
+                (output/(scope.name+".txt")).write_bytes(read(root,LOG_DIR+"/"+scope.name+".txt"))
+                print(scope.name,"PRESERVED","executed",0,flush=True)
+    env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",VECI_TEST_OEM_STAGED=str(new_package),VECI_TEST_OEM_REFERENCE=str(vendor))
     env["PYTHONPATH"]=os.pathsep.join((str(root/"scripts/tests"),str(root/"rebuild/oem-updated")))
     def identity():
         # Exact source inputs throughout the replay, including shared native
         # fixtures, not just the test file or mtime. Evidence is external.
-        return {p:inventory(root/p) for p in ("rebuild","source","scripts","docs",".github")}
+        return inventory(root)
     inputs=identity()
+    # Persist already valid rows before attempting a new scope. A failed
+    # scope never destroys existing candidate evidence.
+    write_receipt(output,r)
     for scope in SCOPES:
         if scope.name not in scope_names:continue
-        legacy=load(root,scope.legacy)
-        if legacy!=load(base,scope.legacy) or read(root,scope.receipt)!=read(base,scope.receipt):
-            raise ValueError("original receipt drift: "+scope.name)
-        if not scoped_valid(base,legacy,REFERENCE,scope):
-            raise ValueError("historical scope not valid: "+scope.name)
-        tests=required_tests(root,legacy)
+        try:
+            legacy=load(root,scope.legacy)
+            if legacy!=load(base,scope.legacy) or read(root,scope.receipt)!=read(base,scope.receipt):
+                raise ValueError("original receipt drift")
+            if not scoped_valid(base,legacy,REFERENCE,scope):
+                raise ValueError("historical scope not valid")
+            tests=required_tests(root,legacy,scope)
+            dependency_identity(root,scope,legacy,new)
+        except (OSError,ValueError,KeyError,TypeError,AttributeError):
+            print(scope.name,"REVIEW_REQUIRED: missing or changed scope input",flush=True)
+            continue
         rc,log=bounded_test([sys.executable,"-m","unittest","-v",*tests],root,env,native=True)
         path=output/(scope.name+".txt");path.write_text(log)
         try:passed=rc==0 and sorted(parse_log(log))==tests
@@ -179,9 +257,10 @@ def run(base,root,old_package,new_package,vendor,output,scope_names):
             r["scopes"][scope.name]={"operations":sorted(scope.operations),"exit_code":rc,
                 "test_ids":tests,"log_sha256":sha(path.read_bytes()),
                 "legacy_sha256":sha(read(root,scope.legacy)),
-                "scoped_sha256":sha(read(root,scope.receipt))}
+                "scoped_sha256":sha(read(root,scope.receipt)),
+                "dependency_sha256":fingerprint(dependency_identity(root,scope,legacy,new))}
         print(scope.name,"PASS" if passed else "FAIL","tests",len(tests),"exit",rc,flush=True)
-        (output/"passive-stage-replay.json").write_text(json.dumps(r,indent=2)+"\n")
+        write_receipt(output,r)
     return r
 
 def dependency_identity(root,scope,legacy,stage):
@@ -189,7 +268,7 @@ def dependency_identity(root,scope,legacy,stage):
     not an input of these explicitly registered passive scopes."""
     from scoped_stage_receipt import ADAPTERS, adapter_scope
     excluded={str(STAGER),PROOF}
-    excluded_stage={CLIENT}
+    excluded_stage=set() if scope.name in CLIENT_DEPENDENT else {CLIENT}
     adapters={}
     for variant,groups in scope.groups:
         excluded.add(str(ADAPTERS[variant][0]))
@@ -201,7 +280,10 @@ def dependency_identity(root,scope,legacy,stage):
             "deps":{p:sha(read(root,p)) for p in sorted(set(legacy["source_sha256"])|set(legacy["logs"])) if p not in excluded},
             "adapters":adapters,
             "stage":{p:h for p,h in stage["files"].items() if p not in excluded_stage},
-            "tests":required_tests(root,legacy)}
+            "tests":required_tests(root,legacy,scope),
+            "extra_test_sources":{t:sha(read(root,"scripts/tests/"+t.split(".")[0]+".py"))
+                                  for t in EXTRA_TESTS.get(scope.name,())},
+            "client_source":sha(read(root,CLIENT_SOURCE)) if scope.name in CLIENT_DEPENDENT else None}
 
 def rebind(base,prior_root,root,old_package,prior_package,new_package,vendor,output,scope_names):
     """Reuse only real, previously validated logs for byte-identical scope
@@ -239,6 +321,7 @@ def rebind(base,prior_root,root,old_package,prior_package,new_package,vendor,out
             print(scope.name,"REPLAY_REQUIRED",flush=True)
             continue
         row=dict(prior["scopes"][scope.name])
+        row["dependency_sha256"]=fingerprint(dependency_identity(root,scope,legacy,new))
         row["reuse"]={"prior_receipt_sha256":sha(read(prior_root,REPLAY)),
                       "prior_stage_sha256":sha(read(prior_root,PROOF)),
                       "original_test_stage_sha256":row.get("reuse",{}).get("original_test_stage_sha256",prior["after_stage_sha256"]),
@@ -246,23 +329,35 @@ def rebind(base,prior_root,root,old_package,prior_package,new_package,vendor,out
         (output/(scope.name+".txt")).write_bytes(read(prior_root,LOG_DIR+"/"+scope.name+".txt"))
         r["scopes"][scope.name]=row
         print(scope.name,"REUSED","tests",len(row["test_ids"]),"executed",0,flush=True)
-    (output/"passive-stage-replay.json").write_text(json.dumps(r,indent=2)+"\n")
+    write_receipt(output,r)
     return r
 
 if __name__=="__main__":
+    signal.signal(signal.SIGTERM,terminate)
+    signal.signal(signal.SIGINT,terminate)
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("base","root","old_package","new_package","vendor","output"):
         p.add_argument(name,type=Path)
-    p.add_argument("--scopes",nargs="+",choices=sorted(ELIGIBLE),required=True)
+    selection=p.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--scopes",nargs="+",choices=sorted(ELIGIBLE))
+    selection.add_argument("--pending-passive",action="store_true",
+                           help="run only registered passive scopes without valid current evidence")
     p.add_argument("--reuse-from",type=Path)
     p.add_argument("--reuse-package",type=Path)
     a=p.parse_args()
     if bool(a.reuse_from)!=bool(a.reuse_package):
         p.error("--reuse-from and --reuse-package must be supplied together")
+    if a.pending_passive:
+        if a.reuse_from:p.error("--pending-passive is for actual candidate replay")
+        from scoped_stage_receipt import SCOPES, valid as scoped_valid
+        root=a.root.resolve()
+        a.scopes=[s.name for s in SCOPES if s.name in ELIGIBLE
+                  and not scoped_valid(root,load(root,s.legacy),REFERENCE,s)]
+        print("PENDING_PASSIVE",json.dumps(a.scopes),flush=True)
     if a.reuse_from:
         result=rebind(a.base.resolve(),a.reuse_from.resolve(),a.root.resolve(),
                       a.old_package.resolve(),a.reuse_package.resolve(),a.new_package.resolve(),
                       a.vendor.resolve(),a.output.resolve(),a.scopes)
     else:
         result=run(*(getattr(a,n).resolve() for n in ("base","root","old_package","new_package","vendor","output")),a.scopes)
-    raise SystemExit(0 if set(result["scopes"])==set(a.scopes) else 1)
+    raise SystemExit(0 if set(a.scopes).issubset(result["scopes"]) else 1)

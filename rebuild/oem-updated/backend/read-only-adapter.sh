@@ -544,16 +544,24 @@ case "$1" in
         ;;
     get_redirect_dnat)
         native="$(native_read veci.v2.firewall status)" || error "firewall provider unavailable"
-        (json_load "$native" && json_get_type typ forwards && [ "$typ" = array ]) || error "forward inventory invalid"
+        # Validate the complete array before emitting any observation.
+        count="$(json_load "$native" && json_get_type typ forwards && [ "$typ" = array ] &&
+            json_select forwards && json_get_keys keys &&
+            set -- $keys && [ "$#" -le 128 ] &&
+            for key in "$@"; do
+                json_get_type typ "$key" && [ "$typ" = object ] || exit 1
+            done && printf '%s' "$#")" || error "forward inventory invalid"
         revision="$(field '@.revision')" || error "firewall revision unavailable"
+        case "$revision" in ''|*[!0-9a-f]*) error "invalid firewall revision";; esac
+        [ "${#revision}" -eq 64 ] || error "invalid firewall revision"
         success "firewall redirect get success"
         json_add_string revision "$revision"
         json_add_array data
         idx=0; seen=" "
-        while [ "$idx" -lt 128 ]; do
+        while [ "$idx" -lt "$count" ]; do
             name="$(field "@.forwards[$idx].name" || true)"
             index="$(field "@.forwards[$idx].index" || true)"
-            [ -n "$name$index" ] || break
+            [ -n "$name$index" ] || error "invalid forward identity"
             if [ -n "$index" ]; then
                 case "$index" in 0|[1-9]|[1-9][0-9]|1[01][0-9]|12[0-7]) ;; *) error "invalid firewall index";; esac
                 case "$seen" in *" $index "*) error "duplicate firewall index";; esac
@@ -751,14 +759,22 @@ case "$1" in
         json_load "$inventory" || error "invalid service inventory"
         if json_get_type type openvpn; then [ "$type" = object ] || error "invalid OpenVPN inventory"; fi
         running=0
-        if json_select openvpn && json_select instances; then
-            json_get_keys instances
-            for instance in $instances; do
-                json_select "$instance" || error "invalid OpenVPN instance"
-                json_get_var live running
-                case "$live" in 1) running=1 ;; 0) ;; *) error "invalid OpenVPN process state" ;; esac
-                json_select ..
-            done
+        if json_select openvpn; then
+            if json_get_type type instances; then
+                [ "$type" = object ] || error "invalid OpenVPN instances"
+                json_select instances || error "invalid OpenVPN instances"
+                json_get_keys instances
+                for instance in $instances; do
+                    json_get_type type "$instance" || error "invalid OpenVPN instance"
+                    [ "$type" = object ] || error "invalid OpenVPN instance"
+                    json_select "$instance" || error "invalid OpenVPN instance"
+                    json_get_type type running || error "invalid OpenVPN process state"
+                    [ "$type" = boolean ] || error "invalid OpenVPN process state"
+                    json_get_var live running || error "invalid OpenVPN process state"
+                    case "$live" in 1) running=1 ;; 0) ;; *) error "invalid OpenVPN process state" ;; esac
+                    json_select ..
+                done
+            fi
         fi
         success "OpenVPN service process status"
         json_add_string openvpn_status "$running"
@@ -1093,24 +1109,29 @@ case "$1" in
         channel="$(get wireless.radio0.channel || true)"
         case "$country" in ''|[A-Z][A-Z]) ;; *) error "invalid configured country";; esac
         case "$channel" in ''|auto|[1-9]|1[0-4]) ;; *) error "invalid configured channel";; esac
-        (json_load "$native" && json_get_type typ channels && [ "$typ" = array ]) || error "live regulatory channels unavailable"
+        # Validate every member before constructing the response. A missing
+        # or malformed middle entry must not truncate a successful inventory.
+        json_load "$native" || error "live regulatory channels unavailable"
+        json_get_type typ channels && [ "$typ" = array ] || error "live regulatory channels unavailable"
+        json_select channels || error "live regulatory channels unavailable"
+        json_get_keys keys || error "live regulatory channels unavailable"
+        channels=""; seen=" "; count=0
+        for key in $keys; do
+            json_get_type typ "$key" && [ "$typ" = int ] || error "invalid native channel type"
+            json_get_var ch "$key" || error "invalid native channel"
+            case "$ch" in [1-9]|1[0-4]) ;; *) error "invalid native channel";; esac
+            case "$seen" in *" $ch "*) error "duplicate channel";; esac
+            count=$((count+1))
+            [ "$count" -le 14 ] || error "channel inventory oversized"
+            seen="$seen$ch "; channels="$channels $ch"
+        done
         success "get regulatory channels success"
         json_add_string country "$country"; json_add_string channel "$channel"
         json_add_array country_list
         [ -z "$country" ] || json_add_string "" "$country"
         json_close_array
         json_add_array channel_list
-        idx=0; seen=" "
-        while [ "$idx" -lt 14 ]; do
-            ch="$(field "@.channels[$idx]" || true)"
-            [ -n "$ch" ] || break
-            case "$ch" in [1-9]|1[0-4]) ;; *) error "invalid native channel";; esac
-            case "$seen" in *" $ch "*) error "duplicate channel";; esac
-            seen="$seen$ch "
-            json_add_string "" "$ch"
-            idx=$((idx+1))
-        done
-        [ -z "$(field '@.channels[14]' || true)" ] || error "channel inventory oversized"
+        for ch in $channels; do json_add_string "" "$ch"; done
         json_close_array
         ;;
     get_imei)

@@ -90,3 +90,51 @@ class PassiveReplay(unittest.TestCase):
         self.receipt["before_stage_text"]+="\n";self.write();self.assertFalse(self.disk_valid())
         self.receipt["before_stage_text"]=self.historical.decode()
         self.receipt["flash_allowed"]=True;self.write();self.assertFalse(self.disk_valid())
+
+class ExpansionInputs(unittest.TestCase):
+    def test_imei_compatibility_copy_must_be_identical(self):
+        import tempfile
+        from types import SimpleNamespace
+        from passive_stage_replay import check_extra_inputs,sha
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            native="source/we5927-lte/files/usr/sbin/we5927-lte"
+            compat="files/usr/sbin/we5927-lte"
+            data=b"reviewed native fixture"
+            for n in (native,compat):
+                p=root/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+            legacy={"source_sha256":{native:sha(data)}}
+            scope=SimpleNamespace(name="imei")
+            check_extra_inputs(root,legacy,scope)
+            (root/compat).write_bytes(b"drift")
+            with self.assertRaises(ValueError):check_extra_inputs(root,legacy,scope)
+            (root/compat).unlink()
+            with self.assertRaises(ValueError):check_extra_inputs(root,legacy,scope)
+    def test_dashboard_depends_on_client_and_has_extra_test(self):
+        from passive_stage_replay import CLIENT_DEPENDENT,EXTRA_TESTS
+        self.assertIn("dashboard-current",CLIENT_DEPENDENT)
+        self.assertEqual(len(EXTRA_TESTS["dashboard-current"]),1)
+        self.assertIn("ClientInventory",EXTRA_TESTS["dashboard-current"][0])
+    def test_older_monitor_has_exact_migrated_baseline(self):
+        import tempfile
+        from passive_stage_replay import historical_stage_hash,MONITOR_BASELINE_PROOF
+        from scoped_stage_receipt import MONITOR
+        from oem_receipt_fixture import baseline_root
+        import shutil
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);p=root/MONITOR.receipt;p.parent.mkdir(parents=True)
+            shutil.copyfile(baseline_root()/MONITOR.receipt,p)
+            self.assertEqual(historical_stage_hash(root,{"source_sha256":{}},MONITOR),MONITOR_BASELINE_PROOF)
+            p.write_bytes(p.read_bytes()+b"\n")
+            with self.assertRaises(ValueError):historical_stage_hash(root,{"source_sha256":{}},MONITOR)
+    def test_atomic_evidence_and_cancel_exit(self):
+        import tempfile,signal
+        from passive_stage_replay import write_receipt,terminate
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            write_receipt(root,{"scopes":{"passed":True}})
+            write_receipt(root,{"scopes":{"passed":True,"another":True}})
+            self.assertEqual(json.loads((root/"passive-stage-replay.json").read_text())["scopes"],{"passed":True,"another":True})
+            self.assertEqual(len(list(root.iterdir())),1)
+            with self.assertRaises(SystemExit) as err:terminate(signal.SIGTERM,None)
+            self.assertEqual(err.exception.code,143)

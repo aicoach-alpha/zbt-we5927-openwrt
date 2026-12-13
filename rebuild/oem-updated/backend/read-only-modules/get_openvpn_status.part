@@ -3,14 +3,22 @@
         json_load "$inventory" || error "invalid service inventory"
         if json_get_type type openvpn; then [ "$type" = object ] || error "invalid OpenVPN inventory"; fi
         running=0
-        if json_select openvpn && json_select instances; then
-            json_get_keys instances
-            for instance in $instances; do
-                json_select "$instance" || error "invalid OpenVPN instance"
-                json_get_var live running
-                case "$live" in 1) running=1 ;; 0) ;; *) error "invalid OpenVPN process state" ;; esac
-                json_select ..
-            done
+        if json_select openvpn; then
+            if json_get_type type instances; then
+                [ "$type" = object ] || error "invalid OpenVPN instances"
+                json_select instances || error "invalid OpenVPN instances"
+                json_get_keys instances
+                for instance in $instances; do
+                    json_get_type type "$instance" || error "invalid OpenVPN instance"
+                    [ "$type" = object ] || error "invalid OpenVPN instance"
+                    json_select "$instance" || error "invalid OpenVPN instance"
+                    json_get_type type running || error "invalid OpenVPN process state"
+                    [ "$type" = boolean ] || error "invalid OpenVPN process state"
+                    json_get_var live running || error "invalid OpenVPN process state"
+                    case "$live" in 1) running=1 ;; 0) ;; *) error "invalid OpenVPN process state" ;; esac
+                    json_select ..
+                done
+            fi
         fi
         success "OpenVPN service process status"
         json_add_string openvpn_status "$running"

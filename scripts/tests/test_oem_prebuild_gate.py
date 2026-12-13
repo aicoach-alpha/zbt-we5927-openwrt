@@ -563,8 +563,8 @@ class PrebuildGate(unittest.TestCase):
         self.assertTrue(accepted.issubset(check(self.m,self.a)[1]))
         for op,valid in (("get_static_route",route_read_review_valid),("set_static_dhcp",dhcp_reservation_review_valid)):
             row=self.a["operations"][op]
-            self.assertTrue(valid(op,row,self.a["reference_sha256"]))
-            self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"]))
+            self.assertTrue(valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
+            self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
         # Read-only evidence cannot authorize a write by itself.
         row=self.a["operations"]["set_static_route"]
         self.a["operations"]["set_static_route"]=row|{"candidate_review":"oem-route-read-source-review.v1"}
