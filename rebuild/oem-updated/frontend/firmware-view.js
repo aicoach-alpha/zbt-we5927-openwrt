@@ -8,10 +8,15 @@
       if (result && result.code === '1' && typeof result.sysversion === 'string')
         this.version = result.sysversion;
     }).catch(() => {});
-    this.$req.get('/webapi?op=online_upgrade_check').then(result => {
-      if (result && String(result.code) === '-6' && result.release_status === 'unverified' && result.install_allowed === false && result.catalog_verified === false && !result.url)
-        this.catalog = 'Belum ada katalog rilis OEM terverifikasi.';
-    }).catch(() => {});
+    // The stock transport rejects CGI replies with code -6, including a valid empty catalog.
+    const showCatalog = result => {
+      const noCatalog = result && (result.code === '-6' || result.code === -6) &&
+        result.release_status === 'unverified' && result.install_allowed === false &&
+        result.catalog_verified === false && !result.url;
+      this.catalog = noCatalog ? 'Belum ada katalog rilis OEM terverifikasi.' :
+        'Status katalog rilis OEM tidak dapat dikonfirmasi.';
+    };
+    this.$req.get('/webapi?op=online_upgrade_check').then(showCatalog, showCatalog);
   },
   render(h) {
     return h('div', {staticClass: 'form-wrap mb20'}, [

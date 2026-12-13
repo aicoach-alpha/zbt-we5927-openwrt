@@ -7,6 +7,6 @@ test_read_only_bounded_probes_preserve_tls_verification (test_owner_lte_quota_eg
 test_verified_public_dns_and_https_pass (test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_verified_public_dns_and_https_pass) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.496s
+Ran 7 tests in 0.106s
 
 OK

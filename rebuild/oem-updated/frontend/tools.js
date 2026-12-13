@@ -111,7 +111,18 @@ el('firmware-form').onsubmit=async e=>{
       signal:request.signal, body:new Blob([token,digest,file],{type:'application/octet-stream'})});
     const result=await response.json();
     if (!current()) return;
-    if(!response.ok || result.verified!==true || result.install_allowed!==false || result.sha256!==digest || Object.prototype.hasOwnProperty.call(result,'ticket'))throw Error(result.error || 'Firmware not verified');
+    if (!response.ok || !result || result.verified !== true || result.install_allowed !== false ||
+        result.sha256 !== digest || Object.prototype.hasOwnProperty.call(result, 'ticket') ||
+        Object.prototype.hasOwnProperty.call(result, 'error')) {
+      const reasons = new Map([
+        ['signature_failed', 'Firmware signature verification failed.'],
+        ['trust_anchor_failed', 'Firmware signing key could not be verified.'],
+        ['incompatible_image', 'Firmware is incompatible with the reported device.'],
+        ['digest_failed', 'Firmware digest verification failed.'],
+        ['sysupgrade_test_failed', 'Device compatibility test failed.']
+      ]);
+      throw Error(reasons.get(result?.error) || 'Firmware not verified.');
+    }
     el('firmware-result').textContent='Signature and compatibility checks passed for SHA-256 ' + digest + '. Installation remains disabled on this OEM development interface.';
   } catch(err) { if(current())el('firmware-result').textContent=err.message; }
   finally {if(current()){firmwareRequest=null;button.disabled=false;}}

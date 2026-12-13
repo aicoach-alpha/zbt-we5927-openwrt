@@ -1,0 +1,18 @@
+test_parallel_pairs_and_partial_failure (test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure) ... ok
+test_lan_and_wan_unknown_zero_and_late_replies (test_oem_interface_status_view.InterfaceStatusView.test_lan_and_wan_unknown_zero_and_late_replies) ... ok
+test_down_interfaces_cpu_and_disk (test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk) ... ok
+test_exact_dashboard_source (test_oem_monitor_source_review.MonitorSourceReview.test_exact_dashboard_source) ... ok
+test_gateway_scope_and_methods (test_oem_monitor_source_review.MonitorSourceReview.test_gateway_scope_and_methods) ... ok
+test_exact_interface_status_components (test_oem_monitor_staged.MonitorStaged.test_exact_interface_status_components) ... ok
+test_switch_topology_and_counters (test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 10.948s
+
+OK
+EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN
+COMPONENT_SHA256 chunk-2d22c110.8a7728fb.js 03d9683d9b1fd757644f7cf882966483659b12ffd812449ca95c4ca128572861
+COMPONENT_SHA256 chunk-4f3e33ae.e79f6535.js 3d7cf5a7f6efb5cfc6f86a901f1a50711bc3992cc776b4d8ca5deb4a15e8dd33
+COMPONENT_SHA256 home.5db31f8c.js 0e9b822d82278c74cae53a621da67da23e4dfda7aff2d2ceb3ac39af89bcb08e
+STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN
+STAGED_MANIFEST_SHA256=c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3

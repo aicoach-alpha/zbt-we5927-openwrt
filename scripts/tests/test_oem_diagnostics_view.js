@@ -28,13 +28,24 @@ for (const tool of ['ping', 'nslookup', 'traceroute']) {
   });
 }
 test('fixed HTTPS ignores host and distinguishes unverified connectivity', async () => {
-  const v=view(async url=>{
-    assert.equal(url,'/cgi-bin/webapi?op=test_wget');
-    return {code:'1', data:'modem locally connected', source:'usb0_https', verified:false, arbitrary_url_supported:false};
-  });
-  v.selected.net_tool='wget';v.enterHost='https://ignored.example/';
-  await v.handle_submit();
-  assert.equal(v.log_info[0],'LTE HTTPS unverified.');
+  for(const [reason,verified,expected] of [
+    ['verified_public_https_and_dns',true,/DNS dan HTTPS publik melalui LTE berhasil/],
+    ['hostname_dns_or_endpoint_unavailable',false,/nama host atau endpoint/],
+    ['modem_connected_public_unavailable',false,/Modem merespons secara lokal.*Periksa kuota/],
+    ['public_and_modem_unavailable',false,/Modem lokal dan HTTPS publik belum/],
+    ['lte_interface_unavailable',false,/Antarmuka LTE belum tersedia/],
+    ['modem_connected_public_unavailable',true,/Diagnostic unavailable/],
+    ['verified_public_https_and_dns',false,/Diagnostic unavailable/],
+    ['unknown',false,/Diagnostic unavailable/],
+    ['toString',false,/Diagnostic unavailable/]
+  ]){
+    const v=view(async url=>{
+      assert.equal(url,'/cgi-bin/webapi?op=test_wget');
+      return {code:'1',data:'fixture',source:'usb0_https',reason,verified,arbitrary_url_supported:false};
+    });
+    v.selected.net_tool='wget';v.enterHost='https://ignored.example/';
+    await v.handle_submit();assert.match(v.log_info[0],expected);
+  }
 });
 test('invalid input, duplicate clicks, late replies and permission errors', async () => {
   let count=0, finish;

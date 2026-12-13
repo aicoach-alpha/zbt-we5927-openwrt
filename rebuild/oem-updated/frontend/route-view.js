@@ -1,15 +1,24 @@
 ({
- data(){return {busy:false,revision:'',rows:[],interfaces:[],name:'',target:'',mask:'255.255.255.0',iface:'wan',gateway:'',message:''};},
+ data(){return {active:true,epoch:0,busy:false,revision:'',rows:[],interfaces:[],name:'',target:'',mask:'255.255.255.0',iface:'wan',gateway:'',message:''};},
  created(){this.refresh();},
+ activated(){if(!this.active){this.active=true;if(!this.busy)this.refresh();}},
+ deactivated(){this.leave();},
+ beforeDestroy(){this.leave();},
  methods:{
+  leave(){
+   this.active=false;this.epoch++;this._reading=null;this.revision='';this.rows=[];this.interfaces=[];this.message='';
+  },
   refresh(){
+   if(!this.active)return;
    if(this._reading)return this._reading;
+   const epoch=this.epoch;
    this.revision='';this.rows=[];this.interfaces=[];
-   const p=Promise.resolve().then(()=>this.$req.get('/webapi?op=get_static_route')).then(r=>{
+   const p=Promise.resolve().then(()=>{if(this.epoch===epoch)return this.$req.get('/webapi?op=get_static_route');}).then(r=>{
+    if(this.epoch!==epoch)return;
     if(!r||r.code!=='1'||!/^[0-9a-f]{64}$/.test(r.revision||'')||!Array.isArray(r.data)||!Array.isArray(r.interface_list))throw Error('Invalid route inventory');
     if(!r.data.every(x=>x&&typeof x.name==='string'&&typeof x.target==='string')||!r.interface_list.every(x=>typeof x==='string'))throw Error('Invalid route inventory');
     this.rows=r.data;this.interfaces=r.interface_list;this.revision=r.revision;
-   }).catch(()=>{this.message='Route inventory unavailable. Refresh before changes.';}).finally(()=>{this._reading=null;});
+   }).catch(()=>{if(this.epoch===epoch)this.message='Route inventory unavailable. Refresh before changes.';}).finally(()=>{if(this._reading===p)this._reading=null;});
    this._reading=p;return p;
   },
   save(){
@@ -21,12 +30,13 @@
    return this.change({name:row.name,name_delete:'1',confirmation:'DELETE_ROUTE'},'Remove selected managed route for next manual activation?');
   },
   change(body,question){
-   if(this.busy||this._reading||!/^[0-9a-f]{64}$/.test(this.revision)||!window.confirm(question))return;
-   const revision=this.revision;this.revision='';this.busy=true;this.message='';
-   return Promise.resolve().then(()=>this.$req.post('/webapi?op=set_static_route',{...body,revision})).then(r=>{
+   if(!this.active||this.busy||this._reading||!/^[0-9a-f]{64}$/.test(this.revision)||!window.confirm(question))return;
+   const revision=this.revision,epoch=this.epoch;this.revision='';this.busy=true;this.message='';
+   return Promise.resolve().then(()=>{if(this.epoch===epoch)return this.$req.post('/webapi?op=set_static_route',{...body,revision});}).then(r=>{
+    if(this.epoch!==epoch)return;
     if(!r||r.code!=='1')throw Error('Unconfirmed');
     this.message='Configuration accepted; runtime route not verified.';return this.refresh();
-   }).catch(()=>{this.revision='';this.message='Route change not confirmed. Refresh before retrying.';}).finally(()=>{this.busy=false;});
+   }).catch(()=>{if(this.epoch!==epoch)return;this.revision='';this.message='Route change not confirmed. Refresh before retrying.';}).finally(()=>{this.busy=false;if(this.active&&this.epoch!==epoch)return this.refresh();});
   }
  },
  render(h){
