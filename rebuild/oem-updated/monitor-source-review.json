@@ -1,6 +1,6 @@
 {
   "schema": "oem-monitor-source-review.v1",
-  "source_base_commit": "7a2991a98990d672d6e70a8b11d70bd1e192b438",
+  "source_base_commit": "c714f2bf2aa72027ea04d70004525ca260d04301",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_port": "SOURCE_COMPLETE",
@@ -26,12 +26,12 @@
     "scripts/tests/test_oem_monitor_staged.py": "e32517295157c8adc5308c616cf11b1187ba1026a7ed61fdd1fe4a486455ccbe"
   },
   "logs": {
-    "docs/oem-source-acceptance/monitor-20261201/topology.txt": "5b11e955d44053b87aeca838a968a9235e51dc3edb98e46dc45895dec94c1d3c",
-    "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "42c32cde48cff753b063894d4fb11a44f13e3ffb17659582f08a5aa23fd8c323",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "c39f02e08f34608c1b852f43905eeb1b46c6b52765b8978265f6c62d9d6c8412",
-    "docs/oem-source-acceptance/monitor-20261201/home.txt": "8e694636b5557b3c28a1c90779a5a4d17c9dfc8f3b2f159b053640b703d809f6",
-    "docs/oem-source-acceptance/monitor-20261201/interface-status.txt": "c0e56ef0a666b9bf80d295f548ebed5400ba2f766dc6313a7c0ece37d6842ebf",
-    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "a814e936b41d8034ce4b58397f6fdb38b031c211fd5504942bb5a6ad8dbb6676"
+    "docs/oem-source-acceptance/monitor-20261201/topology.txt": "b4f1889e856c6c0d258981094079ec76bcde19a72700b35fdb372a8cc7c45487",
+    "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "c6dcc3444491cc373c97ec873d0634181fff0a3d94c57853cb4702bc9ad8f6e3",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "2e81464b1db69c94ab2dcfa19152b555078aa4fa282e7ecfcbf110d7ac9bff7e",
+    "docs/oem-source-acceptance/monitor-20261201/home.txt": "98b3b76c226568900b5f225da1b443c6114f7dad10d8c94e808163019126fcc8",
+    "docs/oem-source-acceptance/monitor-20261201/interface-status.txt": "a540160aa0b59368d8b4ffbb2b4f231988a98618ecde48854eb6af8e97b35b52",
+    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "06b4ce4e45c9dee2452f7fcfc4473f679d8580ae44e2e934190bd0ae7065c482"
   },
   "scope": "read_only_monitoring_source_only",
   "browser_uat": "not_run",
