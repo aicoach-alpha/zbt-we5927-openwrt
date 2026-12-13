@@ -42,11 +42,12 @@ eval(block);
  el('firmware-image').files=[original];el('firmware-image').onchange();
  finish(await original.arrayBuffer());await pending;
  assert.equal(calls,1);assert.equal(el('firmware-result').textContent,'');
- for(const bad of [{install_allowed:true},{verified:false},{ticket:'unexpected'},{sha256:'bad'}]){
+ for(const bad of [{install_allowed:true},{verified:false},{ticket:'unexpected'},{sha256:'bad'},
+  {verified:false,error:'Signature checks passed'},{error:'signature_failed'}]){
   receipt={verified:true,install_allowed:false,sha256:hash,...bad};
   await submit();assert(!el('firmware-result').textContent.includes('checks passed'));
  }
- el('firmware-sha').value='0'.repeat(64);await submit();assert.equal(calls,5);
+ el('firmware-sha').value='0'.repeat(64);await submit();assert.equal(calls,7);
  el('firmware-sha').value=hash;
  let arrived,resolveResponse,signal;
  const started=new Promise(resolve=>{arrived=resolve;});
@@ -55,7 +56,7 @@ eval(block);
  assert.equal(signal.aborted,true);
  resolveResponse({ok:true,json:async()=>({verified:true,install_allowed:false,sha256:hash})});
  await old;assert.equal(el('firmware-result').textContent,'');
- sid='';await submit();assert.equal(calls,6);
+ sid='';await submit();assert.equal(calls,8);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(tools)],check=True,timeout=8)
