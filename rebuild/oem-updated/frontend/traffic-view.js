@@ -21,6 +21,12 @@
         ? Math.floor(Number(x[key]) / 60) + ' menit' : '—';
       return 'Interval teramati: LTE ' + seconds('lte_observed_seconds') + ', LAN ' + seconds('lan_observed_seconds') + '.';
     },
+    gaps() {
+      const x = this.sample;
+      if (!x || x.history_state !== 'observed_partial') return 'Jeda pengamatan belum tersedia.';
+      const count = key => typeof x[key] === 'string' && /^[0-9]+$/.test(x[key]) ? x[key] : '—';
+      return 'Jeda pengamatan: LTE ' + count('lte_gaps') + ', LAN ' + count('lan_gaps') + '.';
+    },
     amount(key) {
       const x = this.sample;
       return x && x.history_state === 'observed_partial' && typeof x[key] === 'string' &&
@@ -34,6 +40,7 @@
       h('button',{attrs:{type:'button',disabled:this.busy},on:{click:this.refresh}},'Refresh'),
       h('p',{attrs:{role:'status'}},this.status),
       h('p', this.coverage()),
+      h('p', this.gaps()),
       h('table',{staticClass:'table'},[
         h('thead',[h('tr',[h('th','Interface'),h('th','RX'),h('th','TX')])]),
         h('tbody',[
