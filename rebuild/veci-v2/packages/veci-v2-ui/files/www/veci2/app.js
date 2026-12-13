@@ -61,6 +61,8 @@ async function firmwareError(response) {
     default: return fallback;
   }
 }
+// Reserve the board's required 1 MiB overlay inside the firmware partition.
+const maxFirmwareBytes = 7995392 - 1048576;
 const firmwareForm = el('firmware-check');
 let installCandidate = null;
 const installButton = el('firmware-install');
@@ -70,8 +72,10 @@ function clearInstallCandidate() {
 }
 function offerInstall(receipt, payload, ota) {
   clearInstallCandidate();
+  if (typeof receipt.install_allowed !== 'boolean' || Object.hasOwn(receipt, 'error'))
+    throw Error('Respons verifikasi firmware tidak konsisten.');
   if (receipt.install_allowed !== true) return;
-  if (!/^[0-9a-f]{64}$/.test(receipt.ticket || ''))
+  if (typeof receipt.ticket !== 'string' || !/^[0-9a-f]{64}$/.test(receipt.ticket))
     throw Error('Router tidak memberikan tiket instalasi yang valid.');
   installCandidate = {digest: receipt.sha256, ticket: receipt.ticket, payload, ota};
   installButton.hidden = false;
@@ -118,8 +122,8 @@ firmwareForm.addEventListener('submit', async event => {
   const expected = firmwareForm.elements.digest.value.trim().toLowerCase();
   const output = firmwareForm.querySelector('output');
   try {
-    if (!file || !file.size || file.size > 7995392)
-      throw Error('Ukuran file harus antara 1 dan 7.995.392 byte.');
+    if (!file || !file.size || file.size > maxFirmwareBytes)
+      throw Error('Ukuran file harus antara 1 dan 6.946.816 byte.');
     if (!/^[0-9a-f]{64}$/.test(expected)) throw Error('Periksa SHA-256 dari manifest.');
     if (!globalThis.crypto?.subtle) throw Error('Gunakan halaman HTTPS untuk menghitung SHA-256.');
     output.textContent = 'Menghitung SHA-256 pada perangkat ini…';
@@ -155,7 +159,7 @@ function describeFirmwareChannel(manifest) {
     throw Error('Manifest tidak cocok dengan profil WE5927.');
   if (manifest.available === false) return 'Belum ada firmware yang diterbitkan di kanal stabil.';
   if (manifest.available !== true || !Number.isInteger(manifest.size) ||
-      manifest.size < 1 || manifest.size > 7995392 ||
+      manifest.size < 1 || manifest.size > maxFirmwareBytes ||
       typeof manifest.sha256 !== 'string' || !/^[a-fA-F0-9]{64}$/.test(manifest.sha256) ||
       typeof manifest.firmware_url !== 'string' ||
       !releaseAsset.exec(manifest.firmware_url))

@@ -16,7 +16,7 @@ function node(id) {
   return nodes.get(id);
 }
 const base = {schema:1, channel:'stable', board:'zbtlink,zbt-we5927', target:'ramips/mt76x8',
-  supported_devices:['zbtlink,zbt-we5927'], available:true, size:7995392, sha256:'a'.repeat(64),
+  supported_devices:['zbtlink,zbt-we5927'], available:true, size:6946816, sha256:'a'.repeat(64),
   firmware_url:'https://github.com/aicoach-alpha/zbt-we5927-openwrt/releases/download/v2/fw.bin'};
 let verifyFailure, calls = 0, approved = false, installCalls = 0, body;
 const window = {confirm: () => approved};
@@ -33,7 +33,7 @@ const fetch = async (url, options) => {
     if (verifyFailure) return {ok:false,status:422,json:async()=>({error:verifyFailure})};
     assert.equal(options.method,'POST');
     assert.equal(options.credentials,'omit');
-    assert.equal(await options.body.text(), '1'.repeat(32) + base.sha256 + '7995392' + String.fromCharCode(10) + 'v2' + String.fromCharCode(10) + 'fw.bin' + String.fromCharCode(10));
+    assert.equal(await options.body.text(), '1'.repeat(32) + base.sha256 + '6946816' + String.fromCharCode(10) + 'v2' + String.fromCharCode(10) + 'fw.bin' + String.fromCharCode(10));
     return {ok:true, json:async () => ({verified:true,install_allowed:true,sha256:base.sha256,ticket:'b'.repeat(64)})};
   }
   assert.equal(url,'https://raw.githubusercontent.com/aicoach-alpha/zbt-we5927-openwrt/app-feed/channel-stable.json');
@@ -47,8 +47,8 @@ vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8') + ";sid='1'.repeat(32
 assert.equal(calls,0);
 (async () => {
   for (const [change, message] of [
-    [{available:false}, /Belum ada/], [{}, /7995392 byte/],
-    [{available:'false'}, /gagal/], [{size:7995393}, /gagal/], [{sha256:'x'}, /gagal/],
+    [{available:false}, /Belum ada/], [{}, /6946816 byte/],
+    [{available:'false'}, /gagal/], [{size:6946817}, /gagal/], [{sha256:'x'}, /gagal/],
     [{firmware_url:'https://example.org/fw'}, /gagal/], [{target:'other'}, /gagal/],
     [{supported_devices:[]}, /gagal/]
   ]) {
