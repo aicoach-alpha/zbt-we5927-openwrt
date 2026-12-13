@@ -1,5 +1,6 @@
-.
+test_guest_live_observation_is_not_isolation (test_guest_live_observation.GuestLiveObservation.test_guest_live_observation_is_not_isolation) ... ok
+
 ----------------------------------------------------------------------
-Ran 1 test in 0.113s
+Ran 1 test in 0.159s
 
 OK
