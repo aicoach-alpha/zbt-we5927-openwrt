@@ -32,7 +32,7 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable"} | set(LEGACY_ONLY)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session"} | set(LEGACY_ONLY)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
     ("retired-actions","docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt"):(
@@ -263,10 +263,12 @@ if __name__=="__main__":
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--package",type=Path,required=True);p.add_argument("--vendor",type=Path,required=True)
     p.add_argument("--cache",type=Path,required=True)
-    p.add_argument("--scopes",nargs="+",choices=sorted(RENEWABLE),required=True)
+    selection=p.add_mutually_exclusive_group(required=True)
+    selection.add_argument("--scopes",nargs="+",choices=sorted(RENEWABLE))
+    selection.add_argument("--all-registered",action="store_true",help="run only explicit registered scope plans; skip valid scopes")
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
     if a.output.exists():raise ValueError("refuse to overwrite run report")
-    report=run(a.root,a.package,a.vendor,a.cache,a.scopes)
+    report=run(a.root,a.package,a.vendor,a.cache,sorted(RENEWABLE) if a.all_registered else a.scopes)
     atomic_json(a.output,report)
     raise SystemExit(0 if all(x["status"] in ("already_valid","all_batches_pass") for x in report["scopes"].values()) else 2)

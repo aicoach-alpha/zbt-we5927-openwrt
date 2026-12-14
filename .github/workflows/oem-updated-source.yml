@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
-      group: oem-passive-renewal-${{ github.sha }}
+      group: oem-passive-renewal-${{ github.sha }}-${{ inputs.profile }}
       cancel-in-progress: false
     env:
       PYTHONDONTWRITEBYTECODE: "1"
@@ -118,7 +118,7 @@ jobs:
           set -euo pipefail
           source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
           pkg=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")
-          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes tunnel-inventory disk-read mesh-read route-read imei wan-read smb-inventory dashboard-current pppoe-status monitor optional mandatory-read dhcp-reservation lte-view optional-write power watchdog smb-disable local-ui retired-actions --output "$RUNNER_TEMP/oem-renewal.json"
+          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --all-registered --output "$RUNNER_TEMP/oem-renewal.json"
       - name: Verify exact client inventory read integration
         if: inputs.profile == 'client-inventory'
         shell: bash

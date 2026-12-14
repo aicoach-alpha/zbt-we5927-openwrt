@@ -63,7 +63,9 @@ class ScopedRenewal(unittest.TestCase):
         self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1].values()),{"SOURCE_DISABLED_REVIEWED"})
         self.assertIn("local-ui",r.RENEWABLE)
         self.assertNotIn("firewall-defaults",r.RENEWABLE)
-        self.assertNotIn("session",r.RENEWABLE)
+        self.assertIn("session",r.RENEWABLE)
+        self.assertNotIn("maintenance",r.RENEWABLE)
+        self.assertNotIn("pppoe-action",r.RENEWABLE)
     def test_abbreviated_log_is_exact_and_supplemental_source_pinned(self):
         from unittest.mock import patch
         key=("local-ui","scripts/tests/test_oem_staged_local_language.py")
@@ -73,3 +75,13 @@ class ScopedRenewal(unittest.TestCase):
         with patch.object(r,"sha",return_value="wrong"):
             self.assertFalse(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{}},key[1]))
         self.assertEqual(len(r.ABBREVIATED_LOGS),1)
+
+    def test_registered_inventory_drives_workflow_without_hardcoded_scope_list(self):
+        root=Path(__file__).resolve().parents[2]
+        workflow=(root/".github/workflows/oem-updated-source.yml").read_text()
+        commands=[line for line in workflow.splitlines() if "python3 rebuild/oem-updated/scoped_renewal.py" in line]
+        self.assertEqual(len(commands),1)
+        self.assertIn("--all-registered",commands[0])
+        self.assertNotIn("--scopes",commands[0])
+        self.assertTrue({"session","backup-export","restore"}<=r.RENEWABLE)
+        self.assertNotIn("firewall-defaults",r.RENEWABLE)
