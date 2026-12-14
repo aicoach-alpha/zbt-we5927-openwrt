@@ -257,10 +257,10 @@ def stage(image, out):
             if code.count("getOptions:function")!=1:raise ValueError("Wi-Fi regulatory method anchor changed")
             start=code.index("getOptions:function")
             end=code.index(",operate:function",start)
-            original=code[start:end]
-            if sha(original.replace("/cgi-bin/webapi?","/webapi?").encode())!="0a3cc0d2c756c4024f2e9ce789a53c6473e424a14ebe85f8ee399cbd5bfe96e6":
+            regulatory_original=code[start:end]
+            if sha(regulatory_original.replace("/cgi-bin/webapi?","/webapi?").encode())!="0a3cc0d2c756c4024f2e9ce789a53c6473e424a14ebe85f8ee399cbd5bfe96e6":
                 raise ValueError("Wi-Fi regulatory callback changed")
-            edit_chunk(name,[(original,(HERE/"frontend/wifi-regulatory-method.js").read_text().strip())])
+            edit_chunk(name,[(regulatory_original,(HERE/"frontend/wifi-regulatory-method.js").read_text().strip())])
         diagnostics_name = 'chunk-2d0c4a94.805a5d25.js'
         diagnostic_js = (files / "www/assets/js" / diagnostics_name).read_text()
         begin = diagnostic_js.index("handle_submit:function")
