@@ -14,13 +14,13 @@ on:
       profile:
         description: "Full existing source gate or pending passive scopes only"
         type: choice
-        options: [full, passive-renewal]
+        options: [full, passive-renewal, client-inventory]
         default: full
 permissions:
   contents: read
 jobs:
   source-gate:
-    if: github.event_name != 'workflow_dispatch' || inputs.profile != 'passive-renewal'
+    if: github.event_name != 'workflow_dispatch' || inputs.profile == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -78,7 +78,7 @@ jobs:
           echo FLASH_ALLOWED=NO
 
   passive-renewal:
-    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'passive-renewal'
+    if: github.event_name == 'workflow_dispatch' && inputs.profile != 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     concurrency:
@@ -112,12 +112,47 @@ jobs:
           cat "$RUNNER_TEMP/oem-stage.json"
           exit "$rc"
       - name: Revalidate only pending registered passive scope batches
+        if: inputs.profile == 'passive-renewal'
         shell: bash
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
           pkg=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")
           python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes tunnel-inventory disk-read mesh-read route-read imei wan-read smb-inventory dashboard-current pppoe-status monitor optional mandatory-read dhcp-reservation lte-view optional-write power watchdog smb-disable local-ui retired-actions --output "$RUNNER_TEMP/oem-renewal.json"
+      - name: Verify exact client inventory read integration
+        if: inputs.profile == 'client-inventory'
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          export PYTHONPATH="$PWD/rebuild/oem-updated:$PWD/scripts/tests"
+          export VECI_TEST_OEM_REFERENCE="$RUNNER_TEMP/oem-reference.bin"
+          export VECI_TEST_OEM_STAGED="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")"
+          python3 - <<'PYTEST'
+          import json,os,sys
+          from pathlib import Path
+          from adapter_development import bounded_test
+          from passive_stage_replay import parse_log
+          from development_checkpoints import snapshot,sha
+          from exact_stage_receipt import PROOF,capture
+          root=Path.cwd()
+          ids=["test_oem_client_inventory_exact.ClientInventoryExact.test_native_serialization_and_authenticated_read_boundary",
+               "test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle",
+               "test_oem_client_logs.ClientLogs.test_client_logs",
+               "test_oem_network_reads.NetworkReads.test_arp_lan_only"]
+          source=snapshot(root)
+          proof=json.loads((root/PROOF).read_text())
+          assert capture(Path(os.environ["VECI_TEST_OEM_STAGED"]),Path(os.environ["VECI_TEST_OEM_REFERENCE"]),root)==proof
+          env={k:os.environ[k] for k in ("PATH","HOME","LANG","LC_ALL","TZ","PYTHONPATH","PYTHONDONTWRITEBYTECODE","VECI_HOST_UCI","VECI_LIBUBOX_PREFIX","LD_LIBRARY_PATH","VECI_TEST_OEM_REFERENCE","VECI_TEST_OEM_STAGED") if k in os.environ}
+          rc,raw=bounded_test([sys.executable,"-m","unittest","-v",*ids],root,env,native=True)
+          target=Path(os.environ["RUNNER_TEMP"])/"client-inventory.txt"
+          target.write_text(raw);print(raw)
+          passed=rc==0 and parse_log(raw)==ids
+          assert snapshot(root)==source
+          assert capture(Path(os.environ["VECI_TEST_OEM_STAGED"]),Path(os.environ["VECI_TEST_OEM_REFERENCE"]),root)==proof
+          (target.with_suffix(".json")).write_text(json.dumps({"source":source,"stage":proof,"exit_code":rc,"ids":ids,"log_sha256":sha(target),"passed":passed,"flash_allowed":False},indent=2)+"\n")
+          raise SystemExit(0 if passed else 2)
+          PYTEST
       - name: Retain raw test evidence only, never vendor or staged assets
         if: always()
         uses: actions/upload-artifact@v4
@@ -126,6 +161,8 @@ jobs:
           path: |
             ${{ runner.temp }}/oem-renewal.json
             ${{ runner.temp }}/oem-stage.json
+            ${{ runner.temp }}/client-inventory.txt
+            ${{ runner.temp }}/client-inventory.json
             ${{ runner.temp }}/oem-renewal-checkpoints/**/passed.json
             ${{ runner.temp }}/oem-renewal-checkpoints/**/passed.txt
             ${{ runner.temp }}/oem-renewal-checkpoints/**/attempt-*/result.json
