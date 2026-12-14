@@ -104,3 +104,31 @@ class ScopedRenewal(unittest.TestCase):
             with self.assertRaises(ValueError):historical_ids(scope,rel,"changed")
             self.assertFalse(valid(Path.cwd(),{"native_ci_review":{}},scope))
         self.assertIsNone(historical_ids("firewall-defaults",next(iter(HISTORICAL)),"changed"))
+
+    def test_current_strict_native_receipts_reject_tampered_evidence(self):
+        import copy,json,shutil
+        from strict_network_evidence import SPECS,HISTORICAL,evidence_path,valid
+        root=Path(__file__).resolve().parents[2]
+        for scope in SPECS:
+            receipt=json.loads((root/("rebuild/oem-updated/"+scope+"-source-review.json")).read_text())
+            # Historical commits retain the original CI validator.
+            if "native_ci_review" not in receipt:continue
+            self.assertTrue(valid(root,receipt,scope))
+            rel=evidence_path(scope)
+            with tempfile.TemporaryDirectory() as tmp:
+                target=Path(tmp)
+                for name in set(receipt["source_sha256"])|{p for p in receipt["logs"] if p in HISTORICAL}|{rel}:
+                    dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,dst)
+                self.assertTrue(valid(target,receipt,scope))
+                original=json.loads((target/rel).read_text())
+                for field,value in (("conclusion","failure"),("headSha","0"*40)):
+                    altered=copy.deepcopy(original);altered["run"][field]=value
+                    (target/rel).write_text(json.dumps(altered))
+                    changed=copy.deepcopy(receipt);changed["native_ci_review"]["sha256"]=r.sha(target/rel)
+                    self.assertFalse(valid(target,changed,scope))
+                altered=copy.deepcopy(original);altered["raw"]+="\nFAILED\n"
+                (target/rel).write_text(json.dumps(altered))
+                changed=copy.deepcopy(receipt);changed["native_ci_review"]["sha256"]=r.sha(target/rel)
+                self.assertFalse(valid(target,changed,scope))
+                (target/rel).unlink()
+                self.assertFalse(valid(target,receipt,scope))
