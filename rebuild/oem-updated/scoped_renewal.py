@@ -32,14 +32,16 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session"} | set(LEGACY_ONLY)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey"} | set(LEGACY_ONLY)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
+    ("survey","docs/oem-source-acceptance/survey-review-20261203/ui.txt"):("75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224",["test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"]),
     ("retired-actions","docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt"):(
         "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
         ["test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"]),
 }
 SUPPLEMENTAL_SOURCES={
+    ("survey","scripts/tests/test_oem_survey_exact_stage.py"):"6deb79c12f19c58a35f404ea49f2f4a583117a9eebb02295a0e4e776e34902f6",
     ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
 }
 
@@ -65,7 +67,11 @@ def reviewed_test(root,scope,legacy,path):
         # Bind its exact current source to the independent valid owner receipt.
         # Unknown/mutated external tests remain review-required.
         supplemental=SUPPLEMENTAL_SOURCES.get((scope,path))
-        if supplemental:return sha(root/path)==supplemental
+        if supplemental:
+            if (scope,path)==("survey","scripts/tests/test_oem_survey_exact_stage.py"):
+                child="scripts/tests/test_oem_survey_view.cjs"
+                if legacy["source_sha256"].get(child)!=sha(root/child):return False
+            return sha(root/path)==supplemental
         owned=BORROWED_TESTS.get((scope,path))
         if not owned:return False
         owner,expected=owned

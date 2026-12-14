@@ -74,7 +74,7 @@ class ScopedRenewal(unittest.TestCase):
             self.assertTrue(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{}},key[1]))
         with patch.object(r,"sha",return_value="wrong"):
             self.assertFalse(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{}},key[1]))
-        self.assertEqual(len(r.ABBREVIATED_LOGS),1)
+        self.assertEqual(len(r.ABBREVIATED_LOGS),2)
 
     def test_registered_inventory_drives_workflow_without_hardcoded_scope_list(self):
         root=Path(__file__).resolve().parents[2]
@@ -85,3 +85,13 @@ class ScopedRenewal(unittest.TestCase):
         self.assertNotIn("--scopes",commands[0])
         self.assertTrue({"session","backup-export","restore"}<=r.RENEWABLE)
         self.assertNotIn("firewall-defaults",r.RENEWABLE)
+
+    def test_survey_wrapper_requires_pinned_javascript_dependency(self):
+        from unittest.mock import patch
+        key=("survey","scripts/tests/test_oem_survey_exact_stage.py")
+        child="scripts/tests/test_oem_survey_view.cjs"
+        h=r.SUPPLEMENTAL_SOURCES[key]
+        def digest(p):return "child-hash" if str(p).endswith(child) else h
+        with patch.object(r,"sha",side_effect=digest):
+            self.assertTrue(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{child:"child-hash"}},key[1]))
+            self.assertFalse(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{child:"changed"}},key[1]))
