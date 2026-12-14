@@ -1,5 +1,5 @@
 """Exact staged read-only CGI/adapter contract; real host jshn, synthetic providers."""
-import json,os,subprocess,tempfile,unittest
+import json,os,shutil,subprocess,tempfile,unittest
 from pathlib import Path
 from exact_stage_receipt import PROOF,matches_package
 ROOT=Path(__file__).resolve().parents[2]
@@ -16,9 +16,13 @@ class ClientInventoryExact(unittest.TestCase):
             jshn=str(Path(PREFIX,"share/libubox/jshn.sh"))
             adapter=d/"adapter"
             adapter.write_text((pkg/"files/usr/libexec/oem-updated/read-only-adapter").read_text().replace("/usr/share/libubox/jshn.sh",jshn).replace("/proc/net/arp",str(arp)))
-            adapter.chmod(0o700)
+            # OpenWrt /bin/sh is BusyBox ash; Ubuntu /bin/sh is dash.
+            # Do not exercise the staged adapter under a different shell.
+            wrapper=d/"adapter-wrapper"
+            wrapper.write_text('#!/bin/sh\nexec "'+shutil.which("busybox")+'" ash "'+str(adapter)+'" "$@"\n')
+            wrapper.chmod(0o700)
             gateway=d/"gateway"
-            gateway.write_text((pkg/"files/www/cgi-bin/webapi").read_text().replace("/usr/share/libubox/jshn.sh",jshn).replace("/usr/libexec/oem-updated/read-only-adapter",str(adapter)).replace("/usr/libexec/oem-updated/write-adapter",str(d/"never-write")))
+            gateway.write_text((pkg/"files/www/cgi-bin/webapi").read_text().replace("/usr/share/libubox/jshn.sh",jshn).replace("/usr/libexec/oem-updated/read-only-adapter",str(wrapper)).replace("/usr/libexec/oem-updated/write-adapter",str(d/"never-write")))
             def cmd(n,body):
                 p=d/n;p.write_text(body);p.chmod(0o700)
             cmd("ubus",'''#!/usr/bin/env python3
@@ -56,11 +60,14 @@ except (KeyError,TypeError,ValueError,IndexError):sys.exit(1)
                 header,body=p.stdout.split("\n\n",1)
                 self.assertIn("Cache-Control: no-store",header)
                 return json.loads(body)
+            direct=subprocess.run(["busybox","ash",str(adapter),"get_arp"],env=env,capture_output=True,text=True,timeout=8)
+            self.assertEqual(direct.returncode,0,(direct.stdout,direct.stderr))
             rows=call("get_arp")
-            self.assertEqual(rows["code"],"1")
+            self.assertEqual(rows["code"],"1",rows)
+            self.assertEqual(rows,json.loads(direct.stdout))
             self.assertEqual(rows["list"],[{"ipaddr":"192.168.1.2","macaddr":"02:00:00:00:00:01","interface":"br-lan"}])
             clients=call("get_wifi_client")
-            self.assertEqual(clients["code"],"1")
+            self.assertEqual(clients["code"],"1",clients)
             self.assertEqual(clients["policy_scope"],"owned_mac_blacklist_only")
             self.assertEqual(clients["revision"],"b"*64)
             self.assertEqual([x["operation"] for x in clients["list"]],["REJECT","ACCEPT"])
