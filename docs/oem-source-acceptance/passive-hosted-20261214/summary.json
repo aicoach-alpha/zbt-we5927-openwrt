@@ -1,0 +1,316 @@
+{
+  "ci_run": 49237067240,
+  "tested_commit": "67cabb62cbd49abe7bf356b3d05c8e091048688c",
+  "tested_tree": "4ffbbc245d06baad7d6a9b2592592a44b29fbbe1",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "tunnel-inventory",
+    "disk-read",
+    "mesh-read",
+    "imei",
+    "wan-read",
+    "smb-inventory",
+    "pppoe-status"
+  ],
+  "executions": 37,
+  "batches": [
+    {
+      "scope": "tunnel-inventory",
+      "legacy_log": "docs/oem-source-acceptance/tunnel-inventory-20261211/native.txt",
+      "test_ids": [
+        "test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization"
+      ],
+      "lane": "native",
+      "raw_sha256": "2270266599e56cc48124658fd000b5a48fabf3a0502abbb7e1e166de25fa5e09",
+      "checkpoint_key": "fc6749b8b6632f3cb6d6cac6366ac593eba0859bc612cbf19c200a909ad235db",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/tunnel-inventory-native.txt"
+    },
+    {
+      "scope": "tunnel-inventory",
+      "legacy_log": "docs/oem-source-acceptance/tunnel-inventory-20261211/ui-gateway.txt",
+      "test_ids": [
+        "test_oem_tunnel_inventory_scope.TunnelStage.test_inventory_ui_executes_get_only_and_clears_on_session_change",
+        "test_oem_tunnel_inventory_scope.TunnelStage.test_read_only_routes_and_visible_inventory"
+      ],
+      "lane": "offline",
+      "raw_sha256": "9e281cd2bf8d9a598e19f5aa93950627c209579ab964f94ce0be5e26798ec733",
+      "checkpoint_key": "e12c9a5e62ddd35735852aead3ef1412b0f923243a965054564017e9de929947",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/tunnel-inventory-ui-gateway.txt"
+    },
+    {
+      "scope": "disk-read",
+      "legacy_log": "docs/oem-source-acceptance/disk-view-20261210/native.txt",
+      "test_ids": [
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk"
+      ],
+      "lane": "native",
+      "raw_sha256": "4c71bbf93cf58d4ed08c4d4a14c5b14acf416906f4aa709e449cf4b708f8680a",
+      "checkpoint_key": "4d4fb89e64d2235f31f4ef09d32adaf29f7c44e6a51c6d1a29c627fa096fadc9",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/disk-read-native.txt"
+    },
+    {
+      "scope": "disk-read",
+      "legacy_log": "docs/oem-source-acceptance/disk-view-20261210/ui.txt",
+      "test_ids": [
+        "test_oem_disk_exact_scope.DiskScope.test_stage_and_gateway",
+        "test_oem_disk_view_staged.DiskView.test_exact_disk_read_validation"
+      ],
+      "lane": "offline",
+      "raw_sha256": "5f979cebafd3a25304f4254f0eefb72d6f10b27e26bdf609ffebd745c7987c50",
+      "checkpoint_key": "60ad1dc84fe2108b5f99ba4db77a8642bed3a95ac17005aee28c44530b28e2c3",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/disk-read-ui.txt"
+    },
+    {
+      "scope": "mesh-read",
+      "legacy_log": "docs/oem-source-acceptance/mesh-view-20261210/native.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_mesh_driver_inventory"
+      ],
+      "lane": "offline",
+      "raw_sha256": "6a5ec44190b727932ff8d8134729b396ca11853d18835cfca52a3d70ef619aeb",
+      "checkpoint_key": "9ed8f766b00d620cdbaa57d9588bb2ef7c06dcf27955da24c4a1d046044d0525",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/mesh-read-native.txt"
+    },
+    {
+      "scope": "mesh-read",
+      "legacy_log": "docs/oem-source-acceptance/mesh-view-20261210/ui.txt",
+      "test_ids": [
+        "test_oem_mesh_exact_scope.MeshScope.test_stage_and_gateway",
+        "test_oem_mesh_view_staged.MeshView.test_native_mesh_export_and_fail_closed"
+      ],
+      "lane": "offline",
+      "raw_sha256": "b927a77002881ad4748205280db7decef7737c748a484fe778b862a58260b2d9",
+      "checkpoint_key": "c6a42e79cd87538b0e98049d7f479a7670cf01429ffdf1c6afaba908b86ea23e",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/mesh-read-ui.txt"
+    },
+    {
+      "scope": "imei",
+      "legacy_log": "docs/oem-source-acceptance/imei-20261203/masked.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "lane": "offline",
+      "raw_sha256": "ebab3ab346aa65a6d1436193268af7edd62483ca9fca0d0b958d146d98d4903f",
+      "checkpoint_key": "0ba787dda0053de711715244049151edba7fc6a059c0186678ce302f101c200c",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/imei-masked.txt"
+    },
+    {
+      "scope": "imei",
+      "legacy_log": "docs/oem-source-acceptance/imei-20261203/privileged.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled"
+      ],
+      "lane": "offline",
+      "raw_sha256": "8c136ebc4548a8faa6f075f3da618f5752f9e4ad6dfac58291c308798ad1bedb",
+      "checkpoint_key": "1d4cf4b2824992c4dafc64022a0e555330301ef764ca57e3a6a9ebe26de20a6a",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/imei-privileged.txt"
+    },
+    {
+      "scope": "imei",
+      "legacy_log": "docs/oem-source-acceptance/imei-20261203/ui.txt",
+      "test_ids": [
+        "test_oem_imei_guard.ImeiGuard.test_masked_identity_and_late_response"
+      ],
+      "lane": "offline",
+      "raw_sha256": "826fcddeee03c9d6135f7678c3af3605f29761c1ae8c54353a584ea56a7f7332",
+      "checkpoint_key": "6dee9d028885c86f0425117a8eace149bc6c58727a391173108343b7d6a9fd74",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/imei-ui.txt"
+    },
+    {
+      "scope": "imei",
+      "legacy_log": "docs/source-acceptance/lte_rndis_data.txt",
+      "test_ids": [
+        "test_lte_rndis_identity.RndisIdentity.test_configured_network_must_belong_to_selected_modem",
+        "test_lte_rndis_identity.RndisIdentity.test_cli_reports_usb_registration_binding_and_link",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_rndis_local_link_not_claimed_as_public_internet",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_invalid_lte_protocol_fails_closed",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_missing_usb_interface",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_skips_healthy_internet",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_renews_missing_local_gateway_first",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_detached_modem_allows_reset"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d3ec81f0684e0755af249598ea34fe4ca320b066d64169ac6734f15d08cd96c7",
+      "checkpoint_key": "c33930e7b2f1937c2cc80d3177157d41b3f3884757c25a87b3dc721694fc09ac",
+      "preserved_native_log": true,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/imei-lte_rndis_data.txt"
+    },
+    {
+      "scope": "wan-read",
+      "legacy_log": "docs/source-acceptance/interface_wan_lan.txt",
+      "test_ids": [
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "d1177ffe9a0d12dc19b23c66cacb06e3c7956d872161027ac9e544013bff99e9",
+      "checkpoint_key": "13fd921665c4836e9ffd6f6eea70f945d90bac14b2ba0230957ace693760ada4",
+      "preserved_native_log": true,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/wan-read-interface_wan_lan.txt"
+    },
+    {
+      "scope": "wan-read",
+      "legacy_log": "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt",
+      "test_ids": [
+        "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards"
+      ],
+      "lane": "offline",
+      "raw_sha256": "84231af5f86f49f8eed1eb20cd182b69cad5cde0b1087aa4e5a4bfdf135f51e4",
+      "checkpoint_key": "eb2b417ea835d5e83e2d02dfa1aa017f9ae779fb834dfbf47ec1f7409d166c88",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/wan-read-wan_guard.txt"
+    },
+    {
+      "scope": "wan-read",
+      "legacy_log": "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_wan_dhcp_and_static",
+        "test_oem_network_reads.NetworkReads.test_wan_down_does_not_return_stale_dhcp_address",
+        "test_oem_network_reads.NetworkReads.test_wan_failure_closed"
+      ],
+      "lane": "offline",
+      "raw_sha256": "a6798dded8747990c2643f55bdcb7274602e05cbb47ca488cb8311f0e65ad719",
+      "checkpoint_key": "8e666490afd5a55e19a95e921747ffe24b42d57847993f210a1991fd7874bbc6",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/wan-read-wan-read.txt"
+    },
+    {
+      "scope": "wan-read",
+      "legacy_log": "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_pppoe_uses_only_main_unicast_default_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "7f2e3e19a8f9f5188d5777e7ad2531a74329411bebd323f156730c212ffc0e85",
+      "checkpoint_key": "3d46aab5963e1803e57da7820f09b7dfa4985718521539c57beb8b693a9b7d7e",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/wan-read-pppoe.txt"
+    },
+    {
+      "scope": "smb-inventory",
+      "legacy_log": "docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_optional_smb_inventory_no_credentials"
+      ],
+      "lane": "offline",
+      "raw_sha256": "810eff53302262ca834860554dbc6a807c17e5462f16a0b05d37c8c8193fad21",
+      "checkpoint_key": "00a3a2ba6903ee7cbb0e7380933c652f8e696ab1f46e3f19007b17c698b8f9ba",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/smb-inventory-inventory.txt"
+    },
+    {
+      "scope": "smb-inventory",
+      "legacy_log": "docs/oem-source-acceptance/smb-inventory-20261203/staged.txt",
+      "test_ids": [
+        "test_oem_smb_staged.SmbStage.test_inventory_and_disable_only"
+      ],
+      "lane": "offline",
+      "raw_sha256": "39642e8a289a55c613ae59933bf6a6b972f1f9ba2727808a59791b7aaf667571",
+      "checkpoint_key": "53afbbec7d952921b7ee73747f8647e05ab708bc2723b3ea76ce22fe2363d502",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/smb-inventory-staged.txt"
+    },
+    {
+      "scope": "smb-inventory",
+      "legacy_log": "docs/oem-source-acceptance/smb-inventory-20261203/startup.txt",
+      "test_ids": [
+        "test_oem_smb_startup.SmbStartup.test_disable_only_and_revision",
+        "test_oem_smb_startup.SmbStartup.test_failed_disable",
+        "test_oem_smb_startup.SmbStartup.test_status_absent_and_ambiguous"
+      ],
+      "lane": "offline",
+      "raw_sha256": "64ba96ffadcdec1f4dac7b0b5f8512fbc4a4e2d32a89df82c8ef2a880b0724fc",
+      "checkpoint_key": "3a065382e2ad522c27e6ad1fd10013bd4818dd07050265797517eae2fb28ee81",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/smb-inventory-startup.txt"
+    },
+    {
+      "scope": "smb-inventory",
+      "legacy_log": "docs/oem-source-acceptance/smb-inventory-20261203/view.txt",
+      "test_ids": [
+        "test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only"
+      ],
+      "lane": "offline",
+      "raw_sha256": "f3d92b12d1e973128920afad46bb0e65122267549448f9a2469021c1f3693c6d",
+      "checkpoint_key": "a2e951bb40ea11ccc80efeaeac9c4a2ec27d8d8a9b905520355826c3e8119ccd",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/smb-inventory-view.txt"
+    },
+    {
+      "scope": "pppoe-status",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-status-20261210/status-adapter.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state"
+      ],
+      "lane": "offline",
+      "raw_sha256": "be4274a942a99f8cb5d340cf8de374371bcf138a503156e6db051101b0078f05",
+      "checkpoint_key": "fda6e0011a5330d704527e33ab12d029ae0a4e617ae19ab58cd49ce3c33bdb95",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/pppoe-status-status-adapter.txt"
+    },
+    {
+      "scope": "pppoe-status",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-status-20261210/status-native.txt",
+      "test_ids": [
+        "test_native_pppoe_provider.NativePppoeProvider.test_discovery_and_status_never_create_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "2215c6760f7149b723cf7d4db7ccb817616f9d2926fda8554c5776fc38d6b5a2",
+      "checkpoint_key": "656e41b1f1baa523d575d1ff13f96aaf6eafad60515c6b2d6023ed6b20b123a3",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/pppoe-status-status-native.txt"
+    },
+    {
+      "scope": "pppoe-status",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle",
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d4f9cc707dc738986a5d221bd1ab424199e8ba4de9048da7f2bdba90ab309dbb",
+      "checkpoint_key": "62bc0bfd974c2b13cff7a96abc81623a8781e6a2ef1d9ebc016a945d8d48f713",
+      "preserved_native_log": false,
+      "archived_log": "docs/oem-source-acceptance/passive-hosted-20261214/pppoe-status-status-ui-gateway.txt"
+    }
+  ],
+  "source_before": 46,
+  "source_after": 56,
+  "revalidated_operations": [
+    "get_disk",
+    "get_imei",
+    "get_mesh_topology",
+    "get_n2n_status",
+    "get_pppoe_status",
+    "get_samba_info",
+    "get_ss_dns",
+    "get_ss_redir",
+    "get_ss_tunnel_info",
+    "get_wan_config"
+  ],
+  "candidate_blockers": 102,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
