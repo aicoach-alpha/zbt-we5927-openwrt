@@ -1,0 +1,168 @@
+{
+  "ci_run": 49263646501,
+  "tested_commit": "f753474c6b8b84ffd5c03fb962b06884f2d70e17",
+  "tested_tree": "7574160ee935dee8961ff237df03ea09ece651b3",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "pppoe-action",
+    "pppoe-discovery",
+    "wan-write"
+  ],
+  "batch_test_count": 20,
+  "executed_batches": 6,
+  "reused_batches": 3,
+  "batches": [
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "b5ea92b50bb4cf87b018d0c2fc4b8210c318ce05b2fc820c47f4a1b3c4ed82bf",
+      "checkpoint_key": "19b2c8012fe4ac89e37cdca69ec978647e845756af53428e5d6b7050fc6d53dc",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-action-19b2c8012fe4.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "93e4fc5a356f5737725d991a8bf5d5bd9c5c368e16226075ce9e7e539fc1cf93",
+      "checkpoint_key": "7f7dcdeb0e67e5274f21164107cd79514c192f00935968d60cc2bcb889d0cb91",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-action-7f7dcdeb0e67.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "9857fe022a831ce4472982e0e87719b2525dbfcec9dfa28f3033fca1fea99ae7",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-action-9857fe022a83.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt",
+      "test_ids": [
+        "test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "4ba93538efd5f0b4669415502f6f89efca698fba25578df3de8fb9d27885a053",
+      "checkpoint_key": "2cdf6ddf502d83330381025a248dd64589d9ff887c679e0affc991d0233f56ec",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-discovery-2cdf6ddf502d.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "b5ea92b50bb4cf87b018d0c2fc4b8210c318ce05b2fc820c47f4a1b3c4ed82bf",
+      "checkpoint_key": "19b2c8012fe4ac89e37cdca69ec978647e845756af53428e5d6b7050fc6d53dc",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-discovery-19b2c8012fe4.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "93e4fc5a356f5737725d991a8bf5d5bd9c5c368e16226075ce9e7e539fc1cf93",
+      "checkpoint_key": "7f7dcdeb0e67e5274f21164107cd79514c192f00935968d60cc2bcb889d0cb91",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-discovery-7f7dcdeb0e67.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "9857fe022a831ce4472982e0e87719b2525dbfcec9dfa28f3033fca1fea99ae7",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/pppoe-discovery-9857fe022a83.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt",
+      "test_ids": [
+        "test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "83d7a8470185084da22672c96640203d633c3c88b037f94382ff20791ada90fa",
+      "checkpoint_key": "29167bdc28943bc7c327f54b1b029be09ffbed96426fd274c24e658f7839b099",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/wan-write-29167bdc2894.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      "test_ids": [
+        "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards",
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "9487da5663529092522a1ca3d399698cb83e238b73f048563a914d35555f8962",
+      "checkpoint_key": "68ab3fe011815bd75712b2bacab3190f44c57edcb089d762eed04ab91577e78c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/network-hosted-20261214/wan-write-68ab3fe01181.txt"
+    }
+  ],
+  "source_before": 109,
+  "source_after": 113,
+  "revalidated_operations": [
+    "pppoe_detection",
+    "pppoe_disconnect",
+    "pppoe_reconnect",
+    "set_wan_config"
+  ],
+  "candidate_blockers": 45,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
