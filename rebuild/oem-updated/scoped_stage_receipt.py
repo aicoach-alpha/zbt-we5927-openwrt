@@ -129,7 +129,7 @@ def adapter_scope(root, variant, groups):
             "modules": {name: hashes[name] for name in groups},
             "all_module_hashes": hashes}
 
-def current(root, legacy, reference, allow_equivalence=False, replay_scope=None):
+def current(root, legacy, reference, allow_equivalence=False, replay_scope=None, transition_scope=None):
     proof = load(root, PROOF)
     expected=legacy["source_sha256"][STAGER]
     if allow_equivalence:
@@ -140,6 +140,10 @@ def current(root, legacy, reference, allow_equivalence=False, replay_scope=None)
         if not scope_valid(root,legacy,replay_scope,reference,proof):
             raise ValueError("invalid passive stage replay")
         expected=digest(read_file(root,STAGER))
+    if transition_scope is not None:
+        from wifi_regulatory_review import independent
+        if independent(root,legacy,transition_scope,reference,proof):
+            expected=digest(read_file(root,STAGER))
     if not exact_valid(proof, expected, reference, BACKEND):
         raise ValueError("invalid current stage")
     for dest, source in BACKEND.items():
@@ -158,7 +162,9 @@ def snapshot(root, legacy, reference, scope=TUNNEL, replay_scope=None):
     # A scope with no legacy adapter input is bound by the actual captured
     # complete baseline stage, never by an unverified source-only hash.
     allow_equivalence=scope.name not in STRICT_STAGER_SCOPES
-    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence,replay_scope=replay_scope)
+    proof = current(root, legacy, reference, allow_equivalence=allow_equivalence,replay_scope=replay_scope,transition_scope=scope)
+    from wifi_regulatory_review import independent
+    if independent(root,legacy,scope,reference,proof):excluded.add(STAGER)
     from stager_equivalence import equivalent_hash
     if replay_scope is not None or (allow_equivalence and equivalent_hash(root,legacy,reference,proof)):
         excluded.add(STAGER)
@@ -216,6 +222,11 @@ def valid(root, legacy, reference, scope=TUNNEL):
             if CLIENT not in a or CLIENT not in b or a[CLIENT]==b[CLIENT]:
                 return False
             a.pop(CLIENT);b.pop(CLIENT)
+        from wifi_regulatory_review import ASSETS,BASELINE,independent
+        if independent(root,legacy,scope,reference,load(root,PROOF)):
+            baseline=load(root,BASELINE)["files"]
+            if {name for name in a if a[name]!=b.get(name)}!=ASSETS or any(a.get(name)!=baseline[name] for name in ASSETS):return False
+            for asset in ASSETS:a.pop(asset);b.pop(asset)
         for asset in independent_assets(root,a,b,legacy):
             a.pop(asset);b.pop(asset)
         return old == new

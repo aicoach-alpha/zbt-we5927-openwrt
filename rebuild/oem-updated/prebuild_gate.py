@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_valid, matches_package
 from client_inventory_review import OPS as CLIENT_READ_OPS, review_valid as client_inventory_review_valid
+from wifi_regulatory_review import OP as REGULATORY_OP, review_valid as regulatory_review_valid
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -351,6 +352,11 @@ def current_stage_valid(root, receipt, reference, components):
              and json.loads((root/s.legacy).read_text())==receipt]
     if len(matches)!=1:
         return False
+    from wifi_regulatory_review import ASSETS,independent
+    from scoped_stage_receipt import valid as scoped_transition_valid
+    if (not ASSETS.intersection(components) and independent(root,receipt,matches[0],reference,proof)
+        and scoped_transition_valid(root,receipt,reference,matches[0])):
+        return exact_stage_valid(proof,hashlib.sha256((root/"rebuild/oem-updated/stage_variant.py").read_bytes()).hexdigest(),reference,components)
     actual=equivalent_hash(root,receipt,reference,proof)
     if actual and exact_stage_valid(proof,actual,reference,components):
         return True
@@ -1690,6 +1696,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or firmware_traffic_review_valid(op, row, manifest["reference_sha256"], root)
                              or monitor_review_valid(op, row, manifest["reference_sha256"], root)
                              or client_inventory_review_valid(op, row, manifest["reference_sha256"], root)
+                             or regulatory_review_valid(op, row, manifest["reference_sha256"], root)
                              or board_guest_review_valid(op, row, manifest["reference_sha256"], root)
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or optional_review_valid(op, row, manifest["reference_sha256"], root)
@@ -1742,6 +1749,7 @@ def main():
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)
         current_ops.update(CLIENT_READ_OPS)
+        current_ops.add(REGULATORY_OP)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

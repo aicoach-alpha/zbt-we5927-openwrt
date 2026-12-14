@@ -1,0 +1,8 @@
+test_exact_current_component_proof (test_oem_wifi_regulatory_review.RegulatoryReview.test_exact_current_component_proof) ... ok
+test_existing_scope_pins_and_security_exclusion (test_oem_wifi_regulatory_review.RegulatoryReview.test_existing_scope_pins_and_security_exclusion) ... ok
+test_missing_or_changed_ci_evidence (test_oem_wifi_regulatory_review.RegulatoryReview.test_missing_or_changed_ci_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.845s
+
+OK

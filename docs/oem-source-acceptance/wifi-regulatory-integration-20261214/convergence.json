@@ -1,0 +1,207 @@
+{
+  "schema": "oem-integration-convergence.v1",
+  "baseline_commit": "3547872e910fe8ce20a15bb41b1e0b7dd05157a8",
+  "native_test_commit": "9de53b358fdf9bf4a609376bda5fb394710a66e3",
+  "native_ci_run": 49273533432,
+  "baseline_source_accepted": 117,
+  "candidate_source_accepted": 78,
+  "new_source_accepted": [
+    "search_ctcode_and_channals"
+  ],
+  "baseline_acceptance_not_yet_carried": {
+    "power": [
+      "get_wifi_power",
+      "set_wifi_power"
+    ],
+    "pppoe-action": [
+      "pppoe_disconnect",
+      "pppoe_reconnect"
+    ],
+    "pppoe-discovery": [
+      "pppoe_detection"
+    ],
+    "wan-write": [
+      "set_wan_config"
+    ],
+    "firmware-traffic": [
+      "get_days_traffic",
+      "get_sys_version",
+      "online_upgrade_check",
+      "refresh_days_traffic"
+    ],
+    "board-guest": [
+      "get_web_msg",
+      "get_wifi_guest"
+    ],
+    "backup-export": [
+      "sysupgrade_backup"
+    ],
+    "restore": [
+      "sysupgrade_backup_execute",
+      "sysupgrade_backup_upload"
+    ],
+    "diagnostics": [
+      "test_nslookup",
+      "test_ping",
+      "test_traceroute",
+      "test_wget"
+    ],
+    "session": [
+      "login",
+      "logout",
+      "long_link"
+    ],
+    "survey": [
+      "site_survey"
+    ],
+    "maintenance": [
+      "reboot",
+      "setAutoreboot",
+      "sysupgrade_upload_file"
+    ]
+  },
+  "other_baseline_acceptance_not_yet_carried": [
+    "change_password",
+    "config_ss_redir",
+    "config_ss_tunnel_dns",
+    "config_ss_tunnel_server",
+    "enable_mptcp_set",
+    "get_arp",
+    "get_wifi_client",
+    "language_get",
+    "language_set",
+    "mesh_botton",
+    "set_disk",
+    "set_port",
+    "set_samba_info",
+    "url_upgrade"
+  ],
+  "original_remaining_operations": {
+    "FIXTURE_PASS": [
+      "getWiFi2",
+      "get_acl_rule",
+      "get_acl_status",
+      "get_dmz",
+      "get_l2tp_msg",
+      "get_l2tp_sl_status",
+      "get_l2tp_status",
+      "get_mac_blacklist",
+      "get_mptcp_info",
+      "get_n2n",
+      "get_openvpn_status",
+      "get_parents_ctrl_rule",
+      "get_parents_ctrl_status",
+      "get_pptp_msg",
+      "get_pptp_sl_status",
+      "get_pptp_status",
+      "get_redirect_dnat",
+      "get_wifi_apclient_config",
+      "get_wifi_apclient_status",
+      "setWiFi2",
+      "set_acl_rule",
+      "set_acl_status",
+      "set_dmz",
+      "set_l2tp",
+      "set_mac_blacklist",
+      "set_n2n",
+      "set_parents_ctrl_rule",
+      "set_parents_ctrl_status",
+      "set_pptp",
+      "set_redirect_dnat",
+      "set_wifi_apclient",
+      "set_wifi_client",
+      "set_wifi_guest"
+    ],
+    "SOURCE_COMPLETE": [
+      "get_fw_setting",
+      "get_nat_acceleration",
+      "set_fw_setting",
+      "set_nat_acceleration"
+    ],
+    "UNIMPLEMENTED": [
+      "online_upgrade_apply",
+      "reset",
+      "sysupgrade_execute"
+    ]
+  },
+  "renewal_status": {
+    "tunnel-inventory": "already_valid",
+    "disk-read": "already_valid",
+    "mesh-read": "already_valid",
+    "route-read": "already_valid",
+    "imei": "already_valid",
+    "wan-read": "already_valid",
+    "smb-inventory": "already_valid",
+    "dashboard-current": "already_valid",
+    "pppoe-status": "already_valid",
+    "ttl": "already_valid",
+    "smb-disable": "already_valid",
+    "power": "pending",
+    "watchdog": "already_valid",
+    "dhcp-reservation": "already_valid",
+    "mandatory-read": "already_valid",
+    "lte-view": "already_valid",
+    "optional-write": "already_valid",
+    "pppoe-action": "pending",
+    "pppoe-discovery": "pending",
+    "wan-write": "pending",
+    "monitor": "already_valid",
+    "optional": "already_valid",
+    "backup-export": "pending",
+    "restore": "pending",
+    "session": "pending",
+    "survey": "pending",
+    "maintenance": "pending",
+    "local-ui": "pending",
+    "retired-actions": "pending"
+  },
+  "valid_renewal_count": 18,
+  "registered_renewal_count": 29,
+  "strict_scopes_excluded": [
+    "backup-export",
+    "diagnostics",
+    "firmware-traffic",
+    "maintenance",
+    "pppoe-action",
+    "pppoe-discovery",
+    "restore",
+    "session"
+  ],
+  "reviewed_disjoint_scopes": [
+    "dashboard-current",
+    "dhcp-reservation",
+    "disk-read",
+    "imei",
+    "lte-view",
+    "mandatory-read",
+    "mesh-read",
+    "monitor",
+    "ntp",
+    "optional",
+    "optional-write",
+    "pppoe-status",
+    "route-read",
+    "route-write",
+    "smb-disable",
+    "smb-inventory",
+    "ttl",
+    "tunnel-inventory",
+    "wan-read",
+    "watchdog"
+  ],
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "merge_ready": false,
+  "flash_allowed": false
+}

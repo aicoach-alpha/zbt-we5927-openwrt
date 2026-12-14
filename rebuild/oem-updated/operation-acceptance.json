@@ -706,10 +706,12 @@
       "limitations": "Read-only readiness implemented; actual factory reset remains locked and UNIMPLEMENTED until defaults/recovery acceptance."
     },
     "search_ctcode_and_channals": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:info",
-      "evidence": "scripts/tests/test_oem_board_radio_reads.py",
-      "limitations": "Current 2.4GHz regulatory channels, duplicate and out-of-range rejection; no country modification. Isolated fixture acceptance only; target and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/tests.txt",
+      "release_limitations": "Current 2.4GHz regulatory channels, duplicate and out-of-range rejection; no country modification. Isolated fixture acceptance only; target and browser UAT pending. Exact staged two-view GET and native serialization verified; real radio/browser not tested.",
+      "candidate_review": "oem-wifi-regulatory-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/receipt.json"
     },
     "send_at": {
       "state": "SOURCE_DISABLED_REVIEWED",
