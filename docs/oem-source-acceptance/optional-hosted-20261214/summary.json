@@ -1,0 +1,161 @@
+{
+  "ci_run": 49247472393,
+  "tested_commit": "7fb966c5f9f8a5fe4ad9a6f2f39451bf0931fae0",
+  "tested_tree": "25d9050a3b91a32a3686f269c1eac05b273c40f7",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scope": "optional",
+  "executions": 15,
+  "batches": [
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/optional.txt",
+      "test_ids": [
+        "test_oem_optional_view.OptionalView.test_exact_optional_component_replacements",
+        "test_oem_optional_view.OptionalView.test_native_contract_and_no_legacy_write",
+        "test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets"
+      ],
+      "lane": "native",
+      "raw_sha256": "08ae2bca3c1688c1587984b3cff4a3298c7f5b90f5f7f98eabe2db4d1fe1d8b8",
+      "checkpoint_key": "6834d39a93899c5b3ad6b7e4801a9c3d8cfe006d05a3c3d2a20cd4d9075c5282",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/optional.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/ddns.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_ddns"
+      ],
+      "lane": "native",
+      "raw_sha256": "32a232bf644e57ab10efa197fb18752ecf0411cf7457c1d40cf7ab59a6234554",
+      "checkpoint_key": "435859399c42b27245215c2a7e41aab6c520ece4d95b644f756a0b1b7e147061",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/ddns.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/sqm.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_sqm"
+      ],
+      "lane": "native",
+      "raw_sha256": "9a3253a069dae88f66cb760d77d5824888539d2b610fd4361563c17c16d5a132",
+      "checkpoint_key": "727db364aec9631aebb2a5bc824e9dc5be50564c2ec2b363c255d787b4101147",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/sqm.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/openvpn.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_optional_openvpn_profile_status"
+      ],
+      "lane": "offline",
+      "raw_sha256": "94c65e8fbbfa7b808d735b34f9dec9a83a5784fde3a9c5d67c33fcaf2bf4a35e",
+      "checkpoint_key": "7662ccde090e431d9e40594f7123a58d50147a4729a4246ad77929fedab1b57f",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/openvpn.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/ddns-log.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+      ],
+      "lane": "offline",
+      "raw_sha256": "89a22876fef5e5db06a1b78a397b0559f8f7da2f7ad32d146b46934a1e4fb977",
+      "checkpoint_key": "537c239eb4a6ab753c94846a5d06ce77ba20c90294744aba0410251274e569ad",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/ddns-log.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/native-addon.txt",
+      "test_ids": [
+        "test_oem_optional_native.OptionalNative.test_ddns_and_openvpn_existing_profile_startup",
+        "test_oem_optional_native.OptionalNative.test_sqm_save_toggle_rollback_and_ddns_disable"
+      ],
+      "lane": "native",
+      "raw_sha256": "9f4cd678440acbd8e127a039cb436bc62282bc80f92854c630c6e02374cfb15a",
+      "checkpoint_key": "35df989e5ad0400f73d283c77e899b6cbed7a8d6d116a0de9b7a7f9a6b02d95a",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/native-addon.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/writes.txt",
+      "test_ids": [
+        "test_oem_optional_writes.OptionalWrites.test_optional_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "2c1acb2be9e2b07f2f7ff8da2e8f4f48ea9dfd2fae4245f3f47741abba47302c",
+      "checkpoint_key": "0f5760a527e2020198effb486df5c14598c659d1d519d617ecf7d4b993ceeee2",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/writes.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/addon.txt",
+      "test_ids": [
+        "test_owner_addon_profiles_source.AddonProfiles.test_existing_daemon_reused",
+        "test_owner_addon_profiles_source.AddonProfiles.test_read_and_write_acl_exact_and_guarded"
+      ],
+      "lane": "native",
+      "raw_sha256": "f24e6af9e05f4e3291a47cc6b73cccda5fb94689a11680b24f353a2939430f3f",
+      "checkpoint_key": "12d6a6aeaf685751f4cf7d4aca0c9c362f99038814de40a8c9211f8194632595",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/addon.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/navigation.txt",
+      "test_ids": [
+        "test_oem_service_navigation.ServiceNavigation.test_unique_targets_and_private_main"
+      ],
+      "lane": "native",
+      "raw_sha256": "d6e35b68861e8d17741c77522e121753ac56162ec81c97efd571d90a586581df",
+      "checkpoint_key": "6f1da29aabdbad6b18ce64a0faadffbf945e8d5d04c8f4f4a66415eee4001f0d",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/navigation.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "additional/openvpn-observation.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_openvpn"
+      ],
+      "lane": "native",
+      "raw_sha256": "5043439a6deb6928c6271f7b237e3ad105ad31094a8c8d890f94aac11c4026ba",
+      "checkpoint_key": "ec6457706f680a6d153b0568bdfa65d717753478c40af48fbacb9d5484ae96ca",
+      "supplemental": true,
+      "archived_log": "docs/oem-source-acceptance/optional-hosted-20261214/openvpn-observation.txt"
+    }
+  ],
+  "source_before": 56,
+  "source_after": 62,
+  "revalidated_operations": [
+    "get_ddns",
+    "get_ddns_log",
+    "get_ddns_stat",
+    "get_openvpn_msg",
+    "get_qos",
+    "get_qos_status"
+  ],
+  "candidate_blockers": 96,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
