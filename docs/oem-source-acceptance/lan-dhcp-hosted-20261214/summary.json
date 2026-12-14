@@ -1,0 +1,314 @@
+{
+  "ci_run": 49249981951,
+  "tested_commit": "90f4970e0affea19886c34437b70901fcc41002d",
+  "tested_tree": "6d48dee58b5a0858ca750e8623100a5df6ff90a5",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "dhcp-reservation",
+    "mandatory-read"
+  ],
+  "batch_test_count": 30,
+  "executed_batches": 18,
+  "reused_batches": 2,
+  "batches": [
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-read.txt",
+      "test_ids": [
+        "test_oem_native_reuse.NativeReuse.test_static_dhcp_native_translation"
+      ],
+      "lane": "native",
+      "raw_sha256": "c4655f513a0c1c118fb75ce3d5e16883e413d3308d99ba9f4a9e2c2232198d33",
+      "checkpoint_key": "9695816d6a17705ffc171ac7fcebb1e4b1d3ddd5f88ce2026e847a80de56b7a5",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-9695816d6a17.txt"
+    },
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt",
+      "test_ids": [
+        "test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "ca4fe29d013d1db48501b1ebd5d8443f73783e0335a0cbaf485ede757804ca2d",
+      "checkpoint_key": "2646011d43b31f5d74308706749fa4f35332bda1db8dc6d525a1fdb611fa5c21",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-2646011d43b3.txt"
+    },
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp-ui.txt",
+      "test_ids": [
+        "test_oem_dhcp_staged_transactions.StagedDhcpTransactions.test_reservation_read_and_guarded_delete"
+      ],
+      "lane": "native",
+      "raw_sha256": "017fb07a5e96238036d5c723674d642bedfe4295aa2298d74e81ba8f86cf0633",
+      "checkpoint_key": "7b319c1a8af08d6651bbea09fd9746ad56c349b36306833f8df7301bc92e2466",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-7b319c1a8af0.txt"
+    },
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/source-acceptance/dhcp_dns_static_leases.txt",
+      "test_ids": [
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_dns_dhcp_native_uci_lock_and_rollback",
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_native_rpc_gui_acl_and_no_lte_mutations"
+      ],
+      "lane": "native",
+      "raw_sha256": "8395fe5932e0cb0226029209cf8c950c23b5be93e0f647e7925c8fa9d3d0216a",
+      "checkpoint_key": "ef0cb9a3c32aa15ef71472a05d7d8ca961518ecca238c389bd36413f9d103dc3",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-ef0cb9a3c32a.txt"
+    },
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-route-20261201/frontend.txt",
+      "test_ids": [
+        "test_oem_route_view.RouteView.test_revision_and_ownership_and_refresh_failure",
+        "test_oem_dhcp_reservation_refresh.ReservationRefresh.test_stale_list_and_write_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "f37c56c208fbba0c355312a244608042a88abba5032784f625ce5a2b47de1a50",
+      "checkpoint_key": "3c0d5e508cbbcab4eb5aa8821c2da1d7220a4036a6e9ff65775f74c575f528e7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-3c0d5e508cbb.txt"
+    },
+    {
+      "scope": "dhcp-reservation",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/add-ui.txt",
+      "test_ids": [
+        "test_oem_dhcp_staged_add.StagedDhcpAdd.test_add_confirmation_single_flight_and_failed_refresh"
+      ],
+      "lane": "native",
+      "raw_sha256": "f8f5e744d049ae3f4bcc0838fc8f51ddf8af3dd362e038ecc1f51bc3a18849ae",
+      "checkpoint_key": "190a440a9bc82fa6c5595ea6fdd349952817e71842e31b0b5eda54c4e31affd0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/dhcp-reservation-190a440a9bc8.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads",
+        "test_oem_dhcp_read_boundary.DhcpReadBoundary.test_decimal_offsets"
+      ],
+      "lane": "native",
+      "raw_sha256": "9ef7da1f4a1aa8f083ca310154c869ea34eae8f7223abadd4a01f2ec9658709a",
+      "checkpoint_key": "642f25644bab464a024c91fed189892667e76ebe4f29f263af6bc096974f9caa",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-642f25644bab.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_read_contract.ScheduleRead.test_schedule_read_and_provider_failure",
+        "test_oem_schedule_view.ScheduleView.test_read_validation_and_disabled_state",
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "32e5f293e9b7359161ce674afd0f32e8d4a4e8e0f614935ea564a3a62577b84c",
+      "checkpoint_key": "960130f60aa8bb2cc751aed01db51f12129a160cf2d44fe3c4c64ace6752e69c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-960130f60aa8.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_mandatory_read_source_review.MandatoryReadReview.test_exact_staged_reads_and_reused_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "d3923378517394d286c10924e62fa82ed93315ac2f922fd4280ebbe1cdee3f46",
+      "checkpoint_key": "f04e127466f275b765989b1435db27beb8dff0d80c97cd95196aeadb5b8a15e1",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-f04e127466f2.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/interface_wan_lan.txt",
+      "test_ids": [
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "b60ab3af5cf56375e06623c1537ff6a9a23347a381714bfaa953c18e64516d1d",
+      "checkpoint_key": "d051156e56509116c670781acd21b302ca34c68d81093e261b5b66b9f1b42bcf",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-d051156e5650.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/dhcp_dns_static_leases.txt",
+      "test_ids": [
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_dns_dhcp_native_uci_lock_and_rollback",
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_native_rpc_gui_acl_and_no_lte_mutations"
+      ],
+      "lane": "native",
+      "raw_sha256": "8395fe5932e0cb0226029209cf8c950c23b5be93e0f647e7925c8fa9d3d0216a",
+      "checkpoint_key": "ef0cb9a3c32aa15ef71472a05d7d8ca961518ecca238c389bd36413f9d103dc3",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-ef0cb9a3c32a.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "58a594d94727ee9ce9242a03a786a118d5db76c9f75b62557eefe66a6a42795b",
+      "checkpoint_key": "7c75601d75a2832c91b7254670e2cb1a5cdcbdffbe614a51c12c2d307297d32b",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-7c75601d75a2.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/frontend.txt",
+      "test_ids": [
+        "test_oem_lan_read_view.LanRead.test_refresh_invalidates_stale_revision_and_late_reply",
+        "test_oem_dhcp_lease_view.LeaseView.test_stale_and_failed_poll"
+      ],
+      "lane": "native",
+      "raw_sha256": "f2034a022e145e10a3482dda58df1dd1dd588a725d0c7b365b568ce5e89bebaa",
+      "checkpoint_key": "31dcecef27f66f18af5dc50127318364595317b397ea279ab8dc9542bda73d37",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-31dcecef27f6.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/lease-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host"
+      ],
+      "lane": "offline",
+      "raw_sha256": "fa4d39dbc53ada470e13e092c592ab7cbee5bab998c867b04131d364b0272cd1",
+      "checkpoint_key": "ab4adcf2d9494b81409a7aac6342799e58807921a37d116c6f2c9ad3c75a5151",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-ab4adcf2d949.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "dd9bafd0bc901ebf9e10569e88bf0100c5b0b05a3c8e1230d602753c4050e49f",
+      "checkpoint_key": "f12982695ccd3ff8ed8c99a97f4c89ff00f2e79bc109795f97111e6950394290",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-f12982695ccd.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt",
+      "test_ids": [
+        "test_oem_dhcp_pool_view.PoolView.test_pool_validation_and_stale_revision"
+      ],
+      "lane": "native",
+      "raw_sha256": "53b1eacd9e487efb9a00e2d0d4eab8a301497d3cfda87680381a545e4c97570c",
+      "checkpoint_key": "69b4eab546f59bc2ca642d2aa9d5b75ee32a5728e3c985c9c164adcf31462be5",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-69b4eab546f5.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt",
+      "test_ids": [
+        "test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "ca4fe29d013d1db48501b1ebd5d8443f73783e0335a0cbaf485ede757804ca2d",
+      "checkpoint_key": "2646011d43b31f5d74308706749fa4f35332bda1db8dc6d525a1fdb611fa5c21",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-2646011d43b3.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/adapter.txt",
+      "test_ids": [
+        "test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed"
+      ],
+      "lane": "native",
+      "raw_sha256": "60e8592d9a0dad27b37196cac716283a8c4deca4532b4a60a53a08cd8311642f",
+      "checkpoint_key": "43c032bbff5f6a53a2153e309167b61de08bae0785b309629269b1b600264425",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-43c032bbff5f.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
+      "test_ids": [
+        "test_oem_lan_staged_write.LanWriteStage.test_confirmation_single_flight_and_readback"
+      ],
+      "lane": "native",
+      "raw_sha256": "f57ed3e33e8e6f5ca5628879b9e8e58d3f8be37fd3bf560e275528e3d25abfdf",
+      "checkpoint_key": "28d37a650d3cdedf0064b546c267a9f53e8b930f7aa68447443c244211694e4a",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-28d37a650d3c.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "1455706c60beb7ff19a1d60f9953f8c94b9e1f2c3d4249e9fdc49e3f47da2cd6",
+      "checkpoint_key": "7155b8e91d1f646897e2a944145412bcfeb9620372becc1f7fa926250522469d",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/lan-dhcp-hosted-20261214/mandatory-read-7155b8e91d1f.txt"
+    }
+  ],
+  "source_before": 62,
+  "source_after": 71,
+  "revalidated_operations": [
+    "delete_static_dhcp",
+    "getAutoreboot",
+    "get_dhcp_allocation",
+    "get_dhcp_config",
+    "get_lan_config",
+    "get_static_dhcp",
+    "set_dhcp_config",
+    "set_lan_config",
+    "set_static_dhcp"
+  ],
+  "candidate_blockers": 87,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
