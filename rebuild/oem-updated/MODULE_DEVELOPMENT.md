@@ -282,3 +282,23 @@ pins. Use a permanent private artifact directory for the host prefix.
 
 These changes are source-development infrastructure only, not acceptance
 promotion, firmware build, hardware verification, or flash permission.
+
+## Pending passive renewal on a constrained NAS
+
+`scoped_renewal.py` plans the registered passive scopes from their actual
+current validators and immutable historical named test logs. Already valid
+scopes are skipped. Each raw test batch is checkpointed by exact clean
+source commit/tree, actual staged proof, runner, test IDs, sanitized
+execution environment and tool hashes. Offline fixtures do not require
+native host tools; unregistered tests require the pinned native prefix.
+A partial/failed/skipped/deferred batch cannot be reused as PASS. Results
+are development evidence only: no receipt or operation state is edited.
+
+Use the explicit `passive-renewal` profile of the existing
+oem-updated-source workflow to move these bounded tests to GitHub's hosted
+runner when NAS I/O is congested. Default full source CI remains unchanged.
+The runner fetches only the already pinned public OEM stock file and
+verifies the exact 109-file package proof; it uploads raw test evidence
+only, never the vendor image or staged proprietary assets. Successful
+batches must be reviewed against the original acceptance gate before
+renewing source receipts.
