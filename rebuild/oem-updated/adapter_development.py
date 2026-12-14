@@ -152,6 +152,9 @@ def bounded_test(command,cwd,env,seconds=180,native=False):
     if native:
         try:
             with capacity.native_slot():
+                admission=capacity.capacity(1)
+                if not admission["native_admitted"]:
+                    return -3,"DEVELOPMENT_RESOURCE_DEFERRED "+json.dumps(admission,sort_keys=True)+"\n"
                 return bounded_test(command,cwd,env,seconds)
         except capacity.ResourceBusy:
             return -2,"DEVELOPMENT_RESOURCE_WAIT_TIMEOUT\n"
@@ -188,7 +191,9 @@ def run_group(candidate, output, name, ids):
     actual_ids=[cls if cls.endswith("."+method) else cls+"."+method for method,cls in actual]
     row={"group":name,"test_ids":list(ids),"passed":len(actual),
          "ok":rc==0 and actual_ids==list(ids) and "\nOK\n" in log and "skipped" not in log,
-         "seconds":round(time.monotonic()-started,3),"exit_code":rc,"log_sha256":digest(path),
+         "seconds":round(time.monotonic()-started,3),"exit_code":rc,
+         "execution_status":"resource_deferred" if rc==-3 else "resource_busy" if rc==-2 else "executed",
+         "log_sha256":digest(path),
          "test_source_sha256":{t:digest(candidate/"scripts/tests"/(t.split(".")[0]+".py")) for t in ids},
          "adapter_sha256":digest(candidate/(modules.ADAPTER if name.startswith("read.") else modules.WRITE_ADAPTER))}
     return row

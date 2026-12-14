@@ -92,3 +92,24 @@ class Capacity(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 with cap.native_slot(directory=directory):raise RuntimeError("fixture")
             with cap.native_slot(wait=0.05,directory=directory):pass
+
+class ResourceAdmission(unittest.TestCase):
+    def test_severe_io_and_memory_pressure_distinct_from_test_failure(self):
+        import development_capacity as cap
+        for opts,reason in (({"io_full":42},"io_full_pressure"),
+                            ({"memory_full":15},"memory_full_pressure"),
+                            ({"mem_mib":1024},"low_available_memory")):
+            result=cap.choose(2,4,2,5,**opts)
+            self.assertFalse(result["native_admitted"])
+            self.assertEqual(result["effective_workers"],1)
+            self.assertIn(reason,result["defer_reasons"])
+        self.assertTrue(cap.choose(2,4,10,30,io_full=2,memory_full=0,mem_mib=4096)["native_admitted"])
+    def test_deferred_native_does_not_spawn(self):
+        import contextlib
+        import development_capacity as cap
+        admission=cap.choose(1,4,2,1,io_full=42)
+        with patch.object(cap,"native_slot",return_value=contextlib.nullcontext()),patch.object(cap,"capacity",return_value=admission),patch.object(a.subprocess,"Popen") as child:
+            rc,log=a.bounded_test(["unused"],ROOT,dict(os.environ),native=True)
+            self.assertEqual(rc,-3)
+            self.assertIn("DEVELOPMENT_RESOURCE_DEFERRED",log)
+            child.assert_not_called()

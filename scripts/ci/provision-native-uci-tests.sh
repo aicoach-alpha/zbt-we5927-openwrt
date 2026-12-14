@@ -20,6 +20,8 @@ esac
 mkdir -p "$root"
 root="$(cd "$root" && pwd -P)"
 prefix="$root/prefix"
+jobs="${VECI_HOST_BUILD_JOBS:-2}"
+case "$jobs" in 1|2) ;; *) echo INVALID_HOST_BUILD_JOBS >&2; exit 2 ;; esac
 libubox_commit=a396f38a8568a1d670c240465cd8d24fdfdf6463
 uci_commit=74f6277aabffc943d026f406df57c22595134c42
 libubox_override=$(printenv VECI_NATIVE_SOURCE_LIBUBOX || :)
@@ -47,7 +49,7 @@ lib="$(clone_pinned "$root/libubox-src" https://github.com/openwrt/libubox.git "
 cmake -S "$lib" -B "$root/libubox-build" \
   -DCMAKE_INSTALL_PREFIX="$prefix" -DBUILD_LUA=OFF -DBUILD_EXAMPLES=OFF \
   -DCMAKE_BUILD_TYPE=Release >/dev/null
-cmake --build "$root/libubox-build" --parallel 2 >/dev/null
+cmake --build "$root/libubox-build" --parallel "$jobs" >/dev/null
 cmake --install "$root/libubox-build" >/dev/null
 test -x "$prefix/bin/jshn" && test -s "$prefix/share/libubox/jshn.sh" &&
   test -s "$prefix/lib/libubox.so"
@@ -56,7 +58,7 @@ cmake -S "$ucisrc" -B "$root/uci-build" \
   -DCMAKE_INSTALL_PREFIX="$prefix" -DCMAKE_PREFIX_PATH="$prefix" \
   -DCMAKE_INCLUDE_PATH="$prefix/include" -DCMAKE_LIBRARY_PATH="$prefix/lib" \
   -DBUILD_LUA=OFF -DBUILD_STATIC=OFF -DCMAKE_BUILD_TYPE=Release >/dev/null
-cmake --build "$root/uci-build" --parallel 2 >/dev/null
+cmake --build "$root/uci-build" --parallel "$jobs" >/dev/null
 test -x "$root/uci-build/uci"
 old_ld=$(printenv LD_LIBRARY_PATH || :)
 export LD_LIBRARY_PATH="$root/uci-build:$prefix/lib:$old_ld"

@@ -259,7 +259,7 @@ def run(base,root,old_package,new_package,vendor,output,scope_names):
                 "legacy_sha256":sha(read(root,scope.legacy)),
                 "scoped_sha256":sha(read(root,scope.receipt)),
                 "dependency_sha256":fingerprint(dependency_identity(root,scope,legacy,new))}
-        print(scope.name,"PASS" if passed else "FAIL","tests",len(tests),"exit",rc,flush=True)
+        print(scope.name,"PASS" if passed else "RESOURCE_DEFERRED" if rc in (-2,-3) else "FAIL","tests",len(tests),"exit",rc,flush=True)
         write_receipt(output,r)
     return r
 

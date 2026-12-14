@@ -246,3 +246,39 @@ candidate blocked 135 -> 126, three candidate gates and 158+5 release
 blockers unchanged. Controlled reuse on the earlier real b78f4596
 pkg1115-fixed: six scopes / 26 logs reused, zero test executions on that
 comparison candidate. Both actual packages and complete inventories verified.
+
+## Persistent local development after NAS reboot (2026-12-14)
+
+Use an approved permanent worktree under the project worktrees directory
+and an owner-only local cache under the project artifacts directory. Do not
+store source worktrees, vendor references, native test tools, or completed
+evidence only under /tmp. The NAS worktree helper now accepts an explicit
+reviewed local VeCI ref; its dry-run must identify the exact base commit
+before checkout. The existing original repository is not modified.
+
+The persistent-stage CLI verifies the pinned stock SHA, full staged source
+dependency inventory and mode bits, byte-exact module assembly, and all
+actual files against the existing checked-in stage proof:
+```sh
+python3 rebuild/oem-updated/persistent_stage.py --vendor LOCAL_PINNED_STOCK --cache PRIVATE_PERSISTENT_CACHE
+python3 rebuild/oem-updated/persistent_stage.py --vendor LOCAL_PINNED_STOCK --cache PRIVATE_PERSISTENT_CACHE --reuse-only
+```
+The cache is content-addressed and local only, outside the Git worktree.
+A per-key lock prevents duplicate restaging; incomplete attempts never
+become valid entries. A hit rechecks the full actual package and mode
+inventory. Changes to staging inputs or the exact proof cause a new key;
+no stage or source acceptance proof is silently rewritten. Do not commit
+vendor or staged proprietary assets. Real c7e86f42 recovery reproduced
+all 109 files, then independently reused them without restaging.
+
+Before starting native fixtures the runner checks CPU, I/O full PSI,
+memory full PSI and available RAM. Severe resource pressure returns
+DEVELOPMENT_RESOURCE_DEFERRED with no test process launched, distinct
+from a real test failure. The original internal fixture timeouts remain
+unchanged. A pending scope is retried only with valid resources; previous
+passed scope evidence is preserved. Native host-tool provisioning can use
+VECI_HOST_BUILD_JOBS=1 for limited hosts, with the exact same upstream
+pins. Use a permanent private artifact directory for the host prefix.
+
+These changes are source-development infrastructure only, not acceptance
+promotion, firmware build, hardware verification, or flash permission.

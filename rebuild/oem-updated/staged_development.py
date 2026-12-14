@@ -221,7 +221,8 @@ def execute(candidate,package,output,plan,workers=1,identity=None,previous=None,
         rc,log=adapter.bounded_test([sys.executable,"-m","unittest","-v",test],candidate,env,native=test in native_ids)
         (output/(test+".txt")).write_text(log)
         row={"test":test,"ok":rc==0 and passed_log(log,test),
-                "exit_code":rc,"seconds":round(time.monotonic()-started,3),
+                "exit_code":rc,"execution_status":"resource_deferred" if rc==-3 else "resource_busy" if rc==-2 else "executed",
+                "seconds":round(time.monotonic()-started,3),
                 "log_sha256":adapter.digest(output/(test+".txt"))}
         if key:
             if verify() != identity:raise ValueError("combined inputs drifted during test")

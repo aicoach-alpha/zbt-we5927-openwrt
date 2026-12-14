@@ -14,6 +14,22 @@ from pathlib import Path
 class ResourceBusy(RuntimeError):
     pass
 
+def pressure_avg10(resource,kind):
+    try:
+        line=next(x for x in Path("/proc/pressure/"+resource).read_text().splitlines()
+                  if x.startswith(kind+" "))
+        return float(line.split("avg10=",1)[1].split()[0])
+    except (OSError,ValueError,IndexError,StopIteration):
+        return None
+
+def available_mib():
+    try:
+        line=next(x for x in Path("/proc/meminfo").read_text().splitlines()
+                  if x.startswith("MemAvailable:"))
+        return int(line.split()[1])//1024
+    except (OSError,ValueError,IndexError,StopIteration):
+        return None
+
 def capacity(requested):
     try:
         cpus=len(os.sched_getaffinity(0))
@@ -23,21 +39,26 @@ def capacity(requested):
         load=os.getloadavg()[0]
     except OSError:
         load=0
-    try:
-        text=Path("/proc/pressure/cpu").read_text().splitlines()[0]
-        pressure=float(text.split("avg10=",1)[1].split()[0])
-    except (OSError,ValueError,IndexError):
-        pressure=None
-    return choose(requested,cpus,load,pressure)
+    return choose(requested,cpus,load,pressure_avg10("cpu","some"),
+                  pressure_avg10("io","full"),pressure_avg10("memory","full"),
+                  available_mib())
 
-def choose(requested,cpus,load,pressure):
-    # Independent stage and native lanes may overlap only on a healthy host.
-    # Heavy native fixtures still hold their host-wide cooperative lock.
+def choose(requested,cpus,load,pressure,io_full=None,memory_full=None,mem_mib=None):
+    # Native fixture timeouts measure fixture behavior only on a sufficiently
+    # healthy host. Severe I/O or memory stalls can cause false timeouts even
+    # when CPU concurrency is one. Do not inflate the internal test timeouts.
+    reasons=[]
+    if io_full is not None and io_full>=20:reasons.append("io_full_pressure")
+    if memory_full is not None and memory_full>=10:reasons.append("memory_full_pressure")
+    if mem_mib is not None and mem_mib<1536:reasons.append("low_available_memory")
     congested=cpus<2 or load>=cpus or (pressure is not None and pressure>=20)
-    effective=1 if congested else min(requested,2)
+    effective=1 if congested or reasons else min(requested,2)
     return {"requested_workers":requested,"effective_workers":effective,
             "cpu_count":cpus,"load_1m":round(load,2),"cpu_pressure_avg10":pressure,
-            "native_fixture_serial":True,"reason":"host_cpu_pressure" if congested else "bounded_parallel"}
+            "io_full_avg10":io_full,"memory_full_avg10":memory_full,
+            "available_memory_mib":mem_mib,"native_admitted":not reasons,
+            "defer_reasons":reasons,"native_fixture_serial":True,
+            "reason":"host_resource_pressure" if reasons else "host_cpu_pressure" if congested else "bounded_parallel"}
 
 @contextlib.contextmanager
 def native_slot(wait=60,directory=None):
