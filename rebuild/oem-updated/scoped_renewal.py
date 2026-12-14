@@ -26,7 +26,7 @@ ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
 # Explicit fixture-only renewal registrations, including guarded LAN/DHCP
 # transactions. These are not passive-replay exemptions or release grants.
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation"}
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable"}
 BORROWED_TESTS={
     ("dhcp-reservation","scripts/tests/test_oem_route_view.py"):(
         "route-write","b998ce8476ad85e8c4f3c633094092c2bda51bbba5180c0762dffb264ad4641c"),
