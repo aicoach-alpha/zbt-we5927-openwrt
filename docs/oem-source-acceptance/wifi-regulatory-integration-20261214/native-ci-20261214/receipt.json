@@ -1,0 +1,35 @@
+{
+  "schema": "oem-component-source-evidence.v1",
+  "component": "wifi-regulatory",
+  "operations": [
+    "search_ctcode_and_channals"
+  ],
+  "source_commit": "9de53b358fdf9bf4a609376bda5fb394710a66e3",
+  "source_tree": "50d7eaa56f18c2735ca12345e575c3d8f3191086",
+  "ci_run": 49273533432,
+  "source_sha256": {
+    "rebuild/oem-updated/stage_variant.py": "847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7",
+    "rebuild/oem-updated/stage_modules.py": "c6823df25262c2b6713f037fbe5181b8946a646e20ddf591af1ac78a39334d2b",
+    "rebuild/oem-updated/stage-modules/wifi-regulatory.part": "9afbd3e5077002f9acde4f470e6d6ef57410b649bd6b497ef28755dc4adacae8",
+    "rebuild/oem-updated/staged_development.py": "fbc1744541d28871e719f5b8296e98f662c4b5ce73c2c687f27d92239cd107f5",
+    "rebuild/oem-updated/frontend/wifi-regulatory-method.js": "69966f50c6960c5b4a4da91f350f7e6ea21182f5016dd76520693bc9ab99a2b4",
+    "scripts/tests/test_oem_wifi_regulatory_integration.py": "4068831966e4f867d3edceab3d4e527111c6af91b5db82ac688d6b303bc3ec76",
+    "scripts/tests/test_oem_regulatory_cgi_native.py": "246ced06701e43fe84f13a31b5088e6ff3ef4a3e61d3b24f6f22db81162703d5",
+    "scripts/tests/test_oem_board_radio_reads.py": "45937dec35aa15e2a8acf325740f6917ae8d5788d72e7786a71a5c8e661d6b5d",
+    "scripts/ci/run-oem-component-integration.py": "be42097bb1477a2a5a086a1343924e855fcd7b6e5032b86ca58ca056e73e526b",
+    ".github/workflows/oem-component-integration.yml": "eb533ceceffd08830cc66da61e97355e1d83020d70fb28c7bfb00487f4127b78"
+  },
+  "evidence_sha256": {
+    "actual-impact.json": "9f948b65a9962c9e5e5d0d8e79d24e9292cfbfa640c2bfead1d3d9b89d9fbb5c",
+    "ci-run.json": "6000e875f1a138162ce94b7237d82887490e0ed6e7700c7e8060b07ee38897c3",
+    "development-plan.json": "1a21775f71761e14cabd25719fde2991008cd6278ddd5360b5218e825605e3eb",
+    "planner-tests.txt": "d35440c435e3123ff192c11ed2cd6ba8b0205e9913d687f2476382e5421ed358",
+    "report.json": "95e3a26cd906d921770bbfd8985570a25ca59df38c78631f93183b9705364f3a",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "d355aa5cd2624f50a5a033832d97bcf14b7191e8fa5cf56824c409f8543369a8"
+  },
+  "component_native_ci_passed": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

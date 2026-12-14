@@ -1,0 +1,20 @@
+{
+  "changed_modules": [
+    "wifi-regulatory"
+  ],
+  "expected_changed_assets": [
+    "files/www/assets/js/chunk-67c1125f.01200281.js",
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js"
+  ],
+  "requires_shared_review": [],
+  "actual_restage_required": true,
+  "acceptance_modified": false,
+  "flash_allowed": false,
+  "actual_changed_assets": [
+    "files/www/assets/js/chunk-67c1125f.01200281.js",
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js"
+  ],
+  "actual_stage_files": 109,
+  "actual_packages_verified": true,
+  "source_equivalence_only": false
+}
