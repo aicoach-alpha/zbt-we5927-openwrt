@@ -1,0 +1,111 @@
+{
+  "ci_run": 49261015522,
+  "tested_commit": "f3efca52710b66645b773fad9a6516ce0221fe63",
+  "tested_tree": "4803d253b4b6c0a7036b84fd9a3c9367b4a24738",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "ttl",
+    "survey"
+  ],
+  "batch_test_count": 13,
+  "executed_batches": 5,
+  "reused_batches": 0,
+  "batches": [
+    {
+      "scope": "ttl",
+      "legacy_log": "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt",
+      "test_ids": [
+        "test_oem_firewall_reads.FirewallReads.test_acl_and_ttl",
+        "test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate",
+        "test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts",
+        "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_ttl_state_and_rollback",
+        "test_oem_ttl_gateway.TtlGateway.test_authenticated_read_and_confirmed_write_route",
+        "test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "4140dbfc4623acfc3a22557032c2232b5218477aa4ed469f909dfcdf57e59ea4",
+      "checkpoint_key": "71f43fa2990ed43d386ec84c70ab7444d2aed2760fc7dd375ef40b121c527bd4",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/ttl-survey-hosted-20261214/ttl-71f43fa2990e.txt"
+    },
+    {
+      "scope": "ttl",
+      "legacy_log": "docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt",
+      "test_ids": [
+        "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation"
+      ],
+      "lane": "native",
+      "raw_sha256": "36c5ac9c90a4633ed5a3d1a8accb0ce5fd1738083f6d5aa090dfa8ecbdbd7f5d",
+      "checkpoint_key": "babee64f5ff313a22c83fa9d8e85914d321b96638547f05df7dbd0a21b4bf182",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/ttl-survey-hosted-20261214/ttl-babee64f5ff3.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/source-acceptance/wifi_survey_channel.txt",
+      "test_ids": [
+        "test_owner_wifi_acceptance.OwnerWifi.test_primary_ap_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_channel_survey_acl_and_auth_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_incompatible_band_and_failed_commit_preserve_configuration",
+        "test_owner_wifi_acceptance.OwnerWifi.test_privileged_actions_have_write_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "2fedf5b09fe225142cc2f9645ab4b6d0d59b7b74081dcf7c1c3027e0966c5afe",
+      "checkpoint_key": "8dc70d8be0479f52c55378f6b7a8f62985f3176a68349a4fa70f09b4433e01b1",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/ttl-survey-hosted-20261214/survey-8dc70d8be047.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/adapter.txt",
+      "test_ids": [
+        "test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "00015a4effb52468897a836ab349e477179f1e7008b50a305912b6b7ebaf6a01",
+      "checkpoint_key": "1a24f6fb898768b8bb1f8cf35cb6685893bfa4208a706ee622da590241c76a73",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/ttl-survey-hosted-20261214/survey-1a24f6fb8987.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/ui.txt",
+      "test_ids": [
+        "test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"
+      ],
+      "lane": "native",
+      "raw_sha256": "b877e9b2325b95aeb8eb42b8ade1b6ebf86d2f764b70ff3aed53b5905e5316c6",
+      "checkpoint_key": "c362ff3c3f16cf69dc3654b64dac2f5ffd2938d298a0fac7639653641a0ca99d",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/ttl-survey-hosted-20261214/survey-c362ff3c3f16.txt"
+    }
+  ],
+  "source_before": 106,
+  "source_after": 109,
+  "revalidated_operations": [
+    "get_ttl",
+    "set_ttl",
+    "site_survey"
+  ],
+  "candidate_blockers": 49,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
