@@ -21,6 +21,7 @@ from development_checkpoints import snapshot, canonical, sha
 from exact_stage_receipt import PROOF, REFERENCE, capture
 from passive_stage_replay import ELIGIBLE, parse_log
 from scoped_stage_receipt import SCOPES, Scope, valid
+from strict_network_evidence import SPECS as STRICT_NETWORK, historical_ids
 
 ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
@@ -32,7 +33,7 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey"} | set(LEGACY_ONLY)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
     ("survey","docs/oem-source-acceptance/survey-review-20261203/ui.txt"):("75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224",["test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"]),
@@ -126,13 +127,22 @@ def plan_scope(root,scope):
         if legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
             raise ValueError("not a registered source-only renewal scope")
         already=valid(root,legacy,REFERENCE,scope)
+        if already and scope.name in STRICT_NETWORK:
+            from prebuild_gate import pppoe_action_review_valid,pppoe_discovery_review_valid,wan_write_review_valid
+            validator={"pppoe-action":pppoe_action_review_valid,"pppoe-discovery":pppoe_discovery_review_valid,"wan-write":wan_write_review_valid}[scope.name]
+            registry=read_json(root/"rebuild/oem-updated/operation-acceptance.json")["operations"]
+            already=all(validator(op,registry[op],REFERENCE,root) for op in scope.operations)
     if already:return {"status":"already_valid","batches":{}}
     batches={}
     for rel,h in legacy["logs"].items():
         p=root/rel
         if p.resolve()!=p or sha(p)!=h:raise ValueError("historical log drift: "+rel)
+        historical=historical_ids(scope.name,rel,h)
         explicit=ABBREVIATED_LOGS.get((scope.name,rel))
-        if explicit and h==explicit[0]:ids=explicit[1]
+        if historical is not None:
+            if not historical:continue
+            ids=historical
+        elif explicit and h==explicit[0]:ids=explicit[1]
         else:ids=parse_log(p.read_text())
         for test in ids:
             if not re.fullmatch(r"test_\w+\.\w+\.test_\w+",test):raise ValueError("unrecognized test ID")

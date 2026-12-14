@@ -1246,6 +1246,9 @@ def wan_write_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import WAN_WRITE, dependencies_valid
         if not dependencies_valid(root,r,reference,WAN_WRITE):
             return False
+        if "native_ci_review" in r:
+            from strict_network_evidence import valid as strict_network_valid
+            if not strict_network_valid(root,r,"wan-write"):return False
         run=json.loads((root/(WAN_WRITE_DIR+"run.json")).read_text())
         if (run["databaseId"]!=48467587574 or run["headSha"]!=WAN_WRITE_CI_COMMIT
                 or run["status"]!="completed" or run["conclusion"]!="success"):
@@ -1394,6 +1397,10 @@ PPPOE_ACTION_TESTS = (
     "test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok",
 )
 def pppoe_native_ci_valid(root, receipt):
+    if "native_ci_review" in receipt:
+        from strict_network_evidence import valid as strict_network_valid
+        scope="pppoe-action" if receipt["operations"]==PPPOE_ACTION_OPS else "pppoe-discovery" if receipt["operations"]=={"pppoe_detection":"SOURCE_COMPLETE"} else None
+        return scope is not None and strict_network_valid(root,receipt,scope)
     evidence = root / PPPOE_ACTION_DIR
     ci = json.loads((evidence / "pppoe-native-ci.json").read_text())
     run = json.loads((evidence / "ci-run.json").read_text())

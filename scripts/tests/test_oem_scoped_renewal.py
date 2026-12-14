@@ -65,7 +65,8 @@ class ScopedRenewal(unittest.TestCase):
         self.assertNotIn("firewall-defaults",r.RENEWABLE)
         self.assertIn("session",r.RENEWABLE)
         self.assertNotIn("maintenance",r.RENEWABLE)
-        self.assertNotIn("pppoe-action",r.RENEWABLE)
+        self.assertIn("pppoe-action",r.RENEWABLE)
+        self.assertIn("wan-write",r.RENEWABLE)
     def test_abbreviated_log_is_exact_and_supplemental_source_pinned(self):
         from unittest.mock import patch
         key=("local-ui","scripts/tests/test_oem_staged_local_language.py")
@@ -95,3 +96,11 @@ class ScopedRenewal(unittest.TestCase):
         with patch.object(r,"sha",side_effect=digest):
             self.assertTrue(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{child:"child-hash"}},key[1]))
             self.assertFalse(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{child:"changed"}},key[1]))
+
+    def test_strict_network_history_is_exact_not_rewritten(self):
+        from strict_network_evidence import HISTORICAL,SPECS,historical_ids,valid
+        for scope,(rel,ids) in SPECS.items():
+            self.assertEqual(historical_ids(scope,rel,HISTORICAL[rel]),list(ids))
+            with self.assertRaises(ValueError):historical_ids(scope,rel,"changed")
+            self.assertFalse(valid(Path.cwd(),{"native_ci_review":{}},scope))
+        self.assertIsNone(historical_ids("firewall-defaults",next(iter(HISTORICAL)),"changed"))
