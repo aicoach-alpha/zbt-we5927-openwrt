@@ -917,9 +917,15 @@ def password_review_valid(op, row, reference, root=None):
         components = ("files/usr/share/rpcd/acl.d/oem-updated.json", "files/www/assets/js/app.d4300432.js")
         stage = json.loads((root/CURRENT_STAGE).read_text())
         log = (root/PASSWORD_PROOF/"current-dialog.txt").read_text()
+        if "footer_transition" in current:
+            from password_stage_transition import valid as password_transition_valid
+            if not password_transition_valid(root,current,stage,delta):return False
+            expected_count=3
+        else:
+            if any(stage["files"][f]!=delta["changed"][f]["after"] for f in components):return False
+            expected_count=2
         if (not current_stage_valid(root, current, reference, components)
-                or any(stage["files"][f] != delta["changed"][f]["after"] for f in components)
-                or "Ran 2 tests" not in log or "\nOK\n" not in log or "skipped" in log):
+                or f"Ran {expected_count} tests" not in log or "\nOK\n" not in log or "skipped" in log):
             return False
         return (delta["reference"] == reference and delta["full_restage"] is True
                 and delta["flash_allowed"] is False

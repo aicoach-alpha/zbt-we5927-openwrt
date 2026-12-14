@@ -2,8 +2,8 @@
   "schema": "oem-password-current-stage.v1",
   "source_sha256": {
     ".github/workflows/oem-updated-lab-image.yml": "ce57fa4ae132125e2adad4c9ea749b981ebbbfeca0edc4d86cd64be413775522",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e",
-    "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "11d7536c5a26301f189afce513434c42d820dc617e04c6113abdad46d6e2d603",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+    "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "88938aaeb6993210729892349e17f7385ed1a78a38af61a34a462c54ba7b9235",
     "docs/oem-source-acceptance/password-integration-20261203/dialog.txt": "1f8fd3e98d41d9ea2621b6bbbfd34e8a4ce504b6edda6b25afdc0c85dfb3fcd7",
     "docs/oem-source-acceptance/password-integration-20261203/https-receipt.json": "f9056c08b21722cb97b93ec3262d5825e28fa9aac5baab9406176a344bc8b760",
     "docs/oem-source-acceptance/password-integration-20261203/inputs.json": "82d6fc62cdfc0e9d054d62a4d110287c59241955c34a475afdbcd6a115d8730c",
@@ -11,11 +11,15 @@
     "rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch": "5a5cdf1dfe5b8993e1948ed3354f3e8f7d4b8518e008d479fc9c34859477c770",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/password-dialog-methods.js": "032a9ca2f699d35585ec90e53dd8f8ae5a9d1b5cb259d4254a3c793f94077f1c",
-    "rebuild/oem-updated/stage_variant.py": "0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8",
+    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
     "rebuild/veci-v2/packages/veci-v2-runtime/rpcsys-password-only.patch": "83cd029b2d3f34287aca615833d4874b83f8b5b084b5aeb875cf1ff21e7b8c5b",
     "scripts/tests/test_oem_password_lock.py": "d7daff8caa8789670e5109f56c5a1103c2e6d238d890786327f32b80451ed45c"
   },
   "historical_https_reused": true,
   "hardware_uat": "not_run",
-  "flash_allowed": false
+  "flash_allowed": false,
+  "footer_transition": {
+    "path": "docs/oem-source-acceptance/password-integration-20261203/footer-transition.json",
+    "sha256": "bd2ba0dd1c26318496546d8a593bb3b221e051f2f3c4a4e007d7d0462ef8cb11"
+  }
 }
