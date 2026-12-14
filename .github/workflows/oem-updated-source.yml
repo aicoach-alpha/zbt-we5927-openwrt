@@ -117,7 +117,7 @@ jobs:
           set -euo pipefail
           source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
           pkg=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")
-          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes tunnel-inventory disk-read mesh-read route-read imei wan-read smb-inventory dashboard-current pppoe-status monitor --output "$RUNNER_TEMP/oem-renewal.json"
+          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes tunnel-inventory disk-read mesh-read route-read imei wan-read smb-inventory dashboard-current pppoe-status monitor optional --output "$RUNNER_TEMP/oem-renewal.json"
       - name: Retain raw test evidence only, never vendor or staged assets
         if: always()
         uses: actions/upload-artifact@v4

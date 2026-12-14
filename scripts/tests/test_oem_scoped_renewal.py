@@ -23,3 +23,22 @@ class ScopedRenewal(unittest.TestCase):
     def test_volatile_checkpoint_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):r.cache_dir(Path(tmp)/"cache",Path(tmp)/"root")
+
+    def test_changed_scope_does_not_abort_independent_work(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        with patch.object(r,"SCOPES",[SimpleNamespace(name="optional"),SimpleNamespace(name="mesh-read")]),patch.object(r,"plan_scope",side_effect=[ValueError("changed test"),{"status":"already_valid","batches":{}}]):
+            result=r.plan(Path.cwd(),["optional","mesh-read"])
+        self.assertEqual(result["optional"]["status"],"review_required")
+        self.assertEqual(result["mesh-read"]["status"],"already_valid")
+    def test_optional_exact_transition_and_supplemental(self):
+        from unittest.mock import patch
+        key=("optional","scripts/tests/test_oem_optional_reads.py")
+        old,new=r.TEST_TRANSITIONS[key]
+        legacy={"source_sha256":{key[1]:old}}
+        with patch.object(r,"sha",return_value=new):
+            self.assertTrue(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+            self.assertFalse(r.reviewed_test(Path.cwd(),"mesh-read",legacy,key[1]))
+        with patch.object(r,"sha",return_value="unexpected"):
+            self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+        self.assertEqual(r.EXTRA_BATCHES["optional"]["additional/openvpn-observation.txt"],["test_oem_optional_reads.OptionalReads.test_openvpn"])

@@ -23,6 +23,24 @@ from passive_stage_replay import ELIGIBLE, parse_log
 from scoped_stage_receipt import SCOPES, valid
 
 ROOT=Path(__file__).resolve().parents[2]
+# Renewal executes fresh tests, never grants passive-replay exemptions.
+RENEWABLE=ELIGIBLE | {"optional"}
+# Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
+# original methods are preserved. No wildcard test-source drift is accepted.
+TEST_TRANSITIONS={
+    ("optional","scripts/tests/test_oem_optional_reads.py"):(
+        "e82f0f994dfe7f6546fff1c365930b350fc6dd04c85a39c6d6c3f75ae624026d",
+        "ed91df9e92de711155b3b4d1cb36bf1b7bbadf90ee45095b8bdbb1eede962ac1"),
+}
+EXTRA_BATCHES={"optional":{"additional/openvpn-observation.txt":[
+    "test_oem_optional_reads.OptionalReads.test_openvpn"]}}
+
+def reviewed_test(root,scope,legacy,path):
+    if path not in legacy["source_sha256"]:return False
+    before=legacy["source_sha256"][path]
+    after=sha(root/path)
+    return before==after or TEST_TRANSITIONS.get((scope,path))==(before,after)
+
 # These exact fixture modules operate on mocked inputs or isolated staged
 # bytes, not installed native UCI/libubox. Unknown tests default to native.
 OFFLINE_MODULES=frozenset((
@@ -50,29 +68,43 @@ def atomic_json(path,data):
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 
+def plan_scope(root,scope):
+    legacy=read_json(root/scope.legacy)
+    if scope.name not in RENEWABLE or legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
+        raise ValueError("not a registered passive source review")
+    if valid(root,legacy,REFERENCE,scope):
+        return {"status":"already_valid","batches":{}}
+    batches={}
+    for rel,h in legacy["logs"].items():
+        p=root/rel
+        if p.resolve()!=p or sha(p)!=h:raise ValueError("historical log drift: "+rel)
+        ids=parse_log(p.read_text())
+        for test in ids:
+            if not re.fullmatch(r"test_\w+\.\w+\.test_\w+",test):raise ValueError("unrecognized test ID")
+            path="scripts/tests/"+test.split(".")[0]+".py"
+            if not reviewed_test(root,scope.name,legacy,path):
+                raise ValueError("reviewed test source changed: "+path)
+        batches[rel]={"ids":ids,"lane":lane(ids)}
+    for rel,ids in EXTRA_BATCHES.get(scope.name,{}).items():
+        for test in ids:
+            path="scripts/tests/"+test.split(".")[0]+".py"
+            if not reviewed_test(root,scope.name,legacy,path):
+                raise ValueError("supplemental test source changed: "+path)
+        if rel in batches:raise ValueError("supplemental batch collision")
+        batches[rel]={"ids":ids,"lane":lane(ids),"supplemental":True}
+    changed=[p for p,h in legacy["source_sha256"].items() if not (root/p).is_file() or sha(root/p)!=h]
+    return {"status":"pending","batches":batches,"source_drift":changed}
+
 def plan(root,names):
+    if not names or set(names)-RENEWABLE:raise ValueError("unknown passive scope")
     result={}
     for scope in SCOPES:
         if scope.name not in names:continue
-        legacy=read_json(root/scope.legacy)
-        if scope.name not in ELIGIBLE or legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
-            raise ValueError("not a registered passive source review")
-        if valid(root,legacy,REFERENCE,scope):
-            result[scope.name]={"status":"already_valid","batches":{}}
-            continue
-        batches={}
-        for rel,h in legacy["logs"].items():
-            p=root/rel
-            if p.resolve()!=p or sha(p)!=h:raise ValueError("historical log drift: "+rel)
-            ids=parse_log(p.read_text())
-            for test in ids:
-                if not re.fullmatch(r"test_\w+\.\w+\.test_\w+",test):raise ValueError("unrecognized test ID")
-                path="scripts/tests/"+test.split(".")[0]+".py"
-                if path not in legacy["source_sha256"] or sha(root/path)!=legacy["source_sha256"][path]:
-                    raise ValueError("reviewed test source changed: "+path)
-            batches[rel]={"ids":ids,"lane":lane(ids)}
-        changed=[p for p,h in legacy["source_sha256"].items() if not (root/p).is_file() or sha(root/p)!=h]
-        result[scope.name]={"status":"pending","batches":batches,"source_drift":changed}
+        try:result[scope.name]=plan_scope(root,scope)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            # A stale or broken scope needs review, not a global abort.
+            # No receipt is altered, and the final job remains incomplete.
+            result[scope.name]={"status":"review_required","batches":{},"reason":str(exc)}
     return result
 
 def environment(root,package,vendor,mode):
@@ -123,7 +155,7 @@ def cache_dir(cache,root):
 def run(root,package,vendor,cache,names):
     root=root.resolve();package=package.resolve();vendor=vendor.resolve()
     cache=cache_dir(cache,root)
-    if not names or set(names)-set(ELIGIBLE):raise ValueError("unknown passive scope")
+    if not names or set(names)-RENEWABLE:raise ValueError("unknown passive scope")
     source=snapshot(root);proof=read_json(root/PROOF)
     if capture(package,vendor,root)!=proof:raise ValueError("actual package not exact candidate")
     selected=plan(root,names)
@@ -132,7 +164,7 @@ def run(root,package,vendor,cache,names):
           "flash_allowed":False}
     reports={};executed=reused=0
     for scope,item in selected.items():
-        rows={};reports[scope]={"status":item["status"],"batches":rows,"source_drift":item.get("source_drift",[])}
+        rows={};reports[scope]={"status":item["status"],"batches":rows,"source_drift":item.get("source_drift",[]),"reason":item.get("reason")}
         for rel,batch in item["batches"].items():
             ids=batch["ids"];mode=batch["lane"]
             env,env_id=environment(root,package,vendor,mode)
@@ -182,7 +214,7 @@ if __name__=="__main__":
     p.add_argument("--root",type=Path,default=ROOT)
     p.add_argument("--package",type=Path,required=True);p.add_argument("--vendor",type=Path,required=True)
     p.add_argument("--cache",type=Path,required=True)
-    p.add_argument("--scopes",nargs="+",choices=sorted(ELIGIBLE),required=True)
+    p.add_argument("--scopes",nargs="+",choices=sorted(RENEWABLE),required=True)
     p.add_argument("--output",type=Path,required=True)
     a=p.parse_args()
     if a.output.exists():raise ValueError("refuse to overwrite run report")
