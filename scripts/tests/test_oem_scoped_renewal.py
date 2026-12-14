@@ -132,3 +132,38 @@ class ScopedRenewal(unittest.TestCase):
                 self.assertFalse(valid(target,changed,scope))
                 (target/rel).unlink()
                 self.assertFalse(valid(target,receipt,scope))
+
+    def test_current_maintenance_rejects_changed_crypto_and_stage_evidence(self):
+        import copy,json
+        from maintenance_current_evidence import OLD_RECEIPT,PROOF,closure,valid
+        root=Path(__file__).resolve().parents[2]
+        receipt=json.loads((root/"rebuild/oem-updated/maintenance-source-review.json").read_text())
+        if "current_stage_renewal" not in receipt:return
+        stage=json.loads((root/PROOF).read_text())
+        old=json.loads((root/OLD_RECEIPT).read_text())
+        self.assertTrue(valid(root,receipt,stage))
+        changed=copy.deepcopy(receipt)
+        changed["source_sha256"]["rebuild/oem-updated/backend/verify-only.sh"]="0"*64
+        self.assertFalse(closure(root,old,changed))
+        self.assertFalse(valid(root,changed,stage))
+        changed=copy.deepcopy(receipt)
+        changed["current_stage_renewal"]["sha256"]="0"*64
+        self.assertFalse(valid(root,changed,stage))
+        changed_stage=copy.deepcopy(stage)
+        changed_stage["manifest_sha256"]="0"*64
+        self.assertFalse(valid(root,receipt,changed_stage))
+    def test_current_password_transition_rejects_missing_or_changed_binding(self):
+        import copy,json
+        from password_stage_transition import DIR,APP,valid
+        root=Path(__file__).resolve().parents[2]
+        current=json.loads((root/DIR/"current-inputs.json").read_text())
+        if "footer_transition" not in current:return
+        delta=json.loads((root/DIR/"stage-delta.json").read_text())
+        stage=json.loads((root/"docs/oem-source-acceptance/combined-20261209/exact-stage.json").read_text())
+        self.assertTrue(valid(root,current,stage,delta))
+        changed=copy.deepcopy(current)
+        changed["footer_transition"]["sha256"]="0"*64
+        self.assertFalse(valid(root,changed,stage,delta))
+        changed=copy.deepcopy(stage)
+        changed["files"][APP]="0"*64
+        self.assertFalse(valid(root,current,changed,delta))
