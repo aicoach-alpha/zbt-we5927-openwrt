@@ -139,10 +139,12 @@
       "limitations": "Owned enabled-slot counts, not global ACL switch; runtime enforcement pending. Isolated fixture acceptance only."
     },
     "get_arp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Linux /proc/net/arp",
-      "evidence": "scripts/tests/test_oem_network_reads.py; scripts/tests/test_oem_module_status.py",
-      "limitations": "Complete LAN neighbours only; actual device and OEM UI integration pending."
+      "evidence": "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt",
+      "source_review": "rebuild/oem-updated/client-inventory-source-review.json",
+      "candidate_review": "oem-client-inventory-exact-source-review.v1",
+      "release_limitations": "Complete LAN neighbours only; actual device and OEM UI integration pending. Source review uses exact staged CGI and UI with synthetic providers; actual router, browser, connectivity and packet enforcement not verified."
     },
     "get_cloud_login": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -557,10 +559,12 @@
       "limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending."
     },
     "get_wifi_client": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:info + LAN ARP",
-      "evidence": "scripts/tests/test_oem_client_logs.py",
-      "limitations": "Bounded deduplicated primary AP clients, ARP and owned blacklist membership, not actual connectivity or all firewall rules. Isolated fixture acceptance only; target and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt",
+      "source_review": "rebuild/oem-updated/client-inventory-source-review.json",
+      "candidate_review": "oem-client-inventory-exact-source-review.v1",
+      "release_limitations": "Bounded deduplicated primary AP clients, ARP and owned blacklist membership, not actual connectivity or all firewall rules. Isolated fixture acceptance only; target and browser UAT pending. Source review uses exact staged CGI and UI with synthetic providers; actual router, browser, connectivity and packet enforcement not verified."
     },
     "get_wifi_guest": {
       "state": "SOURCE_COMPLETE",
