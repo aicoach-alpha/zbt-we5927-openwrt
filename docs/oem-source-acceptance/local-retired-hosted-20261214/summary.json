@@ -1,0 +1,195 @@
+{
+  "ci_run": 49253252864,
+  "tested_commit": "d1fec904b5ba6f6cac41e8a41fb81f635210fde4",
+  "tested_tree": "a0abb026a478390dcb57802529960b2e7f6cc993",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "local-ui",
+    "retired-actions"
+  ],
+  "batch_test_count": 40,
+  "executed_batches": 8,
+  "reused_batches": 1,
+  "executed_tests": 24,
+  "batches": [
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt",
+      "test_ids": [
+        "test_oem_local_ui_source_review.ExactLocalUI.test_language_and_smb_original_assets"
+      ],
+      "lane": "native",
+      "raw_sha256": "9e71a6219d0adf856609b378e9deec84b84c23e8f3a63cb61268244eea034363",
+      "checkpoint_key": "376978008107cb8b8a87eb4ff702b6e19735830f4df479f03356e3aeca206f30",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/local-ui-376978008107.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/language_view.txt",
+      "test_ids": [
+        "test_oem_language_view.LanguageView.test_browser_preference_without_router_mutation"
+      ],
+      "lane": "native",
+      "raw_sha256": "f617f630c2741735320a444221dfa7bcc63d757b2dcfa6e32a4f1570e35e8e0f",
+      "checkpoint_key": "fd2c3f6522b199b60f40389fe9530944233f0a79d2140515063a761d2acfd936",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/local-ui-fd2c3f6522b1.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/smb_view.txt",
+      "test_ids": [
+        "test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only"
+      ],
+      "lane": "offline",
+      "raw_sha256": "f3d92b12d1e973128920afad46bb0e65122267549448f9a2469021c1f3693c6d",
+      "checkpoint_key": "f55edbdaaeb34429625bbc33cefd067a851868d81d39c079a7bdc1995137cb41",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/local-ui-f55edbdaaeb3.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/module_status.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "9ae63586fcfe4edac346a387f6c0d466341bfb1fb552751c2e0796596ea99ea2",
+      "checkpoint_key": "35c242591cedcb635115ae849225e5733acefa4c15aabab2b37f7221eb34b530",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/local-ui-35c242591ced.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "additional/staged-local-language.txt",
+      "test_ids": [
+        "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"
+      ],
+      "lane": "native",
+      "raw_sha256": "1531e903ca18f58b7289e44a82638439301006c1751eec0bf4634fb4b0f1b1dc",
+      "checkpoint_key": "cfb99d903237f90ceef461fb2e4c0481f3266311e7a034d807e90caed4a5cf82",
+      "status": "passed",
+      "supplemental": true,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/local-ui-cfb99d903237.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt",
+      "test_ids": [
+        "test_oem_retired_actions.RetiredActions.test_exact_vendor_anchors_and_patched_javascript",
+        "test_oem_retired_actions.RetiredActions.test_legacy_handlers_only_explain_unavailability"
+      ],
+      "lane": "native",
+      "raw_sha256": "1f9b283189e943e418fb457673816dd41fe69728504ede1255980ae528f2a275",
+      "checkpoint_key": "3e755014b3390dd1a399849f4b446eaad88e4ed4a1a554013d440a8ff455cc67",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/retired-actions-3e755014b339.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "9ae63586fcfe4edac346a387f6c0d466341bfb1fb552751c2e0796596ea99ea2",
+      "checkpoint_key": "35c242591cedcb635115ae849225e5733acefa4c15aabab2b37f7221eb34b530",
+      "status": "reused",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/retired-actions-35c242591ced.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt",
+      "test_ids": [
+        "test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"
+      ],
+      "lane": "native",
+      "raw_sha256": "c99508f7805b3dd0f1f036edb9e4fa694a8792dfe7cd6ef061e515431d7f5fe1",
+      "checkpoint_key": "55587645fac2dd098b1f23f5e835bff8175423d70442af87428afaade2ee2354",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/retired-actions-55587645fac2.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt",
+      "test_ids": [
+        "test_oem_retired_staged_review.StagedReview.test_exact_retired_assets"
+      ],
+      "lane": "native",
+      "raw_sha256": "025f922287916caf49416554d77642faf9d36890427ef43b6dc982418cd08a95",
+      "checkpoint_key": "a2f35ffa90a958445879f8944a5bd38c1a73b65bb38aced71186b384dee72531",
+      "status": "passed",
+      "supplemental": false,
+      "archived_log": "docs/oem-source-acceptance/local-retired-hosted-20261214/retired-actions-a2f35ffa90a9.txt"
+    }
+  ],
+  "source_before": 87,
+  "source_after": 98,
+  "revalidated_operations": [
+    "config_ss_redir",
+    "config_ss_tunnel_dns",
+    "config_ss_tunnel_server",
+    "enable_mptcp_set",
+    "language_get",
+    "language_set",
+    "mesh_botton",
+    "set_disk",
+    "set_port",
+    "set_samba_info",
+    "url_upgrade"
+  ],
+  "candidate_blockers": 60,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
