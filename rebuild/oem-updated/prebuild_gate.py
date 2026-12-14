@@ -508,6 +508,12 @@ def maintenance_review_valid(op, row, reference, root=None):
         stage=json.loads((root/CURRENT_STAGE).read_text())
         digest="c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b"
         commit="f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd"
+        if "current_stage_renewal" in r:
+            from maintenance_current_evidence import valid as maintenance_current_valid
+            if not maintenance_current_valid(root,r,stage):return False
+            stage_binding=True
+        else:
+            stage_binding=(proof["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"] and proof["manifest_sha256"]==stage["manifest_sha256"])
         return (proof["schema"]=="oem-maintenance-current-stage.v1"
                 and proof["fixture_role"]=="withdrawn_historical_test_only"
                 and proof["fixture_report_sha256"]==hashlib.sha256(report_path.read_bytes()).hexdigest()
@@ -519,8 +525,7 @@ def maintenance_review_valid(op, row, reference, root=None):
                 and report["flash_authorized"] is False
                 and report["image_signature_verified"] is True
                 and report["signing_pubkey_fingerprint"]=="1d8759d36251c36c"
-                and proof["source_stage_sha256"]==r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]
-                and proof["manifest_sha256"]==stage["manifest_sha256"]
+                and stage_binding
                 and current_stage_valid(root,r,reference,(
                     "files/www/cgi-bin/oem-verify","files/www/cgi-bin/webapi",
                     "files/www/oem-tools/tools.js","files/www/oem-tools/index.html",

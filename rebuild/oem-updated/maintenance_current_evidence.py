@@ -1,0 +1,59 @@
+"""Strict current staging renewal retaining the original real crypto proof."""
+import json,hashlib
+from pathlib import Path
+from development_checkpoints import canonical,sha
+from passive_stage_replay import parse_log
+from exact_stage_receipt import PROOF
+DIR="docs/oem-source-acceptance/maintenance-20261209/"
+OLD_RECEIPT=DIR+"historical-source-review.json"
+OLD_HASH="57c18db0d114dcce48a7d0165fd4b5ab7fc1c724c959e63e5b74e6cce49a5d39"
+REAL_LOG=DIR+"real-upload.txt"
+REAL_HASH="67bc11d9b2e1d0e215f4e0677c2780780ab546b8c966eb3939bd3928e2a57ebd"
+CURRENT=DIR+"renewed-stage-evidence.json"
+STAGED_LOG=DIR+"staged-current.txt"
+MOCK_ID="test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary"
+STAGE_ID="test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"
+EXTRA="additional/maintenance-upload-boundary.txt"
+# These five reviewed UI/staging/test changes cannot change the crypto provider.
+TRANSITIONS={
+ PROOF:("f319835d6891e6899bf60e2f8eaa0819502075768805a0a3df269a872a96526e","6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493"),
+ "rebuild/oem-updated/frontend/firmware-view.js":("cfe06f8e40f454e3e3e6ddd75c658f3c3f1ad41ee7bd970d242e6e17877ebf5a","e548e2e8d8262c68d3ca3c16efa5d13a3c2e9bd55932b025473cb2734ad7f31f"),
+ "rebuild/oem-updated/frontend/tools.js":("e6c7b4a8313f73715f37f572b0b21887ec1c08f1f08f76cd31f001ebc6ff8d0a","43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76"),
+ "rebuild/oem-updated/stage_variant.py":("0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8","a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6"),
+ "scripts/tests/test_oem_maintenance_staged.py":("45925235530f35feff1d6c5472275bf2ad76845204ee5997ea222e38c8f4ba59","138ef9a8c5c8d1152402be287d6720ed08ded5950a835986dfd8fb1e91c51e5c"),
+}
+def closure(root,old,new):
+    return (set(old["source_sha256"])==set(new["source_sha256"])
+        and all((old["source_sha256"][p],h)==TRANSITIONS[p] if p in TRANSITIONS else old["source_sha256"][p]==h for p,h in new["source_sha256"].items())
+        and all(sha(root/p)==h for p,h in new["source_sha256"].items())
+        and old["logs"][REAL_LOG]==new["logs"][REAL_LOG]==REAL_HASH
+        and sha(root/REAL_LOG)==REAL_HASH)
+def valid(root,receipt,stage):
+    try:
+        root=Path(root);ptr=receipt["current_stage_renewal"]
+        if set(ptr)!={"path","sha256"} or ptr["path"]!=CURRENT:return False
+        if (root/CURRENT).is_symlink() or sha(root/CURRENT)!=ptr["sha256"]:return False
+        if (root/OLD_RECEIPT).is_symlink() or sha(root/OLD_RECEIPT)!=OLD_HASH:return False
+        old=json.loads((root/OLD_RECEIPT).read_text());e=json.loads((root/CURRENT).read_text())
+        if not closure(root,old,receipt):return False
+        if (e["schema"]!="oem-maintenance-stage-renewal.v1" or e["historical_receipt_sha256"]!=OLD_HASH
+            or e["historical_crypto_reused"] is not True or e["fresh_crypto_run"] is not False
+            or e["flash_allowed"] is not False or e["hardware_uat"]!="not_run"
+            or e["source_sha256"]!=receipt["source_sha256"]
+            or e["stage"]!=stage or e["source"]["commit"]!=receipt["source_base_commit"]
+            or e["run"]["headSha"]!=e["source"]["commit"] or e["run"]["status"]!="completed"
+            or e["run"]["conclusion"]!="success"):return False
+        jobs=[j for j in e["run"]["jobs"] if j["name"]=="passive-renewal" and j["status"]=="completed" and j["conclusion"]=="success"]
+        if len(jobs)!=1 or not any(s["name"]=="Revalidate only pending registered passive scope batches" and s["status"]=="completed" and s["conclusion"]=="success" for s in jobs[0]["steps"]):return False
+        if set(e["batches"])!={STAGED_LOG,EXTRA}:return False
+        for name,ids,marker in ((STAGED_LOG,[STAGE_ID],"EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN"),(EXTRA,[MOCK_ID],"EXACT_VERIFY_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN; INSTALL=NOT_RUN")):
+            b=e["batches"][name];meta=b["checkpoint"];identity=meta["identity"];raw=b["raw"]
+            if (identity["source"]!=e["source"] or identity["stage"]!=stage or identity["mode"]!="native"
+                or identity["flash_allowed"] is not False or identity["ids"]!=ids or meta["ids"]!=ids
+                or meta["exit_code"]!=0 or b["key"]!=canonical(identity)
+                or meta["log_sha256"]!=hashlib.sha256(raw.encode()).hexdigest()
+                or b["attempt"]!={"exit_code":0,"ids":ids,"identity":identity}
+                or parse_log(raw)!=ids or marker not in raw.splitlines()):return False
+            if name==STAGED_LOG and meta["log_sha256"]!=receipt["logs"][STAGED_LOG]:return False
+        return True
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):return False

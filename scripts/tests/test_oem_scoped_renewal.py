@@ -64,7 +64,7 @@ class ScopedRenewal(unittest.TestCase):
         self.assertIn("local-ui",r.RENEWABLE)
         self.assertNotIn("firewall-defaults",r.RENEWABLE)
         self.assertIn("session",r.RENEWABLE)
-        self.assertNotIn("maintenance",r.RENEWABLE)
+        self.assertIn("maintenance",r.RENEWABLE)
         self.assertIn("pppoe-action",r.RENEWABLE)
         self.assertIn("wan-write",r.RENEWABLE)
     def test_abbreviated_log_is_exact_and_supplemental_source_pinned(self):

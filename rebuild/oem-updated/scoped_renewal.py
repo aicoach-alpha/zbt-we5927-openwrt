@@ -22,6 +22,7 @@ from exact_stage_receipt import PROOF, REFERENCE, capture
 from passive_stage_replay import ELIGIBLE, parse_log
 from scoped_stage_receipt import SCOPES, Scope, valid
 from strict_network_evidence import SPECS as STRICT_NETWORK, historical_ids
+from maintenance_current_evidence import REAL_LOG,REAL_HASH,MOCK_ID,EXTRA as MAINT_EXTRA,TRANSITIONS as MAINT_TRANSITIONS
 
 ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
@@ -33,7 +34,7 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
     ("survey","docs/oem-source-acceptance/survey-review-20261203/ui.txt"):("75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224",["test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"]),
@@ -42,6 +43,7 @@ ABBREVIATED_LOGS={
         ["test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"]),
 }
 SUPPLEMENTAL_SOURCES={
+    ("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):"0ab60fd40840ed843c9f2c23330700a1e78614634627ec9d04e669a964276f72",
     ("survey","scripts/tests/test_oem_survey_exact_stage.py"):"6deb79c12f19c58a35f404ea49f2f4a583117a9eebb02295a0e4e776e34902f6",
     ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
 }
@@ -53,11 +55,12 @@ BORROWED_TESTS={
 # Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
 # original methods are preserved. No wildcard test-source drift is accepted.
 TEST_TRANSITIONS={
+    ("maintenance","scripts/tests/test_oem_maintenance_staged.py"):MAINT_TRANSITIONS["scripts/tests/test_oem_maintenance_staged.py"],
     ("optional","scripts/tests/test_oem_optional_reads.py"):(
         "e82f0f994dfe7f6546fff1c365930b350fc6dd04c85a39c6d6c3f75ae624026d",
         "ed91df9e92de711155b3b4d1cb36bf1b7bbadf90ee45095b8bdbb1eede962ac1"),
 }
-EXTRA_BATCHES={"optional":{"additional/openvpn-observation.txt":[
+EXTRA_BATCHES={"maintenance":{MAINT_EXTRA:[MOCK_ID]},"optional":{"additional/openvpn-observation.txt":[
     "test_oem_optional_reads.OptionalReads.test_openvpn"]},
     "local-ui":{"additional/staged-local-language.txt":[
         "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"]}}
@@ -69,6 +72,9 @@ def reviewed_test(root,scope,legacy,path):
         # Unknown/mutated external tests remain review-required.
         supplemental=SUPPLEMENTAL_SOURCES.get((scope,path))
         if supplemental:
+            if (scope,path)==("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):
+                child="scripts/tests/test_oem_signed_upload.py"
+                if legacy["source_sha256"].get(child)!=sha(root/child):return False
             if (scope,path)==("survey","scripts/tests/test_oem_survey_exact_stage.py"):
                 child="scripts/tests/test_oem_survey_view.cjs"
                 if legacy["source_sha256"].get(child)!=sha(root/child):return False
@@ -127,6 +133,10 @@ def plan_scope(root,scope):
         if legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
             raise ValueError("not a registered source-only renewal scope")
         already=valid(root,legacy,REFERENCE,scope)
+        if already and scope.name=="maintenance":
+            from prebuild_gate import maintenance_review_valid
+            registry=read_json(root/"rebuild/oem-updated/operation-acceptance.json")["operations"]
+            already=all(maintenance_review_valid(op,registry[op],REFERENCE,root) for op in scope.operations)
         if already and scope.name in STRICT_NETWORK:
             from prebuild_gate import pppoe_action_review_valid,pppoe_discovery_review_valid,wan_write_review_valid
             validator={"pppoe-action":pppoe_action_review_valid,"pppoe-discovery":pppoe_discovery_review_valid,"wan-write":wan_write_review_valid}[scope.name]
@@ -137,6 +147,9 @@ def plan_scope(root,scope):
     for rel,h in legacy["logs"].items():
         p=root/rel
         if p.resolve()!=p or sha(p)!=h:raise ValueError("historical log drift: "+rel)
+        if scope.name=="maintenance" and rel==REAL_LOG:
+            if h!=REAL_HASH:raise ValueError("historical real crypto log drift")
+            continue
         historical=historical_ids(scope.name,rel,h)
         explicit=ABBREVIATED_LOGS.get((scope.name,rel))
         if historical is not None:
