@@ -1,0 +1,152 @@
+{
+  "ci_run": 49265016584,
+  "tested_commit": "4e0478b977fec525829b3ed3b27449491b340c89",
+  "tested_tree": "de0556a2462996347eceedf95cd5e132ecc0ee6e",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "maintenance"
+  ],
+  "batch_test_count": 19,
+  "executed_batches": 8,
+  "reused_batches": 0,
+  "batches": [
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt",
+      "test_ids": [
+        "test_oem_manual_reboot.ManualReboot.test_confirm_stale_and_duplicate",
+        "test_oem_manual_reboot.ManualReboot.test_factory_reset_readiness_never_authorizes_reset",
+        "test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result"
+      ],
+      "lane": "native",
+      "raw_sha256": "03e089aafc11f161fdd683995a79c4243ff149f6b0657cce721cbe7779057780",
+      "checkpoint_key": "2d0db165dd6c6a5c9c6223d1a43b853782a3b18974a6ca6bb56f567212c098a4",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-2d0db165dd6c.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt",
+      "test_ids": [
+        "test_oem_reboot_ui.RebootUI.test_receipt_and_session_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "722487a6537afbe40f577322cd605bca1c72e9799764292d55a7875c956cdbdc",
+      "checkpoint_key": "f9e4a32dbfb9a0b8fcb76144bd06ccf7b8adeac5dc6d346080cf5b09492f74fa",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-f9e4a32dbfb9.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "97de3f3c727a9d85f55792bbd8e104a261db27e85dd27db92106405a3095c304",
+      "checkpoint_key": "2438177278362d43429e383afe34517705898e29fd4999d87890b2b90cdd1322",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-243817727836.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt",
+      "test_ids": [
+        "test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"
+      ],
+      "lane": "native",
+      "raw_sha256": "eb5ba675dfadcfb527d3e470882746f3e40cce762736a1b803b428116ca7a82c",
+      "checkpoint_key": "4dbcacb88d27f12bed9c8b59eadb218f3ce6a69cd84c921b9a6c10b92b50de99",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-4dbcacb88d27.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/system.txt",
+      "test_ids": [
+        "test_oem_system_writes.SystemWrites.test_manual_reboot_receipt_and_exact_permission",
+        "test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "19ef6f0dc74968d84d70e0bae2b3c5df47b4d614d7abbdeacb27967b80f22d44",
+      "checkpoint_key": "869bfc1bf1c42f8c0b7e01f37f159f0ace3e459c053c68dcb64d2ec6a46ed9d9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-869bfc1bf1c4.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "74ddc4d2470ab2f0510193dc9aa293bd0123b0c0501f970c84691b9779556508",
+      "checkpoint_key": "616d94e543eae5d720ce4a3fa735fffb0320325e92210e43e15822e2955f2f1e",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-616d94e543ea.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_manual_sysupgrade.txt",
+      "test_ids": [
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_hash_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_signature_missing_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_size_limit_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_board_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_missing_trust_anchor_refused",
+        "test_veci_update_policy.PolicyTest.test_saved_policy_controls_both_apply_paths",
+        "test_veci_single_firmware_update_ui.NativeUXGate.test_updates_only_in_updates_page"
+      ],
+      "lane": "native",
+      "raw_sha256": "54277cae7b07d6a9b58f734d324426e3cdbc32bcde507af4b873f43c0e2b9c31",
+      "checkpoint_key": "2669582d90b77066ad9c8aa4b717ec1be6d5d591aa5c207326c4a63951bf805c",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-2669582d90b7.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "additional/maintenance-upload-boundary.txt",
+      "test_ids": [
+        "test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "360a45bc99a59c789a5367ffc816b974ae5b175be90dc8f475294fbb72b6c5ff",
+      "checkpoint_key": "b6cf912386241d18335fe4fc711b30aa92f3ec7b03f5686e8ff0cfd2090f60a7",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/maintenance-hosted-20261214/maintenance-b6cf91238624.txt"
+    }
+  ],
+  "source_before": 114,
+  "source_after": 117,
+  "revalidated_operations": [
+    "reboot",
+    "setAutoreboot",
+    "sysupgrade_upload_file"
+  ],
+  "candidate_blockers": 41,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
