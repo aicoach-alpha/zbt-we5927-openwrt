@@ -42,3 +42,17 @@ class ScopedRenewal(unittest.TestCase):
         with patch.object(r,"sha",return_value="unexpected"):
             self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
         self.assertEqual(r.EXTRA_BATCHES["optional"]["additional/openvpn-observation.txt"],["test_oem_optional_reads.OptionalReads.test_openvpn"])
+
+    def test_borrowed_test_requires_exact_valid_owner(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        key=("dhcp-reservation","scripts/tests/test_oem_route_view.py")
+        owner,h=r.BORROWED_TESTS[key]
+        legacy={"source_sha256":{}}
+        with patch.object(r,"SCOPES",[SimpleNamespace(name=owner,legacy="owner.json")]),patch.object(r,"read_json",return_value={"source_sha256":{key[1]:h}}),patch.object(r,"sha",return_value=h),patch.object(r,"valid",return_value=True):
+            self.assertTrue(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+            self.assertFalse(r.reviewed_test(Path.cwd(),"mandatory-read",legacy,key[1]))
+            with patch.object(r,"valid",return_value=False):
+                self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+            with patch.object(r,"sha",return_value="changed"):
+                self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))

@@ -24,7 +24,13 @@ from scoped_stage_receipt import SCOPES, valid
 
 ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
-RENEWABLE=set(ELIGIBLE) | {"optional"}
+# Explicit fixture-only renewal registrations, including guarded LAN/DHCP
+# transactions. These are not passive-replay exemptions or release grants.
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation"}
+BORROWED_TESTS={
+    ("dhcp-reservation","scripts/tests/test_oem_route_view.py"):(
+        "route-write","b998ce8476ad85e8c4f3c633094092c2bda51bbba5180c0762dffb264ad4641c"),
+}
 # Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
 # original methods are preserved. No wildcard test-source drift is accepted.
 TEST_TRANSITIONS={
@@ -36,7 +42,18 @@ EXTRA_BATCHES={"optional":{"additional/openvpn-observation.txt":[
     "test_oem_optional_reads.OptionalReads.test_openvpn"]}}
 
 def reviewed_test(root,scope,legacy,path):
-    if path not in legacy["source_sha256"]:return False
+    if path not in legacy["source_sha256"]:
+        # A historical shared log can include a test owned by another scope.
+        # Bind its exact current source to the independent valid owner receipt.
+        # Unknown/mutated external tests remain review-required.
+        owned=BORROWED_TESTS.get((scope,path))
+        if not owned:return False
+        owner,expected=owned
+        other=next(x for x in SCOPES if x.name==owner)
+        evidence=read_json(root/other.legacy)
+        return (evidence["source_sha256"].get(path)==expected
+                and sha(root/path)==expected
+                and valid(root,evidence,REFERENCE,other))
     before=legacy["source_sha256"][path]
     after=sha(root/path)
     return before==after or TEST_TRANSITIONS.get((scope,path))==(before,after)
@@ -71,7 +88,7 @@ def atomic_json(path,data):
 def plan_scope(root,scope):
     legacy=read_json(root/scope.legacy)
     if scope.name not in RENEWABLE or legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
-        raise ValueError("not a registered passive source review")
+        raise ValueError("not a registered source-only renewal scope")
     if valid(root,legacy,REFERENCE,scope):
         return {"status":"already_valid","batches":{}}
     batches={}
@@ -96,7 +113,7 @@ def plan_scope(root,scope):
     return {"status":"pending","batches":batches,"source_drift":changed}
 
 def plan(root,names):
-    if not names or set(names)-RENEWABLE:raise ValueError("unknown passive scope")
+    if not names or set(names)-RENEWABLE:raise ValueError("unknown registered renewal scope")
     result={}
     for scope in SCOPES:
         if scope.name not in names:continue
@@ -155,7 +172,7 @@ def cache_dir(cache,root):
 def run(root,package,vendor,cache,names):
     root=root.resolve();package=package.resolve();vendor=vendor.resolve()
     cache=cache_dir(cache,root)
-    if not names or set(names)-RENEWABLE:raise ValueError("unknown passive scope")
+    if not names or set(names)-RENEWABLE:raise ValueError("unknown registered renewal scope")
     source=snapshot(root);proof=read_json(root/PROOF)
     if capture(package,vendor,root)!=proof:raise ValueError("actual package not exact candidate")
     selected=plan(root,names)
