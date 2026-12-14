@@ -20,6 +20,8 @@ BOUNDARIES=(
  ("client",b'        # Wire the original OEM connected-client action'),
  ("pppoe",b'        # Replace the vendor\'s state-changing GET calls'),
  ("diagnostics-survey",b'        # Keep the original OEM forms; save against'),
+ ("wifi-regulatory",b'        # Both vendor Wi-Fi views embed the same legacy POST callback.'),
+ ("diagnostics-survey-body",b"        diagnostics_name = 'chunk-2d0c4a94.805a5d25.js'"),
  ("wifi-power",b'        # Replace the obsolete vendor power modes'),
  ("watchdog",b'        # Replace vendor global restart form'),
  ("ntp",b'        # Keep unsupported timezone'),
@@ -38,10 +40,11 @@ BOUNDARIES=(
  ("schedule",b'        # Use native revision and numeric weekday contract'),
  ("shared-package",b'        routed = route_oem_cgi(files / "www")'),
 )
-SHARED=frozenset(("shared-prefix","shared-package","diagnostics-survey","retired-mesh","interface-pppoe-dhcp"))
+SHARED=frozenset(("shared-prefix","shared-package","diagnostics-survey","diagnostics-survey-body","retired-mesh","interface-pppoe-dhcp"))
 # Reviewed output owner groups for isolated UI patches. The planner is a
 # development recommendation only; changed actual output is verified separately.
 ASSETS={
+ "wifi-regulatory":("chunk-6ddd92d1.596da49b.js","chunk-67c1125f.01200281.js"),
  "dashboard":("home.5db31f8c.js",),
  "logs":("chunk-2d0b2c80.76530190.js",),
  "client":("chunk-2d0c8fa4.ea2af3a8.js",),
@@ -71,7 +74,9 @@ def _partition_bytes(data):
     starts=[0];names=["shared-prefix"]
     for name,anchor in BOUNDARIES:
         hits=[i for i,line in enumerate(lines) if line.startswith(anchor)]
-        if len(hits)!=1 or hits[0]<=starts[-1]:
+        if name=="wifi-regulatory" and not hits:
+            hits=[i for i,line in enumerate(lines) if line.startswith(dict(BOUNDARIES)["diagnostics-survey-body"])]
+        if len(hits)!=1 or hits[0]<starts[-1] or (hits[0]==starts[-1] and name!="diagnostics-survey-body"):
             raise ValueError("unknown or reordered stager boundary: "+name)
         starts.append(hits[0]);names.append(name)
     return tuple((name,b"".join(lines[a:b])) for name,a,b in zip(names,starts,starts[1:]+[len(lines)]))

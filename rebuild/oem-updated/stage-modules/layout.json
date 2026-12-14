@@ -7,6 +7,8 @@
     "client",
     "pppoe",
     "diagnostics-survey",
+    "wifi-regulatory",
+    "diagnostics-survey-body",
     "wifi-power",
     "watchdog",
     "ntp",

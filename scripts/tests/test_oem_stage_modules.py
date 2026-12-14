@@ -54,3 +54,18 @@ class StagerModules(unittest.TestCase):
             self.assertTrue(report["staging"]["actual_restage_required"])
             self.assertTrue(report["requires_review"])
             self.assertFalse(report["groups"])
+
+    def test_wifi_regulatory_insertion_is_not_shared_diagnostics_change(self):
+        parts=m.partition(self.source)
+        if not parts.get("wifi-regulatory"):
+            self.fail("missing regulatory module on integration candidate")
+        before=dict(parts);before["wifi-regulatory"]=b""
+        historical=b"".join(before.values())
+        self.assertEqual(m.partition(historical),before)
+        report=m.impact(historical,self.source)
+        self.assertEqual(report["changed_modules"],["wifi-regulatory"])
+        self.assertEqual(report["requires_shared_review"],[])
+        self.assertEqual(len(report["expected_changed_assets"]),2)
+        changed=dict(parts)
+        changed["diagnostics-survey-body"]=changed["diagnostics-survey-body"].replace(b"\n",b"\n        # shared review fixture\n",1)
+        self.assertEqual(m.impact(self.source,b"".join(changed.values()))["requires_shared_review"],["diagnostics-survey-body"])
