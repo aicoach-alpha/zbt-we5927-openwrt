@@ -1,0 +1,180 @@
+{
+  "ci_run": 49257601704,
+  "tested_commit": "ee15f7b80b45dc86b561d4255e00ffe1b7809ab2",
+  "tested_tree": "ceb96b1063ad609bb14d8d3192e34d45d9dd365a",
+  "stage_proof_sha256": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+  "stage_files": 109,
+  "scopes": [
+    "backup-export",
+    "restore",
+    "session"
+  ],
+  "batch_test_count": 26,
+  "executed_batches": 8,
+  "reused_batches": 1,
+  "batches": [
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "70424adccf102f317bffd29f536753959499f4c669e0b111ccc26462f208132c",
+      "checkpoint_key": "d2532e23b8aeda50160f97630e027dff09b8ee387dc1b45370af93f5b5adb734",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/backup-export-d2532e23b8ae.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/export.txt",
+      "test_ids": [
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive"
+      ],
+      "lane": "native",
+      "raw_sha256": "e4f6b253bf4f95820fa42d0d4cb56ed6dd4b9cd8ba2a699cc616738abf9b7701",
+      "checkpoint_key": "d316c0d49ea59c819e4c3e6c49cadd6d86d1339ede072818fe6f1d9f8b91f24d",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/backup-export-d316c0d49ea5.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_backup_staged_export.BackupStagedExport.test_exact_private_export_and_digest_session_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "20d8bf153ca7963fe76fc5f39983429ca71d2d11aaeee717b677d0771273c975",
+      "checkpoint_key": "be45a022ee9e63387330f30d1b4bf2498af06eef3517eaed5925a90225938a14",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/backup-export-be45a022ee9e.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "70424adccf102f317bffd29f536753959499f4c669e0b111ccc26462f208132c",
+      "checkpoint_key": "d2532e23b8aeda50160f97630e027dff09b8ee387dc1b45370af93f5b5adb734",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/restore-d2532e23b8ae.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/oem-source-acceptance/restore-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_restore_staged.RestoreStage.test_exact_shared_restore_stage"
+      ],
+      "lane": "native",
+      "raw_sha256": "f65647a2065962dd9d4dff3a51dfc156da6c6477cb5abed4bef62f5701381f82",
+      "checkpoint_key": "4c858eb9cb4345206afc2180d5d1c4eb609ab0ea20b09c6ca48b8b04133a6ef1",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/restore-4c858eb9cb43.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
+      "test_ids": [
+        "test_oem_cgi_routes.OemCgiRouteTests.test_all_known_forms_and_lazy_chunks",
+        "test_oem_cgi_routes.OemCgiRouteTests.test_unknown_route_fails_closed"
+      ],
+      "lane": "native",
+      "raw_sha256": "c208ddcae275e3948a7b09d7ea65ee8ec529bf16adee6ee47596af8f660197fd",
+      "checkpoint_key": "f05a8a488c1dcfe727d76ffb8bc918446b5955f4a0de95508f341e5293532b14",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/session-f05a8a488c1d.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/password_lock.txt",
+      "test_ids": [
+        "test_oem_password_lock.PasswordLock.test_native_dialog",
+        "test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced"
+      ],
+      "lane": "native",
+      "raw_sha256": "fb1b279a1f3b1789b42139e8359147596ed6b5490577b114ca869b653fd44270",
+      "checkpoint_key": "143ba6b0be2bb594802685377213768906381b2f5f76fb0903ce3e377beb36e0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/session-143ba6b0be2b.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session-final.txt",
+      "test_ids": [
+        "test_oem_session_memory.SessionMemory.test_exact_staged_session_and_gateway",
+        "test_oem_session_memory.SessionMemory.test_exact_vendor_session_patch",
+        "test_oem_session_memory.SessionMemory.test_snapshot_purge_without_hydration",
+        "test_oem_session_memory.SessionMemory.test_token_module_memory_only"
+      ],
+      "lane": "native",
+      "raw_sha256": "119dab1a05962acc29cee8fedfbf0b4b7c75c496132d00e309f92872e2a76107",
+      "checkpoint_key": "fcbe990d83f9a2f7b1a3c7b9eda4ac86ae3f7b983be0796748f0263d4b77a9a0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/session-fcbe990d83f9.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
+      "test_ids": [
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl",
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries",
+        "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "5b415fd75afdf666e39f569c2e00498dece5a136bdf4ad1ff4230d344c0b1afb",
+      "checkpoint_key": "4dc71b07f6f05bb742d51984ab1d89094046c33a20c99d6499bfa9bd3e272988",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/session-backup-hosted-20261214/session-4dc71b07f6f0.txt"
+    }
+  ],
+  "source_before": 100,
+  "source_during_workflow_change": 98,
+  "client_ci_run": 49257607958,
+  "source_after": 106,
+  "revalidated_operations": [
+    "get_arp",
+    "get_wifi_client",
+    "login",
+    "logout",
+    "long_link",
+    "sysupgrade_backup",
+    "sysupgrade_backup_execute",
+    "sysupgrade_backup_upload"
+  ],
+  "candidate_blockers": 52,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}

@@ -6,11 +6,11 @@
     "get_arp": "SOURCE_COMPLETE",
     "get_wifi_client": "SOURCE_COMPLETE"
   },
-  "source_base_commit": "b0b092a8fb13cada26c9b29dba13aaa8c73eee2d",
-  "tested_tree": "f319d4a31a180dd3f9672d3f2267df431e12fdb7",
-  "ci_run": 49255202390,
+  "source_base_commit": "ee15f7b80b45dc86b561d4255e00ffe1b7809ab2",
+  "tested_tree": "ceb96b1063ad609bb14d8d3192e34d45d9dd365a",
+  "ci_run": 49257607958,
   "source_sha256": {
-    ".github/workflows/oem-updated-source.yml": "ec476c113fc44cc0c217429bb9c01e0cba7648d06459b8f7cedab8bdd2d82840",
+    ".github/workflows/oem-updated-source.yml": "c072bd6e3ac930c2d4e31af76ff8c9d93abb05848a7115ee80e2639bf3732248",
     "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -26,8 +26,8 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
   },
   "logs": {
-    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "152d96f69ddf4971a962e3c2dac04ac42e669c60d27cce7e8f91107a38707113",
-    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "93a38281a23e216e7e8788841255abb58c215f5d8b6bc9022b558d583ae31a56"
+    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "514fe8e59b4134d9b5f80b899f4352ee3a465e05fb68f9b4fd8c311efb2915ab",
+    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "e96ec92f6e6c74919a13c107e3c27d8b2f63a01e3519d30462cf1c0ba7375ee2"
   },
   "native_owner_receipts": {
     "wifi_ap_2g": "2198c1ef129a23c26c849fde925189e8818e6df8ed4d984503a04a479ad51887",

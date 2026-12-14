@@ -1,7 +1,7 @@
 {
   "source": {
-    "commit": "b0b092a8fb13cada26c9b29dba13aaa8c73eee2d",
-    "tree": "f319d4a31a180dd3f9672d3f2267df431e12fdb7",
+    "commit": "ee15f7b80b45dc86b561d4255e00ffe1b7809ab2",
+    "tree": "ceb96b1063ad609bb14d8d3192e34d45d9dd365a",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "stage": {
@@ -133,7 +133,7 @@
     "test_oem_client_logs.ClientLogs.test_client_logs",
     "test_oem_network_reads.NetworkReads.test_arp_lan_only"
   ],
-  "log_sha256": "152d96f69ddf4971a962e3c2dac04ac42e669c60d27cce7e8f91107a38707113",
+  "log_sha256": "514fe8e59b4134d9b5f80b899f4352ee3a465e05fb68f9b4fd8c311efb2915ab",
   "passed": true,
   "flash_allowed": false
 }
