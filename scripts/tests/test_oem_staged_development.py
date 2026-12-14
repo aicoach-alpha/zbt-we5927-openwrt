@@ -113,3 +113,26 @@ class ResourceAdmission(unittest.TestCase):
             self.assertEqual(rc,-3)
             self.assertIn("DEVELOPMENT_RESOURCE_DEFERRED",log)
             child.assert_not_called()
+
+class AdmissionCooldown(unittest.TestCase):
+    def test_transient_stall_recovers_before_execution(self):
+        import development_capacity as cap
+        busy=cap.choose(1,4,1,1,io_full=30)
+        ready=cap.choose(1,4,1,1,io_full=2)
+        with patch.dict(os.environ,{"VECI_RESOURCE_WAIT_SECONDS":"75"}),patch.object(cap,"capacity",side_effect=[busy,ready]),patch.object(cap.time,"sleep") as sleep:
+            result=cap.admission_wait()
+        self.assertTrue(result["native_admitted"])
+        self.assertEqual(result["admission_samples"],2)
+        sleep.assert_called_once()
+    def test_persistent_stall_is_bounded_and_not_pass(self):
+        import development_capacity as cap
+        busy=cap.choose(1,4,1,1,io_full=30)
+        with patch.dict(os.environ,{"VECI_RESOURCE_WAIT_SECONDS":"3"}),patch.object(cap,"capacity",return_value=busy),patch.object(cap.time,"monotonic",side_effect=[0,0,3,3]),patch.object(cap.time,"sleep") as sleep:
+            result=cap.admission_wait()
+        self.assertFalse(result["native_admitted"])
+        self.assertEqual(result["admission_samples"],2)
+        sleep.assert_called_once_with(3)
+    def test_no_unbounded_wait(self):
+        import development_capacity as cap
+        with patch.dict(os.environ,{"VECI_RESOURCE_WAIT_SECONDS":"91"}):
+            with self.assertRaises(ValueError):cap.admission_wait()

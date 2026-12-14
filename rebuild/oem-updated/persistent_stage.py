@@ -16,7 +16,6 @@ import tempfile
 from pathlib import Path
 
 from exact_stage_receipt import REFERENCE, PROOF, capture, sha
-from development_capacity import capacity
 from adapter_development import bounded_test
 from stage_modules import STAGER, MODULES, assemble
 
@@ -99,8 +98,6 @@ def ensure(root,vendor,cache,reuse_only=False):
             if identity(root,vendor)!=expected:raise ValueError("source inputs changed during reuse")
             return result
         if reuse_only:return {"status":"missing","cache_key":key,"flash_allowed":False}
-        if not capacity(1)["native_admitted"]:
-            return {"status":"resource_deferred","reason":"host_pressure","flash_allowed":False}
         fs=os.statvfs(cache)
         if (fs.f_blocks-fs.f_bfree)*100>=85*(fs.f_blocks-fs.f_bfree+fs.f_bavail):
             return {"status":"resource_deferred","reason":"storage_pressure","flash_allowed":False}
@@ -111,7 +108,9 @@ def ensure(root,vendor,cache,reuse_only=False):
         (attempt/"stage.log").write_text(log)
         if rc!=0:
             return {"status":"resource_deferred" if rc in (-2,-3) else "stage_failed",
-                    "exit_code":rc,"evidence":str(attempt),"flash_allowed":False}
+                    "exit_code":rc,"evidence":str(attempt),
+                    "diagnostic":log.strip() if rc in (-2,-3) else "see stage.log",
+                    "flash_allowed":False}
         if identity(root,vendor)!=expected or capture(attempt/"package",vendor,root)!=expected["proof"]:
             raise ValueError("actual restage differs from reviewed proof or inputs changed")
         (attempt/"cache.json").write_text(json.dumps({"identity":expected,"package_modes":file_modes(attempt/"package")},indent=2)+"\n")

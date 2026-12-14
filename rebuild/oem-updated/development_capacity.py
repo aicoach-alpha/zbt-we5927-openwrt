@@ -60,6 +60,26 @@ def choose(requested,cpus,load,pressure,io_full=None,memory_full=None,mem_mib=No
             "defer_reasons":reasons,"native_fixture_serial":True,
             "reason":"host_resource_pressure" if reasons else "host_cpu_pressure" if congested else "bounded_parallel"}
 
+def admission_wait():
+    """Bounded pre-execution wait; never extends the actual test timeout.
+
+    Default remains immediate deferral on NAS. A dedicated CI job can opt
+    into a short cooldown after provisioning. No busy polling.
+    """
+    budget=int(os.environ.get("VECI_RESOURCE_WAIT_SECONDS","0"))
+    if not 0<=budget<=90:raise ValueError("resource wait must be 0..90 seconds")
+    started=time.monotonic()
+    deadline=started+budget
+    samples=0
+    while True:
+        result=capacity(1)
+        samples+=1
+        remaining=deadline-time.monotonic()
+        if result["native_admitted"] or remaining<=0:
+            return dict(result,admission_samples=samples,
+                        admission_wait_seconds=round(time.monotonic()-started,3))
+        time.sleep(min(3,remaining))
+
 @contextlib.contextmanager
 def native_slot(wait=60,directory=None):
     root=Path(directory) if directory else Path(tempfile.gettempdir())/("oem-native-fixture-"+str(os.getuid()))

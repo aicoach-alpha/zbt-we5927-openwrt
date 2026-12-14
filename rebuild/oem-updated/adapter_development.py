@@ -152,7 +152,7 @@ def bounded_test(command,cwd,env,seconds=180,native=False):
     if native:
         try:
             with capacity.native_slot():
-                admission=capacity.capacity(1)
+                admission=capacity.admission_wait()
                 if not admission["native_admitted"]:
                     return -3,"DEVELOPMENT_RESOURCE_DEFERRED "+json.dumps(admission,sort_keys=True)+"\n"
                 return bounded_test(command,cwd,env,seconds)
