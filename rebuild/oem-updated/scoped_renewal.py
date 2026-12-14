@@ -20,13 +20,29 @@ from adapter_development import bounded_test
 from development_checkpoints import snapshot, canonical, sha
 from exact_stage_receipt import PROOF, REFERENCE, capture
 from passive_stage_replay import ELIGIBLE, parse_log
-from scoped_stage_receipt import SCOPES, valid
+from scoped_stage_receipt import SCOPES, Scope, valid
 
 ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
 # Explicit fixture-only renewal registrations, including guarded LAN/DHCP
 # transactions. These are not passive-replay exemptions or release grants.
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable"}
+from prebuild_gate import LOCAL_UI_OPS, REVIEWED_RETIRED_OPS, local_ui_review_valid, retired_review_valid
+LEGACY_ONLY={
+    "local-ui":(Scope("local-ui",tuple(LOCAL_UI_OPS),()),LOCAL_UI_OPS,local_ui_review_valid),
+    "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
+                       {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
+}
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable"} | set(LEGACY_ONLY)
+# Exact historical abbreviated output; the named test is now executed with -v.
+ABBREVIATED_LOGS={
+    ("retired-actions","docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt"):(
+        "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
+        ["test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"]),
+}
+SUPPLEMENTAL_SOURCES={
+    ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
+}
+
 BORROWED_TESTS={
     ("dhcp-reservation","scripts/tests/test_oem_route_view.py"):(
         "route-write","b998ce8476ad85e8c4f3c633094092c2bda51bbba5180c0762dffb264ad4641c"),
@@ -39,13 +55,17 @@ TEST_TRANSITIONS={
         "ed91df9e92de711155b3b4d1cb36bf1b7bbadf90ee45095b8bdbb1eede962ac1"),
 }
 EXTRA_BATCHES={"optional":{"additional/openvpn-observation.txt":[
-    "test_oem_optional_reads.OptionalReads.test_openvpn"]}}
+    "test_oem_optional_reads.OptionalReads.test_openvpn"]},
+    "local-ui":{"additional/staged-local-language.txt":[
+        "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"]}}
 
 def reviewed_test(root,scope,legacy,path):
     if path not in legacy["source_sha256"]:
         # A historical shared log can include a test owned by another scope.
         # Bind its exact current source to the independent valid owner receipt.
         # Unknown/mutated external tests remain review-required.
+        supplemental=SUPPLEMENTAL_SOURCES.get((scope,path))
+        if supplemental:return sha(root/path)==supplemental
         owned=BORROWED_TESTS.get((scope,path))
         if not owned:return False
         owner,expected=owned
@@ -87,15 +107,27 @@ def atomic_json(path,data):
 
 def plan_scope(root,scope):
     legacy=read_json(root/scope.legacy)
-    if scope.name not in RENEWABLE or legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
-        raise ValueError("not a registered source-only renewal scope")
-    if valid(root,legacy,REFERENCE,scope):
-        return {"status":"already_valid","batches":{}}
+    if scope.name not in RENEWABLE:raise ValueError("not a registered source-only renewal scope")
+    if scope.name in LEGACY_ONLY:
+        _,expected,validator=LEGACY_ONLY[scope.name]
+        operations=legacy["operations"]
+        if scope.name=="retired-actions" and isinstance(operations,list):
+            operations={op:"SOURCE_DISABLED_REVIEWED" for op in operations}
+        if operations!=expected:raise ValueError("legacy operation inventory drift")
+        registry=read_json(root/"rebuild/oem-updated/operation-acceptance.json")["operations"]
+        already=all(validator(op,registry[op],REFERENCE,root) for op in expected)
+    else:
+        if legacy["operations"]!={op:"SOURCE_COMPLETE" for op in scope.operations}:
+            raise ValueError("not a registered source-only renewal scope")
+        already=valid(root,legacy,REFERENCE,scope)
+    if already:return {"status":"already_valid","batches":{}}
     batches={}
     for rel,h in legacy["logs"].items():
         p=root/rel
         if p.resolve()!=p or sha(p)!=h:raise ValueError("historical log drift: "+rel)
-        ids=parse_log(p.read_text())
+        explicit=ABBREVIATED_LOGS.get((scope.name,rel))
+        if explicit and h==explicit[0]:ids=explicit[1]
+        else:ids=parse_log(p.read_text())
         for test in ids:
             if not re.fullmatch(r"test_\w+\.\w+\.test_\w+",test):raise ValueError("unrecognized test ID")
             path="scripts/tests/"+test.split(".")[0]+".py"
@@ -115,7 +147,7 @@ def plan_scope(root,scope):
 def plan(root,names):
     if not names or set(names)-RENEWABLE:raise ValueError("unknown registered renewal scope")
     result={}
-    for scope in SCOPES:
+    for scope in [*SCOPES,*(v[0] for v in LEGACY_ONLY.values())]:
         if scope.name not in names:continue
         try:result[scope.name]=plan_scope(root,scope)
         except (OSError,ValueError,KeyError,TypeError) as exc:

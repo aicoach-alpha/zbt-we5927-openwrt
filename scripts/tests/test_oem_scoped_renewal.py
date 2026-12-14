@@ -56,3 +56,20 @@ class ScopedRenewal(unittest.TestCase):
                 self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
             with patch.object(r,"sha",return_value="changed"):
                 self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+
+    def test_legacy_registration_never_grants_active_retired_operations(self):
+        from prebuild_gate import REVIEWED_RETIRED_OPS
+        self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1]),REVIEWED_RETIRED_OPS)
+        self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1].values()),{"SOURCE_DISABLED_REVIEWED"})
+        self.assertIn("local-ui",r.RENEWABLE)
+        self.assertNotIn("firewall-defaults",r.RENEWABLE)
+        self.assertNotIn("session",r.RENEWABLE)
+    def test_abbreviated_log_is_exact_and_supplemental_source_pinned(self):
+        from unittest.mock import patch
+        key=("local-ui","scripts/tests/test_oem_staged_local_language.py")
+        h=r.SUPPLEMENTAL_SOURCES[key]
+        with patch.object(r,"sha",return_value=h):
+            self.assertTrue(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{}},key[1]))
+        with patch.object(r,"sha",return_value="wrong"):
+            self.assertFalse(r.reviewed_test(Path.cwd(),key[0],{"source_sha256":{}},key[1]))
+        self.assertEqual(len(r.ABBREVIATED_LOGS),1)
