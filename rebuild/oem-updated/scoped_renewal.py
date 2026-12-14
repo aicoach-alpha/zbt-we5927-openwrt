@@ -24,7 +24,7 @@ from scoped_stage_receipt import SCOPES, valid
 
 ROOT=Path(__file__).resolve().parents[2]
 # Renewal executes fresh tests, never grants passive-replay exemptions.
-RENEWABLE=ELIGIBLE | {"optional"}
+RENEWABLE=set(ELIGIBLE) | {"optional"}
 # Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
 # original methods are preserved. No wildcard test-source drift is accepted.
 TEST_TRANSITIONS={
