@@ -9,7 +9,10 @@ PREFIX=Path(os.environ.get("VECI_LIBUBOX_PREFIX",""))
 class RegulatoryNative(unittest.TestCase):
     def test_exact_gateway_and_regulatory_inventory(self):
         pkg=Path(os.environ["VECI_TEST_OEM_STAGED"])
-        self.assertTrue(matches_package(pkg,json.loads(PROOF.read_text())))
+        # The hosted component lane uses its checked-in exact proof. The
+        # development planner supplies the freshly captured candidate proof.
+        proof=Path(os.environ.get("VECI_TEST_OEM_STAGE_PROOF",str(PROOF)))
+        self.assertTrue(matches_package(pkg,json.loads(proof.read_text())))
         with tempfile.TemporaryDirectory() as td:
             d=Path(td)
             def cmd(n,s):

@@ -136,3 +136,43 @@ class AdmissionCooldown(unittest.TestCase):
         import development_capacity as cap
         with patch.dict(os.environ,{"VECI_RESOURCE_WAIT_SECONDS":"91"}):
             with self.assertRaises(ValueError):cap.admission_wait()
+
+class RegulatoryComponentPlanning(unittest.TestCase):
+    def test_only_exact_two_asset_source_substitution_is_local(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);base,candidate,old,new=[root/x for x in ("base","candidate","old","new")]
+            rel=Path("rebuild/oem-updated/frontend/wifi-regulatory-method.js")
+            for p,v in ((base,b"getOptions:async function(){return 1}"),(candidate,b"getOptions:async function(){return 2}")):
+                f=p/rel;f.parent.mkdir(parents=True);f.write_bytes(v)
+            assets=["files/www/assets/js/"+n for n in m.ASSETS["wifi-regulatory"]]
+            for asset in assets:
+                for p,src in ((old,base),(new,candidate)):
+                    f=p/asset;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b"prefix"+(src/rel).read_bytes()+b"suffix")
+            initial={"changed_modules":[],"requires_shared_review":[],"expected_changed_assets":[],"actual_restage_required":False}
+            result=s.classify_regulatory_view_edit(base,candidate,old,new,initial)
+            self.assertEqual(result["changed_modules"],["wifi-regulatory"])
+            self.assertEqual(result["expected_changed_assets"],sorted(assets))
+            self.assertTrue(result["source_only_component_edit"])
+            (new/assets[0]).write_bytes((new/assets[0]).read_bytes()+b"unexpected")
+            self.assertEqual(s.classify_regulatory_view_edit(base,candidate,old,new,initial),initial)
+            self.assertEqual(s.classify_regulatory_view_edit(base,candidate,old,new,dict(initial,requires_shared_review=["shared"])),dict(initial,requires_shared_review=["shared"]))
+    def test_native_stage_tests_use_native_slot_and_actual_candidate_proof(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);out=root/"out";out.mkdir()
+            pkg=root/"package";pkg.mkdir()
+            (pkg/"asset").write_text("actual")
+            src=root/"scripts/tests";src.mkdir(parents=True)
+            ids=s.STAGED_TESTS["wifi-regulatory"]
+            for t in ids:(src/(t.split(".")[0]+".py")).write_text("fixture")
+            proof={"files":{"asset":c.sha(pkg/"asset")}}
+            plan={"groups":{"stage.wifi-regulatory":ids},"requires_review":[],"candidate_stage":proof}
+            def run(command,candidate,env,native=False):
+                test=command[-1]
+                self.assertEqual(native,test in s.NATIVE_STAGED_TESTS)
+                self.assertEqual(json.loads(Path(env["VECI_TEST_OEM_STAGE_PROOF"]).read_text()),proof)
+                return 0,test.rsplit(".",1)[1]+" ("+test+") ... ok\n\nRan 1 test\n\nOK\n"
+            with patch.object(a,"bounded_test",side_effect=run):
+                result=s.execute(root,pkg,out,plan)
+            self.assertTrue(result["all_selected_pass"])
+            (pkg/"asset").write_text("drift")
+            with self.assertRaises(ValueError):s.execute(root,pkg,out,plan)

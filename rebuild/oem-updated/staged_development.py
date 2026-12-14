@@ -21,13 +21,19 @@ from exact_stage_receipt import BACKEND, PROOF, capture, matches_package, invent
 # for any authoritative acceptance receipt.
 HELPERS={"render_inventory":"client"}
 STAGED_TESTS={
+ "wifi-regulatory":("test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_shared_source_contract",
+                    "test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_both_staged_wifi_views",
+                    "test_oem_regulatory_cgi_native.RegulatoryNative.test_exact_gateway_and_regulatory_inventory",
+                    "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"),
  "client":("test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle",),
  "disk":("test_oem_disk_view_staged.DiskView.test_exact_disk_read_validation",),
  "pppoe":("test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts",
           "test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle"),
 }
+# Staging lanes can also require native libubox and the native fixture lock.
+NATIVE_STAGED_TESTS=frozenset(STAGED_TESTS["wifi-regulatory"][-2:])
 # Additional native regression for the real PR35 forward-inventory change.
-FRONTEND_OWNERS={"client-inventory-methods.js":"client"}
+FRONTEND_OWNERS={"client-inventory-methods.js":"client","wifi-regulatory-method.js":"wifi-regulatory"}
 EXTRA_READ={"get_redirect_dnat":("test_oem_forward_inventory_scoped.ForwardInventory.test_forward_inventory",)}
 
 def local_helper_impact(before,after):
@@ -82,6 +88,27 @@ def local_helper_impact(before,after):
         return initial
     return dict(adjusted,local_helpers=accepted,development_classification_only=True)
 
+def classify_regulatory_view_edit(base,candidate,old_package,new_package,staging):
+    """Source-only edits are local only when both exact substitutions match.
+    Preserve all other shared review decisions. This schedules tests, not PASS.
+    """
+    from frontend_scope_receipt import exact_substitution
+    name="wifi-regulatory"
+    rel="rebuild/oem-updated/frontend/wifi-regulatory-method.js"
+    if name in staging["changed_modules"] or staging["requires_shared_review"]:
+        return staging
+    a,b=base/rel,candidate/rel
+    if not a.is_file() or not b.is_file() or a.is_symlink() or b.is_symlink():
+        return staging
+    before,after=a.read_bytes(),b.read_bytes()
+    if before==after:return staging
+    assets=["files/www/assets/js/"+n for n in stage.ASSETS[name]]
+    if not all(exact_substitution((old_package/p).read_bytes(),(new_package/p).read_bytes(),before,after) for p in assets):
+        return staging
+    return dict(staging,changed_modules=staging["changed_modules"]+[name],
+                expected_changed_assets=sorted(set(staging["expected_changed_assets"])|set(assets)),
+                actual_restage_required=True,source_only_component_edit=True)
+
 def make_plan(base,candidate,old_package,new_package,vendor):
     # Both packages must match actual source and vendor identity. No stage
     # proof is manufactured from a predicted delta.
@@ -96,6 +123,7 @@ def make_plan(base,candidate,old_package,new_package,vendor):
     if old["manifest_sha256"]!=new["manifest_sha256"]:
         raise ValueError("shared manifest changed")
     staging=local_helper_impact((base/stage.STAGER).read_bytes(),(candidate/stage.STAGER).read_bytes())
+    staging=classify_regulatory_view_edit(base,candidate,old_package,new_package,staging)
     # Historical branches may predate stage modules; the exact raw source
     # is still captured. New module-aware candidates must assemble exactly.
     if (candidate/stage.MODULES).exists() and stage.assemble(candidate/stage.MODULES)!=(candidate/stage.STAGER).read_bytes():
@@ -157,7 +185,7 @@ def make_plan(base,candidate,old_package,new_package,vendor):
             else:review.append("unregistered staged test group: "+name)
     return {"schema":"oem-combined-development.v1","staging":staging,"adapters":reports,
             "actual_changed_assets":sorted(delta),"actual_stage_files":len(new["files"]),
-            "groups":groups,"requires_review":review,"acceptance_modified":False,
+            "groups":groups,"requires_review":review,"candidate_stage":new,"acceptance_modified":False,
             "release_gate_unchanged":True,"flash_allowed":False}
 
 def input_identity(base,candidate,old_package,new_package,vendor,plan):
@@ -204,6 +232,15 @@ def execute(candidate,package,output,plan,workers=1,identity=None,previous=None,
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",VECI_TEST_OEM_STAGED=str(package))
     env["PYTHONPATH"]=os.pathsep.join((str(candidate/"scripts/tests"),str(candidate/"rebuild/oem-updated"),env.get("PYTHONPATH","")))
     native_ids={t for n,group in plan["groups"].items() if n.startswith(("read.","write.")) for t in group}
+    native_ids.update(t for group in plan["groups"].values() for t in group if t in NATIVE_STAGED_TESTS)
+    # A development proof is not an acceptance receipt. Pass the actual
+    # captured candidate package inventory to the isolated test lane.
+    if "candidate_stage" in plan:
+        proof=plan["candidate_stage"]
+        if not matches_package(package,proof):raise ValueError("candidate package drift before execution")
+        proof_path=output/"candidate-stage.json"
+        proof_path.write_text(json.dumps(proof,indent=2)+"\n")
+        env["VECI_TEST_OEM_STAGE_PROOF"]=str(proof_path.resolve())
     ids=sorted({t for group in plan["groups"].values() for t in group},
                key=lambda t:(t in native_ids,t))
     scheduling=capacity.capacity(workers)
@@ -231,6 +268,8 @@ def execute(candidate,package,output,plan,workers=1,identity=None,previous=None,
         return row
     with ThreadPoolExecutor(max_workers=scheduling["effective_workers"]) as pool:
         rows=list(pool.map(run,ids))
+    if "candidate_stage" in plan and not matches_package(package,plan["candidate_stage"]):
+        raise ValueError("candidate package drift during execution")
     by_test={r["test"]:r for r in rows}
     groups={n:all(by_test[t]["ok"] for t in tests) for n,tests in plan["groups"].items()}
     return {"groups":groups,"tests":rows,"requires_review":plan["requires_review"],"scheduling":scheduling,
