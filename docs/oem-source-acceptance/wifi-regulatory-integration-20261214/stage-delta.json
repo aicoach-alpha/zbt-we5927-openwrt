@@ -1,0 +1,20 @@
+{
+  "baseline_source": "3547872e910fe8ce20a15bb41b1e0b7dd05157a8",
+  "candidate_source": "eb5af7c49f9417619dbb91e39c0558fd9caec01d",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "changed": {
+    "files/www/assets/js/chunk-67c1125f.01200281.js": {
+      "before": "935666016139f548554d52352e7e892e8e93a1d3093e4e44c093c11d18efb49a",
+      "after": "84dae88905ce42c309c052b085186ea834c2a180662f23304911dbc6d5b40735"
+    },
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": {
+      "before": "386254e11618327a6e9f926841bc70921e49b8f3b2dbf64d2a0ab16736e0d102",
+      "after": "0d34fb4fc630854718c544a04bf9b04f5047514d45ec2ef49ff76382108a5405"
+    }
+  },
+  "unchanged": 107,
+  "modes_identical": true,
+  "full_restage": true,
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

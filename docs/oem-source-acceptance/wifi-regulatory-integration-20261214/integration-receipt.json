@@ -1,0 +1,21 @@
+{
+  "schema": "oem-wifi-regulatory-integration-candidate.v1",
+  "tested_source": "eb5af7c49f9417619dbb91e39c0558fd9caec01d",
+  "baseline_source": "3547872e910fe8ce20a15bb41b1e0b7dd05157a8",
+  "files": {
+    "candidate-exact-stage.json": "bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f",
+    "module-tests.txt": "740a4671d4b545995ffb15bb2b8af6e5e4d4c363402b96faa4d5916eeee585f5",
+    "stage-delta.json": "f14ef12eaff3c3ea3d6e1dacae01f08be979ba24168460b57f7a1791b232bd20",
+    "staged-tests.txt": "1afb72d49b1a516f88c1568970fc3182c5e97dbb970b1a227f93815948acbf8a"
+  },
+  "source_sha256": {
+    "rebuild/oem-updated/stage_variant.py": "847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7",
+    "rebuild/oem-updated/stage-modules/diagnostics-survey.part": "903b27b5fd0377d9982ee73d8648bf3be0157ef2560d0756689172b21436d680",
+    "rebuild/oem-updated/frontend/wifi-regulatory-method.js": "69966f50c6960c5b4a4da91f350f7e6ea21182f5016dd76520693bc9ab99a2b4",
+    "scripts/tests/test_oem_wifi_regulatory_integration.py": "4068831966e4f867d3edceab3d4e527111c6af91b5db82ac688d6b303bc3ec76"
+  },
+  "candidate_staged": true,
+  "native_integration_ci": "not_run",
+  "acceptance_promoted": false,
+  "flash_allowed": false
+}

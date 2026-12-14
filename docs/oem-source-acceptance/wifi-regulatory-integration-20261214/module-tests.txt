@@ -1,0 +1,13 @@
+test_adapter_plan_requires_stage_review (test_oem_stage_modules.StagerModules.test_adapter_plan_requires_stage_review) ... ok
+test_local_patch (test_oem_stage_modules.StagerModules.test_local_patch) ... ok
+test_missing_and_invalid_parts (test_oem_stage_modules.StagerModules.test_missing_and_invalid_parts) ... ok
+test_original_exact (test_oem_stage_modules.StagerModules.test_original_exact) ... ok
+test_reordered_boundaries_rejected (test_oem_stage_modules.StagerModules.test_reordered_boundaries_rejected) ... ok
+test_shared_patch (test_oem_stage_modules.StagerModules.test_shared_patch) ... ok
+test_shared_source_contract (test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_shared_source_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.563s
+
+OK
+wifi-regulatory-method.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS

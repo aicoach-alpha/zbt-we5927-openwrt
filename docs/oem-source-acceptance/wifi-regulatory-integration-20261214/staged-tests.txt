@@ -1,0 +1,10 @@
+test_both_staged_wifi_views (test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_both_staged_wifi_views) ... ok
+test_shared_source_contract (test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_shared_source_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.299s
+
+OK
+chunk-6ddd92d1.596da49b.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
+chunk-67c1125f.01200281.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
+wifi-regulatory-method.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
