@@ -6,6 +6,7 @@ on:
       - ".github/workflows/oem-legacy-write.yml"
       - "scripts/ci/run-oem-legacy-write.py"
       - "scripts/tests/test_oem_legacy_write_exact.py"
+      - "scripts/tests/test_oem_legacy_write_view.py"
       - "rebuild/oem-updated/stage_variant.py"
   workflow_dispatch:
 permissions:
