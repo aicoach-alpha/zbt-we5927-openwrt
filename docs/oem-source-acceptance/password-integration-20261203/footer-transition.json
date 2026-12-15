@@ -4,7 +4,7 @@
   "staged_app_sha256": "4309d47b47dd522ad39a0855b11784aaad889f440d8f84354c7c737363f34e4a",
   "reversed_app_sha256": "a5e970b904e62105551029911d8e8ca0a944bdf3c4739977eb60751e3f4e041b",
   "acl_sha256": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
-  "stage_sha256": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+  "stage_sha256": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
   "replacements": [
     "footer-timezone-payload",
     "footer-clock"
@@ -17,5 +17,5 @@
   "historical_https_reused": true,
   "fresh_https_run": false,
   "flash_allowed": false,
-  "log_sha256": "ddd641632c0b75a2ad61624f42be4ac2d9bcda2b95651a58c9370a26677d9e95"
+  "log_sha256": "55bcc36c7c78379061af09d8de806ce9c8d04f48745b08af0dc5738d66b48e3a"
 }

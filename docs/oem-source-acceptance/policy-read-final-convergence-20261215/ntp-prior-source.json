@@ -1,0 +1,34 @@
+{
+  "schema": "oem-ntp-exact-source-review.v1",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_ntp": "SOURCE_COMPLETE",
+    "set_ntp": "SOURCE_COMPLETE"
+  },
+  "scope": "guarded_ntp_client_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false,
+  "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/ntp-view.js": "08473797197d62dac85ab27fbb3b258eefc516aa51eb5a1e2d3ebc1ee049be25",
+    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0",
+    "scripts/tests/test_oem_native_reuse.py": "7b5777388ed14275ffe8cc44337ee79a07c7c742d55ad4d5cdecef88f1efcb35",
+    "scripts/tests/test_oem_ntp_view.py": "4d9107052a6d823671171d1207e9041707f31f820ab26a1472411aaf79637509",
+    "scripts/tests/test_oem_system_writes.py": "1ae96c54a66485607cbb56d9482e61475f918a835751ebea930edbd16f7ca981",
+    "scripts/tests/test_owner_ntp_acceptance.py": "dea8b528ce3f9ed413cc08fda7b0d10c301f852774fe714e2f90696398de300a"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/ntp-20261209/native.txt": "ab5a49424df3880d0d6d16dd98561d01bdf572551f39ce1d87ee2c0b9e01f1c1",
+    "docs/oem-source-acceptance/ntp-20261209/read.txt": "81e3312996600f8f8b998a3e17b4a640150f3bd2075bec12d570c342c660b3aa",
+    "docs/oem-source-acceptance/ntp-20261209/ui.txt": "615313460dd62a86c61722b3d152ea0752e6d6d8498523e81b3852da4922ae98",
+    "docs/oem-source-acceptance/ntp-20261209/write.txt": "9aec8eecee5639fcfc32ab0ae148fcd6bfe4b4bc0cb7e1427ced1a7e83563d7a"
+  },
+  "source_base_commit": "68453c0f4698131bf23aca527abc563cc3cfa8b0"
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "oem-client-inventory-exact-source-review.v1",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "scope": "authenticated_read_observation_only",
+  "operations": {
+    "get_arp": "SOURCE_COMPLETE",
+    "get_wifi_client": "SOURCE_COMPLETE"
+  },
+  "source_base_commit": "57bfa61e089f9b9218c4ba1c002e4aa7e957e8ed",
+  "tested_tree": "1168d70f45e8b3bab72e3cc11aedbc03c80f5d43",
+  "ci_run": 49462638019,
+  "source_sha256": {
+    ".github/workflows/oem-updated-source.yml": "c072bd6e3ac930c2d4e31af76ff8c9d93abb05848a7115ee80e2639bf3732248",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/client_inventory_review.py": "a9e2d7fd7fc093ab9e4f5de101056cc85e3dde8a4509435afc612d469e50a683",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/client-inventory-methods.js": "51f0c93a3a34b2406bf68e72eba64821070b9c0db4545a65a0760775ef93e7ea",
+    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
+    "scripts/ci/provision-native-uci-tests.sh": "ea2924fb1286193ea402ed5710c1e224164f2a6cb72ca3c022a8bde94479790a",
+    "scripts/tests/test_oem_client_inventory_exact.py": "c40ccceebf9c09728e6626a427a0e47a18125f4d5880593fceb545c402e09725",
+    "scripts/tests/test_oem_client_inventory_staged.py": "5473854c5e29b3d1b9d97b0866b9a62755c99888239f15b0d0021290af4f6b90",
+    "scripts/tests/test_oem_client_logs.py": "ec9b29216ba510bdb1682efcb40294327c5052671ad9be1d07d158c03230b090",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "4a4a1d820714fe0fa5883d159039f2242b24e8526f295f8fe3365370eb04e753",
+    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "5ce6ab44f7cee310cfc2df0040cae6e37886e576a7992419365bb0cbe562d9d4"
+  },
+  "native_owner_receipts": {
+    "wifi_ap_2g": "2198c1ef129a23c26c849fde925189e8818e6df8ed4d984503a04a479ad51887",
+    "wifi_clients_access_control": "3fcef13e59657d1d0592c54bd0104c45f150e3bcaca30aeedb6858b08071f85c",
+    "firewall_zones_nat": "362bc984d5390adee3290fdf8733482eb0c0dc8426573ec5297556b97f8e7cc6"
+  },
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

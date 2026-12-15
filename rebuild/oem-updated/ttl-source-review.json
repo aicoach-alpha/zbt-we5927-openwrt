@@ -10,13 +10,13 @@
   "browser_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/ttl-view.js": "3d3e97c8fd6c1ddeb4d72bc77736d5da9570ed6389d20c78c4ef314fb64f50bb",
-    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
+    "rebuild/oem-updated/stage_variant.py": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds": "df8c812e57e3e1c9243e591df61cdc7b683570ecca76d13bbcf0632c85e9d88f",
@@ -29,8 +29,8 @@
     "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1"
   },
   "logs": {
-    "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt": "c353c38b7a27255862603ea45f35529a3e8205613cc48fe7305b29a83b09e071",
+    "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt": "ce758ff8e148e54917b2b12f86efd860f0ab334b213ca05b09b3a303b677599c",
     "docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt": "36c5ac9c90a4633ed5a3d1a8accb0ce5fd1738083f6d5aa090dfa8ecbdbd7f5d"
   },
-  "source_base_commit": "57bfa61e089f9b9218c4ba1c002e4aa7e957e8ed"
+  "source_base_commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1"
 }

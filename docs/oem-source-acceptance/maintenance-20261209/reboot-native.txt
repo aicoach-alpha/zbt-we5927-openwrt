@@ -3,6 +3,6 @@ test_factory_reset_readiness_never_authorizes_reset (test_oem_manual_reboot.Manu
 test_maintenance_lock_and_uncertain_result (test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.088s
+Ran 3 tests in 0.064s
 
 OK
