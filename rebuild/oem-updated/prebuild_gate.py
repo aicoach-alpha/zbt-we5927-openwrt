@@ -9,6 +9,7 @@ from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_val
 from client_inventory_review import OPS as CLIENT_READ_OPS, review_valid as client_inventory_review_valid
 from wifi_regulatory_review import OP as REGULATORY_OP, review_valid as regulatory_review_valid
 from wifi_observation_review import OP as WIFI_OBSERVATION_OP, review_valid as wifi_observation_review_valid
+from uplink_read_review import OPS as UPLINK_READ_OPS, review_valid as uplink_read_review_valid
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -1700,6 +1701,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or client_inventory_review_valid(op, row, manifest["reference_sha256"], root)
                              or regulatory_review_valid(op, row, manifest["reference_sha256"], root)
                              or wifi_observation_review_valid(op, row, manifest["reference_sha256"], root)
+                             or uplink_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or board_guest_review_valid(op, row, manifest["reference_sha256"], root)
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or optional_review_valid(op, row, manifest["reference_sha256"], root)
@@ -1753,6 +1755,7 @@ def main():
         current_ops.update(op for scope in SCOPES for op in scope.operations)
         current_ops.update(CLIENT_READ_OPS)
         current_ops.update((REGULATORY_OP,WIFI_OBSERVATION_OP))
+        current_ops.update(UPLINK_READ_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

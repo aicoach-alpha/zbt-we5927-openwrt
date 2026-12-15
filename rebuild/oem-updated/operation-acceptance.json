@@ -549,16 +549,20 @@
       "source_review": "Exact staged board or guest read contract and isolated provider fixture verified. No physical or browser UAT; no write or connectivity acceptance."
     },
     "get_wifi_apclient_config": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt wireless UCI and netifd",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_uplink_read_and_stale_link_redaction",
-      "limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending."
+      "evidence": "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt",
+      "release_limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending. Exact staged read CGI and dashboard config mapping verified using synthetic UCI/netifd; separate legacy status/form parity, actual RF and hardware UAT not verified.",
+      "candidate_review": "oem-uplink-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json"
     },
     "get_wifi_apclient_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt netifd and native counters",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_uplink_read_and_stale_link_redaction",
-      "limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending."
+      "evidence": "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt",
+      "release_limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending. Exact staged read CGI and dashboard config mapping verified using synthetic UCI/netifd; separate legacy status/form parity, actual RF and hardware UAT not verified.",
+      "candidate_review": "oem-uplink-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json"
     },
     "get_wifi_client": {
       "state": "SOURCE_COMPLETE",

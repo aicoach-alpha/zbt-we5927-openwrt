@@ -1,0 +1,36 @@
+{
+  "schema": "oem-uplink-read-evidence.v1",
+  "source": {
+    "commit": "7097546dc7e3063a11abafa85f0b11b8f59ea166",
+    "tree": "f52e427c87517620ae0f1a158f0c4438a1e878e6",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49453499048,
+  "source_sha256": {
+    ".github/workflows/oem-uplink-read.yml": "1165b107931684d52a6cf42d53724d8af53ce4ad7c5b97ef885b1e4d782b9dc0",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "scripts/ci/run-oem-uplink-read.py": "f13718fefc2dcf662f7d839c83ad45f5011ee41f565cb33c9593c8cd80995d00",
+    "scripts/tests/test_oem_uplink_read_exact.py": "2ab697ac232b6928b0b55dd2621a42b7ca1b2ad2e1db5575afef2382a525e792"
+  },
+  "evidence_sha256": {
+    "report.json": "6c189186ca8a1eab3502978250a79726d0d64d2bb5bac34067a86c22c66cfb3d",
+    "ci-run.json": "29a48b4e470fa0fe5c1b0b990d96df90bf9178f8fd0a144404ac8e5f2c368ed5",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "2630ef85858719659feac4b23e54133f0ea048c97f243f13281ea4234a6e8633"
+  },
+  "operations": [
+    "get_wifi_apclient_config",
+    "get_wifi_apclient_status"
+  ],
+  "flash_allowed": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "legacy_form_parity": "not_verified"
+}

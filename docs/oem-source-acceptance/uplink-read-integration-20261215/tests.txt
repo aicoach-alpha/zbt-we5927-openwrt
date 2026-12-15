@@ -1,0 +1,8 @@
+test_native_gateway_and_dashboard_inventory (test_oem_uplink_read_exact.UplinkReadExact.test_native_gateway_and_dashboard_inventory) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.741s
+
+OK
+EXACT_UPLINK_DASHBOARD_MAPPING=PASS; STALE_OBSERVATION_CLEARED=PASS
+EXACT_UPLINK_READ=PASS; NATIVE_JSON=PASS; CREDENTIAL_REDACTED=PASS; NO_LIVE_ROUTER=YES
