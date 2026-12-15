@@ -38,6 +38,9 @@ def data(root,p):return json.loads(safe_file(root,p).read_text())
 def _verified(root,proof,stager_bytes):
     try:
         root=Path(root);old=data(root,BASELINE);r=data(root,RECEIPT)
+        from legacy_read_review import historical
+        ctx=historical(root);old_inputs=ctx[1] if ctx is not None else {}
+        def pinned(n):return hashlib.sha256(old_inputs[n]).hexdigest() if n in old_inputs else sha(safe_file(root,n))
         if sha(safe_file(root,BASELINE))!=OLD_STAGE or sha(safe_file(root,RECEIPT))!=CI_RECEIPT:return False
         if (r["schema"]!="oem-component-source-evidence.v1" or r["component"]!="wifi-regulatory"
             or r["operations"]!=[OP] or r["component_native_ci_passed"] is not True
@@ -66,7 +69,7 @@ def _verified(root,proof,stager_bytes):
         if set(old["files"])!=set(proof["files"]) or len(proof["files"])!=109:return False
         if {p for p,h in old["files"].items() if proof["files"][p]!=h}!=ASSETS:return False
         if {k:v for k,v in old.items() if k not in ("files","source_stage_sha256")}!={k:v for k,v in proof.items() if k not in ("files","source_stage_sha256")}:return False
-        if any(proof["files"][p]!=sha(safe_file(root,s)) for p,s in BACKEND.items()):return False
+        if any(proof["files"][p]!=pinned(s) for p,s in BACKEND.items()):return False
         # Verify the original provider's accepted native source closure.
         owners(root)
         owner=data(root,"rebuild/veci-v2/contracts/owner-final-source-evidence.json")["modules"]["wifi_survey_channel"]

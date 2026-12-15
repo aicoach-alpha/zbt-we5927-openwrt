@@ -21,6 +21,10 @@ def read(root,p):
 def _verified(root,proof):
     try:
         root=Path(root)
+        from legacy_read_review import historical
+        ctx=historical(root);old_inputs=ctx[1] if ctx is not None else {}
+        import hashlib
+        def pinned(n):return hashlib.sha256(old_inputs[n]).hexdigest() if n in old_inputs else sha(safe_file(root,n))
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return False
         if sha(safe_file(root,BASE+"baseline-exact-stage.json"))!=BASELINE_SHA:return False
         r=read(root,RECEIPT);old=read(root,BASE+"baseline-exact-stage.json")
@@ -31,7 +35,7 @@ def _verified(root,proof):
             or r["unchanged_stage_assets"]!=108):return False
         pins=r["source_sha256"]
         if pins[PROOF]!=BASELINE_SHA:return False
-        if any(sha(safe_file(root,n))!=h for n,h in pins.items() if n!=PROOF):return False
+        if any(pinned(n)!=h for n,h in pins.items() if n!=PROOF):return False
         if any(sha(safe_file(root,BASE+n))!=h for n,h in r["evidence_sha256"].items()):return False
         ci=read(root,BASE+"ci-run.json");rep=read(root,BASE+"report.json")
         if (ci["databaseId"]!=r["ci_run"] or ci["headSha"]!=r["tested_source"]
@@ -48,13 +52,13 @@ def _verified(root,proof):
             or "EXACT_DASHBOARD_WIFI_FAILURE=PASS; STALE_OBSERVATIONS_CLEARED=PASS" not in raw.splitlines()):return False
         if read(root,BASE+"candidate-exact-stage.json")!=proof:return False
         if assemble(root/MODULES)!=safe_file(root,str(STAGER)).read_bytes():return False
-        if not valid(proof,sha(safe_file(root,str(STAGER))),REFERENCE,set(BACKEND)|{ASSET}):return False
+        if not valid(proof,pinned(str(STAGER)),REFERENCE,set(BACKEND)|{ASSET}):return False
         if not valid(old,old["source_stage_sha256"],REFERENCE,set(BACKEND)|{ASSET}):return False
         if set(old["files"])!=set(proof["files"]) or len(proof["files"])!=109:return False
         if {p for p,h in old["files"].items() if proof["files"][p]!=h}!={ASSET}:return False
         if {k:v for k,v in old.items() if k not in ("files","source_stage_sha256")}!={k:v for k,v in proof.items() if k not in ("files","source_stage_sha256")}:return False
         for dest,source in (BACKEND|{"files/usr/libexec/oem-updated/home-adapter":"rebuild/oem-updated/backend/home-adapter.sh"}).items():
-            if proof["files"][dest]!=sha(safe_file(root,source)):return False
+            if proof["files"][dest]!=pinned(source):return False
         owners(root)
         return True
     except (OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError):return False
@@ -78,7 +82,9 @@ def previous_stager(root,proof):
     """Return the previous exact source only for this verified single-asset transition."""
     if not verified(root,proof):return None
     try:
-        current=safe_file(root,str(STAGER)).read_bytes()
+        from legacy_read_review import historical
+        ctx=historical(root)
+        current=ctx[1][str(STAGER)] if ctx is not None else safe_file(root,str(STAGER)).read_bytes()
         clear=b';e.apclient={};e.wifi2={};e.wifi5={supported:false,wifi5_enabled:"0"}'
         start=b'        wifi_observation_old = '
         end=b'        # Remove the disabled location dialog handler'

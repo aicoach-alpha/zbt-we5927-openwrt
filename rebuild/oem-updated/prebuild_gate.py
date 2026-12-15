@@ -11,6 +11,7 @@ from wifi_regulatory_review import OP as REGULATORY_OP, review_valid as regulato
 from wifi_observation_review import OP as WIFI_OBSERVATION_OP, review_valid as wifi_observation_review_valid
 from uplink_read_review import OPS as UPLINK_READ_OPS, review_valid as uplink_read_review_valid
 from openvpn_observation_review import OP as OPENVPN_OBSERVATION_OP, review_valid as openvpn_observation_review_valid
+from legacy_read_review import OPS as LEGACY_READ_OPS, review_valid as legacy_read_review_valid
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -1704,6 +1705,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or wifi_observation_review_valid(op, row, manifest["reference_sha256"], root)
                              or uplink_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or openvpn_observation_review_valid(op, row, manifest["reference_sha256"], root)
+                             or legacy_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or board_guest_review_valid(op, row, manifest["reference_sha256"], root)
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or optional_review_valid(op, row, manifest["reference_sha256"], root)
@@ -1759,6 +1761,7 @@ def main():
         current_ops.update((REGULATORY_OP,WIFI_OBSERVATION_OP))
         current_ops.update(UPLINK_READ_OPS)
         current_ops.add(OPENVPN_OBSERVATION_OP)
+        current_ops.update(LEGACY_READ_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

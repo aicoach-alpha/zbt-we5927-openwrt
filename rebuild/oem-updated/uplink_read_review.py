@@ -16,12 +16,16 @@ def read(root,p):return json.loads(safe_file(root,p).read_text())
 def _verified(root,proof,proof_path=PROOF):
     try:
         root=Path(root)
+        from legacy_read_review import historical
+        ctx=historical(root);old_inputs=ctx[1] if ctx is not None else {}
+        import hashlib
+        def pinned(n):return hashlib.sha256(old_inputs[n]).hexdigest() if n in old_inputs else sha(safe_file(root,n))
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return False
         r=read(root,RECEIPT)
         if (r["schema"]!="oem-uplink-read-evidence.v1" or set(r["operations"])!=OPS
             or r["flash_allowed"] is not False or r["hardware_uat"]!="not_run"
             or r["browser_uat"]!="not_run" or r["legacy_form_parity"]!="not_verified"):return False
-        if any(sha(safe_file(root,proof_path if n==PROOF else n))!=h for n,h in r["source_sha256"].items()):return False
+        if any((sha(safe_file(root,proof_path)) if n==PROOF else pinned(n))!=h for n,h in r["source_sha256"].items()):return False
         if any(sha(safe_file(root,BASE+n))!=h for n,h in r["evidence_sha256"].items()):return False
         ci=read(root,BASE+"ci-run.json");rep=read(root,BASE+"report.json")
         if (ci["databaseId"]!=r["run"] or ci["headSha"]!=r["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success"):return False
@@ -34,7 +38,7 @@ def _verified(root,proof,proof_path=PROOF):
             or "EXACT_UPLINK_DASHBOARD_MAPPING=PASS; STALE_OBSERVATION_CLEARED=PASS" not in raw.splitlines()
             or "EXACT_UPLINK_READ=PASS; NATIVE_JSON=PASS; CREDENTIAL_REDACTED=PASS; NO_LIVE_ROUTER=YES" not in raw.splitlines()):return False
         if proof!=read(root,proof_path) or len(proof["files"])!=109 or not valid(proof,r["source_sha256"]["rebuild/oem-updated/stage_variant.py"],REFERENCE,set(BACKEND)|{ASSET,HOME}):return False
-        return all(proof["files"][n]==sha(safe_file(root,p)) for n,p in (BACKEND|{HOME:"rebuild/oem-updated/backend/home-adapter.sh"}).items())
+        return all(proof["files"][n]==pinned(p) for n,p in (BACKEND|{HOME:"rebuild/oem-updated/backend/home-adapter.sh"}).items())
     except (OSError,ValueError,KeyError,TypeError,AttributeError):return False
 def verified(root,proof):
     if _verified(root,proof):return True

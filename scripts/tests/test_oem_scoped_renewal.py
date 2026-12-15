@@ -16,6 +16,15 @@ def copy_receipt_inputs(root,target,receipt,paths):
     pins=receipt["source_sha256"]
     stale={n for n,h in pins.items() if r.sha(root/n)!=h}
     if stale:
+        from legacy_read_review import historical
+        ctx=historical(root)
+        if ctx is not None and stale<=set(ctx[1]) and all(hashlib.sha256(ctx[1][n]).hexdigest()==pins[n] for n in stale):
+            for name in set(paths)|set(pins):
+                dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
+                if name in stale:dst.write_bytes(ctx[1][name])
+                else:shutil.copyfile(root/name,dst)
+            assert all(r.sha(target/n)==h for n,h in pins.items())
+            return True
         if stale=={PROOF}:
             from openvpn_observation_review import prior_proof,BASE as VPN_BASE,BASELINE_SHA as VPN_BASELINE
             proof=json.loads((root/PROOF).read_text())

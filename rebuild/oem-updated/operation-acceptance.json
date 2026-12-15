@@ -237,22 +237,28 @@
       "source_review": "Exact staged masked-only read UI, single-flight and lifecycle invalidation, isolated backend and privileged-control denial fixtures. No physical modem or browser UAT."
     },
     "get_l2tp_msg": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_l2tp_sl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_l2tp_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_lan_config": {
       "state": "SOURCE_COMPLETE",
@@ -308,16 +314,20 @@
       "source_review": "Exact vendor component replacements, shared polling, isolated read and single-action write fixtures, native source receipts and incremental staging. Physical modem, GPIO, internet, browser and release acceptance not granted."
     },
     "get_mptcp_info": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "Linux MPTCP sysctl observation",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_mptcp_read_never_claims_aggregation",
-      "limitations": "Read-only kernel capability; no aggregation, path configuration or hardware/browser acceptance claimed."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Read-only kernel capability; no aggregation, path configuration or hardware/browser acceptance claimed. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_n2n": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt UCI/netifd public profile inventory",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_n2n_inventory_and_link_state",
-      "limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_n2n_status": {
       "state": "SOURCE_COMPLETE",
@@ -403,22 +413,28 @@
       "candidate_review": "oem-pppoe-native-status-read-only-review.v1"
     },
     "get_pptp_msg": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_pptp_sl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_pptp_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "netifd/UCI existing named tunnel profile",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_optional_tunnel_profiles_and_live_counters",
-      "limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty."
+      "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+      "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+      "candidate_review": "oem-legacy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
     },
     "get_qos": {
       "state": "SOURCE_COMPLETE",

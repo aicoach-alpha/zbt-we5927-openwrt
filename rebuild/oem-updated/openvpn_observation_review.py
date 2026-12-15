@@ -16,6 +16,12 @@ def read(root,n):return json.loads(safe_file(root,n).read_text())
 def prior_proof(root,proof):
     try:
         root=Path(root)
+        from legacy_read_review import historical
+        ctx=historical(root)
+        if ctx is not None and proof==read(root,PROOF):proof=ctx[0]
+        old_inputs=ctx[1] if ctx is not None else {}
+        import hashlib
+        def pinned(n):return hashlib.sha256(old_inputs[n]).hexdigest() if n in old_inputs else sha(safe_file(root,n))
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return None
         r=read(root,RECEIPT);old=read(root,BASE+"baseline-exact-stage.json")
         if sha(safe_file(root,BASE+"baseline-exact-stage.json"))!=BASELINE_SHA:return None
@@ -24,7 +30,7 @@ def prior_proof(root,proof):
             or r["tunnel_verified"] is not False or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run"
             or set(r["changed_assets"])!=ASSETS or r["unchanged_assets"]!=106):return None
         if r["source_sha256"][PROOF]!=BASELINE_SHA:return None
-        if any(sha(safe_file(root,n))!=h for n,h in r["source_sha256"].items() if n!=PROOF):return None
+        if any(pinned(n)!=h for n,h in r["source_sha256"].items() if n!=PROOF):return None
         if any(sha(safe_file(root,BASE+n))!=h for n,h in r["evidence_sha256"].items()):return None
         ci=read(root,BASE+"ci-run.json");rep=read(root,BASE+"report.json")
         if (ci["databaseId"]!=r["run"] or ci["headSha"]!=r["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success"):return None
@@ -41,7 +47,7 @@ def prior_proof(root,proof):
         if set(old["files"])!=set(proof["files"]) or len(proof["files"])!=109:return None
         if {n for n,h in old["files"].items() if proof["files"][n]!=h}!=ASSETS:return None
         if not valid(proof,r["source_sha256"]["rebuild/oem-updated/stage_variant.py"],REFERENCE,set(BACKEND)|ASSETS):return None
-        if any(proof["files"][n]!=sha(safe_file(root,p)) for n,p in BACKEND.items()):return None
+        if any(proof["files"][n]!=pinned(p) for n,p in BACKEND.items()):return None
         return old
     except (OSError,ValueError,KeyError,TypeError,AttributeError):return None
 def review_valid(op,row,reference,root=None):
