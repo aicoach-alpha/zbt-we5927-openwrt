@@ -1,0 +1,9 @@
+test_three_next_boot_disables_and_preserve_other_configuration (test_oem_legacy_write_exact.LegacyWriteExact.test_three_next_boot_disables_and_preserve_other_configuration) ... ok
+test_denials_stale_revision_and_rollback (test_oem_legacy_write_exact.LegacyWriteExact.test_denials_stale_revision_and_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 8.302s
+
+OK
+EXACT_LEGACY_DISABLE=3/3; NATIVE_UCI=PASS; CREDENTIALS_AND_WAN_UNCHANGED=PASS; LIVE_TUNNEL_NOT_VERIFIED
+EXACT_LEGACY_WRITE_DENIALS=PASS; ROLLBACK_BYTES_IDENTICAL=PASS; NO_LIVE_ROUTER=YES
