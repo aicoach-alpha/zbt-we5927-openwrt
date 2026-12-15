@@ -15,6 +15,7 @@ from legacy_read_review import OPS as LEGACY_READ_OPS, review_valid as legacy_re
 from policy_read_review import OPS as POLICY_READ_OPS, review_valid as policy_read_review_valid
 from legacy_write_review import OPS as LEGACY_WRITE_OPS, review_valid as legacy_write_review_valid
 from policy_write_review import OPS as POLICY_WRITE_OPS, review_valid as policy_write_review_valid
+from wifi_write_review import OPS as WIFI_WRITE_OPS, review_valid as wifi_write_review_valid
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -1712,6 +1713,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or policy_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or legacy_write_review_valid(op, row, manifest["reference_sha256"], root)
                              or policy_write_review_valid(op, row, manifest["reference_sha256"], root)
+                             or wifi_write_review_valid(op, row, manifest["reference_sha256"], root)
                              or board_guest_review_valid(op, row, manifest["reference_sha256"], root)
                              or mandatory_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or optional_review_valid(op, row, manifest["reference_sha256"], root)
@@ -1771,6 +1773,7 @@ def main():
         current_ops.update(POLICY_READ_OPS)
         current_ops.update(LEGACY_WRITE_OPS)
         current_ops.update(POLICY_WRITE_OPS)
+        current_ops.update(WIFI_WRITE_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

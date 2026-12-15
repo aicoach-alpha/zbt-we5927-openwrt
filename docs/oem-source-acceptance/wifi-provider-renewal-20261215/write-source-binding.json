@@ -1,0 +1,34 @@
+{
+  "schema": "oem-wifi-write-source-binding.v1",
+  "source": {
+    "commit": "d0c69b2591fbcfef131e97272e8c0e8528f6d2a3",
+    "tree": "6c16b9a51c6edb57ad2410cee19f20d6d3058b88",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "rebuild/oem-updated/stage_variant.py": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/tools.js": "f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
+    "scripts/tests/test_oem_wifi_write_exact.py": "5ef0d26879883a1a6b062b767d1485c4aa4edc76f5adae7d5cb571a8f1e56e34",
+    "scripts/tests/test_oem_wwan_native.py": "821e8b8e7857c19f6c47dbe09487577de8a00ee9712d9bb750536805ddea520d",
+    "scripts/tests/test_oem_native_guest.py": "6b39a9d55fe0b56a6d297765cbc5f719ce47a8b192aa5367ea9d71deddc47cad",
+    "scripts/ci/run-oem-wifi-write.py": "c80f8e817eb0b2b1ee01eb4a81267d8755f5b68fe03596e833d52b2288851544",
+    ".github/workflows/oem-wifi-write.yml": "f36d1e95917c7f4bddbf047b27914c16cbd96f54c7c3ae9d29fc66b4493d7a73",
+    "scripts/ci/provision-native-uci-tests.sh": "ea2924fb1286193ea402ed5710c1e224164f2a6cb72ca3c022a8bde94479790a"
+  },
+  "owner_receipt_sha256": "4b480df45f9e2a01029c368f1eec19cd70ab7781289ea5606bc1fcbeaebd4ed9",
+  "operations": [
+    "setWiFi2",
+    "set_wifi_apclient",
+    "set_wifi_guest"
+  ],
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}

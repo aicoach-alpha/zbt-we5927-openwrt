@@ -765,10 +765,12 @@
       "source_review": "Exact full staged UI, isolated native and adapter regression, real cryptographic verification of signed 3746640; sysupgrade -T mocked. No live reboot, scheduled execution, installation or release approval."
     },
     "setWiFi2": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:setSsid/setChannel/setAutoChannel/setVisibility/setAuth/setAccess",
-      "evidence": "scripts/tests/test_owner_wifi_acceptance.py; scripts/uat/test-wifi-name-host.py; scripts/uat/test-wifi-controls-host.py; scripts/tests/test_oem_wifi_writes.py#WifiWrites.test_wifi_mutation_response_and_acl",
-      "limitations": "Single explicit action SSID, visibility, auto/manual channel, security and MAC access; shared staged UCI rollback and activation interlock. Native UCI/libubox with simulated RF and ubus passed. Original OEM combined forms and physical activation pending."
+      "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+      "release_limitations": "Single explicit action SSID, visibility, auto/manual channel, security and MAC access; shared staged UCI rollback and activation interlock. Native UCI/libubox with simulated RF and ubus passed. Original OEM combined forms and physical activation pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+      "candidate_review": "oem-wifi-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
     },
     "setWiFi2_nocommit": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -1056,10 +1058,12 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_wizard_staging_refused"
     },
     "set_wifi_apclient": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:saveUplink/provisionWwan",
-      "evidence": "scripts/tests/test_oem_wwan_native.py#WwanNative.test_native_wwan_and_sta_lifecycle; #test_reject_and_rollback; #test_oem_uplink_adapter_scope_and_acl",
-      "limitations": "Host native UCI config-only provisioning and STA lifecycle plus mocked CGI ACL/status verification passed. fw4 check mocked, default WAN topology only. Real AP/STA association, traffic routing/priority, browser and original OEM form pending."
+      "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+      "release_limitations": "Host native UCI config-only provisioning and STA lifecycle plus mocked CGI ACL/status verification passed. fw4 check mocked, default WAN topology only. Real AP/STA association, traffic routing/priority, browser and original OEM form pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+      "candidate_review": "oem-wifi-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
     },
     "set_wifi_client": {
       "state": "SOURCE_COMPLETE",
@@ -1070,10 +1074,12 @@
       "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_wifi_guest": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.guest:setNativeStartup / veci.v2.addon:setPortalStartup",
-      "evidence": "scripts/tests/test_oem_native_guest.py; scripts/tests/test_oem_guest_pppoe_writes.py; scripts/tests/test_oem_guest_view.py; rebuild/oem-updated/stage_variant.py",
-      "limitations": "Native disabled-first provisioning and next-boot toggle, AP activation interlock and scoped legacy portal adapter; actual radio isolation and original form pending. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending."
+      "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+      "release_limitations": "Native disabled-first provisioning and next-boot toggle, AP activation interlock and scoped legacy portal adapter; actual radio isolation and original form pending. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+      "candidate_review": "oem-wifi-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
     },
     "set_wifi_guest5": {
       "state": "SOURCE_DISABLED_REVIEWED",
