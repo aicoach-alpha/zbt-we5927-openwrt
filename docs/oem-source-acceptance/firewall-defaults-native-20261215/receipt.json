@@ -1,0 +1,41 @@
+{
+  "schema": "oem-firewall-defaults-native-evidence.v1",
+  "source": {
+    "commit": "ce6f0ce2920e61eadafa1dbfa73ba066d23a84b9",
+    "tree": "83020d153c5b05c80eff9e182d536f8260a694e4",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49528275206,
+  "operations": [
+    "get_fw_setting",
+    "set_fw_setting",
+    "get_nat_acceleration",
+    "set_nat_acceleration"
+  ],
+  "source_sha256": {
+    ".github/workflows/oem-firewall-defaults.yml": "6628cf9f6dd9758fd63d695522cc00715940b5f824c37c488fb878ef46c7c029",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/firewall-defaults-view.js": "3f0b2bb7a2c4c78ecb6273c67c06b349a067ffe81fd45e2aa20c6200417daec8",
+    "rebuild/oem-updated/frontend/tools.js": "f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+    "scripts/ci/run-oem-firewall-defaults.py": "acf56e54753280c03525c4593928543a04b29e031ea954e6e17fcd09f83cb423",
+    "scripts/tests/test_oem_firewall_defaults_exact.py": "6bb64b4a8398a210fabb5cc6435a59d1c58fb248aa8d7a0e6322b3d1ecc1e103",
+    "scripts/tests/test_oem_firewall_defaults_view.py": "b6eec3a5091d8f76ad89c9d1b590646738df06488646ea68ec1169f610e6d880",
+    "scripts/tests/test_oem_policy_write_exact.py": "4e5281ecadde245f35cb5633f9aa21784f6e64d853f52614594af08eb50c20e0",
+    "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1"
+  },
+  "evidence_sha256": {
+    "report.json": "efe3c2128ebe0499e0dcbcc8df37b661e4b1e06c26a7b488363460ee7b33345e",
+    "ci-run.json": "06987c13124ef8dade42043e2300ac4b76e02822c3e4fc6302165e6373800e58",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "dc243a182b0e60c8f7a1f787c02e27d14c855ef19feb6e38e9c6655863633de6"
+  },
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}
