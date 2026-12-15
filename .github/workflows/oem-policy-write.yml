@@ -1,11 +1,13 @@
 name: OEM policy write evidence
 on:
   push:
-    branches: [review/oem-policy-write-20261215]
+    branches: [review/oem-policy-write-20261215, review/oem-policy-write-integration-20261215]
     paths:
       - ".github/workflows/oem-policy-write.yml"
       - "scripts/ci/run-oem-policy-write.py"
       - "scripts/tests/test_oem_policy_write_exact.py"
+      - "scripts/tests/test_oem_forwarding_write_view.py"
+      - "rebuild/oem-updated/frontend/forwarding-view.js"
       - "rebuild/oem-updated/stage_variant.py"
   workflow_dispatch:
 permissions:

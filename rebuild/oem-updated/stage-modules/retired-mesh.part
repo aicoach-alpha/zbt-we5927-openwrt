@@ -22,3 +22,17 @@
         if sha(mesh_module.encode()) != "a6fc7166a08a9f4d3bd4a240aef536596f779596432eb53bd4da638a506ac0f9":
             raise ValueError("OEM mesh module changed")
         edit_chunk(mesh_name, [(mesh_module,'bae9:function(t,e,n){"use strict";n.r(e);e["default"]='+(HERE/"frontend/mesh-view.js").read_text().strip()+'}')])
+        # Native guarded DMZ and port-forwarding components; preserve webpack IDs.
+        for name,start,end,extra,digest,head,kind in (
+            ('chunk-2d0e1dcc.1a57598e.js', '"7bf1":function(t,e,s){', '}}]);', 1, '15fb9e201bd14b05fc39953746549a8fb9e3dfb66aeb588519c1df2c48b78fdf', '"7bf1":function(t,e,s){"use strict";s.r(e);e["default"]=', 'dmz'),
+            ('chunk-34050672.a73844bb.js', '"81e9":function(e,t,a){', '},"9b7f":function', 1, '9324e346ae71dd211786a73d5f8668002c3eedbd4cd647595b5f119c8b331cef', '"81e9":function(e,t,a){"use strict";a.r(t);t["default"]=', 'forward'),
+        ):
+            stock=(files/"www/assets/js"/name).read_text()
+            a=stock.index(start); b=stock.index(end,a)+extra
+            component=stock[a:b]
+            routed=component
+            for legacy in ('"/webapi/webapi?', '"/webapi/?', '"/webapi?', "'/webapi/webapi?", "'/webapi/?", "'/webapi?"):
+                routed=routed.replace(legacy, legacy[0]+"/cgi-bin/webapi?")
+            if sha(routed.encode())!=digest: raise ValueError("OEM forwarding component changed: "+name)
+            view=(HERE/"frontend/forwarding-view.js").read_text().strip()
+            edit_chunk(name,[(component,head+view+"('"+kind+"')}")])
