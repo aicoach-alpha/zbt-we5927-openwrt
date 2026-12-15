@@ -1,0 +1,6 @@
+test_openvpn (test_oem_optional_reads.OptionalReads.test_openvpn) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.112s
+
+OK

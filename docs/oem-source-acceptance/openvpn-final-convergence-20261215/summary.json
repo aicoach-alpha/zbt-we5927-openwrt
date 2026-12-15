@@ -1,0 +1,1519 @@
+{
+  "tested_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
+  "tested_tree": "da5dfa26cbb284d43426df8ed108df7dc7751abd",
+  "stage_proof_sha256": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+  "stage_files": 109,
+  "renewal_ci": 49455661795,
+  "client_ci": 49455666620,
+  "source_before": 57,
+  "source_after": 122,
+  "revalidated_operations": [
+    "app_home",
+    "change_password",
+    "ddns_detection",
+    "getAutoreboot",
+    "get_4g",
+    "get_4g_log",
+    "get_arp",
+    "get_days_traffic",
+    "get_ddns",
+    "get_ddns_log",
+    "get_ddns_stat",
+    "get_dhcp_allocation",
+    "get_dhcp_config",
+    "get_lan_config",
+    "get_lan_status",
+    "get_log_list",
+    "get_module_signal",
+    "get_module_status",
+    "get_n2n_status",
+    "get_network_topology",
+    "get_openvpn_msg",
+    "get_port",
+    "get_qos",
+    "get_qos_status",
+    "get_ss_dns",
+    "get_ss_redir",
+    "get_ss_tunnel_info",
+    "get_sys_version",
+    "get_system_status",
+    "get_wan_status",
+    "get_wan_traffic",
+    "get_web_msg",
+    "get_wifi_client",
+    "get_wifi_guest",
+    "get_wifi_power",
+    "home_json",
+    "login",
+    "logout",
+    "long_link",
+    "online_upgrade_check",
+    "pppoe_detection",
+    "pppoe_disconnect",
+    "pppoe_reconnect",
+    "reboot",
+    "refresh_days_traffic",
+    "setAutoreboot",
+    "set_4g",
+    "set_4g_sim",
+    "set_ddns",
+    "set_dhcp_config",
+    "set_lan_config",
+    "set_openvpn",
+    "set_qos",
+    "set_qos_status",
+    "set_wan_config",
+    "set_wifi_power",
+    "site_survey",
+    "sysupgrade_backup",
+    "sysupgrade_backup_execute",
+    "sysupgrade_backup_upload",
+    "sysupgrade_upload_file",
+    "test_nslookup",
+    "test_ping",
+    "test_traceroute",
+    "test_wget"
+  ],
+  "scopes": [
+    "tunnel-inventory",
+    "dashboard-current",
+    "power",
+    "mandatory-read",
+    "lte-view",
+    "optional-write",
+    "pppoe-action",
+    "pppoe-discovery",
+    "wan-write",
+    "firmware-traffic",
+    "monitor",
+    "board-guest",
+    "optional",
+    "backup-export",
+    "restore",
+    "diagnostics",
+    "session",
+    "survey",
+    "maintenance"
+  ],
+  "executed_batches": 88,
+  "executed_tests": 185,
+  "reused_batches": 11,
+  "batches": [
+    {
+      "scope": "tunnel-inventory",
+      "legacy_log": "docs/oem-source-acceptance/tunnel-inventory-20261211/native.txt",
+      "test_ids": [
+        "test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization"
+      ],
+      "lane": "native",
+      "raw_sha256": "7f4ab82d9d51cc3d8e19061056918dd1fe63e021d308e2d92c298c287c91585c",
+      "checkpoint_key": "bb9e00a9e5ab2cbf4e58605c7e6dcb9d52174067e39823ae1409230b87407282",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/tunnel-inventory-bb9e00a9e5ab.txt"
+    },
+    {
+      "scope": "tunnel-inventory",
+      "legacy_log": "docs/oem-source-acceptance/tunnel-inventory-20261211/ui-gateway.txt",
+      "test_ids": [
+        "test_oem_tunnel_inventory_scope.TunnelStage.test_inventory_ui_executes_get_only_and_clears_on_session_change",
+        "test_oem_tunnel_inventory_scope.TunnelStage.test_read_only_routes_and_visible_inventory"
+      ],
+      "lane": "offline",
+      "raw_sha256": "fb71c05afddf203244419b028caab3a7df6e7bf0b586fe3fbdffd61bfff69b1d",
+      "checkpoint_key": "86e528ee872176f3e87346c639d199311f93e6d5019f3eb05e5fa0c605cd7502",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/tunnel-inventory-86e528ee8721.txt"
+    },
+    {
+      "scope": "dashboard-current",
+      "legacy_log": "docs/oem-source-acceptance/monitor-current-20261210/native.txt",
+      "test_ids": [
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk",
+        "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure",
+        "test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change",
+        "test_oem_client_logs.ClientLogs.test_client_logs",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+      ],
+      "lane": "native",
+      "raw_sha256": "134ddd9bb0938f5833d119c3effe953a7ec7e3ddac5615aba45c7637c952431c",
+      "checkpoint_key": "7c81332c6ade2461956c30ea4210f7334ad0bdefd3cc89c18428eae34b2ecbe4",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/dashboard-current-7c81332c6ade.txt"
+    },
+    {
+      "scope": "dashboard-current",
+      "legacy_log": "docs/oem-source-acceptance/monitor-current-20261210/ui.txt",
+      "test_ids": [
+        "test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure",
+        "test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway",
+        "test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed",
+        "test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs"
+      ],
+      "lane": "native",
+      "raw_sha256": "a9559c2656e633923a742f1e50ec7eb422a037bac5fd37237c5f08392eca5c5b",
+      "checkpoint_key": "87b487b2b930bfa4ff0532a2d82b0d26b539087df50202ab98058476ab4f8812",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/dashboard-current-87b487b2b930.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/oem-source-acceptance/power-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_power_staged.PowerStage.test_power_adapter_confirmation_and_receipt",
+        "test_oem_power_staged.PowerStage.test_staged_power_and_native_receipt"
+      ],
+      "lane": "native",
+      "raw_sha256": "a0f27914daa857a975370c9284d4b94c010f74db859cf28ae5e767bfaf681216",
+      "checkpoint_key": "759b61afa90348a4fc532ab111e979eef7126ae74f77725c63e5a73584dc74b5",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/power-759b61afa903.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/oem-source-acceptance/power-20261201/read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "lane": "offline",
+      "raw_sha256": "cf95b4f05417186eb78b0c09c2cf09de2a561475f1e43a4fc0f85c40f79d8da8",
+      "checkpoint_key": "208a4d5401d68b9a3e9934eaa88dfb04f085f29525bada450f2febeed5674e1b",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/power-208a4d5401d6.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/source-acceptance/wifi_ap_2g.txt",
+      "test_ids": [
+        "test_owner_wifi_acceptance.OwnerWifi.test_primary_ap_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_channel_survey_acl_and_auth_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_incompatible_band_and_failed_commit_preserve_configuration",
+        "test_owner_wifi_acceptance.OwnerWifi.test_privileged_actions_have_write_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "7bb2dc011a1e730d830dc4a7994148d6f8bc4635321d9449bf7c91051af39134",
+      "checkpoint_key": "0bd0336599e4e40af22a359f2ce1639b9968bf52cab6351a8c770277103c2dcb",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/power-0bd0336599e4.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads",
+        "test_oem_dhcp_read_boundary.DhcpReadBoundary.test_decimal_offsets"
+      ],
+      "lane": "native",
+      "raw_sha256": "5ff30caf6e4535c1518e41688c63fd2a982624d04923764455c4d9eed61f7321",
+      "checkpoint_key": "3ef61d34033c13f3f057b4c872105cf82476797632a8a4aa0670f03d93eeed84",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-3ef61d34033c.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_read_contract.ScheduleRead.test_schedule_read_and_provider_failure",
+        "test_oem_schedule_view.ScheduleView.test_read_validation_and_disabled_state",
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "7370ea0ece94da12d86b5680e619b3641324e5b03d3ec96159970debb91830ba",
+      "checkpoint_key": "4cd9ca519429c66c353f1dafff517b2cb2b6709f8647c13ec7b05cf3ca5409bb",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-4cd9ca519429.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_mandatory_read_source_review.MandatoryReadReview.test_exact_staged_reads_and_reused_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "d3923378517394d286c10924e62fa82ed93315ac2f922fd4280ebbe1cdee3f46",
+      "checkpoint_key": "af46522649eb694ea5ba1c4d2d82dd9ef79528967efae5e20f9ab3363e103670",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-af46522649eb.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/interface_wan_lan.txt",
+      "test_ids": [
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "1af21eafeb16199bbfa0050843acff51e50e3f48d6171ccb3f8886ef013b1062",
+      "checkpoint_key": "3f0269f24744dbee2762b6893a69421d34317217786c5c4f314aa9392b004059",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-3f0269f24744.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/dhcp_dns_static_leases.txt",
+      "test_ids": [
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_dns_dhcp_native_uci_lock_and_rollback",
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_native_rpc_gui_acl_and_no_lte_mutations"
+      ],
+      "lane": "native",
+      "raw_sha256": "a852eaf509c6cca9a6e53e67260cd88099df00945612645e3ffacd84f414f770",
+      "checkpoint_key": "cecfb751989f47f4061217c2581bc8a2002f9dc223a8113d69b8e09d2f50d9e4",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-cecfb751989f.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "c7f9aff75415367412ae211a0d0eab95acd2c1908f58d0e7f3b428f507aba211",
+      "checkpoint_key": "ca75f3cb142593442be2ee95a15c2328ef9f2d975049419fc0a833ef59dbd10b",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-ca75f3cb1425.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/frontend.txt",
+      "test_ids": [
+        "test_oem_lan_read_view.LanRead.test_refresh_invalidates_stale_revision_and_late_reply",
+        "test_oem_dhcp_lease_view.LeaseView.test_stale_and_failed_poll"
+      ],
+      "lane": "native",
+      "raw_sha256": "f2034a022e145e10a3482dda58df1dd1dd588a725d0c7b365b568ce5e89bebaa",
+      "checkpoint_key": "ecaa21f6e9f0db819a21b1cc193584f8d562b2939ea823351c141b127b14b8e0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-ecaa21f6e9f0.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/lease-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host"
+      ],
+      "lane": "offline",
+      "raw_sha256": "490350c02e3c9299c4cb66d960e6e8212e66a117c1fa00c2addf6d537492a480",
+      "checkpoint_key": "edb0643dd44b844710880085a83055886b53dd063ae7b995021c2a5dbcd1f8a3",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-edb0643dd44b.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "dd9bafd0bc901ebf9e10569e88bf0100c5b0b05a3c8e1230d602753c4050e49f",
+      "checkpoint_key": "54b721e9c7cc63d2791ae0688747784598eaa11f3260fe49710b50a78cb7894c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-54b721e9c7cc.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt",
+      "test_ids": [
+        "test_oem_dhcp_pool_view.PoolView.test_pool_validation_and_stale_revision"
+      ],
+      "lane": "native",
+      "raw_sha256": "53b1eacd9e487efb9a00e2d0d4eab8a301497d3cfda87680381a545e4c97570c",
+      "checkpoint_key": "af3af9f6e889f2337e862e6c47edc6f89bd8ffafe12f40e49a51fc0f2f07e132",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-af3af9f6e889.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt",
+      "test_ids": [
+        "test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "95e9dbe7998783a570b295a91a78e5270b744a26973ea7c7fb21bf019bccb113",
+      "checkpoint_key": "4302639cf2db27e77744d22c3113298204b16accb9b84b6ed8eaa3934bb9c302",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-4302639cf2db.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/adapter.txt",
+      "test_ids": [
+        "test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed"
+      ],
+      "lane": "native",
+      "raw_sha256": "9642e8f6afa1c2cbf45be87e18bf58d0a2101bc33ed0d2ba0463274749a680a7",
+      "checkpoint_key": "6b67ec6e3c3421b4aba03eecf678217fb8b474cc9f75875d6714d85ad3afe02f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-6b67ec6e3c34.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
+      "test_ids": [
+        "test_oem_lan_staged_write.LanWriteStage.test_confirmation_single_flight_and_readback"
+      ],
+      "lane": "native",
+      "raw_sha256": "f57ed3e33e8e6f5ca5628879b9e8e58d3f8be37fd3bf560e275528e3d25abfdf",
+      "checkpoint_key": "ffb682202cca67c142471b3cd8e3eeea6f4cbf3312d6ba22b68c53537fbfaea9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-ffb682202cca.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "1455706c60beb7ff19a1d60f9953f8c94b9e1f2c3d4249e9fdc49e3f47da2cd6",
+      "checkpoint_key": "f519c9e8d404b6363243bea2768324b0a7e9fc53ad4f6a5dd3364ca606a51c94",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/mandatory-read-f519c9e8d404.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/counter.txt",
+      "test_ids": [
+        "test_oem_lte_counter_boundary.CounterBoundary.test_independent_decimal_counters"
+      ],
+      "lane": "native",
+      "raw_sha256": "06bdca9401283bdfdcd705b58249da069175428a93ebabd366bb42ca2262f94c",
+      "checkpoint_key": "9ff7b37f6feb012d377775c665f4153d4f7b1c9aadf5b57d337f7ecfa793d9c8",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-9ff7b37f6feb.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/logs.txt",
+      "test_ids": [
+        "test_oem_client_logs.ClientLogs.test_client_logs"
+      ],
+      "lane": "native",
+      "raw_sha256": "0ce1029150d67069ee749c33ee7aa16e69542789f2fba5bf2277841d4023ed25",
+      "checkpoint_key": "ec0ce8a2887c9af243949eac965507bf8d14e823538e21c325ef843f029dfae7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-ec0ce8a2887c.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "lane": "offline",
+      "raw_sha256": "cf95b4f05417186eb78b0c09c2cf09de2a561475f1e43a4fc0f85c40f79d8da8",
+      "checkpoint_key": "208a4d5401d68b9a3e9934eaa88dfb04f085f29525bada450f2febeed5674e1b",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-208a4d5401d6.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      "test_ids": [
+        "test_oem_lte_view.LteView.test_exact_lte_components",
+        "test_oem_lte_view.LteView.test_single_action_refresh_and_receipts",
+        "test_oem_lte_view.LteView.test_staged_lte_poll_and_action_contract"
+      ],
+      "lane": "native",
+      "raw_sha256": "de87c1e0b9fd4b846e9e4f8fb16323b225b2883f8697b3fa2ae4fda435c13356",
+      "checkpoint_key": "8772a5c8e4dac1189c604efea1aeec32e7bea0a4889e533a346a1e009826dc1f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-8772a5c8e4da.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/modem.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "07998915a19691075337218a55e4f8e5cb23839113f102c2b718e79ef42bf749",
+      "checkpoint_key": "b6261dffdca4c82ea15fb07474e0dc43617eb24e8876b24752a70203df674af3",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-b6261dffdca4.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      "test_ids": [
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_native_policy_lifecycle_and_shared_lock"
+      ],
+      "lane": "native",
+      "raw_sha256": "3f3a290d41009c5a6b92cc27a8c2efb99167515cd949a2bcafa22fcd35ee2f16",
+      "checkpoint_key": "5ea83a0e49f63f32f17555209dc67f4eba2f096987ba94ee2171953e9b70a957",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-5ea83a0e49f6.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/poll.txt",
+      "test_ids": [
+        "test_oem_lte_poll_view.LTEPoll.test_invalid_failed_duplicate_and_late_responses"
+      ],
+      "lane": "native",
+      "raw_sha256": "2355f489569a84052376b36fd077099fe3d72017892053b899f34e16dd887673",
+      "checkpoint_key": "5c6c784fb58a0e3edb9fffefbc3de55f6a9565247a19ae468210774713c3bc02",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-5c6c784fb58a.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/signal.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_signal_native_and_no_subscriber_id"
+      ],
+      "lane": "offline",
+      "raw_sha256": "2e816650fef94e4f860411eeea856053d5c186411dae611f51f0666654f3099a",
+      "checkpoint_key": "b54d8d3d1f7c30b2364ccb9c8ba7d0ff98a9b2650ad57b60817f90459f1df561",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-b54d8d3d1f7c.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/writes.txt",
+      "test_ids": [
+        "test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter"
+      ],
+      "lane": "native",
+      "raw_sha256": "88c8baee355ec79fcaa48902747898463e2468c01cce292eb87981a1fd43a084",
+      "checkpoint_key": "fcc11e916e540fe0c6c98b37369791aaeaf9ca392760bd07a68df5b48c9438b0",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-fcc11e916e54.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_apn_pin_puk.txt",
+      "test_ids": [
+        "test_owner_apn_acceptance.ApnIntegration.test_actual_oem_apn_validator",
+        "test_owner_apn_acceptance.ApnIntegration.test_real_rpc_provider_uci_staging_and_no_modem_restart",
+        "test_owner_apn_acceptance.ApnIntegration.test_private_sim_and_apn_acl_and_board_safety",
+        "test_sim_unlock.SimUnlock.test_guarded_transport"
+      ],
+      "lane": "native",
+      "raw_sha256": "911f935cb2e3ea7e70ab4f948d68916b99b020e3b027da4eda72c3dbc1249029",
+      "checkpoint_key": "dfad687a5ab24e02226e04f15de1c21798de1f55749c3d8dbd8060b876ffde5e",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-dfad687a5ab2.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_dual_sim_manual.txt",
+      "test_ids": [
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_native_manual_sim_switch_confirmation_and_uci_consistency",
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_rollback_pending_and_wrong_board_fail_closed",
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_acl_scoping_and_derived_modem_config_guards",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_failed_new_apn_restores_old_slot_once",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_gpio_failure_stops_before_sim_reconnect",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_manual_success_runs_expected_reconnect_steps",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_selector_readback_handles_polarity_and_missing_line"
+      ],
+      "lane": "native",
+      "raw_sha256": "ed7c4b34b84109791ace69b5a01c3751c4bc6da121797e8b37a20b6b613de2c4",
+      "checkpoint_key": "37497ee6424b7eaf5aca38fd02b318060a727fe848726967094fb3885ee123e6",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-37497ee6424b.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_rndis_data.txt",
+      "test_ids": [
+        "test_lte_rndis_identity.RndisIdentity.test_configured_network_must_belong_to_selected_modem",
+        "test_lte_rndis_identity.RndisIdentity.test_cli_reports_usb_registration_binding_and_link",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_rndis_local_link_not_claimed_as_public_internet",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_invalid_lte_protocol_fails_closed",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_missing_usb_interface",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_skips_healthy_internet",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_renews_missing_local_gateway_first",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_detached_modem_allows_reset"
+      ],
+      "lane": "offline",
+      "raw_sha256": "688fbb44579fe77dd448cb6dc2324e6731a934354560fc017d2e91b473851500",
+      "checkpoint_key": "f9c42dcac1c9eaea4752bbecbf015c12b8ffe847c908d21e448971049d23a862",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/lte-view-f9c42dcac1c9.txt"
+    },
+    {
+      "scope": "optional-write",
+      "legacy_log": "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt",
+      "test_ids": [
+        "test_oem_optional_transaction_view.OptionalTransaction.test_confirm_receipt_single_flight_and_session",
+        "test_oem_optional_transaction_view.OptionalTransaction.test_exact_staged_transaction_controls"
+      ],
+      "lane": "native",
+      "raw_sha256": "faeeea4e941bfc5e456ea897340e7bbf24654546b5d95374e21789c70f1df518",
+      "checkpoint_key": "caa32bb8ef36968c44e70425a39c73b0897e835a488c774eb78df5f200823f6a",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-write-caa32bb8ef36.txt"
+    },
+    {
+      "scope": "optional-write",
+      "legacy_log": "docs/oem-source-acceptance/optional-writes-20261201/native.txt",
+      "test_ids": [
+        "test_oem_optional_native.OptionalNative.test_ddns_and_openvpn_existing_profile_startup",
+        "test_oem_optional_native.OptionalNative.test_sqm_save_toggle_rollback_and_ddns_disable"
+      ],
+      "lane": "native",
+      "raw_sha256": "8d134ff04fdc81bbf49ddcac78622710ba10b9e3323da1ece742081873c3f825",
+      "checkpoint_key": "ad1ed7a3521bbfe730cfc75808146412eece92adc02ffc9a068309ed1dfbaee7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-write-ad1ed7a3521b.txt"
+    },
+    {
+      "scope": "optional-write",
+      "legacy_log": "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "0208895368ab1bdc64c146a330e98ba63f8e642802b31babe5ff403029b4d959",
+      "checkpoint_key": "d62d8462dfd7318cec64b730a746b113a37041605f44fd5f5cb310c944402ee5",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-write-d62d8462dfd7.txt"
+    },
+    {
+      "scope": "optional-write",
+      "legacy_log": "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt",
+      "test_ids": [
+        "test_oem_optional_writes.OptionalWrites.test_optional_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "e53109d4be27610adefa3ce47e4129e843ca52f377e89ace427b7b2123a70304",
+      "checkpoint_key": "7835336e2a8d1b0c6736982442c5c5b2614d6e09879f7983efe6bdb9d2815aa7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-write-7835336e2a8d.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d5bb517aba4bf9f46aef03fad566cae026034c3a897697ee9d647a5ac6d70dfe",
+      "checkpoint_key": "7bc95c87436b5ca6c408b7be57f9acc77b4b418183fafcaaa7dfe37a81ec19da",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-action-7bc95c87436b.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "431112824091e0e7351b4428564b9789ff01c5e78aff77c2af0d7265765c996a",
+      "checkpoint_key": "7c129dda1c63918f6d0f56a956a3546e18ab6e2dd17b8581915424da1acddd2e",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-action-7c129dda1c63.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "1ea552b9cbfde53849da3ccc35e752d1c255927d22cf56a1e6cb28efc6c4132f",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-action-1ea552b9cbfd.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt",
+      "test_ids": [
+        "test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "2d60c93d6760adf35a1a7addeace0fce637fe7d75874b411494d692594f0186b",
+      "checkpoint_key": "f46771025b32b59f7a591f802915cc6cc04765d02f5b92512741fb3bbd0e3fa6",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-discovery-f46771025b32.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d5bb517aba4bf9f46aef03fad566cae026034c3a897697ee9d647a5ac6d70dfe",
+      "checkpoint_key": "7bc95c87436b5ca6c408b7be57f9acc77b4b418183fafcaaa7dfe37a81ec19da",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-discovery-7bc95c87436b.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "431112824091e0e7351b4428564b9789ff01c5e78aff77c2af0d7265765c996a",
+      "checkpoint_key": "7c129dda1c63918f6d0f56a956a3546e18ab6e2dd17b8581915424da1acddd2e",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-discovery-7c129dda1c63.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "1ea552b9cbfde53849da3ccc35e752d1c255927d22cf56a1e6cb28efc6c4132f",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/pppoe-discovery-1ea552b9cbfd.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt",
+      "test_ids": [
+        "test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "181d2a7042bb7a8158b8606074d3ffbd52bc0713b9f40d13394feeffe267f725",
+      "checkpoint_key": "1fc591afefe6b463df6a2ba83de7df15a0e0b85cc7c4a6c43d83216e0e037d93",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/wan-write-1fc591afefe6.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      "test_ids": [
+        "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards",
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "9487da5663529092522a1ca3d399698cb83e238b73f048563a914d35555f8962",
+      "checkpoint_key": "91d3f90511f0f9dfab8b14496a458481dd345d4773dcd62763e381c137e762df",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/wan-write-91d3f90511f0.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt",
+      "test_ids": [
+        "test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_exact_firmware_and_traffic_components",
+        "test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_firmware_view_does_not_offer_install"
+      ],
+      "lane": "native",
+      "raw_sha256": "9791d8c6706f5cb9aa6030c50b71c6c5e3ca4960406969fd24fdbd51ca8f92f1",
+      "checkpoint_key": "732829495897c38a2875069071cde0205537a01b4478a42ced5c6360bcfd4207",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-732829495897.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt",
+      "test_ids": [
+        "test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset"
+      ],
+      "lane": "native",
+      "raw_sha256": "fcc47f684e46727665fa7d6001b002be198240bef06cb935fc9d93b2da047729",
+      "checkpoint_key": "2c918803e6f2348e6d25e0f1b8cc058029680bef47093f2794246a132ef853d9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-2c918803e6f2.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt",
+      "test_ids": [
+        "test_oem_traffic_view.TrafficView.test_refresh_state_and_coverage",
+        "test_oem_traffic_view.TrafficView.test_unknown_and_observed_values"
+      ],
+      "lane": "native",
+      "raw_sha256": "29068c05248be66cf8a72a0968f865dea8385acdbc166a8f50a8cf66006c415e",
+      "checkpoint_key": "64110a7c199bab74b36307e7e4d7cc224b01fbb22204a0b0c59d0e5620ac9c52",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-64110a7c199b.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads"
+      ],
+      "lane": "offline",
+      "raw_sha256": "7a499d09db9d467e2f464d901ffa75d40cdd50cb880016d77846c3ac48efd0a6",
+      "checkpoint_key": "819ec19ee6b75ee09eaecea29476a75bd9f6891d8279768d8e201b7823a2c0a9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-819ec19ee6b7.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_traffic_history_is_observed_not_extrapolated"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d64d45f8d2fbea8b29cf8d929ae992c64707bccd45c52d08b221ebfa3ca3c659",
+      "checkpoint_key": "9f159e88f3f96b9c3466db9240190db3f8f79677f0366ab2102b08c015384a33",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-9f159e88f3f9.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt",
+      "test_ids": [
+        "test_oem_verify_boundary.VerifyBoundary.test_catalog_never_offers_unverified_install",
+        "test_oem_verify_boundary.VerifyBoundary.test_wrapper_refuses_all_nonempty_queries"
+      ],
+      "lane": "native",
+      "raw_sha256": "35112b79a85f088bb47d3590e975a5ff382382909e6ecb5b898fbabc19c2dd55",
+      "checkpoint_key": "5ae81b3e69a5f53400ccbc13706a5998e262c92776782faeaf7b50fd14705273",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-5ae81b3e69a5.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused"
+      ],
+      "lane": "offline",
+      "raw_sha256": "7bd7bc92653cb8d2b971f6bc30ee86dbce836a009c809f41b5abca5e0d5189ab",
+      "checkpoint_key": "364034be0aaf9f56d046b9e60e84509ca210a71eb364441842790081359fa6f2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/firmware-traffic-364034be0aaf.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/topology.txt",
+      "test_ids": [
+        "test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters"
+      ],
+      "lane": "native",
+      "raw_sha256": "f05f70531c9917457d12a19cee192bf3848e4e42229a8e20c9df86504d7d07c9",
+      "checkpoint_key": "33cfc3548bc8028fd3135d27a492e832d7b9e1e748a8a736621d75533b8de74d",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-33cfc3548bc8.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/monitor.txt",
+      "test_ids": [
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk"
+      ],
+      "lane": "native",
+      "raw_sha256": "f548b22fd031b5f5e9da1a90bd02fd3d331872d84aa0f780d3be8b0df7b3d8db",
+      "checkpoint_key": "019d9194fbe5478980a938ac1a5e6c669f952e5617e774c8c8105d040170c804",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-019d9194fbe5.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/source.txt",
+      "test_ids": [
+        "test_oem_monitor_source_review.MonitorSourceReview.test_exact_dashboard_source",
+        "test_oem_monitor_source_review.MonitorSourceReview.test_gateway_scope_and_methods"
+      ],
+      "lane": "native",
+      "raw_sha256": "e45f32387c2ecdeeecb46393c840f89a23c8b24c0e63b5274584d6f17a694645",
+      "checkpoint_key": "f46273d37876b69836b4292b0fc58b5c60d7167c27024dba64c7e556895a6eff",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-f46273d37876.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/home.txt",
+      "test_ids": [
+        "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure"
+      ],
+      "lane": "native",
+      "raw_sha256": "a5df4f59b7bf1e3c0de94673edcb6d28dd5910b99a43170c34c056883d94f6ce",
+      "checkpoint_key": "6e5ea24b48aadad473b185a9bc6cba8f80c333a0f8768a69f0d16b614fa53a84",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-6e5ea24b48aa.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/interface-status.txt",
+      "test_ids": [
+        "test_oem_interface_status_view.InterfaceStatusView.test_lan_and_wan_unknown_zero_and_late_replies"
+      ],
+      "lane": "native",
+      "raw_sha256": "3f2844ea9fd5238048e8adc74068d6ab027a103e58082d28fc25b8023dd8370c",
+      "checkpoint_key": "3cc842c3bf5b23a185930b07ee59bbd2c68ec91f6a8c35494d22bd003da9a3db",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-3cc842c3bf5b.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/staged-status.txt",
+      "test_ids": [
+        "test_oem_monitor_staged.MonitorStaged.test_exact_interface_status_components"
+      ],
+      "lane": "native",
+      "raw_sha256": "073919e593b2571fb0de0defc097225303485fe0662e006c9720bae79e0a1673",
+      "checkpoint_key": "b73330ecd2e8896d2f17ddc57834d7f0bc70071e920f4ebb06ee140e176940c1",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/monitor-b73330ecd2e8.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/board.txt",
+      "test_ids": [
+        "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"
+      ],
+      "lane": "native",
+      "raw_sha256": "dabf4a64a649704afe22d0b9b1773f3af6a05aeaace5d32d5a458b7913009b63",
+      "checkpoint_key": "de01f7772401e875b56aa8e73827d0533aa73dd8beada9703362c5707467ef21",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/board-guest-de01f7772401.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt",
+      "test_ids": [
+        "test_oem_guest_observation_reads.GuestObservationReads.test_observation_never_proves_isolation_or_configuration"
+      ],
+      "lane": "native",
+      "raw_sha256": "f7b096a69a9177f702e3c3c260c38b15726be6e48cb14d3ad791ad74be38862d",
+      "checkpoint_key": "e3e513c226a8a5b01492383fdab19772d37841e4bfafda32eaa8432f87f9a7c0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/board-guest-e3e513c226a8.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt",
+      "test_ids": [
+        "test_oem_guest_view.GuestView.test_default_unknown_and_explicit_native_navigation"
+      ],
+      "lane": "native",
+      "raw_sha256": "7a1cb984cdf615abbe0addd9207af0fe2fbdfc63debfc503cc639ed5f83f9e08",
+      "checkpoint_key": "3d6b2d44579e22a16a8b10f9c80e674b81dbc2d74175982412af028172118d36",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/board-guest-3d6b2d44579e.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt",
+      "test_ids": [
+        "test_guest_live_observation.GuestLiveObservation.test_guest_live_observation_is_not_isolation"
+      ],
+      "lane": "native",
+      "raw_sha256": "cb028a8a35ec57e50c94360efd456d15ff5d81d986493ac46a5eab93dd2ea412",
+      "checkpoint_key": "a332a140e41ee4ac639111db61ced29656713230c4849b027f6787bc1df924ab",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/board-guest-a332a140e41e.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_board_guest_source_review.BoardGuestReview.test_board_and_guest_staged_contract"
+      ],
+      "lane": "native",
+      "raw_sha256": "9f6f4da1681e292cabfc0b61d92f8f4ebf56276909279ee7c22b676922f37023",
+      "checkpoint_key": "cad9f9f2eacdb8db891648fbfa2f3434e235bdf3c45065d73c0a9d2ba00c1e0b",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/board-guest-cad9f9f2eacd.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/optional.txt",
+      "test_ids": [
+        "test_oem_optional_view.OptionalView.test_exact_optional_component_replacements",
+        "test_oem_optional_view.OptionalView.test_native_contract_and_no_legacy_write",
+        "test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets"
+      ],
+      "lane": "native",
+      "raw_sha256": "08ae2bca3c1688c1587984b3cff4a3298c7f5b90f5f7f98eabe2db4d1fe1d8b8",
+      "checkpoint_key": "33b5025a7d43928a2a487cea62c9f5d4eb8452144b8c427d9cb717498935c6d4",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-33b5025a7d43.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/ddns.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_ddns"
+      ],
+      "lane": "native",
+      "raw_sha256": "8fc3e17965aa24628ad1e1c8b7498feed49416226ebb7003a4e84f023e557fdd",
+      "checkpoint_key": "dea7f7c478e9fb313da0ea23c83b964b30922d12c9d320d7bac0c4bfac3da6af",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-dea7f7c478e9.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/sqm.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_sqm"
+      ],
+      "lane": "native",
+      "raw_sha256": "fe55e7127a6c154ead0e8cf52935c2d5dc3b827c4eed622c0b282709c1b31e95",
+      "checkpoint_key": "05cdb8417aa97012be006441107f776f48d7c71242e2025511a3e4f4dc38616d",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-05cdb8417aa9.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/openvpn.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_optional_openvpn_profile_status"
+      ],
+      "lane": "offline",
+      "raw_sha256": "a22e769becb3d946e01f4ba71a869d983a7af72e214df103b1e4f8a89aaeed0a",
+      "checkpoint_key": "ff8d636ea228d68ab117edd588e345c9163e4a2496d155956d46ca6fee408fa1",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-ff8d636ea228.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/ddns-log.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+      ],
+      "lane": "offline",
+      "raw_sha256": "3f2ecf2364e68dd6e2808973ab8712524697159f4b10068490cac76a81707b16",
+      "checkpoint_key": "ff85139236468ed8396212b1fa5686adfb0cbd5ed1b330c8068bb6b92d5138e2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-ff8513923646.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/native-addon.txt",
+      "test_ids": [
+        "test_oem_optional_native.OptionalNative.test_ddns_and_openvpn_existing_profile_startup",
+        "test_oem_optional_native.OptionalNative.test_sqm_save_toggle_rollback_and_ddns_disable"
+      ],
+      "lane": "native",
+      "raw_sha256": "8d134ff04fdc81bbf49ddcac78622710ba10b9e3323da1ece742081873c3f825",
+      "checkpoint_key": "ad1ed7a3521bbfe730cfc75808146412eece92adc02ffc9a068309ed1dfbaee7",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-ad1ed7a3521b.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/writes.txt",
+      "test_ids": [
+        "test_oem_optional_writes.OptionalWrites.test_optional_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "e53109d4be27610adefa3ce47e4129e843ca52f377e89ace427b7b2123a70304",
+      "checkpoint_key": "7835336e2a8d1b0c6736982442c5c5b2614d6e09879f7983efe6bdb9d2815aa7",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-7835336e2a8d.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/addon.txt",
+      "test_ids": [
+        "test_owner_addon_profiles_source.AddonProfiles.test_existing_daemon_reused",
+        "test_owner_addon_profiles_source.AddonProfiles.test_read_and_write_acl_exact_and_guarded"
+      ],
+      "lane": "native",
+      "raw_sha256": "ca49e88494668987a5430b0dd4cc7a65eab91d236ea5999f0bd9968824c59077",
+      "checkpoint_key": "59525522be8bafc0407f2fc1f7506ea90d727d8010c65b4bfb9107c72e640650",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-59525522be8b.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "docs/oem-source-acceptance/optional-20261201/navigation.txt",
+      "test_ids": [
+        "test_oem_service_navigation.ServiceNavigation.test_unique_targets_and_private_main"
+      ],
+      "lane": "native",
+      "raw_sha256": "d6e35b68861e8d17741c77522e121753ac56162ec81c97efd571d90a586581df",
+      "checkpoint_key": "37e2e1c22ae52c353f4d883fa704c81f82533011b73c653acef6ecc66ec4e5a3",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-37e2e1c22ae5.txt"
+    },
+    {
+      "scope": "optional",
+      "legacy_log": "additional/openvpn-observation.txt",
+      "test_ids": [
+        "test_oem_optional_reads.OptionalReads.test_openvpn"
+      ],
+      "lane": "native",
+      "raw_sha256": "5bb9f0ca7fe9a081164204a865e90b8758f73552a043edeb948c6f333cb61f1b",
+      "checkpoint_key": "ab925b8e9386717ac23ac8c6d61e1339627d152436444ed5427eea823bacb29b",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/optional-ab925b8e9386.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "bdae8c42c9cf4abcae4c1d51098dd0428d95717d658b31bff0f006777f41b1de",
+      "checkpoint_key": "0d5802031e4d3d2040be084d16faa00adc30f27bdb28ff4ea4f5bf2e58e2c70b",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/backup-export-0d5802031e4d.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/export.txt",
+      "test_ids": [
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive"
+      ],
+      "lane": "native",
+      "raw_sha256": "45e2cb8e56b22ed6658edd2efd631148783d8d0dcf07959c963018b7966baff0",
+      "checkpoint_key": "1e61b4609ae576449145361449720a888c898eaa310a300ea9aa9207da2ae992",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/backup-export-1e61b4609ae5.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_backup_staged_export.BackupStagedExport.test_exact_private_export_and_digest_session_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "f35f00c0dcd9ed9be64d653b6d5ca0312b54c45614e1989a406ae6f3875ff791",
+      "checkpoint_key": "1e21bec2699da4fd5f34e5c3792263b0463f9deeeeda92ac136a6c49d894d706",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/backup-export-1e21bec2699d.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "bdae8c42c9cf4abcae4c1d51098dd0428d95717d658b31bff0f006777f41b1de",
+      "checkpoint_key": "0d5802031e4d3d2040be084d16faa00adc30f27bdb28ff4ea4f5bf2e58e2c70b",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/restore-0d5802031e4d.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/oem-source-acceptance/restore-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_restore_staged.RestoreStage.test_exact_shared_restore_stage"
+      ],
+      "lane": "native",
+      "raw_sha256": "9381d156cc2a74a54a9a1de12122ccc10fe27d32b7af37630bfce094f4e0461c",
+      "checkpoint_key": "1c862afc6e76057e82ad4035ba2db43cb66301377f1fc009a2e9531c39d88440",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/restore-1c862afc6e76.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt",
+      "test_ids": [
+        "test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "42a3e06253fb3e8b95d10c014b083c9c6327a42e18dcee73049edd2e432f338f",
+      "checkpoint_key": "62697853fb16e22dfaf564bddfd0c958990322ad6c3021f99c7027f3445bed78",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/diagnostics-62697853fb16.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
+      "test_ids": [
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl",
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries",
+        "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "a18d51f857361c7974e6e8c604be4b1d6a78b667b1adaf6f7cedfc4ce2c8a979",
+      "checkpoint_key": "d405d0c5f4a9bd7c49d9d004d2d28993c99c9b2da90dc775a9d2057a22b208fe",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/diagnostics-d405d0c5f4a9.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt",
+      "test_ids": [
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_gui_distinguishes_modem_registration_from_data_plan",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_modem_down_is_not_labelled_quota",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_no_interface_shortcircuits_without_probes",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_public_https_without_dns_keeps_dns_unverified",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_quota_exhaustion_pattern_does_not_claim_quota_is_certain",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_read_only_bounded_probes_preserve_tls_verification",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_verified_public_dns_and_https_pass"
+      ],
+      "lane": "native",
+      "raw_sha256": "a3f5f60e133051100863f53804a890208cc21a1993612f5858e1a27e570dcb39",
+      "checkpoint_key": "de8b67798a586c130c344458b432fc6d0560110461389af91a203f2094f841ea",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/diagnostics-de8b67798a58.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/staged.txt",
+      "test_ids": [
+        "test_oem_diagnostics_staged.StagedDiagnostics.test_exact_package_and_gateway_routing"
+      ],
+      "lane": "native",
+      "raw_sha256": "4994810bff2bc0b96536fc5e65e5473c46b9d2886f38df344fac4523aef9a5e9",
+      "checkpoint_key": "32d3ac3ccbabb2b56f08a573e6af2bc1ab02724c6e13a681e747c20f28091db0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/diagnostics-32d3ac3ccbab.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/ui.txt",
+      "test_ids": [
+        "test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases"
+      ],
+      "lane": "native",
+      "raw_sha256": "def7c44c87e660d5556e1742268002366de21d0b222d8aa2d5a911d93ae26db7",
+      "checkpoint_key": "f89614c17192248f2528852fbe6026dcfcc7c49a0905e5aed866aaf5df372fc1",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/diagnostics-f89614c17192.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
+      "test_ids": [
+        "test_oem_cgi_routes.OemCgiRouteTests.test_all_known_forms_and_lazy_chunks",
+        "test_oem_cgi_routes.OemCgiRouteTests.test_unknown_route_fails_closed"
+      ],
+      "lane": "native",
+      "raw_sha256": "195eedfeb3820dde5d656e2928f7e37a24636a264b6bbed52b5ad32607cf7e99",
+      "checkpoint_key": "5c2e804ff458c502283242cc5b7e1405b644a5082d1407a379cdd24e3ef3b76b",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/session-5c2e804ff458.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/password_lock.txt",
+      "test_ids": [
+        "test_oem_password_lock.PasswordLock.test_native_dialog",
+        "test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced"
+      ],
+      "lane": "native",
+      "raw_sha256": "9898f97b7d587c4450162098fc5dd9e2150ecefbcd8f2f7453ad7951e6e47a33",
+      "checkpoint_key": "3767bae9d09e5d87602409da4bc9e94ad9b4b977f9d20aff6a24b34ca8dcb629",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/session-3767bae9d09e.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session-final.txt",
+      "test_ids": [
+        "test_oem_session_memory.SessionMemory.test_exact_staged_session_and_gateway",
+        "test_oem_session_memory.SessionMemory.test_exact_vendor_session_patch",
+        "test_oem_session_memory.SessionMemory.test_snapshot_purge_without_hydration",
+        "test_oem_session_memory.SessionMemory.test_token_module_memory_only"
+      ],
+      "lane": "native",
+      "raw_sha256": "d0655f9f7bc265e94c01caf973853c5787a4662067d1c77632532df177a29313",
+      "checkpoint_key": "fcbb718f755161f04fd6619e9357ace36f5000d0a48dbbd41370ddc96c4ce64e",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/session-fcbb718f7551.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
+      "test_ids": [
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl",
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries",
+        "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "a18d51f857361c7974e6e8c604be4b1d6a78b667b1adaf6f7cedfc4ce2c8a979",
+      "checkpoint_key": "d405d0c5f4a9bd7c49d9d004d2d28993c99c9b2da90dc775a9d2057a22b208fe",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/session-d405d0c5f4a9.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/source-acceptance/wifi_survey_channel.txt",
+      "test_ids": [
+        "test_owner_wifi_acceptance.OwnerWifi.test_primary_ap_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_channel_survey_acl_and_auth_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_incompatible_band_and_failed_commit_preserve_configuration",
+        "test_owner_wifi_acceptance.OwnerWifi.test_privileged_actions_have_write_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "7bb2dc011a1e730d830dc4a7994148d6f8bc4635321d9449bf7c91051af39134",
+      "checkpoint_key": "0bd0336599e4e40af22a359f2ce1639b9968bf52cab6351a8c770277103c2dcb",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/survey-0bd0336599e4.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/adapter.txt",
+      "test_ids": [
+        "test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "42a3e06253fb3e8b95d10c014b083c9c6327a42e18dcee73049edd2e432f338f",
+      "checkpoint_key": "62697853fb16e22dfaf564bddfd0c958990322ad6c3021f99c7027f3445bed78",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/survey-62697853fb16.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/ui.txt",
+      "test_ids": [
+        "test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"
+      ],
+      "lane": "native",
+      "raw_sha256": "004f08701bdc3bb0c0b7514814d82f3eedd914c1abe5fa831659b0b549b8a176",
+      "checkpoint_key": "c3129f8392dc2b0cdabf8a8312fec66f7b77dc9ae6834ed2f26dbf34520e9ae9",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/survey-c3129f8392dc.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt",
+      "test_ids": [
+        "test_oem_manual_reboot.ManualReboot.test_confirm_stale_and_duplicate",
+        "test_oem_manual_reboot.ManualReboot.test_factory_reset_readiness_never_authorizes_reset",
+        "test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result"
+      ],
+      "lane": "native",
+      "raw_sha256": "91be0f0e3493c178a0ba32f4f0f015ee289a47717fe817f3b5d17b31426cb111",
+      "checkpoint_key": "a046e0fdb2c9e41e1ef8fa961e30676544984a0118bfa5c56ccaadddf7b17439",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-a046e0fdb2c9.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt",
+      "test_ids": [
+        "test_oem_reboot_ui.RebootUI.test_receipt_and_session_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "b3ce2be1bca7704fdb0849a6492ebfca6cc3be661ba42cbfdae40bdaecd099f5",
+      "checkpoint_key": "927dca22f7f11f64fce7133b801122dcea7a2016295713c6f327ca295a9de5e3",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-927dca22f7f1.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "97de3f3c727a9d85f55792bbd8e104a261db27e85dd27db92106405a3095c304",
+      "checkpoint_key": "6d05dc9364cc941bf2e51c66d04fa66b62dc34f2be7c3dbd43d93d403590d7d2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-6d05dc9364cc.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt",
+      "test_ids": [
+        "test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"
+      ],
+      "lane": "native",
+      "raw_sha256": "eb5ba675dfadcfb527d3e470882746f3e40cce762736a1b803b428116ca7a82c",
+      "checkpoint_key": "42807afee39861ae2d6e8ae210427e4ee64a5a00d6b0a0a5c9b004ee54853034",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-42807afee398.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/system.txt",
+      "test_ids": [
+        "test_oem_system_writes.SystemWrites.test_manual_reboot_receipt_and_exact_permission",
+        "test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "5dc433e2ce4d017dfe3e67952f50edec338c255eb278251d2ab0ecbe20f22e52",
+      "checkpoint_key": "35ad4743b119806f250f7106f1d95d5328462529accefdb9a60055d40a29726f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-35ad4743b119.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "c7f9aff75415367412ae211a0d0eab95acd2c1908f58d0e7f3b428f507aba211",
+      "checkpoint_key": "ca75f3cb142593442be2ee95a15c2328ef9f2d975049419fc0a833ef59dbd10b",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-ca75f3cb1425.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_manual_sysupgrade.txt",
+      "test_ids": [
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_hash_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_signature_missing_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_size_limit_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_board_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_missing_trust_anchor_refused",
+        "test_veci_update_policy.PolicyTest.test_saved_policy_controls_both_apply_paths",
+        "test_veci_single_firmware_update_ui.NativeUXGate.test_updates_only_in_updates_page"
+      ],
+      "lane": "native",
+      "raw_sha256": "f6805f9e0ac4b11e084d1486719675b8fcf383982aa6b6b2d0060c6e3ead39ed",
+      "checkpoint_key": "b52e82f8f36d0f24d7736afb85f76eabc546702482b6d4396c222cfc2bc2d8b6",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-b52e82f8f36d.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "additional/maintenance-upload-boundary.txt",
+      "test_ids": [
+        "test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "aa5b25b8bd6f1ba81519aee7e42e7077d4c1f3ac45bf24e6bf0f2d08155fe405",
+      "checkpoint_key": "eb36bd1b1bb98bdcb2cfd8585007675fb84812d200de8bb91cb791a1fcad8a19",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/openvpn-final-convergence-20261215/maintenance-eb36bd1b1bb9.txt"
+    }
+  ],
+  "candidate_blockers": 36,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}

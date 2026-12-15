@@ -1,6 +1,6 @@
 {
   "schema": "oem-survey-source-review.v1",
-  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
+  "source_base_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "site_survey": "SOURCE_COMPLETE"
@@ -26,12 +26,12 @@
     "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
     "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/wifi_survey_channel.txt": "d895f7840538f8f3a8ac0d91b692c4754f9667520539258b21ddfcd9fb5da058",
-    "docs/oem-source-acceptance/survey-review-20261203/adapter.txt": "4149ac08aa7ff493ef70cb6a768d8504263c7e3783b32645f2673ce11c4a19b5",
+    "docs/oem-source-acceptance/survey-review-20261203/adapter.txt": "42a3e06253fb3e8b95d10c014b083c9c6327a42e18dcee73049edd2e432f338f",
     "docs/oem-source-acceptance/survey-review-20261203/ui.txt": "75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224"
   },
   "scope": "bounded_2g_survey_source_only",

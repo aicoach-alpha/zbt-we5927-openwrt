@@ -6,12 +6,12 @@
     "get_arp": "SOURCE_COMPLETE",
     "get_wifi_client": "SOURCE_COMPLETE"
   },
-  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
-  "tested_tree": "1b0ace60ebb957188ef3f667771075af63b731b1",
-  "ci_run": 49449372676,
+  "source_base_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
+  "tested_tree": "da5dfa26cbb284d43426df8ed108df7dc7751abd",
+  "ci_run": 49455666620,
   "source_sha256": {
     ".github/workflows/oem-updated-source.yml": "c072bd6e3ac930c2d4e31af76ff8c9d93abb05848a7115ee80e2639bf3732248",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -26,8 +26,8 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
   },
   "logs": {
-    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "dcf3289c1bb6de23c2546c394647beb0a433417e6427c31f91a36a8625b86408",
-    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "8924be0017067021183095575f857206449c9c8181d82615c92971cabb29e095"
+    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "04e8d0432222292b0b9ec7101fbb1c86f8c78ea6ee70f20d580d4776a2b75857",
+    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "f234dee6f25a14069b848fde5f04ee289d99f0f5c00cca8451e40e0130a00091"
   },
   "native_owner_receipts": {
     "wifi_ap_2g": "2198c1ef129a23c26c849fde925189e8818e6df8ed4d984503a04a479ad51887",

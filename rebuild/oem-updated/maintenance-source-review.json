@@ -1,6 +1,6 @@
 {
   "schema": "oem-maintenance-source-review.v1",
-  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
+  "source_base_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "sysupgrade_upload_file": "SOURCE_COMPLETE",
@@ -8,7 +8,7 @@
     "reboot": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/maintenance-20261201/stage-and-candidate.json": "c93e3118a8074069e6ee025f3b6eb96796e9b45ec5592efb9f9370c93aedcc6d",
     "docs/oem-source-acceptance/maintenance-20261209/current-stage-and-fixture.json": "160e1644ce221342782d6f6a4a5c9e7ea993d486f12c5002754890328f2ded55",
@@ -49,11 +49,11 @@
   },
   "logs": {
     "docs/oem-source-acceptance/maintenance-20261209/real-upload.txt": "67bc11d9b2e1d0e215f4e0677c2780780ab546b8c966eb3939bd3928e2a57ebd",
-    "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt": "34b068a4e040611070faa41e480883bef5cfdd463bdb77d2e716e15e480aa3fd",
-    "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt": "a75b942f56ee47d5beb28aa92b3f3d5350c42293473377b1f3b8da0a5acb8b15",
+    "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt": "91be0f0e3493c178a0ba32f4f0f015ee289a47717fe817f3b5d17b31426cb111",
+    "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt": "b3ce2be1bca7704fdb0849a6492ebfca6cc3be661ba42cbfdae40bdaecd099f5",
     "docs/oem-source-acceptance/maintenance-20261209/schedule.txt": "97de3f3c727a9d85f55792bbd8e104a261db27e85dd27db92106405a3095c304",
-    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "14f2e0c1f44d2acbaa816b26383d3c9564bbc9553c226b443595b37cedd70b70",
-    "docs/oem-source-acceptance/maintenance-20261209/system.txt": "7032bdea16c78b688ad51e82ea0ce7212c66a736fbe06f3ea7c6699d6027e21c",
+    "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt": "eb5ba675dfadcfb527d3e470882746f3e40cce762736a1b803b428116ca7a82c",
+    "docs/oem-source-acceptance/maintenance-20261209/system.txt": "5dc433e2ce4d017dfe3e67952f50edec338c255eb278251d2ab0ecbe20f22e52",
     "docs/source-acceptance/system_cron_scheduler.txt": "006ee6afe3390ec74702005a20210145d25edcbf685f383a4d701697cd0b7f1e",
     "docs/source-acceptance/system_manual_sysupgrade.txt": "070cf179ddacc7de282982a83b4ac06401b71d4d6e98f547c2e42fb6e872da1d"
   },
@@ -64,6 +64,6 @@
   "current_stage_source_commit": "2ea8874429cdbe8f43ea0861ef2d7d1ebb2b84c2",
   "current_stage_renewal": {
     "path": "docs/oem-source-acceptance/maintenance-20261209/renewed-stage-evidence.json",
-    "sha256": "762db58ec7e8197328813f9c06c4127767482f3f6b0555a1fbb63b7116c12c01"
+    "sha256": "681b722058278dadadef5b0834334fb42c73eea4f54e60ed3a0aff09ed531b29"
   }
 }

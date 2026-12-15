@@ -12,7 +12,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
     "rebuild/oem-updated/backend/diagnostics-adapter.sh": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/check_build_config.py": "1ff0184b773dde56139b12032b95d8fd8180d7df2cfce9849a52d0ce7930909f",
@@ -29,11 +29,11 @@
     "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py": "be49941870eee38ac5cf9b77a35a111586db79c79be17cb1b43757ed8bd02743"
   },
   "logs": {
-    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "4149ac08aa7ff493ef70cb6a768d8504263c7e3783b32645f2673ce11c4a19b5",
-    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "1adc7216a918119ea290f7b8d3f626c0e8abcd43504d5dcbfc6fb5af3870cc00",
-    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "5a000143d1054dbe3779da7d094c1f34c374e0eb8951d1635df496bff5df9f81",
-    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "6583b37b8efd165645027aaeadc2c5fe8a4bb6f8272588622d5bf45de9e9dfc6",
+    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "42a3e06253fb3e8b95d10c014b083c9c6327a42e18dcee73049edd2e432f338f",
+    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "a18d51f857361c7974e6e8c604be4b1d6a78b667b1adaf6f7cedfc4ce2c8a979",
+    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "a3f5f60e133051100863f53804a890208cc21a1993612f5858e1a27e570dcb39",
+    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "4994810bff2bc0b96536fc5e65e5473c46b9d2886f38df344fac4523aef9a5e9",
     "docs/oem-source-acceptance/diagnostics-20261209/ui.txt": "0b78c563d6a42187734b117d61cda4706498b32b6f4c2dd015f9c262adc55de2"
   },
-  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f"
+  "source_base_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6"
 }

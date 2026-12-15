@@ -24,6 +24,7 @@ TRANSITIONS={
 }
 # Second exact reviewed staging transition, after isolated Wi-Fi regulatory CI.
 CURRENT_STAGE_PAIRS=(
+    ("19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5","484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e"),
     ("0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae","484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e"),
     (TRANSITIONS[PROOF][1],TRANSITIONS["rebuild/oem-updated/stage_variant.py"][1]),
     ("bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f","847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7"),

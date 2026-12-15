@@ -1,0 +1,31 @@
+{
+  "schema": "oem-optional-passive-profile-count-review.v1",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_n2n_status": "SOURCE_COMPLETE",
+    "get_ss_dns": "SOURCE_COMPLETE",
+    "get_ss_redir": "SOURCE_COMPLETE",
+    "get_ss_tunnel_info": "SOURCE_COMPLETE"
+  },
+  "scope": "passive_profile_count_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false,
+  "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
+    "rebuild/oem-updated/frontend/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_tunnel_inventory_scope.py": "4c20ab84231e432fb79fca7b6495b50f40ab9859534a1d7e2f59665034af145c"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/tunnel-inventory-20261211/native.txt": "2270266599e56cc48124658fd000b5a48fabf3a0502abbb7e1e166de25fa5e09",
+    "docs/oem-source-acceptance/tunnel-inventory-20261211/ui-gateway.txt": "9e281cd2bf8d9a598e19f5aa93950627c209579ab964f94ce0be5e26798ec733"
+  },
+  "source_base_commit": "67cabb62cbd49abe7bf356b3d05c8e091048688c"
+}
