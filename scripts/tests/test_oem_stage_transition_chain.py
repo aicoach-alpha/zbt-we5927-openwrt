@@ -31,4 +31,15 @@ class StageChain(unittest.TestCase):
                 observed.add(scope.name)
                 bad=copy.deepcopy(legacy);bad["source_sha256"]["rebuild/oem-updated/stage_variant.py"]="0"*64
                 self.assertIsNone(transition(ROOT,bad,scope,REFERENCE,proof))
-        self.assertGreaterEqual(len(observed),14)
+        # Current exact receipts replace the need for historical replay.
+        # Verify that every formerly independent scope remains either
+        # exactly current or valid through its reviewed transition.
+        covered=set(observed)
+        for scope in SCOPES:
+            if scope.name not in OBS_DISJOINT:continue
+            legacy=load(scope.legacy)
+            if legacy["source_sha256"].get("rebuild/oem-updated/stage_variant.py")==proof["source_stage_sha256"]:
+                self.assertIsNone(transition(ROOT,legacy,scope,REFERENCE,proof),scope.name)
+                self.assertTrue(valid(ROOT,legacy,REFERENCE,scope),scope.name)
+                covered.add(scope.name)
+        self.assertGreaterEqual(len(covered),14)
