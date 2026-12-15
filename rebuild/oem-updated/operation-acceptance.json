@@ -367,10 +367,12 @@
       "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_openvpn_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "procd service list/openvpn instances",
-      "evidence": "scripts/tests/test_oem_optional_reads.py",
-      "limitations": "Procd running process only, no tunnel proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/tests.txt",
+      "release_limitations": "Procd running process only, no tunnel proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact staged authenticated CGI and process observation UI verified with synthetic procd; no real tunnel, browser or hardware acceptance.",
+      "candidate_review": "oem-openvpn-observation-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/receipt.json"
     },
     "get_parents_ctrl_rule": {
       "state": "FIXTURE_PASS",

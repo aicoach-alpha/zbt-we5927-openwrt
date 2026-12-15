@@ -57,6 +57,9 @@ BORROWED_TESTS={
 # Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
 # original methods are preserved. No wildcard test-source drift is accepted.
 TEST_TRANSITIONS={
+    ("optional","scripts/tests/test_oem_optional_view.py"):(
+        "08f09f059b47994642c62775553b77163c7ee9e24f0dd44d20aded695c7ce986",
+        "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959"),
     ("maintenance","scripts/tests/test_oem_maintenance_staged.py"):MAINT_TRANSITIONS["scripts/tests/test_oem_maintenance_staged.py"],
     ("optional","scripts/tests/test_oem_optional_reads.py"):(
         "e82f0f994dfe7f6546fff1c365930b350fc6dd04c85a39c6d6c3f75ae624026d",

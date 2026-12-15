@@ -8,7 +8,22 @@ from stage_modules import STAGER
 # Only non-dashboard component scopes already reviewed as independent of the
 # Wi-Fi regulatory component. Monitoring and shared/sensitive scopes excluded.
 OBS_DISJOINT=DISJOINT-frozenset(("dashboard-current","monitor","lte-view","mandatory-read"))
+# OpenVPN, DDNS and SQM view owners never reuse their previous receipt.
+VPN_DISJOINT=OBS_DISJOINT-frozenset(("optional","optional-write","tunnel-inventory"))
 def transition(root,legacy,scope,reference,proof):
+    from openvpn_observation_review import prior_proof,ASSETS as VPN_ASSETS,BASELINE_SHA as VPN_BASELINE
+    if scope.name in VPN_DISJOINT and reference==REFERENCE:
+        prior=prior_proof(root,proof)
+        if prior is not None:
+            pins=legacy["source_sha256"]
+            if set(legacy["operations"])!=set(scope.operations) or any("optional-view" in n or "openvpn" in n for n in pins):return None
+            if pins.get(str(STAGER))==prior["source_stage_sha256"] and pins.get(PROOF,VPN_BASELINE)==VPN_BASELINE:
+                return prior["files"],VPN_ASSETS
+            previous=_transition(root,legacy,scope,reference,prior)
+            if previous:return previous[0],previous[1]|VPN_ASSETS
+    return _transition(root,legacy,scope,reference,proof)
+
+def _transition(root,legacy,scope,reference,proof):
     try:
         if independent(root,legacy,scope,reference,proof):
             return data(root,BASELINE)["files"],ASSETS

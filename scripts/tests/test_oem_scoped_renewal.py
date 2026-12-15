@@ -16,6 +16,18 @@ def copy_receipt_inputs(root,target,receipt,paths):
     pins=receipt["source_sha256"]
     stale={n for n,h in pins.items() if r.sha(root/n)!=h}
     if stale:
+        if stale=={PROOF}:
+            from openvpn_observation_review import prior_proof,BASE as VPN_BASE,BASELINE_SHA as VPN_BASELINE
+            proof=json.loads((root/PROOF).read_text())
+            prior=prior_proof(root,proof)
+            assert prior is not None and pins[PROOF]==VPN_BASELINE
+            historical={PROOF:(root/VPN_BASE/"baseline-exact-stage.json").read_bytes()}
+            for name in set(paths)|set(pins):
+                dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
+                if name in historical:dst.write_bytes(historical[name])
+                else:shutil.copyfile(root/name,dst)
+            assert all(r.sha(target/n)==h for n,h in pins.items())
+            return True
         if stale!={PROOF,str(STAGER)}:
             raise AssertionError("unreviewed receipt source drift: "+str(stale))
         proof=json.loads((root/PROOF).read_text())

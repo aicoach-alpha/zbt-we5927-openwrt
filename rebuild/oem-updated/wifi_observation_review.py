@@ -18,7 +18,7 @@ IDS=["test_oem_wifi_observation_exact.WifiObservationExact.test_authenticated_na
 def read(root,p):
     return json.loads(safe_file(root,p).read_text())
 
-def verified(root,proof):
+def _verified(root,proof):
     try:
         root=Path(root)
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return False
@@ -58,6 +58,12 @@ def verified(root,proof):
         owners(root)
         return True
     except (OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError):return False
+
+def verified(root,proof):
+    if _verified(root,proof):return True
+    from openvpn_observation_review import prior_proof
+    prior=prior_proof(root,proof)
+    return prior is not None and _verified(root,prior)
 
 def review_valid(op,row,reference,root=None):
     if (op!=OP or reference!=REFERENCE or row.get("state")!="SOURCE_COMPLETE"
