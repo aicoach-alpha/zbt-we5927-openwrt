@@ -1,5 +1,12 @@
 name: OEM Wi-Fi observation evidence
 on:
+  push:
+    branches: [review/oem-wifi-observation-20261215]
+    paths:
+      - ".github/workflows/oem-wifi-observation.yml"
+      - "scripts/ci/run-oem-wifi-observation.py"
+      - "scripts/tests/test_oem_wifi_observation_exact.py"
+      - "rebuild/oem-updated/stage_variant.py"
   workflow_dispatch:
 permissions:
   contents: read
