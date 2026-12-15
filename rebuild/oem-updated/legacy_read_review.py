@@ -17,11 +17,16 @@ def read(root,n):return json.loads(safe_file(root,n).read_text())
 def prior(root,proof):
     try:
         root=Path(root)
+        from policy_read_review import historical as policy_predecessor
+        ctx=policy_predecessor(root)
+        if ctx is not None and proof==read(root,PROOF):proof=ctx[0]
+        old_inputs=ctx[1] if ctx is not None else {}
+        def pinned(n):return hashlib.sha256(old_inputs[n]).hexdigest() if n in old_inputs else sha(safe_file(root,n))
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return None
         r=read(root,RECEIPT);old=read(root,BASE+"baseline-exact-stage.json")
         if r["schema"]!="oem-legacy-read-evidence.v1" or set(r["operations"])!=OPS or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False:return None
         if r["source_sha256"][PROOF]!=sha(safe_file(root,BASE+"baseline-exact-stage.json")):return None
-        if any(sha(safe_file(root,n))!=h for n,h in r["source_sha256"].items() if n!=PROOF):return None
+        if any(pinned(n)!=h for n,h in r["source_sha256"].items() if n!=PROOF):return None
         if any(sha(safe_file(root,BASE+n))!=h for n,h in r["evidence_sha256"].items()):return None
         ci=read(root,BASE+"ci-run.json");rep=read(root,BASE+"report.json")
         if ci["databaseId"]!=r["run"] or ci["headSha"]!=r["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success":return None
@@ -31,12 +36,12 @@ def prior(root,proof):
         if (rep["source"]!=r["source"] or rep["component"]!="legacy-read" or rep["stage"]!=proof or rep["passed"] is not True or rep["exit_code"]!=0 or rep["flash_allowed"] is not False or rep["ids"]!=IDS or parse_log(raw)!=IDS or rep["log_sha256"]!=r["evidence_sha256"]["tests.txt"]):return None
         markers=("EXACT_LEGACY_TUNNEL_READS=6/6; NO_CREDENTIAL_READ=PASS; STALE_COUNTERS_CLEARED=PASS","EXACT_N2N_MPTCP_READS=2/2; NO_TUNNEL_OR_AGGREGATION_CLAIM=PASS","EXACT_LEGACY_READ_AUTH=8/8; NATIVE_JSON=PASS; NO_LIVE_ROUTER=YES")
         if not all(x in raw.splitlines() for x in markers) or raw.count("LEGACY_OBSERVATION_VIEW=PASS; STALE_SESSION_REJECTED=PASS; GET_ONLY=PASS")!=2:return None
-        if proof!=read(root,BASE+"candidate-exact-stage.json") or proof!=read(root,PROOF):return None
+        if proof!=read(root,BASE+"candidate-exact-stage.json") or proof!=(ctx[0] if ctx is not None else read(root,PROOF)):return None
         if {k:v for k,v in old.items() if k not in ("files","source_stage_sha256")}!={k:v for k,v in proof.items() if k not in ("files","source_stage_sha256")}:return None
         if set(old["files"])!=set(proof["files"]) or len(proof["files"])!=109 or {n for n,h in old["files"].items() if proof["files"][n]!=h}!=ASSETS:return None
         if assemble(root/MODULES)!=safe_file(root,str(STAGER)).read_bytes():return None
-        if not valid(proof,sha(safe_file(root,str(STAGER))),REFERENCE,set(BACKEND)|ASSETS):return None
-        if any(proof["files"][n]!=sha(safe_file(root,p)) for n,p in BACKEND.items()):return None
+        if not valid(proof,pinned(str(STAGER)),REFERENCE,set(BACKEND)|ASSETS):return None
+        if any(proof["files"][n]!=pinned(p) for n,p in BACKEND.items()):return None
         stager=safe_file(root,BASE+"prior-stager.txt").read_bytes();tools=safe_file(root,BASE+"prior-tools.txt").read_bytes()
         if hashlib.sha256(stager).hexdigest()!=old["source_stage_sha256"] or hashlib.sha256(tools).hexdigest()!=old["files"]["files/www/oem-tools/tools.js"]:return None
         return old,{str(STAGER):stager,TOOLS:tools,PROOF:safe_file(root,BASE+"baseline-exact-stage.json").read_bytes()}

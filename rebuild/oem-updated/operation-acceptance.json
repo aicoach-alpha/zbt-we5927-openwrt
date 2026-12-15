@@ -129,16 +129,20 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "get_acl_rule": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt firewall UCI + native firewall status",
-      "evidence": "scripts/tests/test_oem_firewall_reads.py",
-      "limitations": "Owned per-rule slot inventory; original OEM browser mapping and packet enforcement pending. Isolated fixture acceptance only."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Owned per-rule slot inventory; original OEM browser mapping and packet enforcement pending. Isolated fixture acceptance only. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_acl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "OpenWrt firewall UCI + native firewall status",
-      "evidence": "scripts/tests/test_oem_firewall_reads.py",
-      "limitations": "Owned enabled-slot counts, not global ACL switch; runtime enforcement pending. Isolated fixture acceptance only."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Owned enabled-slot counts, not global ACL switch; runtime enforcement pending. Isolated fixture acceptance only. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_arp": {
       "state": "SOURCE_COMPLETE",
@@ -210,10 +214,12 @@
       "candidate_review": "oem-disk-read-only-exact-source-review.v1"
     },
     "get_dmz": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:status",
-      "evidence": "scripts/tests/test_oem_native_reuse.py",
-      "limitations": "Canonical full-port managed DMZ only; arbitrary OEM ranges unsupported."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Canonical full-port managed DMZ only; arbitrary OEM ranges unsupported. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_fw_setting": {
       "state": "SOURCE_COMPLETE",
@@ -285,10 +291,12 @@
       "candidate_review": "oem-dashboard-log-exact-source-review.v1"
     },
     "get_mac_blacklist": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:status",
-      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
-      "limitations": "Owned LAN-to-WAN unicast MAC list, duplicate rejection and bounded inventory. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Owned LAN-to-WAN unicast MAC list, duplicate rejection and bounded inventory. Isolated fixture acceptance only; original OEM browser UAT pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_mesh_topology": {
       "state": "SOURCE_COMPLETE",
@@ -385,16 +393,20 @@
       "source_review": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/receipt.json"
     },
     "get_parents_ctrl_rule": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:parentStatus",
-      "evidence": "scripts/tests/test_oem_policy_reads.py",
-      "limitations": "Owned schedule slots, UTC, duplicate/oversized rejection. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Owned schedule slots, UTC, duplicate/oversized rejection. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_parents_ctrl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:parentStatus",
-      "evidence": "scripts/tests/test_oem_policy_reads.py",
-      "limitations": "Per-rule enabled count and consistent UTC schedule inventory. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Per-rule enabled count and consistent UTC schedule inventory. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_port": {
       "state": "SOURCE_COMPLETE",
@@ -453,10 +465,12 @@
       "source_review": "Exact vendor replacement, staged native navigation, read status and log contract, provider fixtures and negative behavior verified. Browser/runtime and release acceptance not granted."
     },
     "get_redirect_dnat": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:status",
-      "evidence": "scripts/tests/test_oem_firewall_inventory.py",
-      "limitations": "Bounded forwarding index and ownership, before/after revision check; real concurrent UCI and UI pending. Isolated fixture acceptance only; original OEM browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+      "release_limitations": "Bounded forwarding index and ownership, before/after revision check; real concurrent UCI and UI pending. Isolated fixture acceptance only; original OEM browser UAT pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+      "candidate_review": "oem-policy-read-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
     },
     "get_samba_info": {
       "state": "SOURCE_COMPLETE",
