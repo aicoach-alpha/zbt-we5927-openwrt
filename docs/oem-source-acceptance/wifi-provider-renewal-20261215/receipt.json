@@ -1,0 +1,38 @@
+{
+  "schema": "wifi-provider-owner-renewal.v1",
+  "owner_ci": 49498503850,
+  "owner_proposal_step": "success",
+  "owner_full_regression": "failure",
+  "component_ci": 49522122147,
+  "component_commit": "d0c69b2591fbcfef131e97272e8c0e8528f6d2a3",
+  "provider": "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi",
+  "provider_sha256": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
+  "renewed_modules": [
+    "wifi_ap_2g",
+    "wifi_clients_access_control",
+    "wifi_survey_channel"
+  ],
+  "evidence_sha256": {
+    "wifi-write-ci.json": "b975b6c49f54cc37e581d4f8fe38f6a5e5a3e990ecd410f7bbbcd4f447c3daeb",
+    "wifi-owner-ci.json": "835da0f9e3c1e990f583f46c848f698acf50dece08e76b5b498a308cc1d2db6f",
+    "wifi_clients_access_control-prior.json": "815fa1e707e9c1c876232ebc6332cf204750d26de5e049fd9eee0e59a5d5d104",
+    "wifi_survey_channel-prior.json": "6caa8df64619bc129c0f0dd246346d030717d2fc19d6aea0d8d3f2489ff0504f",
+    "wifi_survey_channel-renewed.json": "2b121cbf65feca89b9f380ce5381f7bfd7a7341e9608b79b229889634484c461",
+    "prior-wifi_survey_channel.txt": "d895f7840538f8f3a8ac0d91b692c4754f9667520539258b21ddfcd9fb5da058",
+    "component-stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "wifi_ap_2g-renewed.json": "c8b8cc0beb93bb60df0468ed5a43c191da6f00a95e403c446c9f42828528e0ca",
+    "component-tests.txt": "198c2a71628686d3fc2a24239ffbd0b0073e952eb1da039de961086ba36272d5",
+    "wifi_ap_2g-prior.json": "29e669655f648570b5721939d24d28a94b91a6f8967eb3b8cbbf5a52276b4602",
+    "component-report.json": "fc53a2dd7f73fb99c1f9bc279f13e0e9bf74f8341cab09d824027a4fa7071400",
+    "prior-wifi_clients_access_control.txt": "18a70ae69fdbe2ddf00c71fad6bbf3284a857a22b68b59fa8063e7fc66209e9b",
+    "prior-power-source-review.json": "de6dce574772416cbe68001d9c92989b172556ce5d23b15d589f86abd3904e3e",
+    "renewed-wifi_ap_2g.txt": "0c03a3c3baf321b40b3ed00cb37805cc87fa0edd9d85031ee6c86ccf45bbcce0",
+    "prior-wifi_ap_2g.txt": "fe3f240e2042bc3607a69aadefb4684ba7ae137f7a9eeb07e8990a19210e3319",
+    "renewed-wifi_clients_access_control.txt": "425621ac30a1e21568c62c07712e65aa95af324e51772abffc99f4e44eb5c46b",
+    "prior-survey-source-review.json": "5dd2954d1566fde96ed018f607821474c2bcb156ef55fec787cf295229f88486",
+    "renewed-wifi_survey_channel.txt": "05a7e138946e347805059c51a7e0754af4c5d97aa36d90f21ffdd34d957e819c",
+    "wifi_clients_access_control-renewed.json": "29684cb1754a4de023a260c0cf43124e7a63411ccd2927a2be1415ee53d79805"
+  },
+  "flash_allowed": false,
+  "hardware_uat": "not_run"
+}

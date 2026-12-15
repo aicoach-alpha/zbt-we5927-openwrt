@@ -30,7 +30,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/source-acceptance/wifi_survey_channel.txt": "d895f7840538f8f3a8ac0d91b692c4754f9667520539258b21ddfcd9fb5da058",
+    "docs/source-acceptance/wifi_survey_channel.txt": "05a7e138946e347805059c51a7e0754af4c5d97aa36d90f21ffdd34d957e819c",
     "docs/oem-source-acceptance/survey-review-20261203/adapter.txt": "6b25286a62d417cff2f12da5a6febc8babc7b5ee39ba6c3a484974adc891a0f0",
     "docs/oem-source-acceptance/survey-review-20261203/ui.txt": "75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224"
   },

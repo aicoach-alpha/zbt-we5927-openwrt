@@ -34,7 +34,7 @@
   "logs": {
     "docs/oem-source-acceptance/power-20261201/staged.txt": "3b61eac8b1f9bcee9166133ba7483c66a01a7b883b138387b5d647519245e99d",
     "docs/oem-source-acceptance/power-20261201/read.txt": "70a6d1d9bcc527ac24c662d91cc014fdd409a3c59c2f25f24007232137977bb2",
-    "docs/source-acceptance/wifi_ap_2g.txt": "fe3f240e2042bc3607a69aadefb4684ba7ae137f7a9eeb07e8990a19210e3319"
+    "docs/source-acceptance/wifi_ap_2g.txt": "0c03a3c3baf321b40b3ed00cb37805cc87fa0edd9d85031ee6c86ccf45bbcce0"
   },
   "scope": "configured_wifi_power_next_boot_source_only",
   "browser_uat": "not_run",
