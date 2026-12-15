@@ -4,6 +4,31 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"rebuild/oem-updated"))
 import scoped_renewal as r
 
+def copy_receipt_inputs(root,target,receipt,paths):
+    """Test the original positive proof against its exact captured inputs.
+    A newer staging is expected to reject the stale receipt, not stop renewal.
+    Only the independently verified Wi-Fi transition may supply historic bytes.
+    """
+    import hashlib,shutil,json
+    from exact_stage_receipt import PROOF
+    from wifi_regulatory_review import BASELINE,OLD_STAGE,OLD_STAGER,verified
+    from stage_modules import partition,STAGER
+    pins=receipt["source_sha256"]
+    stale={n for n,h in pins.items() if r.sha(root/n)!=h}
+    if stale:
+        if stale!={PROOF,str(STAGER)} or pins[PROOF]!=OLD_STAGE or pins[str(STAGER)]!=OLD_STAGER:
+            raise AssertionError("unreviewed receipt source drift: "+str(stale))
+        assert verified(root,json.loads((root/PROOF).read_text()))
+        parts=partition((root/STAGER).read_bytes());parts.pop("wifi-regulatory")
+        historical={PROOF:(root/BASELINE).read_bytes(),str(STAGER):b"".join(parts.values())}
+    else:historical={}
+    for name in set(paths)|set(pins):
+        dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
+        if name in historical:dst.write_bytes(historical[name])
+        else:shutil.copyfile(root/name,dst)
+    assert all(r.sha(target/n)==h for n,h in pins.items())
+    return bool(stale)
+
 class ScopedRenewal(unittest.TestCase):
     def test_native_unknown_and_known_lanes(self):
         self.assertEqual(r.lane(["test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization"]),"native")
@@ -113,12 +138,11 @@ class ScopedRenewal(unittest.TestCase):
             receipt=json.loads((root/("rebuild/oem-updated/"+scope+"-source-review.json")).read_text())
             # Historical commits retain the original CI validator.
             if "native_ci_review" not in receipt:continue
-            self.assertTrue(valid(root,receipt,scope))
             rel=evidence_path(scope)
             with tempfile.TemporaryDirectory() as tmp:
                 target=Path(tmp)
-                for name in set(receipt["source_sha256"])|{p for p in receipt["logs"] if p in HISTORICAL}|{rel}:
-                    dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,dst)
+                stale=copy_receipt_inputs(root,target,receipt,{p for p in receipt["logs"] if p in HISTORICAL}|{rel})
+                self.assertEqual(valid(root,receipt,scope),not stale)
                 self.assertTrue(valid(target,receipt,scope))
                 original=json.loads((target/rel).read_text())
                 for field,value in (("conclusion","failure"),("headSha","0"*40)):
@@ -139,19 +163,24 @@ class ScopedRenewal(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]
         receipt=json.loads((root/"rebuild/oem-updated/maintenance-source-review.json").read_text())
         if "current_stage_renewal" not in receipt:return
-        stage=json.loads((root/PROOF).read_text())
-        old=json.loads((root/OLD_RECEIPT).read_text())
-        self.assertTrue(valid(root,receipt,stage))
-        changed=copy.deepcopy(receipt)
-        changed["source_sha256"]["rebuild/oem-updated/backend/verify-only.sh"]="0"*64
-        self.assertFalse(closure(root,old,changed))
-        self.assertFalse(valid(root,changed,stage))
-        changed=copy.deepcopy(receipt)
-        changed["current_stage_renewal"]["sha256"]="0"*64
-        self.assertFalse(valid(root,changed,stage))
-        changed_stage=copy.deepcopy(stage)
-        changed_stage["manifest_sha256"]="0"*64
-        self.assertFalse(valid(root,receipt,changed_stage))
+        from maintenance_current_evidence import CURRENT,REAL_LOG
+        with tempfile.TemporaryDirectory() as tmp:
+            target=Path(tmp)
+            stale=copy_receipt_inputs(root,target,receipt,{OLD_RECEIPT,CURRENT,REAL_LOG})
+            self.assertEqual(valid(root,receipt,json.loads((root/PROOF).read_text())),not stale)
+            stage=json.loads((target/PROOF).read_text())
+            old=json.loads((target/OLD_RECEIPT).read_text())
+            self.assertTrue(valid(target,receipt,stage))
+            changed=copy.deepcopy(receipt)
+            changed["source_sha256"]["rebuild/oem-updated/backend/verify-only.sh"]="0"*64
+            self.assertFalse(closure(target,old,changed))
+            self.assertFalse(valid(target,changed,stage))
+            changed=copy.deepcopy(receipt)
+            changed["current_stage_renewal"]["sha256"]="0"*64
+            self.assertFalse(valid(target,changed,stage))
+            changed_stage=copy.deepcopy(stage)
+            changed_stage["manifest_sha256"]="0"*64
+            self.assertFalse(valid(target,receipt,changed_stage))
     def test_current_password_transition_rejects_missing_or_changed_binding(self):
         import copy,json
         from password_stage_transition import DIR,APP,valid
