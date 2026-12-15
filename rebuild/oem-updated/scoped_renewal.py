@@ -71,26 +71,29 @@ EXTRA_BATCHES={"maintenance":{MAINT_EXTRA:[MOCK_ID]},"optional":{"additional/ope
         "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"]}}
 
 def borrowed_historical_test(root,scope,path,other,evidence):
-    if (scope,path,other.name)!=("dhcp-reservation","scripts/tests/test_oem_route_view.py","route-write"):return False
+    """Authorize execution of a pinned borrowed test, never owner acceptance.
+    The owner's scoped receipt must bind its current historical legacy receipt.
+    Stage/stager drift alone is expected during renewal. The owner must be
+    current or successfully renewed in the same plan, enforced below.
+    """
+    if (scope,path) not in BORROWED_TESTS:return False
+    owner,expected=BORROWED_TESTS[(scope,path)]
+    if owner!=other.name or owner not in RENEWABLE:return False
     try:
-        from legacy_read_review import historical
-        from stage_modules import STAGER
-        from exact_stage_receipt import PROOF
-        from wifi_regulatory_review import OLD_STAGER,OLD_STAGE
-        from openvpn_observation_review import prior_proof
-        from wifi_observation_review import verified as wifi_verified
-        from wifi_regulatory_review import retained
-        ctx=historical(root)
-        if ctx is None:return False
-        # Exact owner receipt and scoped receipt from the accepted baseline.
-        if sha(root/other.legacy)!="e934a258f9e08538ce12a579301622db50903c9015b26be1f0e74a5818068cef":return False
-        if sha(root/other.receipt)!="0f9d882492cbabc828b7bc55a321a0e155958cd3adecdbf8ffd01098f08de655":return False
+        from scoped_stage_receipt import SCHEMA, STAGER
+        bound=read_json(root/other.receipt)
         pins=evidence["source_sha256"]
-        # The owner was accepted through the regulatory -> dashboard ->
-        # OpenVPN transitions, before the shared tools change.
-        old=prior_proof(root,ctx[0])
-        if old is None or not wifi_verified(root,old) or not retained(root,old):return False
-        if pins[str(STAGER)]!=OLD_STAGER or pins[PROOF]!=OLD_STAGE:return False
+        if (bound["schema"]!=SCHEMA or bound["reference_sha256"]!=REFERENCE
+            or bound["legacy_sha256"]!=sha(root/other.legacy)
+            or bound["operations"]!=sorted(other.operations)
+            or evidence["operations"]!={op:"SOURCE_COMPLETE" for op in other.operations}
+            or bound["hardware_uat"]!="not_run" or bound["browser_uat"]!="not_run"
+            or bound["flash_allowed"] is not False
+            or pins.get(path)!=expected or sha(root/path)!=expected
+            or PROOF not in pins or str(STAGER) not in pins):return False
+        # No mutable provider, test or log is exempted. The only stale owner
+        # dependencies allowed here are the exact stage/stager pins; fresh
+        # renewal tests and convergence still validate the actual new stage.
         return all(sha(root/n)==h for n,h in (pins|evidence["logs"]).items() if n not in (PROOF,str(STAGER)))
     except (OSError,ValueError,KeyError,TypeError,AttributeError):return False
 
@@ -223,6 +226,18 @@ def plan(root,names):
             # A stale or broken scope needs review, not a global abort.
             # No receipt is altered, and the final job remains incomplete.
             result[scope.name]={"status":"review_required","batches":{},"reason":str(exc)}
+    for (borrower,path),(owner,expected) in BORROWED_TESTS.items():
+        row=result.get(borrower)
+        if not row or row["status"]!="pending":continue
+        borrowed=any(any("scripts/tests/"+tid.split(".")[0]+".py"==path for tid in batch["ids"]) for batch in row["batches"].values())
+        if not borrowed:continue
+        if owner in result:
+            ready=result[owner]["status"] in ("already_valid","pending")
+        else:
+            other=next(x for x in SCOPES if x.name==owner)
+            try:ready=valid(root,read_json(root/other.legacy),REFERENCE,other)
+            except (OSError,ValueError,KeyError,TypeError):ready=False
+        if not ready:result[borrower]={"status":"review_required","batches":{},"reason":"borrowed test owner must be current or renewed in same plan: "+owner}
     return result
 
 def environment(root,package,vendor,mode):
@@ -320,6 +335,11 @@ def run(root,package,vendor,cache,names):
             finally:os.close(fd)
         if item["status"]=="pending":
             reports[scope]["status"]="all_batches_pass" if all(x["status"] in ("passed","reused") for x in rows.values()) else "pending"
+    for (borrower,path),(owner,expected) in BORROWED_TESTS.items():
+        row=reports.get(borrower)
+        if not row or row["status"]!="all_batches_pass" or owner not in reports:continue
+        if reports[owner]["status"] not in ("already_valid","all_batches_pass"):
+            row["status"]="pending";row["reason"]="borrowed test owner renewal incomplete: "+owner
     if snapshot(root)!=source or capture(package,vendor,root)!=proof:raise ValueError("final candidate drift")
     return {"source":source,"scopes":reports,"executed_batches":executed,"reused_batches":reused,
             "acceptance_modified":False,"flash_allowed":False}

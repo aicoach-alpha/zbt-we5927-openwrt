@@ -123,6 +123,22 @@ class ScopedRenewal(unittest.TestCase):
             with patch.object(r,"sha",return_value="changed"):
                 self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
 
+    def test_route_borrower_survives_renewed_owner_receipt(self):
+        from unittest.mock import patch
+        root=Path(__file__).resolve().parents[2]
+        owner=next(x for x in r.SCOPES if x.name=="route-write")
+        receipt=r.read_json(root/owner.legacy)
+        key=("dhcp-reservation","scripts/tests/test_oem_route_view.py")
+        self.assertTrue(r.borrowed_historical_test(root,*key,owner,receipt))
+        changed=dict(receipt,source_sha256=dict(receipt["source_sha256"]))
+        changed["source_sha256"][key[1]]="0"*64
+        self.assertFalse(r.borrowed_historical_test(root,*key,owner,changed))
+        with patch.object(r,"valid",return_value=False):
+            plan=r.plan(root,["dhcp-reservation","route-write"])
+            self.assertEqual(plan["dhcp-reservation"]["status"],"pending")
+            self.assertEqual(plan["route-write"]["status"],"pending")
+            self.assertEqual(r.plan(root,["dhcp-reservation"])["dhcp-reservation"]["status"],"review_required")
+
     def test_legacy_registration_never_grants_active_retired_operations(self):
         from prebuild_gate import REVIEWED_RETIRED_OPS
         self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1]),REVIEWED_RETIRED_OPS)
