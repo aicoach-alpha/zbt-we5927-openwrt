@@ -34,15 +34,17 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance","board-guest","firmware-traffic","diagnostics"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
+    ("diagnostics","docs/oem-source-acceptance/diagnostics-20261209/ui.txt"):("0b78c563d6a42187734b117d61cda4706498b32b6f4c2dd015f9c262adc55de2",["test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases"]),
     ("survey","docs/oem-source-acceptance/survey-review-20261203/ui.txt"):("75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224",["test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"]),
     ("retired-actions","docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt"):(
         "a626407facf1102b512cc38f00f6e7d889aa6280a5c03d1722ac6d1c4eb08dc5",
         ["test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"]),
 }
 SUPPLEMENTAL_SOURCES={
+    ("diagnostics","scripts/tests/test_oem_diagnostics_ui_exact.py"):"3d470d703afdd60ec9ea3363bc875236dd82c8bdf93d9c29fb3b6ad60c5bcd5e",
     ("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):"0ab60fd40840ed843c9f2c23330700a1e78614634627ec9d04e669a964276f72",
     ("survey","scripts/tests/test_oem_survey_exact_stage.py"):"6deb79c12f19c58a35f404ea49f2f4a583117a9eebb02295a0e4e776e34902f6",
     ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
@@ -72,6 +74,9 @@ def reviewed_test(root,scope,legacy,path):
         # Unknown/mutated external tests remain review-required.
         supplemental=SUPPLEMENTAL_SOURCES.get((scope,path))
         if supplemental:
+            if (scope,path)==("diagnostics","scripts/tests/test_oem_diagnostics_ui_exact.py"):
+                child="scripts/tests/test_oem_diagnostics_view.js"
+                if legacy["source_sha256"].get(child)!=sha(root/child):return False
             if (scope,path)==("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):
                 child="scripts/tests/test_oem_signed_upload.py"
                 if legacy["source_sha256"].get(child)!=sha(root/child):return False
