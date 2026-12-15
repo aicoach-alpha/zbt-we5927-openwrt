@@ -353,9 +353,10 @@ def current_stage_valid(root, receipt, reference, components):
              and json.loads((root/s.legacy).read_text())==receipt]
     if len(matches)!=1:
         return False
-    from wifi_regulatory_review import ASSETS,independent
+    from stage_transition_chain import transition
     from scoped_stage_receipt import valid as scoped_transition_valid
-    if (not ASSETS.intersection(components) and independent(root,receipt,matches[0],reference,proof)
+    transitioned=transition(root,receipt,matches[0],reference,proof)
+    if (transitioned and not transitioned[1].intersection(components)
         and scoped_transition_valid(root,receipt,reference,matches[0])):
         return exact_stage_valid(proof,hashlib.sha256((root/"rebuild/oem-updated/stage_variant.py").read_bytes()).hexdigest(),reference,components)
     actual=equivalent_hash(root,receipt,reference,proof)

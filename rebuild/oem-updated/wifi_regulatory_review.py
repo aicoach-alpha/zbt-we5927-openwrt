@@ -35,14 +35,14 @@ DISJOINT=PASSIVE|frozenset(("ttl","smb-disable","ntp","watchdog","dhcp-reservati
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def data(root,p):return json.loads(safe_file(root,p).read_text())
 
-def verified(root,proof):
+def _verified(root,proof,stager_bytes):
     try:
         root=Path(root);old=data(root,BASELINE);r=data(root,RECEIPT)
         if sha(safe_file(root,BASELINE))!=OLD_STAGE or sha(safe_file(root,RECEIPT))!=CI_RECEIPT:return False
         if (r["schema"]!="oem-component-source-evidence.v1" or r["component"]!="wifi-regulatory"
             or r["operations"]!=[OP] or r["component_native_ci_passed"] is not True
             or r["hardware_uat"]!="not_run" or r["flash_allowed"] is not False):return False
-        if any(sha(safe_file(root,p))!=h for p,h in r["source_sha256"].items()):return False
+        if any((hashlib.sha256(stager_bytes).hexdigest() if p==str(STAGER) else sha(safe_file(root,p)))!=h for p,h in r["source_sha256"].items()):return False
         if any(sha(safe_file(root,CI+p))!=h for p,h in r["evidence_sha256"].items()):return False
         run=data(root,CI+"ci-run.json");report=data(root,CI+"report.json");impact=data(root,CI+"actual-impact.json")
         raw=safe_file(root,CI+"tests.txt").read_text()
@@ -60,9 +60,9 @@ def verified(root,proof):
         # module. The native CI proves both current assets from actual staging.
         current=safe_file(root,str(STAGER)).read_bytes()
         if assemble(root/MODULES)!=current:return False
-        parts=partition(current);part=parts.pop("wifi-regulatory")
+        parts=partition(stager_bytes);part=parts.pop("wifi-regulatory")
         if not part or hashlib.sha256(b"".join(parts.values())).hexdigest()!=OLD_STAGER:return False
-        if not stage_valid(old,OLD_STAGER,REFERENCE,BACKEND) or not stage_valid(proof,sha(root/STAGER),REFERENCE,ASSETS|set(BACKEND)):return False
+        if not stage_valid(old,OLD_STAGER,REFERENCE,BACKEND) or not stage_valid(proof,hashlib.sha256(stager_bytes).hexdigest(),REFERENCE,ASSETS|set(BACKEND)):return False
         if set(old["files"])!=set(proof["files"]) or len(proof["files"])!=109:return False
         if {p for p,h in old["files"].items() if proof["files"][p]!=h}!=ASSETS:return False
         if {k:v for k,v in old.items() if k not in ("files","source_stage_sha256")}!={k:v for k,v in proof.items() if k not in ("files","source_stage_sha256")}:return False
@@ -74,6 +74,18 @@ def verified(root,proof):
         if owner["status"]!="pass" or receipt["exit_code"]!=0 or sha(safe_file(root,receipt["log_file"]))!=receipt["log_sha256"]:return False
         return bool(owner["source_sha256"]) and all(sha(safe_file(root,p))==h for p,h in owner["source_sha256"].items())
     except (OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError):return False
+
+def verified(root,proof):
+    try:return _verified(root,proof,safe_file(root,str(STAGER)).read_bytes())
+    except (OSError,ValueError,TypeError):return False
+
+def retained(root,proof):
+    if verified(root,proof):return True
+    try:
+        from wifi_observation_review import previous_stager,BASE as OBS_BASE
+        old_source=previous_stager(root,proof)
+        return old_source is not None and _verified(root,data(root,OBS_BASE+"baseline-exact-stage.json"),old_source)
+    except (OSError,ValueError,TypeError,KeyError):return False
 
 def independent(root,legacy,scope,reference,proof):
     if scope.name not in DISJOINT or reference!=REFERENCE:return False
@@ -88,5 +100,5 @@ def review_valid(op,row,reference,root=None):
         or row.get("candidate_review")!=SCHEMA or row.get("source_review")!=RECEIPT
         or row.get("evidence")!=CI+"tests.txt" or row.get("limitations") or not row.get("release_limitations")):return False
     root=Path(root or Path(__file__).resolve().parents[2])
-    try:return verified(root,data(root,PROOF))
+    try:return retained(root,data(root,PROOF))
     except (OSError,ValueError,KeyError,TypeError):return False

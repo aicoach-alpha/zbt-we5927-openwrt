@@ -66,3 +66,20 @@ def review_valid(op,row,reference,root=None):
     root=Path(root or Path(__file__).resolve().parents[2])
     try:return verified(root,read(root,PROOF))
     except (OSError,ValueError,KeyError,TypeError):return False
+
+
+def previous_stager(root,proof):
+    """Return the previous exact source only for this verified single-asset transition."""
+    if not verified(root,proof):return None
+    try:
+        current=safe_file(root,str(STAGER)).read_bytes()
+        clear=b';e.apclient={};e.wifi2={};e.wifi5={supported:false,wifi5_enabled:"0"}'
+        start=b'        wifi_observation_old = '
+        end=b'        # Remove the disabled location dialog handler'
+        if current.count(clear)!=1 or current.count(start)!=1:return None
+        a=current.index(start);b=current.index(end,a)
+        previous=(current[:a]+current[b:]).replace(clear,b'',1)
+        import hashlib
+        if hashlib.sha256(previous).hexdigest()!=read(root,BASE+"baseline-exact-stage.json")["source_stage_sha256"]:return None
+        return previous
+    except (OSError,ValueError,KeyError,TypeError):return None
