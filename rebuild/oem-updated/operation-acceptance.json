@@ -812,16 +812,20 @@
       "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
     },
     "set_acl_rule": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:saveAcl",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Eight owned LAN-to-WAN MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Eight owned LAN-to-WAN MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_acl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:saveAcl",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Per-slot toggle, not global ACL. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Per-slot toggle, not global ACL. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_cloud_login": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -853,10 +857,12 @@
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "set_dmz": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:setDmz",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks",
-      "limitations": "Explicit full-port canonical DMZ add/delete of owned rule only. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Explicit full-port canonical DMZ add/delete of owned rule only. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_fw_setting": {
       "state": "SOURCE_COMPLETE",
@@ -888,10 +894,12 @@
       "source_review": "Exact staged guarded LAN configuration UI and LAN-only adapter fixture preserve WAN mode; existing native evidence verified. Manual activation, browser and hardware UAT pending."
     },
     "set_mac_blacklist": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:setMacBlock",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Owned LAN-to-WAN MAC list (max 16). Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Owned LAN-to-WAN MAC list (max 16). Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_n2n": {
       "state": "SOURCE_COMPLETE",
@@ -934,16 +942,20 @@
       "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_parents_ctrl_rule": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:saveParent",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Eight UTC same-day scheduled MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Eight UTC same-day scheduled MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_parents_ctrl_status": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:saveParent",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Per-slot schedule toggle, not global parental control. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Per-slot schedule toggle, not global parental control. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_port": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -978,10 +990,12 @@
       "source_review": "Native isolated config transaction and rollback, unchanged exact write-adapter receipt, current UI single-flight and receipt validation, incremental staging only. No live activation or browser/release acceptance."
     },
     "set_redirect_dnat": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:addForward/deleteForward",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_owner_firewall_source.py; scripts/tests/test_oem_firewall_writes.py#FirewallWrites.test_firewall_writes_and_response_checks",
-      "limitations": "Single-port TCP/UDP add/delete of owned rules only; CIDR LAN validation and conservative overlap rejection. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Single-port TCP/UDP add/delete of owned rules only; CIDR LAN validation and conservative overlap rejection. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_samba_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
@@ -1048,10 +1062,12 @@
       "limitations": "Host native UCI config-only provisioning and STA lifecycle plus mocked CGI ACL/status verification passed. fw4 check mocked, default WAN topology only. Real AP/STA association, traffic routing/priority, browser and original OEM form pending."
     },
     "set_wifi_client": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.firewall:status/setMacBlock",
-      "evidence": "scripts/tests/test_owner_firewall_native_acceptance.py; scripts/tests/test_oem_acl_slots.py; scripts/tests/test_oem_client_policy_writes.py#ClientPolicyWrites.test_client_policy_mutations_and_receipts",
-      "limitations": "Individual block/unblock in owned LAN-to-WAN list. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
+      "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+      "release_limitations": "Individual block/unblock in owned LAN-to-WAN list. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+      "candidate_review": "oem-policy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
     },
     "set_wifi_guest": {
       "state": "FIXTURE_PASS",

@@ -28,7 +28,10 @@
     "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
     "scripts/ci/run-oem-policy-write.py": "f9cc00d9bfc9a17c653360c337b4aa9a28b5086b405feaa768dc00feeac15937",
     "scripts/tests/test_oem_forwarding_write_view.py": "da0a4a887f74fb509a2fc25a5dafe7e974d01a64de0688fa612cec41f5b7102d",
-    "scripts/tests/test_oem_policy_write_exact.py": "4e5281ecadde245f35cb5633f9aa21784f6e64d853f52614594af08eb50c20e0"
+    "scripts/tests/test_oem_policy_write_exact.py": "4e5281ecadde245f35cb5633f9aa21784f6e64d853f52614594af08eb50c20e0",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+    "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1",
+    "scripts/ci/provision-native-uci-tests.sh": "ea2924fb1286193ea402ed5710c1e224164f2a6cb72ca3c022a8bde94479790a"
   },
   "evidence_sha256": {
     "report.json": "868cd452e947a1003131b8a3266ada9b93c433914685e0063f3cf6226574f398",
@@ -36,7 +39,9 @@
     "candidate-exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
     "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
     "tests.txt": "c9b16b9e84eed6775cc4cc9aafcf34c6511d243d00e11f39c21a643b2f6191d4",
-    "baseline-exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d"
+    "baseline-exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "prior-stager.txt": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "prior-retired-mesh.txt": "d814a2b40d1b3b2a4a6185c177b67d369e19a1c22b9c0949a1e42852d908345f"
   },
   "changed_assets": [
     "development-manifest.json",
