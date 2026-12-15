@@ -44,7 +44,7 @@ ABBREVIATED_LOGS={
         ["test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"]),
 }
 SUPPLEMENTAL_SOURCES={
-    ("diagnostics","scripts/tests/test_oem_diagnostics_ui_exact.py"):"3d470d703afdd60ec9ea3363bc875236dd82c8bdf93d9c29fb3b6ad60c5bcd5e",
+    ("diagnostics","scripts/tests/test_oem_diagnostics_ui_exact.py"):"2c0b8c182f082a3d1a78946b780852b50fe3c93a08aacb93574b68d3ad3e1079",
     ("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):"0ab60fd40840ed843c9f2c23330700a1e78614634627ec9d04e669a964276f72",
     ("survey","scripts/tests/test_oem_survey_exact_stage.py"):"6deb79c12f19c58a35f404ea49f2f4a583117a9eebb02295a0e4e776e34902f6",
     ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
