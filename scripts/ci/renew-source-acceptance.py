@@ -29,6 +29,22 @@ def all_tests(suite):
         else:
             yield case
 
+def index_test_cases(cases):
+    """Ignore duplicate discovery of the identical imported TestCase class.
+    Different concrete implementations with the same method remain ambiguous.
+    """
+    by_method=defaultdict(list)
+    seen=set()
+    for case in cases:
+        name=getattr(case,"_testMethodName","")
+        if not name.startswith("test_"):continue
+        source=Path(inspect.getfile(type(case))).resolve()
+        identity=(type(case),name,source)
+        if identity in seen:continue
+        seen.add(identity)
+        by_method[name].append((source,case))
+    return by_method
+
 def scope_hashes(item):
     """Hash exactly the declared source/test closure, never follow symlinks."""
     result = {}
@@ -77,12 +93,7 @@ def main():
     # All receipt-scoped methods are in scripts/tests. The standalone tests/
     # folder has no Python package and is already checked by full-suite CI.
     allcases=list(all_tests(suite))
-    by_method=defaultdict(list)
-    for case in allcases:
-        name=getattr(case,"_testMethodName","")
-        source=Path(inspect.getfile(type(case))).resolve()
-        if name.startswith("test_"):
-            by_method[name].append((source,case))
+    by_method=index_test_cases(allcases)
     # Every method reference must have exactly one implementation in approved test files.
     planned=[]
     for key in target:
