@@ -11,6 +11,12 @@ OBS_DISJOINT=DISJOINT-frozenset(("dashboard-current","monitor","lte-view","manda
 # OpenVPN, DDNS and SQM view owners never reuse their previous receipt.
 VPN_DISJOINT=OBS_DISJOINT-frozenset(("optional","optional-write","tunnel-inventory"))
 def transition(root,legacy,scope,reference,proof):
+    # Current exact source pins need no historical transition lookup.
+    # The calling scoped validator still verifies actual stager bytes,
+    # adapters, every non-scoped input and the complete staged file map.
+    # Historical source hashes remain on the original full proof path.
+    if legacy.get("source_sha256",{}).get(str(STAGER))==proof.get("source_stage_sha256"):
+        return None
     from openvpn_observation_review import prior_proof,ASSETS as VPN_ASSETS,BASELINE_SHA as VPN_BASELINE
     if scope.name in VPN_DISJOINT and reference==REFERENCE:
         prior=prior_proof(root,proof)
