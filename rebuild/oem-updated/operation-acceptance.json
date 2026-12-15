@@ -90,10 +90,12 @@
       "candidate_review": "oem-mandatory-read-source-review.v1"
     },
     "getWiFi2": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.wifi:info/status + OpenWrt UCI",
-      "evidence": "scripts/tests/test_oem_network_reads.py#NetworkReads.test_wifi_config_reports_native_uplink_without_key",
-      "limitations": "Primary 2.4GHz configured AP, native uplink enabled state and no stored key; live radio and original UI pending. Isolated fixture acceptance only."
+      "evidence": "docs/oem-source-acceptance/wifi-observation-integration-20261215/tests.txt",
+      "release_limitations": "Primary 2.4GHz configured AP, native uplink enabled state and no stored key; live radio and original UI pending. Isolated fixture acceptance only. Exact staged authenticated CGI and dashboard stale-data clearing verified with synthetic native providers; browser and physical Wi-Fi UAT pending.",
+      "candidate_review": "oem-wifi-observation-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/wifi-observation-integration-20261215/receipt.json"
     },
     "getWiFi5": {
       "state": "SOURCE_DISABLED_REVIEWED",
