@@ -1,0 +1,40 @@
+{
+  "schema": "oem-wifi-observation-component-evidence.v1",
+  "tested_source": "9bad17494be76dab7d90e7d48b106555fef5169d",
+  "tested_tree": "e34f9fb72f3931b14a394298cd4fb680912165d5",
+  "baseline_source": "f87bf8279a11cca66bb104ad33cec94b1646387a",
+  "ci_run": 49444764228,
+  "source_sha256": {
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "rebuild/oem-updated/stage-modules/dashboard.part": "1653d509e1aaaccd390f32f4c8d7f1b7afd6f01036274d0287c31b0652c32b3c",
+    "rebuild/oem-updated/stage_modules.py": "c6823df25262c2b6713f037fbe5181b8946a646e20ddf591af1ac78a39334d2b",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
+    "scripts/tests/test_oem_wifi_observation_exact.py": "e648c9af8ad2aad5e0a0b1d3e6bb4af37b0cbfbc2eee28d2f6c3c0b43753ae7d",
+    "scripts/ci/run-oem-wifi-observation.py": "0aafd75c4a61423bf9ddd4e5b2a743b941cbb42b5f6e6f5bc3446a526b564ef2",
+    ".github/workflows/oem-wifi-observation.yml": "e7f6969ef02cb84b8ff4dbda56c89cda43a1b5de56f6ab3b9322b4a8486f51ad",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f"
+  },
+  "evidence_sha256": {
+    "report.json": "878b89c644593c5516e41b39c5d3ffcaeb805c9f30e1d5d8c2128c59278519bb",
+    "ci-run.json": "702076b67b2d1185d75b674322c64afb8064fa35647085da2f1135a07c0fb52c",
+    "candidate-exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "stage-module-tests.txt": "8f56f7c024f8fb8a026d333b5863257446b1df704601fee9bcc79e48f164327d",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "e919da5646cca8913899d9f9a47ed384e0de3c5fe8e16faf248f2506dcf99209"
+  },
+  "changed_stage_assets": [
+    "files/www/assets/js/home.5db31f8c.js"
+  ],
+  "unchanged_stage_assets": 108,
+  "changed_modules": [
+    "dashboard"
+  ],
+  "native_test_count": 2,
+  "component_native_ci_passed": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}
