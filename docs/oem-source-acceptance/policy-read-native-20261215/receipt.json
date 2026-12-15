@@ -1,0 +1,42 @@
+{
+  "schema": "oem-policy-read-native-evidence.v1",
+  "source": {
+    "commit": "5341e84e8f938902a16b9e68ff81bbac0a544e3c",
+    "tree": "3be182782812295b4f0b779b23e9f1590b079ec5",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49462952689,
+  "source_sha256": {
+    ".github/workflows/oem-policy-read.yml": "8f58ca4f4463c112fd83de3dd3e4f4c1d52948b2bec6b30b31614d2393cbf4bb",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "scripts/ci/run-oem-policy-read.py": "83138f36b50c8afce08edf4c8e9b9a7a9442deb34e49d9b7e854f04c2e4d3b4f",
+    "scripts/tests/test_oem_policy_read_exact.py": "77cae237d6cb8b0d0118a909f89162874389355ccb8b94a5b463bfdcc75a9324"
+  },
+  "evidence_sha256": {
+    "report.json": "94f7e3e0c0332a7627a62959e941342a30b758d66724bbdac97a163776a0d034",
+    "ci-run.json": "34acc42ec90619495b6a1f9b7694413aac203030e9bf16e42dc05f32548c50e7",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "ba7ed1dd11c1657da5fab8abb528042a64da9b1c66c8c99e68467d06a8206595"
+  },
+  "operations": [
+    "get_acl_rule",
+    "get_acl_status",
+    "get_parents_ctrl_rule",
+    "get_parents_ctrl_status",
+    "get_mac_blacklist",
+    "get_dmz",
+    "get_redirect_dnat"
+  ],
+  "native_test_count": 3,
+  "source_component_verified": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "packet_enforcement": "not_verified",
+  "flash_allowed": false
+}
