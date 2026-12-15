@@ -144,6 +144,17 @@ class ScopedRenewal(unittest.TestCase):
         self.assertTrue({"session","backup-export","restore"}<=r.RENEWABLE)
         self.assertNotIn("firewall-defaults",r.RENEWABLE)
 
+    def test_ntp_renewal_requires_all_original_batches(self):
+        from scoped_stage_receipt import NTP
+        from unittest.mock import patch
+        root=Path(__file__).resolve().parents[2]
+        self.assertIn("ntp",r.RENEWABLE)
+        with patch.object(r,"valid",return_value=False):
+            row=r.plan_scope(root,NTP)
+        self.assertEqual(row["status"],"pending")
+        self.assertEqual(len(row["batches"]),4)
+        self.assertEqual(sum(len(b["ids"]) for b in row["batches"].values()),9)
+
     def test_survey_wrapper_requires_pinned_javascript_dependency(self):
         from unittest.mock import patch
         key=("survey","scripts/tests/test_oem_survey_exact_stage.py")
