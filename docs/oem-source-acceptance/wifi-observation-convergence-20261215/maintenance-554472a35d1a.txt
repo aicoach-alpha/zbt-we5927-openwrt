@@ -1,0 +1,7 @@
+test_exact_staged_verify_boundary (test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.146s
+
+OK
+EXACT_VERIFY_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN; INSTALL=NOT_RUN

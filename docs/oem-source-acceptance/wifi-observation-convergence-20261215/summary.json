@@ -1,0 +1,1446 @@
+{
+  "tested_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
+  "tested_tree": "1b0ace60ebb957188ef3f667771075af63b731b1",
+  "stage_proof_sha256": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+  "stage_files": 109,
+  "renewal_ci": 49449365954,
+  "client_ci": 49449372676,
+  "source_before": 58,
+  "source_after": 119,
+  "revalidated_operations": [
+    "app_home",
+    "change_password",
+    "config_ss_redir",
+    "config_ss_tunnel_dns",
+    "config_ss_tunnel_server",
+    "enable_mptcp_set",
+    "getAutoreboot",
+    "get_4g",
+    "get_4g_log",
+    "get_arp",
+    "get_days_traffic",
+    "get_dhcp_allocation",
+    "get_dhcp_config",
+    "get_lan_config",
+    "get_lan_status",
+    "get_log_list",
+    "get_module_signal",
+    "get_module_status",
+    "get_network_topology",
+    "get_port",
+    "get_sys_version",
+    "get_system_status",
+    "get_wan_status",
+    "get_wan_traffic",
+    "get_web_msg",
+    "get_wifi_client",
+    "get_wifi_guest",
+    "get_wifi_power",
+    "home_json",
+    "language_get",
+    "language_set",
+    "login",
+    "logout",
+    "long_link",
+    "mesh_botton",
+    "online_upgrade_check",
+    "pppoe_detection",
+    "pppoe_disconnect",
+    "pppoe_reconnect",
+    "reboot",
+    "refresh_days_traffic",
+    "setAutoreboot",
+    "set_4g",
+    "set_4g_sim",
+    "set_dhcp_config",
+    "set_disk",
+    "set_lan_config",
+    "set_port",
+    "set_samba_info",
+    "set_wan_config",
+    "set_wifi_power",
+    "site_survey",
+    "sysupgrade_backup",
+    "sysupgrade_backup_execute",
+    "sysupgrade_backup_upload",
+    "sysupgrade_upload_file",
+    "test_nslookup",
+    "test_ping",
+    "test_traceroute",
+    "test_wget",
+    "url_upgrade"
+  ],
+  "scopes": [
+    "dashboard-current",
+    "power",
+    "mandatory-read",
+    "lte-view",
+    "pppoe-action",
+    "pppoe-discovery",
+    "wan-write",
+    "firmware-traffic",
+    "monitor",
+    "board-guest",
+    "backup-export",
+    "restore",
+    "diagnostics",
+    "session",
+    "survey",
+    "maintenance",
+    "local-ui",
+    "retired-actions"
+  ],
+  "executed_batches": 81,
+  "executed_tests": 172,
+  "reused_batches": 11,
+  "batches": [
+    {
+      "scope": "dashboard-current",
+      "legacy_log": "docs/oem-source-acceptance/monitor-current-20261210/native.txt",
+      "test_ids": [
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk",
+        "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure",
+        "test_oem_network_reads.NetworkReads.test_egress_rate_and_route_change",
+        "test_oem_client_logs.ClientLogs.test_client_logs",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope"
+      ],
+      "lane": "native",
+      "raw_sha256": "665d416bd862ea7ee1e43829f296fab272a093ed039a0220a9f73dbd506ba2e0",
+      "checkpoint_key": "eb3533945ce6144d7029d726017d42252d0d74ccf5abaa7a0509758d05d8df22",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/dashboard-current-eb3533945ce6.txt"
+    },
+    {
+      "scope": "dashboard-current",
+      "legacy_log": "docs/oem-source-acceptance/monitor-current-20261210/ui.txt",
+      "test_ids": [
+        "test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure",
+        "test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway",
+        "test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed",
+        "test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs"
+      ],
+      "lane": "native",
+      "raw_sha256": "6dc1f58ce9d3432d4310128233ccf6a89223be1514d0a6b845b6d5e1ef99f2cf",
+      "checkpoint_key": "09fbd8029d0aae63c640fc995bf8923244ab1819d0d71e36f7572b73323451a2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/dashboard-current-09fbd8029d0a.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/oem-source-acceptance/power-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_power_staged.PowerStage.test_power_adapter_confirmation_and_receipt",
+        "test_oem_power_staged.PowerStage.test_staged_power_and_native_receipt"
+      ],
+      "lane": "native",
+      "raw_sha256": "05b32572b7d7c6c6dceb71b75a389a3969ce1de4adfc13c8449b75ddbf0445a0",
+      "checkpoint_key": "88bb7005147228f0115fd9ce81601c60bdba816b08fb3dfabd40c814959eb454",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/power-88bb70051472.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/oem-source-acceptance/power-20261201/read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "lane": "offline",
+      "raw_sha256": "b84143cebce13745c074cbc56ef3664bdaa85c710e8e1851a04dbdd0061435e5",
+      "checkpoint_key": "60db62b2758e16a3593c27bd9391de0b4d51c80dbfbba24ff015f0bfc2fecf39",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/power-60db62b2758e.txt"
+    },
+    {
+      "scope": "power",
+      "legacy_log": "docs/source-acceptance/wifi_ap_2g.txt",
+      "test_ids": [
+        "test_owner_wifi_acceptance.OwnerWifi.test_primary_ap_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_channel_survey_acl_and_auth_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_incompatible_band_and_failed_commit_preserve_configuration",
+        "test_owner_wifi_acceptance.OwnerWifi.test_privileged_actions_have_write_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "a8c7d852f3fd0766f4f0a88dffef0a684b127d70ec43d4f199dcfa38433db824",
+      "checkpoint_key": "2eec31a26e792eb880304f51734a44803bc8c8c677b11be77d741a2603313f34",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/power-2eec31a26e79.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads",
+        "test_oem_dhcp_read_boundary.DhcpReadBoundary.test_decimal_offsets"
+      ],
+      "lane": "native",
+      "raw_sha256": "9e3d54862bb74f75a1cf67d1571edf8dd28bb994b20b2c0dc66e38a52a0333b5",
+      "checkpoint_key": "ab13c76644f506bb50368e8e4bca713f99180fad393fa3e858af56c692d0e63c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-ab13c76644f5.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_read_contract.ScheduleRead.test_schedule_read_and_provider_failure",
+        "test_oem_schedule_view.ScheduleView.test_read_validation_and_disabled_state",
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "d723d661127760d67820cdf5e3915fa2dc7a6447e0885fffecc3ae90b867d2ee",
+      "checkpoint_key": "9e15a70c7e75bc1b7a422f0b4e86f71b29cdc617ab52de0e2ef42ec485fc359d",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-9e15a70c7e75.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_mandatory_read_source_review.MandatoryReadReview.test_exact_staged_reads_and_reused_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "f101006b6c5854f2e36e53c583e7910c91d51692d34a5f4c5cbdcddaeb29dd53",
+      "checkpoint_key": "531d8e93fbc5e53adcfe3ecb8d2a18dafa82452352b1363761ba4818cd7e7b6b",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-531d8e93fbc5.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/interface_wan_lan.txt",
+      "test_ids": [
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "e42dd350c1a00d3db2f73b5494bf035525a25107b1044c22f4029cf8cc842aaa",
+      "checkpoint_key": "c33c455701dd0c21d592a905eaabf08862cca982ba7b67ecdeaa64a72ff98c8a",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-c33c455701dd.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/dhcp_dns_static_leases.txt",
+      "test_ids": [
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_dns_dhcp_native_uci_lock_and_rollback",
+        "test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_native_rpc_gui_acl_and_no_lte_mutations"
+      ],
+      "lane": "native",
+      "raw_sha256": "46ebe76f00000501f14e791071b9da11f0825c6e6fb9064d0dc487c6f9b71fac",
+      "checkpoint_key": "a0a5d94a5ef1d94615dac28d5165a524b0327d5eda123e908d37a642c3777e3c",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-a0a5d94a5ef1.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "90f7879bfc86e08df92c6a14278a90be69dff1d971794d857f9ed81b21df4cf7",
+      "checkpoint_key": "10e98fecd5f630f4dfe8633772ccb0594f59da749d723b4f259bb9901acab7cf",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-10e98fecd5f6.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/frontend.txt",
+      "test_ids": [
+        "test_oem_lan_read_view.LanRead.test_refresh_invalidates_stale_revision_and_late_reply",
+        "test_oem_dhcp_lease_view.LeaseView.test_stale_and_failed_poll"
+      ],
+      "lane": "native",
+      "raw_sha256": "632f0fe0b4de7a91f4f65a19846b1ebf88436a2a449f5ad0d672e08764ffaad3",
+      "checkpoint_key": "6a455079c9abf26c6345ca1dece27dcf40331730dddb0514d60d33370b06d2fa",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-6a455079c9ab.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/lease-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host"
+      ],
+      "lane": "offline",
+      "raw_sha256": "fa4d39dbc53ada470e13e092c592ab7cbee5bab998c867b04131d364b0272cd1",
+      "checkpoint_key": "abe0e17f38f1db571663a551e36748fcaebbd0674f09c7732c4a49b0f2308bdc",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-abe0e17f38f1.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/network36-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "dd9bafd0bc901ebf9e10569e88bf0100c5b0b05a3c8e1230d602753c4050e49f",
+      "checkpoint_key": "802c27a583acbf7a72097389dbbc212d441097bc4c4a3c702c5ac9f85139a7c2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-802c27a583ac.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt",
+      "test_ids": [
+        "test_oem_dhcp_pool_view.PoolView.test_pool_validation_and_stale_revision"
+      ],
+      "lane": "native",
+      "raw_sha256": "53b1eacd9e487efb9a00e2d0d4eab8a301497d3cfda87680381a545e4c97570c",
+      "checkpoint_key": "a1525cb1b9eef577a5d04b14dd55d7371d79b85dc01f78045b42eb2be60f0203",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-a1525cb1b9ee.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt",
+      "test_ids": [
+        "test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "0069040d849452d88953dbb73f5042a1deb4286fc65c6d5b1d30e08377f0b3d7",
+      "checkpoint_key": "6d2af30eea0aaa5529e5e2e60a04890c36c0745d0256bec061b2868fcf7d1dd6",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-6d2af30eea0a.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/adapter.txt",
+      "test_ids": [
+        "test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed"
+      ],
+      "lane": "native",
+      "raw_sha256": "a693b8172896dbae38b10c052503514cf50ff92d94a7b71297a33d0dc218385c",
+      "checkpoint_key": "2822e1ad68b5331390353a373ab36de71374a3fe0214a8aa40516f0ecdd4e69f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-2822e1ad68b5.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/ui.txt",
+      "test_ids": [
+        "test_oem_lan_staged_write.LanWriteStage.test_confirmation_single_flight_and_readback"
+      ],
+      "lane": "native",
+      "raw_sha256": "f57ed3e33e8e6f5ca5628879b9e8e58d3f8be37fd3bf560e275528e3d25abfdf",
+      "checkpoint_key": "5ffd3a0f1c05930b82beafed5df3b632d1d6bb3600d2a3be7ec6687e202dd0ce",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-5ffd3a0f1c05.txt"
+    },
+    {
+      "scope": "mandatory-read",
+      "legacy_log": "docs/oem-source-acceptance/lan-write-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "1455706c60beb7ff19a1d60f9953f8c94b9e1f2c3d4249e9fdc49e3f47da2cd6",
+      "checkpoint_key": "ec064f6d2bae81d055064531ea0ce6d4e182ba21dc7b3120e137e5d1213b1ec9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/mandatory-read-ec064f6d2bae.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/counter.txt",
+      "test_ids": [
+        "test_oem_lte_counter_boundary.CounterBoundary.test_independent_decimal_counters"
+      ],
+      "lane": "native",
+      "raw_sha256": "727444e0dc1b1ae6e937200ad035f6df714337740322fc2507cce8f3232a8c57",
+      "checkpoint_key": "d297a6a06b32d80a6c38d00c0f6edd891e6505b5877ef277c98d429d7acec5ac",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-d297a6a06b32.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/logs.txt",
+      "test_ids": [
+        "test_oem_client_logs.ClientLogs.test_client_logs"
+      ],
+      "lane": "native",
+      "raw_sha256": "bb06d9b7513687c08bc3d908d29d9283fb0d78e855c39017d1bee7e83035fada",
+      "checkpoint_key": "da5d6af730c31f6a2d1abc79546ebe8e3dfeadaaeb311410da57cb8e5b869ebe",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-da5d6af730c3.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_radio_lte_policy_and_masked_identity"
+      ],
+      "lane": "offline",
+      "raw_sha256": "b84143cebce13745c074cbc56ef3664bdaa85c710e8e1851a04dbdd0061435e5",
+      "checkpoint_key": "60db62b2758e16a3593c27bd9391de0b4d51c80dbfbba24ff015f0bfc2fecf39",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-60db62b2758e.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt",
+      "test_ids": [
+        "test_oem_lte_view.LteView.test_exact_lte_components",
+        "test_oem_lte_view.LteView.test_single_action_refresh_and_receipts",
+        "test_oem_lte_view.LteView.test_staged_lte_poll_and_action_contract"
+      ],
+      "lane": "native",
+      "raw_sha256": "1c57d91ca04fbfdd7eeb20a492b4d3bd3538117f104b4cf9ab04971f85c8bcbb",
+      "checkpoint_key": "0b593866fc8f8462f949a4d855e029f58698fad411cfbca676d4014ec04b9c56",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-0b593866fc8f.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/modem.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "8d3f004d3c883b4803ca4845b7e73d851d80821f76c8397354becab5de1c2014",
+      "checkpoint_key": "52bf6d6e7d50c5d2fec4601f4b809e707293c6c264d1ca52e25a00066130cbba",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-52bf6d6e7d50.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt",
+      "test_ids": [
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_native_policy_lifecycle_and_shared_lock"
+      ],
+      "lane": "native",
+      "raw_sha256": "c30f74e65ee0a461f59233fcc9bfe401a0b46bb9d2bc8a8e109e8eb6832a5cb3",
+      "checkpoint_key": "3eae72a414f5d6964f63f71bb946857c0d32eba5597261e85e0fb875c5d77eac",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-3eae72a414f5.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/poll.txt",
+      "test_ids": [
+        "test_oem_lte_poll_view.LTEPoll.test_invalid_failed_duplicate_and_late_responses"
+      ],
+      "lane": "native",
+      "raw_sha256": "2355f489569a84052376b36fd077099fe3d72017892053b899f34e16dd887673",
+      "checkpoint_key": "033c864b32ef21348b8e9ddb04201c79aad494b4d2f8ed1879226929d065b71e",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-033c864b32ef.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/signal.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_signal_native_and_no_subscriber_id"
+      ],
+      "lane": "offline",
+      "raw_sha256": "e39bca71b8dc661764413a71e15b191d170d6f145065ba3ed6bd8f7fae403497",
+      "checkpoint_key": "36c7cf3337bdf19b774ade95b739e97ecb3e41bc0c0b43c62e099d3262200281",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-36c7cf3337bd.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/oem-source-acceptance/lte-view-20261201/writes.txt",
+      "test_ids": [
+        "test_oem_lte_writes.LteWrites.test_policy_and_sim_adapter"
+      ],
+      "lane": "native",
+      "raw_sha256": "9819373decd5677752759c1dec3317c567f9c2c40e3f56bea851244564de37ff",
+      "checkpoint_key": "c10e3f2f7e14537c64be8258857c9a5deaa64b36aaa4aa1e2956ca50777ec7d7",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-c10e3f2f7e14.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_apn_pin_puk.txt",
+      "test_ids": [
+        "test_owner_apn_acceptance.ApnIntegration.test_actual_oem_apn_validator",
+        "test_owner_apn_acceptance.ApnIntegration.test_real_rpc_provider_uci_staging_and_no_modem_restart",
+        "test_owner_apn_acceptance.ApnIntegration.test_private_sim_and_apn_acl_and_board_safety",
+        "test_sim_unlock.SimUnlock.test_guarded_transport"
+      ],
+      "lane": "native",
+      "raw_sha256": "da64b02f6490d3c0aaf05d36bc993587a2d6787380316ed70dbb6cdbf6fb0459",
+      "checkpoint_key": "fdcccfc6712ceed6eeedb6bc5fc4a5d034d39b074bbadc69d8f1097d395e05d6",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-fdcccfc6712c.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_dual_sim_manual.txt",
+      "test_ids": [
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_native_manual_sim_switch_confirmation_and_uci_consistency",
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_rollback_pending_and_wrong_board_fail_closed",
+        "test_owner_manual_sim_native_acceptance.ManualSimNativeAcceptance.test_acl_scoping_and_derived_modem_config_guards",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_failed_new_apn_restores_old_slot_once",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_gpio_failure_stops_before_sim_reconnect",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_manual_success_runs_expected_reconnect_steps",
+        "test_lte_sim_switch_failure.SimSwitchFailureTests.test_selector_readback_handles_polarity_and_missing_line"
+      ],
+      "lane": "native",
+      "raw_sha256": "d42c7a8e5b7da12689f5af6683a380703fde01e1484b4b55b5c305e39a1c75e6",
+      "checkpoint_key": "035ad17c8d0a9793a5a603c02348a4a0fdde6b650911afb633b75def15440ee2",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-035ad17c8d0a.txt"
+    },
+    {
+      "scope": "lte-view",
+      "legacy_log": "docs/source-acceptance/lte_rndis_data.txt",
+      "test_ids": [
+        "test_lte_rndis_identity.RndisIdentity.test_configured_network_must_belong_to_selected_modem",
+        "test_lte_rndis_identity.RndisIdentity.test_cli_reports_usb_registration_binding_and_link",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_rndis_local_link_not_claimed_as_public_internet",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_invalid_lte_protocol_fails_closed",
+        "test_lte_coldboot_phase.TestColdbootReadiness.test_missing_usb_interface",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_skips_healthy_internet",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_manual_reconnect_renews_missing_local_gateway_first",
+        "test_lte_recovery_guard.TestLowDowntimeReconnect.test_detached_modem_allows_reset"
+      ],
+      "lane": "offline",
+      "raw_sha256": "9a703767c2f03885acb6a5a72b2845a6b7454a101aa964c74118e0c69d956155",
+      "checkpoint_key": "f2bd26b7f7e88b9888e7fdfa40c3cd1d5d153415d6cd6655276a7f31e0c655af",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/lte-view-f2bd26b7f7e8.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d9178fb66c2be999f91d127a4855d7588c2391d9c4e184635630c19736b989a4",
+      "checkpoint_key": "bff66608a83b2f873feee8dd151622425e640ed381eaf3bbac2b486138f3dd2f",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-action-bff66608a83b.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "d0b4cc3531d44b8bf1e3b120203f5008451d44a4a595725ec91fbd0e36baab67",
+      "checkpoint_key": "ce3638420aed8618ffe295e2f30e3a3ede2da7ae83509dccbd089a258d8e15f5",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-action-ce3638420aed.txt"
+    },
+    {
+      "scope": "pppoe-action",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "e48418ad3de06c4c94d8aeacc8672b8547dce3bdc62e708a2cd998f06db3121c",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-action-e48418ad3de0.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt",
+      "test_ids": [
+        "test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "97df6b7c15594b4089e41d6add4ee34d4bbdfc8fc8ab7454ba1774970873519f",
+      "checkpoint_key": "fae6b4330e8b62f709a837f046bde0a2b1a56404c42b5f75c9fbec874dc3c836",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-discovery-fae6b4330e8b.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt",
+      "test_ids": [
+        "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+      ],
+      "lane": "offline",
+      "raw_sha256": "d9178fb66c2be999f91d127a4855d7588c2391d9c4e184635630c19736b989a4",
+      "checkpoint_key": "bff66608a83b2f873feee8dd151622425e640ed381eaf3bbac2b486138f3dd2f",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-discovery-bff66608a83b.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt",
+      "test_ids": [
+        "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+        "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+        "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "d0b4cc3531d44b8bf1e3b120203f5008451d44a4a595725ec91fbd0e36baab67",
+      "checkpoint_key": "ce3638420aed8618ffe295e2f30e3a3ede2da7ae83509dccbd089a258d8e15f5",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-discovery-ce3638420aed.txt"
+    },
+    {
+      "scope": "pppoe-discovery",
+      "legacy_log": "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt",
+      "test_ids": [
+        "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "c157042ee40a843c2eaa4ceb616615fd6ee4df79d5b9b2dd8d118e201c7c425f",
+      "checkpoint_key": "e48418ad3de06c4c94d8aeacc8672b8547dce3bdc62e708a2cd998f06db3121c",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/pppoe-discovery-e48418ad3de0.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt",
+      "test_ids": [
+        "test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+        "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+      ],
+      "lane": "native",
+      "raw_sha256": "ad74c2a871e359ca86ddedc562e41cfaf8dfda01ea75bc34cd0bb802e4b9b705",
+      "checkpoint_key": "aeaba10209c76f1ba1022575e719d2711e506c3df0645e4909cf9f6a437debca",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/wan-write-aeaba10209c7.txt"
+    },
+    {
+      "scope": "wan-write",
+      "legacy_log": "docs/oem-source-acceptance/wan-write-20261210/staged.txt",
+      "test_ids": [
+        "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards",
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+      ],
+      "lane": "native",
+      "raw_sha256": "7e7f42630a9b019d351d6e63ba6debc6aea632f22203ed3707cc6748cea54f1b",
+      "checkpoint_key": "ceba0ebe448d966c817dca646ba4fce5c8872df2e2982e3e8e4487478dff0eeb",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/wan-write-ceba0ebe448d.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/components.txt",
+      "test_ids": [
+        "test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_exact_firmware_and_traffic_components",
+        "test_oem_firmware_traffic_source_review.FirmwareTrafficReview.test_firmware_view_does_not_offer_install"
+      ],
+      "lane": "native",
+      "raw_sha256": "a860e6cd7134ce07d6547defaf3b95deb4b96f1a6a911acab5354f3bf1532451",
+      "checkpoint_key": "c44d5d30d1c47c43efe1e0a5c79bb080891c570d5afb1a8b117ab0eb74fcad28",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-c44d5d30d1c4.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/native.txt",
+      "test_ids": [
+        "test_owner_24x7_observability_native.Native24x7Observability.test_traffic_history_gap_and_counter_reset"
+      ],
+      "lane": "native",
+      "raw_sha256": "fcc47f684e46727665fa7d6001b002be198240bef06cb935fc9d93b2da047729",
+      "checkpoint_key": "2100abcad288ce8d86042464565a323bfe8b3fae110c8fcbb86ee6067abe8c1f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-2100abcad288.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt",
+      "test_ids": [
+        "test_oem_traffic_view.TrafficView.test_refresh_state_and_coverage",
+        "test_oem_traffic_view.TrafficView.test_unknown_and_observed_values"
+      ],
+      "lane": "native",
+      "raw_sha256": "29068c05248be66cf8a72a0968f865dea8385acdbc166a8f50a8cf66006c415e",
+      "checkpoint_key": "2d0efc03f8390982ed6c6f071b4068811814753121bb5cd83badabdbadbb62fe",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-2d0efc03f839.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/version.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads"
+      ],
+      "lane": "offline",
+      "raw_sha256": "bc430cdd48d119fd8b86ba55e336fc20c32737a92f7d75a6144dcd186d58b89d",
+      "checkpoint_key": "de2640bd7b56addae347ac25dbe8a93993b030715842c723d4c2a4173ad5e7bd",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-de2640bd7b56.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt",
+      "test_ids": [
+        "test_oem_network_reads.NetworkReads.test_traffic_history_is_observed_not_extrapolated"
+      ],
+      "lane": "offline",
+      "raw_sha256": "25244f0822cfc8d2b74fe2e266293c832480c03518ed81c4a0a544f633831474",
+      "checkpoint_key": "82e65e9cb80ce6193db002375f5204343194311990627d921ee5149c8b94a684",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-82e65e9cb80c.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt",
+      "test_ids": [
+        "test_oem_verify_boundary.VerifyBoundary.test_catalog_never_offers_unverified_install",
+        "test_oem_verify_boundary.VerifyBoundary.test_wrapper_refuses_all_nonempty_queries"
+      ],
+      "lane": "native",
+      "raw_sha256": "d5457e5735833fee4abc5e1f357c4e74ade3528f237c020bdece62f495322596",
+      "checkpoint_key": "ecb05f12ec472c270e242bec4daf541f6d05880aa3dbb829a7e0fae3d61565de",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-ecb05f12ec47.txt"
+    },
+    {
+      "scope": "firmware-traffic",
+      "legacy_log": "docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused"
+      ],
+      "lane": "offline",
+      "raw_sha256": "c3f466396cd032d1575f4948c18dbce3b87a419962c001d90bf8eacf71f687c2",
+      "checkpoint_key": "a9f54f0a5f60b4324d215cb8d7be8b2885f8237baf471ebde198c6624ce52666",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/firmware-traffic-a9f54f0a5f60.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/topology.txt",
+      "test_ids": [
+        "test_oem_topology_reads.TopologyReads.test_switch_topology_and_counters"
+      ],
+      "lane": "native",
+      "raw_sha256": "0836fbc1a97fbc325b2435c310fd69aeecf5e9c5c8f8f4c6bfd586b7a3da1ad9",
+      "checkpoint_key": "18f748935ae3b72129ae4c826f70c6b08010c443fcaa264ddb95acda232aa979",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-18f748935ae3.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/monitor.txt",
+      "test_ids": [
+        "test_oem_monitor_reads.MonitorReads.test_down_interfaces_cpu_and_disk"
+      ],
+      "lane": "native",
+      "raw_sha256": "9263c98666783d80392bdca5eae1a31c1a45bd2f4c352178b4b8fc149bdc8ee0",
+      "checkpoint_key": "9eefd54780c457622e9338111c99e7b4d50f05be79353b37f6c324a299d201f5",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-9eefd54780c4.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/source.txt",
+      "test_ids": [
+        "test_oem_monitor_source_review.MonitorSourceReview.test_exact_dashboard_source",
+        "test_oem_monitor_source_review.MonitorSourceReview.test_gateway_scope_and_methods"
+      ],
+      "lane": "native",
+      "raw_sha256": "984a25f7ce7a2ca1b303aa13bfffaff53aa12637f2f1d77dc3ddad89bf758f0b",
+      "checkpoint_key": "6fa0dd60d86edd32a2c075cf83fe63d853a9123a83005369d782e2fddebf076e",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-6fa0dd60d86e.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/home.txt",
+      "test_ids": [
+        "test_oem_home_parallel.HomeParallel.test_parallel_pairs_and_partial_failure"
+      ],
+      "lane": "native",
+      "raw_sha256": "147a77ec76af4524fa7da912aebd977f4768a05d9476f2ba64f145073a4b38c7",
+      "checkpoint_key": "84aee51f305251e3de22844bb55297e9d48abe2479e177c61e73ef0e7810e0b1",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-84aee51f3052.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/interface-status.txt",
+      "test_ids": [
+        "test_oem_interface_status_view.InterfaceStatusView.test_lan_and_wan_unknown_zero_and_late_replies"
+      ],
+      "lane": "native",
+      "raw_sha256": "3f2844ea9fd5238048e8adc74068d6ab027a103e58082d28fc25b8023dd8370c",
+      "checkpoint_key": "623a527c5312d60f672aa6f4dc2ba76b66c63879612fa3f2533e6856de6e59ef",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-623a527c5312.txt"
+    },
+    {
+      "scope": "monitor",
+      "legacy_log": "docs/oem-source-acceptance/monitor-20261201/staged-status.txt",
+      "test_ids": [
+        "test_oem_monitor_staged.MonitorStaged.test_exact_interface_status_components"
+      ],
+      "lane": "native",
+      "raw_sha256": "7a2d626f5b34ac23055044ab0ad0a51c9988189e9592b520be9652be43d70f45",
+      "checkpoint_key": "f40312ee26f20dc309be5325192fc0a7e2fa16147c63065f1d86d0e02930f75c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/monitor-f40312ee26f2.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/board.txt",
+      "test_ids": [
+        "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"
+      ],
+      "lane": "native",
+      "raw_sha256": "f10aa8554285f35c0b8d041fa170c1cce06639e60ea28b39b082be4250fc6c39",
+      "checkpoint_key": "d3eee6135981110c847e1b2938d3c5c18797e89dde5ec5970f33b313552471f0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/board-guest-d3eee6135981.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt",
+      "test_ids": [
+        "test_oem_guest_observation_reads.GuestObservationReads.test_observation_never_proves_isolation_or_configuration"
+      ],
+      "lane": "native",
+      "raw_sha256": "51d043a151c68b1b6052fe6a08fd1b64c0a856e3039a4d6e67a5093219a0f08e",
+      "checkpoint_key": "161b1ab566e50e4d34fe39d107b3d871c9934579cadbde17d9f6ef5f3d4ed013",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/board-guest-161b1ab566e5.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt",
+      "test_ids": [
+        "test_oem_guest_view.GuestView.test_default_unknown_and_explicit_native_navigation"
+      ],
+      "lane": "native",
+      "raw_sha256": "7a1cb984cdf615abbe0addd9207af0fe2fbdfc63debfc503cc639ed5f83f9e08",
+      "checkpoint_key": "71dcfb71933875a66574b51e85b257793c349d57c0bfdb38ffc11ab505249191",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/board-guest-71dcfb719338.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt",
+      "test_ids": [
+        "test_guest_live_observation.GuestLiveObservation.test_guest_live_observation_is_not_isolation"
+      ],
+      "lane": "native",
+      "raw_sha256": "62ff5dc52d35845639db2d952ec49eb942e6796bf543e052b4181c80750542e8",
+      "checkpoint_key": "097e7ef04fc33a9728ef3f4652ea37084b50a3c9b48234049dfcb41ff8bd8d31",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/board-guest-097e7ef04fc3.txt"
+    },
+    {
+      "scope": "board-guest",
+      "legacy_log": "docs/oem-source-acceptance/board-guest-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_board_guest_source_review.BoardGuestReview.test_board_and_guest_staged_contract"
+      ],
+      "lane": "native",
+      "raw_sha256": "2eed7b5d11807d24e50567e60a9768ed6107253d1c05d99a7102af2be3bce8e0",
+      "checkpoint_key": "d4240df95b1b2d1a08ea1419be16ce0e21f5d1159ee56989473896e390604799",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/board-guest-d4240df95b1b.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "c78313fc0a077692f7ef0b07709df3e437ce9562ae04aff89928355b9a54a642",
+      "checkpoint_key": "547635b5088abc5d8815c35904709ce1be783a1f9f662a8d9ad14f92a210d078",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/backup-export-547635b5088a.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/export.txt",
+      "test_ids": [
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive"
+      ],
+      "lane": "native",
+      "raw_sha256": "2a86afb15c16476aca22a8b95d7905b23cf0ab64733e133e4d4ceee244fb8621",
+      "checkpoint_key": "9cfc67f6b13969b29f7b735f885163ebaeb1f95171eea31443c298e8ea1f1d27",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/backup-export-9cfc67f6b139.txt"
+    },
+    {
+      "scope": "backup-export",
+      "legacy_log": "docs/oem-source-acceptance/backup-export-20261201/staged.txt",
+      "test_ids": [
+        "test_oem_backup_staged_export.BackupStagedExport.test_exact_private_export_and_digest_session_guard"
+      ],
+      "lane": "native",
+      "raw_sha256": "20d8bf153ca7963fe76fc5f39983429ca71d2d11aaeee717b677d0771273c975",
+      "checkpoint_key": "e23582b27858bc1d2c77000372e9d6214da58d0a68078103b95d1e385257fef7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/backup-export-e23582b27858.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/source-acceptance/system_backup_restore.txt",
+      "test_ids": [
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_exact_board_ordinary_archive_passes_without_writing_router",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_rejects_wrong_board_traversal_symlinks_and_unknown_entries",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_https_admin_digest_and_two_phase_receipt",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_ui_acl_install_and_shell_syntax",
+        "test_veci_backup_export.BackupExport.test_export_requires_live_grant_and_intact_archive",
+        "test_owner_backup_restore_native.RestoreSourceAcceptance.test_restore_ui_receipt_and_single_flight"
+      ],
+      "lane": "native",
+      "raw_sha256": "c78313fc0a077692f7ef0b07709df3e437ce9562ae04aff89928355b9a54a642",
+      "checkpoint_key": "547635b5088abc5d8815c35904709ce1be783a1f9f662a8d9ad14f92a210d078",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/restore-547635b5088a.txt"
+    },
+    {
+      "scope": "restore",
+      "legacy_log": "docs/oem-source-acceptance/restore-20261202/staged.txt",
+      "test_ids": [
+        "test_oem_restore_staged.RestoreStage.test_exact_shared_restore_stage"
+      ],
+      "lane": "native",
+      "raw_sha256": "f65647a2065962dd9d4dff3a51dfc156da6c6477cb5abed4bef62f5701381f82",
+      "checkpoint_key": "b0e5cb397a8dae430f8e753dbbae44976ba7ba2ef2069379431501a996619cc2",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/restore-b0e5cb397a8d.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt",
+      "test_ids": [
+        "test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "4149ac08aa7ff493ef70cb6a768d8504263c7e3783b32645f2673ce11c4a19b5",
+      "checkpoint_key": "4d5992b9a4a8afec5c8ca47ffbfb6e6d0b64754f1342c2b0db56a63164ecbb99",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/diagnostics-4d5992b9a4a8.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt",
+      "test_ids": [
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl",
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries",
+        "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "1adc7216a918119ea290f7b8d3f626c0e8abcd43504d5dcbfc6fb5af3870cc00",
+      "checkpoint_key": "9aa82a8fb6a09d37f699402b01790aa225f3e4fe684deed8e9d580c5b395c37f",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/diagnostics-9aa82a8fb6a0.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt",
+      "test_ids": [
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_gui_distinguishes_modem_registration_from_data_plan",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_modem_down_is_not_labelled_quota",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_no_interface_shortcircuits_without_probes",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_public_https_without_dns_keeps_dns_unverified",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_quota_exhaustion_pattern_does_not_claim_quota_is_certain",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_read_only_bounded_probes_preserve_tls_verification",
+        "test_owner_lte_quota_egress_diagnostics_20261125.QuotaEgressTruth.test_verified_public_dns_and_https_pass"
+      ],
+      "lane": "native",
+      "raw_sha256": "5a000143d1054dbe3779da7d094c1f34c374e0eb8951d1635df496bff5df9f81",
+      "checkpoint_key": "ee83cde964badacefd1fee2815bbf22c5d4739244c060dbddd39f71be3d1a212",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/diagnostics-ee83cde964ba.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/staged.txt",
+      "test_ids": [
+        "test_oem_diagnostics_staged.StagedDiagnostics.test_exact_package_and_gateway_routing"
+      ],
+      "lane": "native",
+      "raw_sha256": "6583b37b8efd165645027aaeadc2c5fe8a4bb6f8272588622d5bf45de9e9dfc6",
+      "checkpoint_key": "774ed5c24a44463a0f418a8ce349d4b2ab81f64bb436e987f9b32fe2ca6ac98b",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/diagnostics-774ed5c24a44.txt"
+    },
+    {
+      "scope": "diagnostics",
+      "legacy_log": "docs/oem-source-acceptance/diagnostics-20261209/ui.txt",
+      "test_ids": [
+        "test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases"
+      ],
+      "lane": "native",
+      "raw_sha256": "42cb4a106bbef284a83d5447da92cdb28651bba16ef40a26159229a6a5c5863a",
+      "checkpoint_key": "393c1965afc86bb0fabe152580f1eaefb61e53043dfdc39a9d49607198f235e1",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/diagnostics-393c1965afc8.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/cgi_routes.txt",
+      "test_ids": [
+        "test_oem_cgi_routes.OemCgiRouteTests.test_all_known_forms_and_lazy_chunks",
+        "test_oem_cgi_routes.OemCgiRouteTests.test_unknown_route_fails_closed"
+      ],
+      "lane": "native",
+      "raw_sha256": "b7ab3cd10098ccadb1ee24d57eddd9b9e7aa1890a1aa14b9121a1ae94a3cb1ac",
+      "checkpoint_key": "e30d62ce15db49353adcee97381a8dc54d30e180289e9b9eb58844aa7ca03bad",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/session-e30d62ce15db.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/password_lock.txt",
+      "test_ids": [
+        "test_oem_password_lock.PasswordLock.test_native_dialog",
+        "test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced"
+      ],
+      "lane": "native",
+      "raw_sha256": "65cc9dfdf7085635e786dc0a797b6a02f14289b2746736d37f33404cd74098f9",
+      "checkpoint_key": "aacd86efbe1f18c394bb26879ae108797ef569e2ad8f347c2055391cff940f02",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/session-aacd86efbe1f.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session-final.txt",
+      "test_ids": [
+        "test_oem_session_memory.SessionMemory.test_exact_staged_session_and_gateway",
+        "test_oem_session_memory.SessionMemory.test_exact_vendor_session_patch",
+        "test_oem_session_memory.SessionMemory.test_snapshot_purge_without_hydration",
+        "test_oem_session_memory.SessionMemory.test_token_module_memory_only"
+      ],
+      "lane": "native",
+      "raw_sha256": "0075b9ee234d812c8c3594ab83778a7b1288976b66101e970df6721b800889a5",
+      "checkpoint_key": "9bb33a3495d36f19eef5a1649c9766eb085d7c95588cae4995d5bec7b44b48f9",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/session-9bb33a3495d3.txt"
+    },
+    {
+      "scope": "session",
+      "legacy_log": "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt",
+      "test_ids": [
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_fixed_diagnostic_positive_negative_and_acl",
+        "test_oem_session_diagnostic.GatewaySessionDiagnostic.test_session_keepalive_and_logout_boundaries",
+        "test_oem_session_diagnostic.LoginTransport.test_native_login_transport_accepts_only_valid_nonanonymous_session"
+      ],
+      "lane": "native",
+      "raw_sha256": "1adc7216a918119ea290f7b8d3f626c0e8abcd43504d5dcbfc6fb5af3870cc00",
+      "checkpoint_key": "9aa82a8fb6a09d37f699402b01790aa225f3e4fe684deed8e9d580c5b395c37f",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/session-9aa82a8fb6a0.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/source-acceptance/wifi_survey_channel.txt",
+      "test_ids": [
+        "test_owner_wifi_acceptance.OwnerWifi.test_primary_ap_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_channel_survey_acl_and_auth_native_uci",
+        "test_owner_wifi_acceptance.OwnerWifi.test_incompatible_band_and_failed_commit_preserve_configuration",
+        "test_owner_wifi_acceptance.OwnerWifi.test_privileged_actions_have_write_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "a8c7d852f3fd0766f4f0a88dffef0a684b127d70ec43d4f199dcfa38433db824",
+      "checkpoint_key": "2eec31a26e792eb880304f51734a44803bc8c8c677b11be77d741a2603313f34",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/survey-2eec31a26e79.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/adapter.txt",
+      "test_ids": [
+        "test_oem_diagnostics_adapter.Diagnostics.test_commands_and_guards"
+      ],
+      "lane": "native",
+      "raw_sha256": "4149ac08aa7ff493ef70cb6a768d8504263c7e3783b32645f2673ce11c4a19b5",
+      "checkpoint_key": "4d5992b9a4a8afec5c8ca47ffbfb6e6d0b64754f1342c2b0db56a63164ecbb99",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/survey-4d5992b9a4a8.txt"
+    },
+    {
+      "scope": "survey",
+      "legacy_log": "docs/oem-source-acceptance/survey-review-20261203/ui.txt",
+      "test_ids": [
+        "test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks"
+      ],
+      "lane": "native",
+      "raw_sha256": "d8b81939da3fbdc23e39b5432faa9c3d1a98de812f6ea6607bbe9bf9c68aaea1",
+      "checkpoint_key": "215ecd40dbe3304498b46cb2202c63c8d1d4101a31f2d1021864811af976665b",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/survey-215ecd40dbe3.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-native.txt",
+      "test_ids": [
+        "test_oem_manual_reboot.ManualReboot.test_confirm_stale_and_duplicate",
+        "test_oem_manual_reboot.ManualReboot.test_factory_reset_readiness_never_authorizes_reset",
+        "test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result"
+      ],
+      "lane": "native",
+      "raw_sha256": "34b068a4e040611070faa41e480883bef5cfdd463bdb77d2e716e15e480aa3fd",
+      "checkpoint_key": "419347b0e1784e919d7397a2b866e087a03952f422bdc21e34720d710f6fd8c7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-419347b0e178.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/reboot-ui.txt",
+      "test_ids": [
+        "test_oem_reboot_ui.RebootUI.test_receipt_and_session_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "a75b942f56ee47d5beb28aa92b3f3d5350c42293473377b1f3b8da0a5acb8b15",
+      "checkpoint_key": "cece27cb2843e6a1432f11bdae67463586a8c33c182469c46eafa8a2664ed9c7",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-cece27cb2843.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/schedule.txt",
+      "test_ids": [
+        "test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save"
+      ],
+      "lane": "native",
+      "raw_sha256": "97de3f3c727a9d85f55792bbd8e104a261db27e85dd27db92106405a3095c304",
+      "checkpoint_key": "876843466ee991e2a5a43f6c728a9ba7832f0d21f993281cb09d7b77ad635bef",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-876843466ee9.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/staged-current.txt",
+      "test_ids": [
+        "test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"
+      ],
+      "lane": "native",
+      "raw_sha256": "14f2e0c1f44d2acbaa816b26383d3c9564bbc9553c226b443595b37cedd70b70",
+      "checkpoint_key": "b2e60c51a3ad161c6b592c675ef3f7fbf9cd6a4a01fe89f2203788f53bd501a0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-b2e60c51a3ad.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/oem-source-acceptance/maintenance-20261209/system.txt",
+      "test_ids": [
+        "test_oem_system_writes.SystemWrites.test_manual_reboot_receipt_and_exact_permission",
+        "test_oem_system_writes.SystemWrites.test_ntp_and_disabled_schedule_receipts"
+      ],
+      "lane": "native",
+      "raw_sha256": "7032bdea16c78b688ad51e82ea0ce7212c66a736fbe06f3ea7c6699d6027e21c",
+      "checkpoint_key": "56398fba19839d1ec76ff032fc06f2a9221ac8146cd67d2a57ce0edaf1844f80",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-56398fba1983.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_cron_scheduler.txt",
+      "test_ids": [
+        "test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes",
+        "test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges",
+        "test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl"
+      ],
+      "lane": "native",
+      "raw_sha256": "90f7879bfc86e08df92c6a14278a90be69dff1d971794d857f9ed81b21df4cf7",
+      "checkpoint_key": "10e98fecd5f630f4dfe8633772ccb0594f59da749d723b4f259bb9901acab7cf",
+      "status": "reused",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-10e98fecd5f6.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "docs/source-acceptance/system_manual_sysupgrade.txt",
+      "test_ids": [
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_hash_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_signature_missing_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_size_limit_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_wrong_board_refused",
+        "test_verify_veci_image.FailClosedImageTests.test_missing_trust_anchor_refused",
+        "test_veci_update_policy.PolicyTest.test_saved_policy_controls_both_apply_paths",
+        "test_veci_single_firmware_update_ui.NativeUXGate.test_updates_only_in_updates_page"
+      ],
+      "lane": "native",
+      "raw_sha256": "e62ca5ae835e6dec2e3740558d5d41138980b0e08662ea4e7cb7ae5e619ff2b6",
+      "checkpoint_key": "68fa39c78a9474a58a7b8737dc5bdac6344b641226f01284845fd7e1b7cc931c",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-68fa39c78a94.txt"
+    },
+    {
+      "scope": "maintenance",
+      "legacy_log": "additional/maintenance-upload-boundary.txt",
+      "test_ids": [
+        "test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary"
+      ],
+      "lane": "native",
+      "raw_sha256": "b86f63821091def3ed822f18b7c3a484ecc1489ba788a182bd8a209f2d62caea",
+      "checkpoint_key": "554472a35d1afe0038bde387351fb51b4ede6e3e72d483cc80e405631624b355",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/maintenance-554472a35d1a.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/local_ui_source_review.txt",
+      "test_ids": [
+        "test_oem_local_ui_source_review.ExactLocalUI.test_language_and_smb_original_assets"
+      ],
+      "lane": "native",
+      "raw_sha256": "ec97476e3ffab965c6e06c8c66e1661b5c0ab5182a5b2c24c5e8f798eb537dbb",
+      "checkpoint_key": "e9fb6817b55ab06ce9c6f3626cb99f9be295943729e8967f2b0ee1e5d48d2fcd",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/local-ui-e9fb6817b55a.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/language_view.txt",
+      "test_ids": [
+        "test_oem_language_view.LanguageView.test_browser_preference_without_router_mutation"
+      ],
+      "lane": "native",
+      "raw_sha256": "dbdf4d24993ccfd50cf347b144d2f5ddd1aa0f72bc870efef35d0b0767761335",
+      "checkpoint_key": "5f13902feed2bd59b570c64e32d20eab7f466e02158465be039d76c328fbc55a",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/local-ui-5f13902feed2.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/smb_view.txt",
+      "test_ids": [
+        "test_oem_smb_view.SMBView.test_view_is_inventory_navigation_only"
+      ],
+      "lane": "offline",
+      "raw_sha256": "f3d92b12d1e973128920afad46bb0e65122267549448f9a2469021c1f3693c6d",
+      "checkpoint_key": "87c54b391495aa99d577b6fe0de26ebbe6b407861bb455daaf1de5ef8d89b67c",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/local-ui-87c54b391495.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "docs/oem-source-acceptance/local-ui-20261201/module_status.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "8d3f004d3c883b4803ca4845b7e73d851d80821f76c8397354becab5de1c2014",
+      "checkpoint_key": "52bf6d6e7d50c5d2fec4601f4b809e707293c6c264d1ca52e25a00066130cbba",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/local-ui-52bf6d6e7d50.txt"
+    },
+    {
+      "scope": "local-ui",
+      "legacy_log": "additional/staged-local-language.txt",
+      "test_ids": [
+        "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"
+      ],
+      "lane": "native",
+      "raw_sha256": "92cd8b0704cb05f7fc3ed0c85a42b2fbd1e6ac447e6610ceaad8086e93551ff6",
+      "checkpoint_key": "760c599de6715de3a15140bad1b283e8f1d376c795948e90f3c284b25f9e3a23",
+      "status": "passed",
+      "preserved_shared_log": true,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/local-ui-760c599de671.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt",
+      "test_ids": [
+        "test_oem_retired_actions.RetiredActions.test_exact_vendor_anchors_and_patched_javascript",
+        "test_oem_retired_actions.RetiredActions.test_legacy_handlers_only_explain_unavailability"
+      ],
+      "lane": "native",
+      "raw_sha256": "1f9b283189e943e418fb457673816dd41fe69728504ede1255980ae528f2a275",
+      "checkpoint_key": "5dbfb1a9bd4cb11473cbd19e5910bfc695bd49faa558761ede921374c43d31e0",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/retired-actions-5dbfb1a9bd4c.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt",
+      "test_ids": [
+        "test_oem_module_status.ModuleStatus.test_5ghz_board_policy_refuses_all_vendor_forms",
+        "test_oem_module_status.ModuleStatus.test_bad_device_counter_or_state_fails_closed",
+        "test_oem_module_status.ModuleStatus.test_ddns_events_hide_credentials_and_unrelated_messages",
+        "test_oem_module_status.ModuleStatus.test_ddns_log_requires_native_log_scope",
+        "test_oem_module_status.ModuleStatus.test_down_link_does_not_return_stale_ip",
+        "test_oem_module_status.ModuleStatus.test_gateway_accepts_only_single_modem_and_authenticated_get",
+        "test_oem_module_status.ModuleStatus.test_gps_and_voice_require_session_and_refuse_hardware_calls",
+        "test_oem_module_status.ModuleStatus.test_legacy_cloud_and_bootflag_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_topology_storage_mptcp_write_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_tunnel_mesh_and_arbitrary_url_upgrade_refused",
+        "test_oem_module_status.ModuleStatus.test_legacy_wizard_staging_refused",
+        "test_oem_module_status.ModuleStatus.test_modem_status_uses_live_counter_and_link_state",
+        "test_oem_module_status.ModuleStatus.test_network_read_dispatch_and_duplicate_empty_op",
+        "test_oem_module_status.ModuleStatus.test_password_change_is_explicitly_locked_without_mutation",
+        "test_oem_module_status.ModuleStatus.test_privileged_modem_controls_are_disabled",
+        "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
+      ],
+      "lane": "offline",
+      "raw_sha256": "8d3f004d3c883b4803ca4845b7e73d851d80821f76c8397354becab5de1c2014",
+      "checkpoint_key": "52bf6d6e7d50c5d2fec4601f4b809e707293c6c264d1ca52e25a00066130cbba",
+      "status": "reused",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/retired-actions-52bf6d6e7d50.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt",
+      "test_ids": [
+        "test_oem_menu_policy.MenuPolicy.test_profiles_hide_unavailable_forms_but_keep_guest_discoverable"
+      ],
+      "lane": "native",
+      "raw_sha256": "c99508f7805b3dd0f1f036edb9e4fa694a8792dfe7cd6ef061e515431d7f5fe1",
+      "checkpoint_key": "2247536daaba799d72f8535fbd8569eced20bac26f2f2f4532b109d67cb5dc9a",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/retired-actions-2247536daaba.txt"
+    },
+    {
+      "scope": "retired-actions",
+      "legacy_log": "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt",
+      "test_ids": [
+        "test_oem_retired_staged_review.StagedReview.test_exact_retired_assets"
+      ],
+      "lane": "native",
+      "raw_sha256": "04aff8b1966d4b58c28d71bd2a68d89809a6a174c1639bae1d0583748553f366",
+      "checkpoint_key": "42b3958d7233c375bb7a8e0abd75f6775c7d8a38911eef99ac21f9c793dcc1fb",
+      "status": "passed",
+      "preserved_shared_log": false,
+      "archived_log": "docs/oem-source-acceptance/wifi-observation-convergence-20261215/retired-actions-42b3958d7233.txt"
+    }
+  ],
+  "candidate_blockers": 39,
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}

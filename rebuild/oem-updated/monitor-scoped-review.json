@@ -8,7 +8,7 @@
     "get_wan_status",
     "get_wan_traffic"
   ],
-  "legacy_sha256": "bc59c3e85ef87f69a934007f05ad663ccc207ad628bad1dac2b3fb93376c4fc8",
+  "legacy_sha256": "390059c393c7ea1423ddda5648b45c639c6c6f96b310af2f533776a6702d59e2",
   "adapters": {
     "read": {
       "layout": [
@@ -730,8 +730,8 @@
     "files/www/assets/js/chunk-5eec3b63.ab3cc2c2.js": "02a23a290401d1ceb1ec90273bdfbb85c191f0fe7fefb9f888d29af7d4567541",
     "files/www/assets/js/chunk-65a398f0.81d8f32f.js": "7572ba78bee2aec1013722c7123542c9f829621a1f91355157d0b028f57e21a2",
     "files/www/assets/js/chunk-67a9aa7e.bc7a8d2d.js": "0cb05e183cfa5ad6426768c4646195b9975adee243abf9f635fe3608b4716c89",
-    "files/www/assets/js/chunk-67c1125f.01200281.js": "935666016139f548554d52352e7e892e8e93a1d3093e4e44c093c11d18efb49a",
-    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": "386254e11618327a6e9f926841bc70921e49b8f3b2dbf64d2a0ab16736e0d102",
+    "files/www/assets/js/chunk-67c1125f.01200281.js": "84dae88905ce42c309c052b085186ea834c2a180662f23304911dbc6d5b40735",
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": "0d34fb4fc630854718c544a04bf9b04f5047514d45ec2ef49ff76382108a5405",
     "files/www/assets/js/chunk-74ad2fa9.83e873d7.js": "b191e7313462362d11759955e0a274d5d088b3a4ae526a619a226c9751a1b4c2",
     "files/www/assets/js/chunk-74b534eb.83542645.js": "2d67dbeb5cf8f56f5a0417ae5ea37c16b86b84f268720223934cdecb47213c61",
     "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a",
@@ -740,7 +740,7 @@
     "files/www/assets/js/chunk-f4abe284.0366174d.js": "c226f38a61e18341a7ba802c632ecfd7e19959db023ec54ce425962537fb4fed",
     "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
     "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
-    "files/www/assets/js/home.5db31f8c.js": "0e9b822d82278c74cae53a621da67da23e4dfda7aff2d2ceb3ac39af89bcb08e",
+    "files/www/assets/js/home.5db31f8c.js": "0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2",
     "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
     "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",
     "files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",

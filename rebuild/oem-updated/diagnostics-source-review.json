@@ -12,13 +12,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
     "rebuild/oem-updated/backend/diagnostics-adapter.sh": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/check_build_config.py": "1ff0184b773dde56139b12032b95d8fd8180d7df2cfce9849a52d0ce7930909f",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/diagnostics-method.js": "a824955da4b9b2ace513dbf644d2a63345f75c49fff98a62bf3100617fc5ba4d",
-    "rebuild/oem-updated/stage_variant.py": "847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "81e2e8e07239a036e4f550c25fec8a1a4cdde529d6228f180c486db86180578a",
@@ -29,11 +29,11 @@
     "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py": "be49941870eee38ac5cf9b77a35a111586db79c79be17cb1b43757ed8bd02743"
   },
   "logs": {
-    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "a8d718da2717146715181c753bbacc808e420ef65a938bec45688acd4b81f99d",
-    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "19448e22f4d297c06700a1fe08c1529c7927caed5a4324e5acf9dde04d0e8fa4",
-    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "5f5fa9ce34ae1a5175adc92686d432ff52376de525367a2e396081e46dcf9451",
-    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "cb0347ec512eb54e8b54079ad987aabfa3aebf000fb087373494175decb36849",
+    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt": "4149ac08aa7ff493ef70cb6a768d8504263c7e3783b32645f2673ce11c4a19b5",
+    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt": "1adc7216a918119ea290f7b8d3f626c0e8abcd43504d5dcbfc6fb5af3870cc00",
+    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt": "5a000143d1054dbe3779da7d094c1f34c374e0eb8951d1635df496bff5df9f81",
+    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt": "6583b37b8efd165645027aaeadc2c5fe8a4bb6f8272588622d5bf45de9e9dfc6",
     "docs/oem-source-acceptance/diagnostics-20261209/ui.txt": "0b78c563d6a42187734b117d61cda4706498b32b6f4c2dd015f9c262adc55de2"
   },
-  "source_base_commit": "fcc516c8c0da6472896cb324a8b7f01392bcb503"
+  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f"
 }

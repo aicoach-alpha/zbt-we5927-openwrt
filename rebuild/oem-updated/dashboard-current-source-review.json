@@ -12,13 +12,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/system-log-method.js": "b2e2c717e37386cfa4644b87c1b77f01b3e49484bac4b7d9fa356e091976dfa0",
-    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0",
@@ -32,8 +32,8 @@
     "scripts/tests/test_oem_system_log_staged.py": "3180b31ab98b3722675caef505f39af39213920594dbced3761e85ee64cee6be"
   },
   "logs": {
-    "docs/oem-source-acceptance/monitor-current-20261210/native.txt": "4733b1a79c4be4e1683f881e10deca0ee3d540b7e377ca8cd12a42351ab0a0ee",
-    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt": "a40ec2c43d69a06be4357056d2a704bdb5195fbd1218e384c3733b4365fb6d3d"
+    "docs/oem-source-acceptance/monitor-current-20261210/native.txt": "665d416bd862ea7ee1e43829f296fab272a093ed039a0220a9f73dbd506ba2e0",
+    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt": "6dc1f58ce9d3432d4310128233ccf6a89223be1514d0a6b845b6d5e1ef99f2cf"
   },
-  "source_base_commit": "c714f2bf2aa72027ea04d70004525ca260d04301"
+  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f"
 }

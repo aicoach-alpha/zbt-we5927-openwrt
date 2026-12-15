@@ -1,6 +1,6 @@
 {
   "schema": "oem-monitor-source-review.v1",
-  "source_base_commit": "c714f2bf2aa72027ea04d70004525ca260d04301",
+  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_port": "SOURCE_COMPLETE",
@@ -13,7 +13,7 @@
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
-    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
@@ -26,12 +26,12 @@
     "scripts/tests/test_oem_monitor_staged.py": "e32517295157c8adc5308c616cf11b1187ba1026a7ed61fdd1fe4a486455ccbe"
   },
   "logs": {
-    "docs/oem-source-acceptance/monitor-20261201/topology.txt": "b4f1889e856c6c0d258981094079ec76bcde19a72700b35fdb372a8cc7c45487",
-    "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "c6dcc3444491cc373c97ec873d0634181fff0a3d94c57853cb4702bc9ad8f6e3",
-    "docs/oem-source-acceptance/monitor-20261201/source.txt": "2e81464b1db69c94ab2dcfa19152b555078aa4fa282e7ecfcbf110d7ac9bff7e",
-    "docs/oem-source-acceptance/monitor-20261201/home.txt": "98b3b76c226568900b5f225da1b443c6114f7dad10d8c94e808163019126fcc8",
-    "docs/oem-source-acceptance/monitor-20261201/interface-status.txt": "a540160aa0b59368d8b4ffbb2b4f231988a98618ecde48854eb6af8e97b35b52",
-    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "06b4ce4e45c9dee2452f7fcfc4473f679d8580ae44e2e934190bd0ae7065c482"
+    "docs/oem-source-acceptance/monitor-20261201/topology.txt": "0836fbc1a97fbc325b2435c310fd69aeecf5e9c5c8f8f4c6bfd586b7a3da1ad9",
+    "docs/oem-source-acceptance/monitor-20261201/monitor.txt": "9263c98666783d80392bdca5eae1a31c1a45bd2f4c352178b4b8fc149bdc8ee0",
+    "docs/oem-source-acceptance/monitor-20261201/source.txt": "984a25f7ce7a2ca1b303aa13bfffaff53aa12637f2f1d77dc3ddad89bf758f0b",
+    "docs/oem-source-acceptance/monitor-20261201/home.txt": "147a77ec76af4524fa7da912aebd977f4768a05d9476f2ba64f145073a4b38c7",
+    "docs/oem-source-acceptance/monitor-20261201/interface-status.txt": "3f2844ea9fd5238048e8adc74068d6ab027a103e58082d28fc25b8023dd8370c",
+    "docs/oem-source-acceptance/monitor-20261201/staged-status.txt": "7a2d626f5b34ac23055044ab0ad0a51c9988189e9592b520be9652be43d70f45"
   },
   "scope": "read_only_monitoring_source_only",
   "browser_uat": "not_run",

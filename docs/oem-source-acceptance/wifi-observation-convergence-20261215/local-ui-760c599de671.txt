@@ -1,0 +1,6 @@
+test_exact_stage_local_preferences_and_no_legacy_requests (test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

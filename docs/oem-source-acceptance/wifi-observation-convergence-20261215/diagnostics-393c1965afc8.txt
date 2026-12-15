@@ -1,0 +1,13 @@
+test_original_six_node_cases (test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.070s
+
+OK
+NODE_DIAGNOSTICS ok 1 - ping sends validated target and shows a failed command
+NODE_DIAGNOSTICS ok 2 - nslookup sends validated target and shows a failed command
+NODE_DIAGNOSTICS ok 3 - traceroute sends validated target and shows a failed command
+NODE_DIAGNOSTICS ok 4 - fixed HTTPS ignores host and distinguishes unverified connectivity
+NODE_DIAGNOSTICS ok 5 - invalid input, duplicate clicks, late replies and permission errors
+NODE_DIAGNOSTICS ok 6 - leaving the view before dispatch drops the queued diagnostic
+NODE_DIAGNOSTICS=6/6; FAILURES=0; CANCELLED=0; SKIPS=0

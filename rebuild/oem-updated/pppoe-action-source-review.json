@@ -11,12 +11,12 @@
   "flash_allowed": false,
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
-    "rebuild/oem-updated/stage_variant.py": "847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
@@ -41,9 +41,9 @@
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": "a3b7c5a5417956e26f2cde0371337c62b728afe57a9dacccdba0f1ba5b9c5b6b",
     "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": "618812ecdb88a3ad2607d67102972d8a3cdf59dc4e75a1c8c220a7f969ad4ce1"
   },
-  "source_base_commit": "12e6b78c133aaa6b745eb7d36dfc116abf03bf4d",
+  "source_base_commit": "29c4c50958db9e4892da5953788f2508e500c92f",
   "native_ci_review": {
     "path": "docs/oem-source-acceptance/strict-network-ci/pppoe-action.json",
-    "sha256": "e59572761c48d4b7f1d930b49a74073dd817384b70124b8c00d4788d8e433e82"
+    "sha256": "d23d00a871d3aea42220e81525bd5c90de8d9c737bcd0bba5b2eb8b2fe0229f6"
   }
 }
