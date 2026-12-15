@@ -8,7 +8,7 @@
             ('get_home_info:function(t){var e=this;this.$req.get',
              'get_home_info:function(t){var e=this;if(e._oemPolling)return;e._oemPolling=true;this.$req.get'),
             ('console.log("获取wifi2",e.wifi2),e.wifi5=c,console.log("获取wifi5",e.wifi5)}))}',
-             'e.wifi5=c})).catch(function(){e.resp.device="";e.traffic={rx:"",tx:""};e.topology={port:[],internet:"unknown"};e.status4g=""}).finally(function(){e._oemPolling=false})}'),
+             'e.wifi5=c})).catch(function(){e.resp.device="";e.traffic={rx:"",tx:""};e.topology={port:[],internet:"unknown"};e.status4g="";e.apclient={};e.wifi2={};e.wifi5={supported:false,wifi5_enabled:"0"}}).finally(function(){e._oemPolling=false})}'),
             ('t.get_home_info()}),3e3)', 't.get_home_info()}),1e4)'),
             ('n=Number(t.traffic.tx),o=Number(t.traffic.rx)', 'n=t.traffic.tx===""||t.traffic.tx==null?null:Number(t.traffic.tx),o=t.traffic.rx===""||t.traffic.rx==null?null:Number(t.traffic.rx)'),
             ('if(e.cpu_usage>80){var i=Math.random(100);i<80&&(e.cpu_usage=Math.floor(e.cpu_usage/(1.5+Math.random())))}t.resp.device=e,console.log("系统信息",e)',
@@ -19,6 +19,11 @@
             if dashboard.count(old) != 1:
                 raise ValueError("OEM dashboard patch anchor changed: " + old[:80])
             dashboard = dashboard.replace(old,new)
+        wifi_observation_old = 'e.apclient=p,e.wifi2=l,e.wifi5=c'
+        wifi_observation_new = 'e.apclient=p&&p.code==="1"?p:{},e.wifi2=l&&l.code==="1"?l:{},e.wifi5=c'
+        if dashboard.count(wifi_observation_old)!=1:
+            raise ValueError("OEM dashboard Wi-Fi observation anchor changed")
+        dashboard=dashboard.replace(wifi_observation_old,wifi_observation_new)
         # Remove the disabled location dialog handler and its external map request.
         gps_start = dashboard.index("dialogGps:function()")
         gps_end = dashboard.index("format_value:function", gps_start)
