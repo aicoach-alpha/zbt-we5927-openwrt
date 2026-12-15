@@ -141,6 +141,8 @@
             '<button id="smb-refresh" type="button">Read SMB availability</button><p id="smb-result" role="status"></p></article>'
             '<article><h2>Optional tunnel inventory</h2><p>Existing named N2N and Shadowsocks profiles only. No credentials or tunnel setup. Configured profiles do not prove working tunnels.</p>'
             '<button id="tunnel-refresh" type="button">Read optional profiles</button><pre id="tunnel-result" role="status"></pre></article>'
+            '<article><h2>Managed policy observations</h2><p>Read-only managed configuration inventory. Packet enforcement is not verified.</p>'
+            '<button id="policy-read-refresh" type="button">Read policy observations</button><pre id="policy-read-result" role="status"></pre></article>'
             '<article><h2>Legacy VPN and MPTCP observations</h2><p>Read-only configuration and link observations; no credentials, tunnel activation or aggregation proof.</p>'
             '<button id="legacy-read-refresh" type="button">Read legacy observations</button><pre id="legacy-read-result" role="status"></pre></article>'
             '<article><h2>Native mesh observation</h2><p>Passive driver inventory only. No mesh configuration or WPS script. Observed stations do not establish a working topology.</p>'

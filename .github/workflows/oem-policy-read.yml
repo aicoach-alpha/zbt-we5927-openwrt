@@ -1,11 +1,13 @@
 name: OEM policy read evidence
 on:
   push:
-    branches: [review/oem-policy-read-20261215]
+    branches: [review/oem-policy-read-20261215, review/oem-policy-convergence-20261215]
     paths:
       - ".github/workflows/oem-policy-read.yml"
       - "scripts/ci/run-oem-policy-read.py"
       - "scripts/tests/test_oem_policy_read_exact.py"
+      - "scripts/tests/test_oem_policy_read_view.py"
+      - "rebuild/oem-updated/frontend/tools.js"
       - "rebuild/oem-updated/stage_variant.py"
   workflow_dispatch:
 permissions:

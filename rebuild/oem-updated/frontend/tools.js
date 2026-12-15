@@ -41,6 +41,7 @@ function clearSession() {
   resetSmbStartup();
   resetLegacyVpn();
   resetLegacyRead();
+  resetPolicyRead();
   resetManualReboot();
   el("reset-result").textContent="";
   el("tunnel-result").textContent="";
@@ -639,6 +640,51 @@ el('tunnel-refresh').onclick=async()=>{
     }
     if(sid===token)el('tunnel-result').textContent=rows.join('\n');
   }finally{b.disabled=false;}
+};
+
+let policyReadEpoch=0;
+function resetPolicyRead(){
+  ++policyReadEpoch;
+  el('policy-read-refresh').disabled=false;
+  el('policy-read-result').textContent='';
+}
+el('policy-read-refresh').onclick=async()=>{
+  const token=sid,b=el('policy-read-refresh'),out=el('policy-read-result');
+  if(!token||b.disabled)return;
+  const epoch=++policyReadEpoch; b.disabled=true;out.textContent='';
+  const current=()=>sid===token&&policyReadEpoch===epoch;
+  const read=op=>oem(op,undefined,token);
+  const revision=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
+  const count=x=>Number.isInteger(x)&&x>=0&&x<=8;
+  const flag=x=>x==='0'||x==='1';
+  const mac=x=>typeof x==='string'&&/^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(x);
+  const ip=x=>typeof x==='string'&&x.split('.').length===4&&x.split('.').every(p=>/^(0|[1-9][0-9]{0,2})$/.test(p)&&Number(p)<=255);
+  const observe=async(kind,label)=>{
+    try{
+      const [rules,status]=await Promise.all([read('get_'+kind+'_rule'),read('get_'+kind+'_status')]);
+      for(const x of [rules,status]){
+        if(!revision(x.revision)||!count(x.rule_count)||!count(x.enabled_count)||x.enabled_count>x.rule_count||x.management_scope!=='per_rule'||x.runtime_verified!=='false'||!Array.isArray(x.data)||x.data.length!==x.rule_count||x.data.some(r=>!r||!flag(r.enabled)))throw Error('Invalid policy');
+        if(x.data.filter(r=>r.enabled==='1').length!==x.enabled_count)throw Error('Invalid count');
+        if(kind==='acl'&&x.global_acl_switch_supported!=='0')throw Error('Unexpected global switch');
+        if(kind==='parents_ctrl'&&x.timezone!=='UTC')throw Error('Invalid timezone');
+      }
+      if(rules.revision!==status.revision||rules.rule_count!==status.rule_count||rules.enabled_count!==status.enabled_count||JSON.stringify(rules.data)!==JSON.stringify(status.data))throw Error('Revision changed');
+      return label+': '+rules.enabled_count+' enabled / '+rules.rule_count+' managed; packet enforcement not verified.';
+    }catch(e){return label+': observation unavailable.';}
+  };
+  const forwarding=async()=>{
+    try{
+      const [m,d,f]=await Promise.all(['get_mac_blacklist','get_dmz','get_redirect_dnat'].map(read));
+      if(!revision(m.revision)||m.revision!==f.revision||m.scope!=='lan_to_wan'||!Array.isArray(m.mac_blacklist)||m.mac_blacklist.length>16||m.mac_blacklist.some(x=>!mac(x))||new Set(m.mac_blacklist.map(x=>x.toLowerCase())).size!==m.mac_blacklist.length)throw Error('Invalid inventory');
+      if(!flag(d.enabled)||(d.enabled==='1'&&(!ip(d.ipaddr)||d.sport!=='1-65535'))||(d.enabled==='0'&&(d.sport!==''||(d.ipaddr!==''&&!ip(d.ipaddr)))))throw Error('Invalid DMZ');
+      if(!Array.isArray(f.data)||f.data.length>128||f.data.some(x=>!x||!flag(x.editable)))throw Error('Invalid forwards');
+      return 'MAC blocks: '+m.mac_blacklist.length+'; DMZ (separate observation): '+(d.enabled==='1'?'enabled':d.ipaddr?'disabled':'not configured')+'; forwarding inventory: '+f.data.length+'; packet enforcement not verified.';
+    }catch(e){return 'MAC / DMZ / forwarding: observation unavailable.';}
+  };
+  try{
+    const rows=await Promise.all([observe('acl','ACL'),observe('parents_ctrl','Scheduled access (UTC)'),forwarding()]);
+    if(current())out.textContent=rows.join('\n');
+  }finally{if(current())b.disabled=false;}
 };
 
 let legacyReadEpoch=0;
