@@ -16,11 +16,20 @@ def copy_receipt_inputs(root,target,receipt,paths):
     pins=receipt["source_sha256"]
     stale={n for n,h in pins.items() if r.sha(root/n)!=h}
     if stale:
-        if stale!={PROOF,str(STAGER)} or pins[PROOF]!=OLD_STAGE or pins[str(STAGER)]!=OLD_STAGER:
+        if stale!={PROOF,str(STAGER)}:
             raise AssertionError("unreviewed receipt source drift: "+str(stale))
-        assert verified(root,json.loads((root/PROOF).read_text()))
-        parts=partition((root/STAGER).read_bytes());parts.pop("wifi-regulatory")
-        historical={PROOF:(root/BASELINE).read_bytes(),str(STAGER):b"".join(parts.values())}
+        proof=json.loads((root/PROOF).read_text())
+        from wifi_observation_review import previous_stager,BASE as OBS_BASE,BASELINE_SHA
+        from wifi_regulatory_review import retained
+        prior=previous_stager(root,proof)
+        if prior is not None and pins[PROOF]==BASELINE_SHA and hashlib.sha256(prior).hexdigest()==pins[str(STAGER)]:
+            historical={PROOF:(root/OBS_BASE/"baseline-exact-stage.json").read_bytes(),str(STAGER):prior}
+        elif pins[PROOF]==OLD_STAGE and pins[str(STAGER)]==OLD_STAGER and retained(root,proof):
+            parts=partition(prior if prior is not None else (root/STAGER).read_bytes())
+            parts.pop("wifi-regulatory")
+            historical={PROOF:(root/BASELINE).read_bytes(),str(STAGER):b"".join(parts.values())}
+        else:
+            raise AssertionError("unreviewed historical stage transition")
     else:historical={}
     for name in set(paths)|set(pins):
         dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
