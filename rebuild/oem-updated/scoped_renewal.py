@@ -34,7 +34,7 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance","board-guest","firmware-traffic","diagnostics"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","route-write","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance","board-guest","firmware-traffic","diagnostics"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
     ("diagnostics","docs/oem-source-acceptance/diagnostics-20261209/ui.txt"):("0b78c563d6a42187734b117d61cda4706498b32b6f4c2dd015f9c262adc55de2",["test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases"]),
@@ -70,6 +70,30 @@ EXTRA_BATCHES={"maintenance":{MAINT_EXTRA:[MOCK_ID]},"optional":{"additional/ope
     "local-ui":{"additional/staged-local-language.txt":[
         "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"]}}
 
+def borrowed_historical_test(root,scope,path,other,evidence):
+    if (scope,path,other.name)!=("dhcp-reservation","scripts/tests/test_oem_route_view.py","route-write"):return False
+    try:
+        from legacy_read_review import historical
+        from stage_modules import STAGER
+        from exact_stage_receipt import PROOF
+        from wifi_regulatory_review import OLD_STAGER,OLD_STAGE
+        from openvpn_observation_review import prior_proof
+        from wifi_observation_review import verified as wifi_verified
+        from wifi_regulatory_review import retained
+        ctx=historical(root)
+        if ctx is None:return False
+        # Exact owner receipt and scoped receipt from the accepted baseline.
+        if sha(root/other.legacy)!="e934a258f9e08538ce12a579301622db50903c9015b26be1f0e74a5818068cef":return False
+        if sha(root/other.receipt)!="0f9d882492cbabc828b7bc55a321a0e155958cd3adecdbf8ffd01098f08de655":return False
+        pins=evidence["source_sha256"]
+        # The owner was accepted through the regulatory -> dashboard ->
+        # OpenVPN transitions, before the shared tools change.
+        old=prior_proof(root,ctx[0])
+        if old is None or not wifi_verified(root,old) or not retained(root,old):return False
+        if pins[str(STAGER)]!=OLD_STAGER or pins[PROOF]!=OLD_STAGE:return False
+        return all(sha(root/n)==h for n,h in (pins|evidence["logs"]).items() if n not in (PROOF,str(STAGER)))
+    except (OSError,ValueError,KeyError,TypeError,AttributeError):return False
+
 def reviewed_test(root,scope,legacy,path):
     if path not in legacy["source_sha256"]:
         # A historical shared log can include a test owned by another scope.
@@ -92,9 +116,13 @@ def reviewed_test(root,scope,legacy,path):
         owner,expected=owned
         other=next(x for x in SCOPES if x.name==owner)
         evidence=read_json(root/other.legacy)
-        return (evidence["source_sha256"].get(path)==expected
-                and sha(root/path)==expected
-                and valid(root,evidence,REFERENCE,other))
+        if evidence["source_sha256"].get(path)!=expected or sha(root/path)!=expected:
+            return False
+        if valid(root,evidence,REFERENCE,other):return True
+        # Registration authorizes execution of an exact historical test, not
+        # acceptance of its stale owner. This prevents the renewal planner from
+        # deadlocking when both the borrower and owner need fresh CI.
+        return borrowed_historical_test(root,scope,path,other,evidence)
     before=legacy["source_sha256"][path]
     after=sha(root/path)
     return before==after or TEST_TRANSITIONS.get((scope,path))==(before,after)

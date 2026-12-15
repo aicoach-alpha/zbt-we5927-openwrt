@@ -107,8 +107,10 @@ class ScopedRenewal(unittest.TestCase):
         with patch.object(r,"SCOPES",[SimpleNamespace(name=owner,legacy="owner.json")]),patch.object(r,"read_json",return_value={"source_sha256":{key[1]:h}}),patch.object(r,"sha",return_value=h),patch.object(r,"valid",return_value=True):
             self.assertTrue(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
             self.assertFalse(r.reviewed_test(Path.cwd(),"mandatory-read",legacy,key[1]))
-            with patch.object(r,"valid",return_value=False):
+            with patch.object(r,"valid",return_value=False),patch.object(r,"borrowed_historical_test",return_value=False):
                 self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
+            with patch.object(r,"valid",return_value=False),patch.object(r,"borrowed_historical_test",return_value=True):
+                self.assertTrue(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
             with patch.object(r,"sha",return_value="changed"):
                 self.assertFalse(r.reviewed_test(Path.cwd(),key[0],legacy,key[1]))
 
