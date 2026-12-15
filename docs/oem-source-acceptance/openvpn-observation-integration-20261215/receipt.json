@@ -1,0 +1,45 @@
+{
+  "schema": "oem-openvpn-observation-evidence.v1",
+  "source": {
+    "commit": "35f14d4042dbcae29f9080edde5cc01f8e4a0e7c",
+    "tree": "47f9218b5cc247be705de07e92d840393a6637fb",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49454154891,
+  "source_sha256": {
+    ".github/workflows/oem-openvpn-observation.yml": "52e8f9df13cf65e8aa727db47a914d074e24237365207fdcefdf7c926c4dac51",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/optional-view.js": "965bfc4fd271e5664768a4b11a84a6a73703a82f2f49380b6a95f1295e07c5c8",
+    "rebuild/oem-updated/frontend/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "scripts/ci/run-oem-openvpn-observation.py": "f1dba6f9b56d238b89fcae4c622f5806fbc3897047b53ff9390a785fe7ec42ef",
+    "scripts/tests/test_oem_openvpn_observation_exact.py": "445717041d95e8a6d7dcb11f9fa1fe513af4d84db11d7ec68a55eb5917c73f2b",
+    "scripts/tests/test_oem_optional_view.py": "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959"
+  },
+  "evidence_sha256": {
+    "report.json": "e6c1446bcc4a0a86a4b163a01ac87bb3e64bf656e87bb78abb6dffd25645b73b",
+    "ci-run.json": "451de57d918e0502049edba816c1934d35f97a63512a86089df9f3f7f61371cc",
+    "candidate-exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "0abf48b74661c7e990f967160e2d10580467fbf5aeb794c58eaf62cf4f0220d8",
+    "baseline-exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae"
+  },
+  "operation": "get_openvpn_status",
+  "changed_assets": [
+    "files/www/assets/js/chunk-2d20f743.9c6cf458.js",
+    "files/www/assets/js/chunk-2d224d12.c4bda38e.js",
+    "files/www/assets/js/chunk-2d225296.9ea3b9f6.js"
+  ],
+  "unchanged_assets": 106,
+  "native_test_count": 4,
+  "source_component_verified": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "tunnel_verified": false,
+  "flash_allowed": false
+}
