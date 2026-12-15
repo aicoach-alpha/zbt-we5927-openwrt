@@ -10,11 +10,11 @@ class OptionalView(unittest.TestCase):
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'));
 (async()=>{
- for(const [kind,ops,anchor] of [['ddns',['get_ddns','get_ddns_stat'],'optional-refresh'],['sqm',['get_qos','get_qos_status'],'optional-refresh'],['openvpn',['get_openvpn_msg'],'vpn-refresh']]){
+ for(const [kind,ops,anchor] of [['ddns',['get_ddns','get_ddns_stat'],'optional-refresh'],['sqm',['get_qos','get_qos_status'],'optional-refresh'],['openvpn',['get_openvpn_msg','get_openvpn_status'],'vpn-refresh']]){
   const c=factory(kind),calls=[];
-  const v={...c.data(),...c.methods,$req:{get:async p=>{calls.push(p);return {code:'1',state:'enabled',update_success:'unknown',runtime:'unknown',scope:'interface_sqm'};},post(){throw Error('legacy write forbidden');}}};
+  const v={...c.data(),...c.methods,$req:{get:async p=>{calls.push(p);if(p.endsWith('get_openvpn_status'))return {code:'1',openvpn_status:'1',tunnel_verified:'false'};return {code:'1',state:'enabled',update_success:'unknown',runtime:'unknown',scope:'interface_sqm'};},post(){throw Error('legacy write forbidden');}}};
   const p=v.refresh();v.refresh();await p;
-  assert.deepEqual(calls,ops.map(x=>'/webapi?op='+x));assert.equal(v.state,'enabled');assert.equal(v.busy,false);
+  assert.deepEqual(calls,ops.map(x=>'/webapi?op='+x));assert.equal(v.state,'enabled');assert.equal(v.busy,false);if(kind==='openvpn')assert.equal(v.process,'running');
   const out=JSON.stringify(c.render.call(v,(...a)=>a));assert(out.includes('/oem-tools/#'+anchor));assert(!out.includes('password')&&!out.includes('form"')&&!out.includes('input"'));
   v.$req.get=async()=>({code:'-4',state:'enabled'});await v.refresh();assert.equal(v.state,'unknown');
   v.$req.get=async()=>{throw Error('offline')};await v.refresh();assert.equal(v.state,'unknown');assert.equal(v.busy,false);
@@ -22,6 +22,13 @@ const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'));
    v.$req.get=async p=>{assert.equal(p,'/webapi?op=get_ddns_log');return {code:'1',ddns_log:'DDNS start'};};
    await v.refreshLog();assert.equal(v.log,'DDNS start');
    v.$req.get=async()=>({code:'1',ddns_log:'fixture-secret'});await v.refreshLog();assert.equal(v.log,'Log tidak tersedia.');
+  }
+  if(kind==='openvpn'){
+   for(const bad of [{code:'1',openvpn_status:'1',tunnel_verified:'true'},{code:'1',openvpn_status:1,tunnel_verified:'false'},{code:'-4',openvpn_status:'1',tunnel_verified:'false'}]){
+    v.$req.get=async p=>p.endsWith('get_openvpn_status')?bad:{code:'1',state:'disabled'};await v.refresh();assert.equal(v.process,'unknown');assert.equal(v.state,'unknown');
+   }
+   v.$req.get=async p=>p.endsWith('get_openvpn_status')?{code:'1',openvpn_status:'0',tunnel_verified:'false'}:{code:'1',state:'enabled'};await v.refresh();assert.equal(v.process,'not running');assert.equal(v.state,'enabled');
+   v.$req.get=async()=>{throw Error('offline')};await v.refresh();assert.equal(v.process,'unknown');
   }
   if(kind!=='openvpn'){v.$req.get=async()=>({code:'1',state:'enabled',update_success:'success',runtime:'verified',scope:'per_ip'});await v.refresh();assert.equal(v.state,'unknown');}
  }
