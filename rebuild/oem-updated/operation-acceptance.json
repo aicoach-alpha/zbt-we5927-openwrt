@@ -872,10 +872,12 @@
       "evidence": "scripts/tests/test_oem_module_status.py#test_privileged_modem_controls_are_disabled"
     },
     "set_l2tp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:disableLegacyTunnel",
-      "evidence": "scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_inventory_and_three_disabled_startups; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_fail_closed_and_rollback; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_oem_adapter_protocol_scope_and_acl",
-      "limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented."
+      "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+      "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+      "candidate_review": "oem-legacy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
     },
     "set_lan_config": {
       "state": "SOURCE_COMPLETE",
@@ -892,10 +894,12 @@
       "limitations": "Owned LAN-to-WAN MAC list (max 16). Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending."
     },
     "set_n2n": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:disableLegacyTunnel",
-      "evidence": "scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_inventory_and_three_disabled_startups; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_fail_closed_and_rollback; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_oem_adapter_protocol_scope_and_acl",
-      "limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented."
+      "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+      "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+      "candidate_review": "oem-legacy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
     },
     "set_nat_acceleration": {
       "state": "SOURCE_COMPLETE",
@@ -950,10 +954,12 @@
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "set_pptp": {
-      "state": "FIXTURE_PASS",
+      "state": "SOURCE_COMPLETE",
       "provider": "veci.v2.addon:disableLegacyTunnel",
-      "evidence": "scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_inventory_and_three_disabled_startups; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_fail_closed_and_rollback; scripts/tests/test_oem_legacy_tunnel.py#LegacyTunnel.test_oem_adapter_protocol_scope_and_acl",
-      "limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented."
+      "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+      "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+      "candidate_review": "oem-legacy-write-source-review.v1",
+      "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
     },
     "set_qos": {
       "state": "SOURCE_COMPLETE",
