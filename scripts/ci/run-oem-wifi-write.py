@@ -9,6 +9,7 @@ from stage_modules import assemble,MODULES,STAGER
 ROOT=Path(__file__).resolve().parents[2]
 PROOF="docs/oem-source-acceptance/combined-20261209/exact-stage.json"
 IDS=["test_oem_wifi_write_exact.RadioWriteExact.test_primary_ap_saves_no_activation","test_oem_wifi_write_exact.RadioWriteExact.test_uplink_existing_profile_startup_only","test_oem_wifi_write_exact.GuestWriteExact.test_native_guest_startup_only"]
+IDS+=["test_oem_wwan_native.WwanNative.test_native_wwan_and_sta_lifecycle","test_oem_wwan_native.WwanNative.test_reject_and_rollback","test_oem_wwan_native.WwanNative.test_oem_uplink_adapter_scope_and_acl"]
 def main():
     p=argparse.ArgumentParser();p.add_argument("--vendor",type=Path,required=True);p.add_argument("--out",type=Path,required=True);a=p.parse_args()
     a.out.mkdir(mode=0o700)
