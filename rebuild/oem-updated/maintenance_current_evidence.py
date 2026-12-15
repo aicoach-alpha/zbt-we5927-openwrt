@@ -22,9 +22,19 @@ TRANSITIONS={
  "rebuild/oem-updated/stage_variant.py":("0ad374203ba04ef01487a5a274660b317f6bb193cc71300f579314093b1840e8","a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6"),
  "scripts/tests/test_oem_maintenance_staged.py":("45925235530f35feff1d6c5472275bf2ad76845204ee5997ea222e38c8f4ba59","138ef9a8c5c8d1152402be287d6720ed08ded5950a835986dfd8fb1e91c51e5c"),
 }
+# Second exact reviewed staging transition, after isolated Wi-Fi regulatory CI.
+CURRENT_STAGE_PAIRS=(
+    (TRANSITIONS[PROOF][1],TRANSITIONS["rebuild/oem-updated/stage_variant.py"][1]),
+    ("bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f","847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7"),
+)
+def transition_matches(old,new,p,h):
+    if p in (PROOF,"rebuild/oem-updated/stage_variant.py"):
+        return old["source_sha256"][p]==TRANSITIONS[p][0]
+    return (old["source_sha256"][p],h)==TRANSITIONS[p] if p in TRANSITIONS else old["source_sha256"][p]==h
 def closure(root,old,new):
     return (set(old["source_sha256"])==set(new["source_sha256"])
-        and all((old["source_sha256"][p],h)==TRANSITIONS[p] if p in TRANSITIONS else old["source_sha256"][p]==h for p,h in new["source_sha256"].items())
+        and (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py")) in CURRENT_STAGE_PAIRS
+        and all(transition_matches(old,new,p,h) for p,h in new["source_sha256"].items())
         and all(sha(root/p)==h for p,h in new["source_sha256"].items())
         and old["logs"][REAL_LOG]==new["logs"][REAL_LOG]==REAL_HASH
         and sha(root/REAL_LOG)==REAL_HASH)

@@ -1,6 +1,6 @@
 {
   "schema": "oem-memory-session-source-review.v1",
-  "source_base_commit": "ee15f7b80b45dc86b561d4255e00ffe1b7809ab2",
+  "source_base_commit": "12e6b78c133aaa6b745eb7d36dfc116abf03bf4d",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "login": "SOURCE_COMPLETE",
@@ -9,23 +9,23 @@
   },
   "source_sha256": {
     "docs/oem-session-candidate-20261202/full-stage-proof.json": "63c9b789a2897077be26191d830243f4fc40d47f2afbcd9e2e49b01bd39b20bf",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/password-integration-20261203/stage-delta.json": "e7d95109acdb3581f336d786066c0346ca9874664eff51f8ef62390eb3a3a31d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/password-dialog-methods.js": "032a9ca2f699d35585ec90e53dd8f8ae5a9d1b5cb259d4254a3c793f94077f1c",
-    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
+    "rebuild/oem-updated/stage_variant.py": "847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7",
     "scripts/tests/test_oem_cgi_routes.py": "9b4270cec4817173c67a45a57b880f9cafa4a83f43d3ae5ada3c257fb0059be4",
     "scripts/tests/test_oem_password_lock.py": "d7daff8caa8789670e5109f56c5a1103c2e6d238d890786327f32b80451ed45c",
     "scripts/tests/test_oem_session_diagnostic.py": "f3c35b4a29b255b32796a8073f79ee314847cbc4f4ec12eae54ffde9eb434f57",
     "scripts/tests/test_oem_session_memory.py": "a1d69c14e72c207d94e42601d0b4d53b8b092a719321a9200ac8fbcb6f790fc5"
   },
   "logs": {
-    "docs/oem-source-acceptance/session-20261202/cgi_routes.txt": "c208ddcae275e3948a7b09d7ea65ee8ec529bf16adee6ee47596af8f660197fd",
-    "docs/oem-source-acceptance/session-20261202/password_lock.txt": "fb1b279a1f3b1789b42139e8359147596ed6b5490577b114ca869b653fd44270",
-    "docs/oem-source-acceptance/session-20261202/session-final.txt": "119dab1a05962acc29cee8fedfbf0b4b7c75c496132d00e309f92872e2a76107",
-    "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt": "5b415fd75afdf666e39f569c2e00498dece5a136bdf4ad1ff4230d344c0b1afb"
+    "docs/oem-source-acceptance/session-20261202/cgi_routes.txt": "d0cca9c87ef87110599139a7a00d3e156e675b271c4767663cfb64047ab42244",
+    "docs/oem-source-acceptance/session-20261202/password_lock.txt": "9898f97b7d587c4450162098fc5dd9e2150ecefbcd8f2f7453ad7951e6e47a33",
+    "docs/oem-source-acceptance/session-20261202/session-final.txt": "80c5a49c4a0e5d46f99256b97b56fa8bd999e49f5c59cf44ceeb38215054522f",
+    "docs/oem-source-acceptance/session-20261202/session_diagnostic.txt": "35a954d16210a1ee67aeb5768e408729c9dbba6ec91a98191ae688e0e6346f94"
   },
   "scope": "memory_only_native_session_source_only",
   "browser_uat": "not_run",

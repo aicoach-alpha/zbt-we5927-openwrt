@@ -6,7 +6,7 @@
     "setAutoreboot",
     "sysupgrade_upload_file"
   ],
-  "legacy_sha256": "ddd75980ed1e1ffe5dba61dda4cc7f217323559a6aa2bc2d010b63b80211abc2",
+  "legacy_sha256": "f4508c8aff140c680253f6f3081238ac52e583b9e44df33bd3e56b89ce08f352",
   "adapters": {
     "read": {
       "layout": [
@@ -479,8 +479,8 @@
     "files/www/assets/js/chunk-5eec3b63.ab3cc2c2.js": "02a23a290401d1ceb1ec90273bdfbb85c191f0fe7fefb9f888d29af7d4567541",
     "files/www/assets/js/chunk-65a398f0.81d8f32f.js": "7572ba78bee2aec1013722c7123542c9f829621a1f91355157d0b028f57e21a2",
     "files/www/assets/js/chunk-67a9aa7e.bc7a8d2d.js": "0cb05e183cfa5ad6426768c4646195b9975adee243abf9f635fe3608b4716c89",
-    "files/www/assets/js/chunk-67c1125f.01200281.js": "935666016139f548554d52352e7e892e8e93a1d3093e4e44c093c11d18efb49a",
-    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": "386254e11618327a6e9f926841bc70921e49b8f3b2dbf64d2a0ab16736e0d102",
+    "files/www/assets/js/chunk-67c1125f.01200281.js": "84dae88905ce42c309c052b085186ea834c2a180662f23304911dbc6d5b40735",
+    "files/www/assets/js/chunk-6ddd92d1.596da49b.js": "0d34fb4fc630854718c544a04bf9b04f5047514d45ec2ef49ff76382108a5405",
     "files/www/assets/js/chunk-74ad2fa9.83e873d7.js": "b191e7313462362d11759955e0a274d5d088b3a4ae526a619a226c9751a1b4c2",
     "files/www/assets/js/chunk-74b534eb.83542645.js": "2d67dbeb5cf8f56f5a0417ae5ea37c16b86b84f268720223934cdecb47213c61",
     "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a",

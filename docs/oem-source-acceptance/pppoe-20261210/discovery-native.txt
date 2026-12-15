@@ -1,6 +1,6 @@
 test_native_discovery_never_creates_session (test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.085s
+Ran 1 test in 0.098s
 
 OK
