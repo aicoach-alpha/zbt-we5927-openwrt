@@ -1,0 +1,7 @@
+{
+  "source_commit_requires_exact_git_checkout": true,
+  "total_modules": 39,
+  "accepted_modules": 39,
+  "failed_modules": [],
+  "test_count": 215
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "full-scoped-renewal.v1",
+  "source_commit": "bca9aaae668edddcabae7935018dcb5bc7a5d90b",
+  "run": 49530974481,
+  "renewed_modules": [
+    "system_manual_sysupgrade",
+    "system_signed_github_ota",
+    "wifi_ap_2g",
+    "wifi_clients_access_control",
+    "wifi_survey_channel"
+  ],
+  "evidence_sha256": {
+    "system_manual_sysupgrade-prior.json": "710a754ca06fd5dc0a7cc3f4f9d99c3d68be4e52d4c398c817bdc715e7906f94",
+    "wifi_clients_access_control-prior.json": "cd439844d9bdf4e47acef2d0809aa10c1920179fdb7f7f969c410007e4d77e8e",
+    "wifi_survey_channel-prior.json": "5047c28ddaf64f0725eb4157214f560c29f0eeb883c8669df439ec5c48cf8674",
+    "wifi_survey_channel-renewed.json": "d29f83acbd897b78e1d427a6cf73ffe96b387fd017a238e3883a2a5d8f2499d3",
+    "prior-wifi_survey_channel.txt": "bf2b133ae8e8fc4a29d2033010c8e14e468407ba9dc9b69ded789a3ec8ecec10",
+    "system_signed_github_ota-prior.json": "00ca363f7ec68e01ca05eeb775fb1a23c8c1da32f587511a448495020a9e92c4",
+    "renewed-system_manual_sysupgrade.txt": "49c208bb4523a46ab89b094f9551380da3fdcaaec2057dd9a2dd0234fd16ca8b",
+    "wifi_ap_2g-renewed.json": "96e7c8a22ecff334f99416ced50e309f880b3ae950bbf1c89377b1bcdac7298f",
+    "prior-system_signed_github_ota.txt": "cd6af6c3b599bd5d8a07793ff3a308d46d226611fd1822793489356f543a30f8",
+    "test-run-summary.json": "2352a47bd9887a2ea2ce1d2c6664c242376d4cc722b20dfcadc34a670c8260c8",
+    "ci-run.json": "c7711ef432c98273acf46077c4638735a6d5795dbb706c790e4796b9f87bfc21",
+    "wifi_ap_2g-prior.json": "ca1fcab7f56921cb3536855cd95fa71a67a1e52003e6319467325f672aff8663",
+    "renewed-system_signed_github_ota.txt": "e3a7979c7eeb68821709a81d55997f596f0cf02cceb95d0357509f0cd0b3316c",
+    "prior-wifi_clients_access_control.txt": "bf2b133ae8e8fc4a29d2033010c8e14e468407ba9dc9b69ded789a3ec8ecec10",
+    "system_signed_github_ota-renewed.json": "96d9523f314bd23664586ddbe633010dbc98e471951feaf67a6e3c74aff80253",
+    "renewed-wifi_ap_2g.txt": "6883a92016dc06d76ff5b65791d267f15253400604ade27069067914154d3804",
+    "prior-wifi_ap_2g.txt": "bf2b133ae8e8fc4a29d2033010c8e14e468407ba9dc9b69ded789a3ec8ecec10",
+    "renewed-wifi_clients_access_control.txt": "6031415df0d8e1c2a695e57bfae0dc2dc5647716962ea78b0350782c3783b06a",
+    "prior-system_manual_sysupgrade.txt": "13b341fe3d1a762fbc80f8995ed56d9da422d876e65372374f639e7fc273d899",
+    "system_manual_sysupgrade-renewed.json": "ced0010feb9b4626f01fc0f8219f3b25098dd7563478e079bca26219871c3cf4",
+    "renewed-wifi_survey_channel.txt": "9ec2c81ec9aa43a7dd0b025fae8dcf907e2e3aed9d37b5b76cc584422d99eab5",
+    "wifi_clients_access_control-renewed.json": "4d6e511c5332002e878a29f6823e6b02b96bf7ba8311d21600ae2b811d0e9e65"
+  },
+  "flash_allowed": false,
+  "hardware_uat": "not_run"
+}
