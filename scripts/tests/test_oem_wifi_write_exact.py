@@ -17,7 +17,7 @@ class GatewayMixin:
         self.cmd("adapter-wrapper",'#!/bin/sh\nexec busybox ash "'+str(d/"adapter")+'" "$@"\n')
         self.gateway=d/"gateway"
         self.gateway.write_text((pkg/"files/www/cgi-bin/webapi").read_text().replace("/usr/share/libubox/jshn.sh",jshn).replace("/usr/libexec/oem-updated/write-adapter",str(d/"adapter-wrapper")).replace("/usr/libexec/oem-updated/read-only-adapter",str(d/"never-read")))
-        self.cmd("jsonfilter",'''#!/usr/bin/env python3
+        self.cmd("jsonfilter",r'''#!/usr/bin/env python3
 import json,re,sys
 try:
  a=sys.argv[1:];v=json.loads(a[a.index("-s")+1]) if "-s" in a else json.load(sys.stdin)
@@ -92,6 +92,8 @@ class RadioWriteExact(GatewayMixin,WwanNative):
         for action,state in (("enable","0"),("disable","1")):
             rev=self.native("uplinkStatus")["revision"];body=dict(action=action,revision=rev,confirmation=action.upper()+"_UPLINK_NEXT_BOOT")
             self.denied("set_wifi_apclient",body|dict(password="new"))
+            direct=self.native("saveUplink",**body,password="unexpected")
+            self.assertEqual(direct,{"ok":False,"error":"unexpected_credentials"})
             self.denied("set_wifi_apclient",body,DENY="saveUplink")
             self.ok("set_wifi_apclient",body);self.assertEqual(self.uci("get","wireless.veci_uplink.disabled"),state)
             self.denied("set_wifi_apclient",body)
