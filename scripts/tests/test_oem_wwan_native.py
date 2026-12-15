@@ -32,7 +32,7 @@ class WwanNative(unittest.TestCase):
 json_init() { :; }
 json_load() { [ -n "$1" ]; }
 json_get_var() {
- case "$2" in revision) v="$REVISION";; confirmation) v="$CONFIRM";; action) v="$ACTION";; ssid) v="Fixture AP";; password) v="FixtureOnly123";; *) return 1;; esac
+ case "$2" in revision) v="$REVISION";; confirmation) v="$CONFIRM";; action) v="$ACTION";; ssid) [ "$ACTION" = save ] || [ "${SEND_CREDENTIALS:-0}" = 1 ] || return 1; v="Fixture AP";; password) [ "$ACTION" = save ] || [ "${SEND_CREDENTIALS:-0}" = 1 ] || return 1; v="FixtureOnly123";; *) return 1;; esac
  export "$1=$v"
 }
 json_add_boolean() { printf '%s=%s\\n' "$1" "$2"; }
@@ -72,8 +72,14 @@ json_dump() { :; }
         self.assertNotIn("FixtureOnly123",r.stdout)
         self.assertEqual(self.uci("get","wireless.veci_uplink.disabled"),"1")
         for action,expected in (("enable","1"),("disable","0")):
-            r=self.call("saveUplink",REVISION=self.revision(),CONFIRM=action.upper()+"_UPLINK_NEXT_BOOT",ACTION=action)
+            before={x.name:x.read_bytes() for x in self.cfg.iterdir()}
+            args=dict(REVISION=self.revision(),CONFIRM=action.upper()+"_UPLINK_NEXT_BOOT",ACTION=action)
+            refused=self.call("saveUplink",**args,SEND_CREDENTIALS="1")
+            self.assertIn("unexpected_credentials",refused.stdout,refused.stderr)
+            self.assertEqual({x.name:x.read_bytes() for x in self.cfg.iterdir()},before)
+            r=self.call("saveUplink",**args)
             self.assertIn("enabled="+expected,r.stdout,r.stderr)
+            self.assertEqual(self.uci("get","wireless.veci_uplink.key"),"FixtureOnly123")
         self.assertEqual(self.uci("get","wireless.default_radio0.mode"),"ap")
     def test_reject_and_rollback(self):
         for env,err in (({"REVISION":"stale"},"stale_configuration"),({"CONFIRM":"wrong"},"confirmation_required"),({"FAIL_FW":"1"},"validation_failed_rollback")):

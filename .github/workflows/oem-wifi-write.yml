@@ -6,6 +6,7 @@ on:
       - ".github/workflows/oem-wifi-write.yml"
       - "scripts/ci/run-oem-wifi-write.py"
       - "scripts/tests/test_oem_wifi_write_exact.py"
+      - "scripts/tests/test_oem_wwan_native.py"
       - "rebuild/oem-updated/stage_variant.py"
   workflow_dispatch:
 permissions:
