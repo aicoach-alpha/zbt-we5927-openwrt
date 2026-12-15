@@ -2,18 +2,18 @@
   "schema": "oem-strict-network-ci.v1",
   "scope": "pppoe-discovery",
   "source": {
-    "commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
-    "tree": "f95f13f0027d208c992280b45305176f45b8534e",
+    "commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+    "tree": "cca5bacadd3b4dbe0f2e043f3b517af7b6f489a1",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
-    "rebuild/oem-updated/stage_variant.py": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
@@ -34,15 +34,15 @@
   },
   "run": {
     "conclusion": "success",
-    "databaseId": 49485378604,
-    "headSha": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
+    "databaseId": 49527261186,
+    "headSha": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
     "jobs": [
       {
-        "completedAt": "2026-12-15T07:12:50Z",
+        "completedAt": "2026-12-15T11:19:03Z",
         "conclusion": "success",
-        "databaseId": 152338688684,
+        "databaseId": 152481977264,
         "name": "passive-renewal",
-        "startedAt": "2026-12-15T07:08:59Z",
+        "startedAt": "2026-12-15T11:15:20Z",
         "status": "completed",
         "steps": [
           {
@@ -100,38 +100,38 @@
             "status": "completed"
           }
         ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49485378604/job/152338688684"
+        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49527261186/job/152481977264"
       },
       {
-        "completedAt": "2026-12-15T07:08:56Z",
+        "completedAt": "2026-12-15T11:15:17Z",
         "conclusion": "skipped",
-        "databaseId": 152338690509,
+        "databaseId": 152481979001,
         "name": "source-gate",
-        "startedAt": "2026-12-15T07:08:57Z",
+        "startedAt": "2026-12-15T11:15:18Z",
         "status": "completed",
         "steps": [],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49485378604/job/152338690509"
+        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49527261186/job/152481979001"
       }
     ],
     "status": "completed",
-    "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49485378604"
+    "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49527261186"
   },
   "checkpoint": {
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
-        "tree": "f95f13f0027d208c992280b45305176f45b8534e",
+        "commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+        "tree": "cca5bacadd3b4dbe0f2e043f3b517af7b6f489a1",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
         "schema": "oem-exact-combined-stage.v1",
         "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-        "manifest_sha256": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
-        "source_stage_sha256": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+        "manifest_sha256": "2a399b92993ebc5976078a94b4aa7cd88bf053adaac391267e16d7cc913a1f09",
+        "source_stage_sha256": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
         "files": {
           "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
-          "development-manifest.json": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
+          "development-manifest.json": "2a399b92993ebc5976078a94b4aa7cd88bf053adaac391267e16d7cc913a1f09",
           "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
           "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
           "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -182,7 +182,7 @@
           "files/www/assets/js/chunk-2d0d6200.6fca3f4f.js": "59460d7281a50d628e58ed29c9809df273e04d171e6f540e32538534fe055666",
           "files/www/assets/js/chunk-2d0dac93.ea499f5a.js": "0b440d75c47cc6bc9bda91344ee1e89603bba09f9e6057f2e642ac43b274d143",
           "files/www/assets/js/chunk-2d0de517.2890033a.js": "2820827d72c6014ff76e83ee6e03e698949edcdcad188ed52cb0f61c441273ab",
-          "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js": "e0f0bfb62066aee8f32a0eaf23aea2bfeddbf02467e08de4212133d48aab6056",
+          "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js": "49f74f7148c2575e7e8ac5ac68ed87c132ebe5c67fe5e605b12b71d17d0b055a",
           "files/www/assets/js/chunk-2d20f743.9c6cf458.js": "04acfbb1151aa676bd067f40cd9e85c6384932213b72d50570561ed17a1f0a19",
           "files/www/assets/js/chunk-2d213e1f.23b815a9.js": "85470a8c45a2c11b838d92e4b26ad0f76391bb35cac88463203e4c5317b84067",
           "files/www/assets/js/chunk-2d213e6a.55213edf.js": "b0ce59df6672405e4958a336e42b4aee1bae7f80c47ec915669b7cbcba2fb6f8",
@@ -199,7 +199,7 @@
           "files/www/assets/js/chunk-2d231577.451ed229.js": "b2b47e7475327d1c2951c5a4c9dcb630034302972cd21d5b2b866e9d60b447d0",
           "files/www/assets/js/chunk-2d2389db.4b77ca4c.js": "ae524b59696bfa19252890d3ef28b7ff2cbbb5d98f29fa32f5b848a22028d544",
           "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js": "dd46d00a234075fc7674105d365a6f15bc5cced253eaf7c222b887395b845eff",
-          "files/www/assets/js/chunk-34050672.a73844bb.js": "2024d63e6409f6f0e6bb983a69f0b4389be9580452e6ea24d94d5d608e662fd1",
+          "files/www/assets/js/chunk-34050672.a73844bb.js": "a920a52673a61ef07677e2ea15013cd825d0336353e0aeaabdf6e39f0d97116c",
           "files/www/assets/js/chunk-34ba628c.50981a9d.js": "168c40eb3268bc4f21ac48538ef133fd9213aba58eaa9c9211dac6fcbfaad853",
           "files/www/assets/js/chunk-35f2fde8.10293474.js": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923",
           "files/www/assets/js/chunk-370d98c8.4e937c0e.js": "c73debca9182a26516fa1111f41c80233081ac66f286b1d607ad2f8936cbb3cb",
@@ -246,12 +246,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/489d01dfdeecf0466a181606bb5e54c9ca6212e31a7332ad20421f73760511c1/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/6ad6cebebdbd2148c058092e71259f50bfae31f44efa2381d77a3f90e64ff621/package",
       "runner": "bc53adf263b6531d27ed3992dd3521394a6008d0b3f27b559d7654b1ad8307cc",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "209d5664fc45e6a52027424a128bddcf60e0e135e55bca67d269f1ba206866ed",
+        "environment_sha256": "ecfef4ae485b533e8270e45cf0063fac6da75bfbdb5059f87f234e1d2e2519d8",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -314,7 +314,7 @@
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
     ],
-    "log_sha256": "ce99cd5ece5ea68aead9aabe961e853fbb6e39114d79844f37aae409644cc976"
+    "log_sha256": "dd9ea5f50bb13d4ff6bf21717c196ee1e6f139ccb2b96547a863501b222aafc7"
   },
   "attempt": {
     "exit_code": 0,
@@ -328,18 +328,18 @@
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
-        "tree": "f95f13f0027d208c992280b45305176f45b8534e",
+        "commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+        "tree": "cca5bacadd3b4dbe0f2e043f3b517af7b6f489a1",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
         "schema": "oem-exact-combined-stage.v1",
         "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-        "manifest_sha256": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
-        "source_stage_sha256": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+        "manifest_sha256": "2a399b92993ebc5976078a94b4aa7cd88bf053adaac391267e16d7cc913a1f09",
+        "source_stage_sha256": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
         "files": {
           "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
-          "development-manifest.json": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
+          "development-manifest.json": "2a399b92993ebc5976078a94b4aa7cd88bf053adaac391267e16d7cc913a1f09",
           "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
           "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
           "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -390,7 +390,7 @@
           "files/www/assets/js/chunk-2d0d6200.6fca3f4f.js": "59460d7281a50d628e58ed29c9809df273e04d171e6f540e32538534fe055666",
           "files/www/assets/js/chunk-2d0dac93.ea499f5a.js": "0b440d75c47cc6bc9bda91344ee1e89603bba09f9e6057f2e642ac43b274d143",
           "files/www/assets/js/chunk-2d0de517.2890033a.js": "2820827d72c6014ff76e83ee6e03e698949edcdcad188ed52cb0f61c441273ab",
-          "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js": "e0f0bfb62066aee8f32a0eaf23aea2bfeddbf02467e08de4212133d48aab6056",
+          "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js": "49f74f7148c2575e7e8ac5ac68ed87c132ebe5c67fe5e605b12b71d17d0b055a",
           "files/www/assets/js/chunk-2d20f743.9c6cf458.js": "04acfbb1151aa676bd067f40cd9e85c6384932213b72d50570561ed17a1f0a19",
           "files/www/assets/js/chunk-2d213e1f.23b815a9.js": "85470a8c45a2c11b838d92e4b26ad0f76391bb35cac88463203e4c5317b84067",
           "files/www/assets/js/chunk-2d213e6a.55213edf.js": "b0ce59df6672405e4958a336e42b4aee1bae7f80c47ec915669b7cbcba2fb6f8",
@@ -407,7 +407,7 @@
           "files/www/assets/js/chunk-2d231577.451ed229.js": "b2b47e7475327d1c2951c5a4c9dcb630034302972cd21d5b2b866e9d60b447d0",
           "files/www/assets/js/chunk-2d2389db.4b77ca4c.js": "ae524b59696bfa19252890d3ef28b7ff2cbbb5d98f29fa32f5b848a22028d544",
           "files/www/assets/js/chunk-33a47ebe.c8f6e7f1.js": "dd46d00a234075fc7674105d365a6f15bc5cced253eaf7c222b887395b845eff",
-          "files/www/assets/js/chunk-34050672.a73844bb.js": "2024d63e6409f6f0e6bb983a69f0b4389be9580452e6ea24d94d5d608e662fd1",
+          "files/www/assets/js/chunk-34050672.a73844bb.js": "a920a52673a61ef07677e2ea15013cd825d0336353e0aeaabdf6e39f0d97116c",
           "files/www/assets/js/chunk-34ba628c.50981a9d.js": "168c40eb3268bc4f21ac48538ef133fd9213aba58eaa9c9211dac6fcbfaad853",
           "files/www/assets/js/chunk-35f2fde8.10293474.js": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923",
           "files/www/assets/js/chunk-370d98c8.4e937c0e.js": "c73debca9182a26516fa1111f41c80233081ac66f286b1d607ad2f8936cbb3cb",
@@ -454,12 +454,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/489d01dfdeecf0466a181606bb5e54c9ca6212e31a7332ad20421f73760511c1/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/6ad6cebebdbd2148c058092e71259f50bfae31f44efa2381d77a3f90e64ff621/package",
       "runner": "bc53adf263b6531d27ed3992dd3521394a6008d0b3f27b559d7654b1ad8307cc",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "209d5664fc45e6a52027424a128bddcf60e0e135e55bca67d269f1ba206866ed",
+        "environment_sha256": "ecfef4ae485b533e8270e45cf0063fac6da75bfbdb5059f87f234e1d2e2519d8",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -515,8 +515,8 @@
       ]
     }
   },
-  "key": "87cc4411a21aa38036d461c6a14a0b468b8e41dee6800148171da86a5ea890d9",
-  "raw": "test_discovery_receipts (test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts) ... ok\ntest_guest_and_pppoe_pending_receipt (test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt) ... ok\ntest_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 5.610s\n\nOK\n",
+  "key": "c989a550c4af7469321e3569f0323e16a792764f51f8749334a3f1cb605c2003",
+  "raw": "test_discovery_receipts (test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts) ... ok\ntest_guest_and_pppoe_pending_receipt (test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt) ... ok\ntest_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 5.636s\n\nOK\n",
   "flash_allowed": false,
   "hardware_uat": "not_run"
 }

@@ -3,7 +3,7 @@ test_original_vendor_password_form_replaced (test_oem_password_lock.PasswordLock
 test_only_reviewed_footer_changes_in_historical_https_app (test_oem_password_stage_transition.PasswordStageTransition.test_only_reviewed_footer_changes_in_historical_https_app) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 1.294s
+Ran 3 tests in 1.613s
 
 OK
 EXACT_PASSWORD_FOOTER_TRANSITION=PASS; HISTORICAL_HTTPS=REUSED; FRESH_HTTPS=NOT_RUN

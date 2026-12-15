@@ -6,19 +6,19 @@
     "get_arp": "SOURCE_COMPLETE",
     "get_wifi_client": "SOURCE_COMPLETE"
   },
-  "source_base_commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
-  "tested_tree": "f95f13f0027d208c992280b45305176f45b8534e",
-  "ci_run": 49485383701,
+  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+  "tested_tree": "cca5bacadd3b4dbe0f2e043f3b517af7b6f489a1",
+  "ci_run": 49527270155,
   "source_sha256": {
     ".github/workflows/oem-updated-source.yml": "c072bd6e3ac930c2d4e31af76ff8c9d93abb05848a7115ee80e2639bf3732248",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/client_inventory_review.py": "a9e2d7fd7fc093ab9e4f5de101056cc85e3dde8a4509435afc612d469e50a683",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/client-inventory-methods.js": "51f0c93a3a34b2406bf68e72eba64821070b9c0db4545a65a0760775ef93e7ea",
-    "rebuild/oem-updated/stage_variant.py": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
     "scripts/ci/provision-native-uci-tests.sh": "ea2924fb1286193ea402ed5710c1e224164f2a6cb72ca3c022a8bde94479790a",
     "scripts/tests/test_oem_client_inventory_exact.py": "c40ccceebf9c09728e6626a427a0e47a18125f4d5880593fceb545c402e09725",
     "scripts/tests/test_oem_client_inventory_staged.py": "5473854c5e29b3d1b9d97b0866b9a62755c99888239f15b0d0021290af4f6b90",
@@ -26,12 +26,12 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
   },
   "logs": {
-    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "6f9c58d2bc4d3021c3b7aa7a912d56ee11b457e7b35d2f4fe2a9212cebabff6b",
-    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "ff2d047de39b57131e6502ed5f51696c9f17764bfa15596df30465d655253d66"
+    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "8884182c81b7b40868ca7c01b9d8db42a0b4ccca6a823bb860255dbe4d2a406b",
+    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "92374de4e647f94e5b364539219b990d8838ed4aa76253418c6fcdeb09026119"
   },
   "native_owner_receipts": {
-    "wifi_ap_2g": "2198c1ef129a23c26c849fde925189e8818e6df8ed4d984503a04a479ad51887",
-    "wifi_clients_access_control": "3fcef13e59657d1d0592c54bd0104c45f150e3bcaca30aeedb6858b08071f85c",
+    "wifi_ap_2g": "e5ca51213ea6856dcbc53e3a4a3388ee2ab1530bb11b32e240d3f4a9b7e99af7",
+    "wifi_clients_access_control": "26c9a3fe3e0b17580f020363846716454e47ec4448fc4b95ace41249cf5d2438",
     "firewall_zones_nat": "362bc984d5390adee3290fdf8733482eb0c0dc8426573ec5297556b97f8e7cc6"
   },
   "browser_uat": "not_run",

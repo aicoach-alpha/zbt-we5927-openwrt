@@ -1,6 +1,6 @@
 {
   "schema": "oem-mandatory-read-source-review.v1",
-  "source_base_commit": "bbd19ae9d97dacd1024e0af7220bde3b4268d4b1",
+  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_lan_config": "SOURCE_COMPLETE",
@@ -22,7 +22,7 @@
     "rebuild/oem-updated/frontend/dhcp-pool-save.js": "b1f7bb56f74f7706284fa4e870f6d41492deafedf868c6f15c5aa66f8268eafd",
     "rebuild/oem-updated/frontend/lan-read-method.js": "7eba0ac2be0ed46fb09ec87fd446f09b2496311aaee4e66c4c4189e9235b4673",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/stage_variant.py": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31",
@@ -59,12 +59,12 @@
     "scripts/uat/test-cron-host.py": "6477f6d21c16a86a302025e910e10784ab3308d30a2e787a7b92572f885295a3",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
     "scripts/uat/test-owner-dhcp-dns.py": "f211576495cd552037e39231da64271302733c5d4a5017afbb6435fda1581bd5",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt": "406fed09607a001e18a6b6729c8bc763b10d7055152e0f668ea013cf9c6b88a6",
-    "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt": "c862f7ba195212faf5788a082fa58dd9947ade1a2a9ffb2b79afbdb2a6c57f99",
+    "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt": "0f64f0d77c8dec531f002ebf5d11c65e557df44d157d04ad4fd4ff03503c779f",
+    "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt": "10b5bdef0f2b61841fb81c84d5c5f5f3c6f0e65586398ef14a251cfc290c0bb2",
     "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt": "f101006b6c5854f2e36e53c583e7910c91d51692d34a5f4c5cbdcddaeb29dd53",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
     "docs/source-acceptance/dhcp_dns_static_leases.txt": "135f6da24e38adda588e791bf5263faa2f50f1bf4bc537249e4feb1ab40a9b06",
@@ -74,7 +74,7 @@
     "docs/oem-source-acceptance/network36-20261202/staged.txt": "dd9bafd0bc901ebf9e10569e88bf0100c5b0b05a3c8e1230d602753c4050e49f",
     "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt": "53b1eacd9e487efb9a00e2d0d4eab8a301497d3cfda87680381a545e4c97570c",
     "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt": "915c29340c71070fa8c426f3a83ec62d2573990daccd6cd764c61203f3e65041",
-    "docs/oem-source-acceptance/lan-write-20261202/adapter.txt": "fced39c857343c4d135c7175dfc13183b405c07eefe0703c1bc2da089bb6dc66",
+    "docs/oem-source-acceptance/lan-write-20261202/adapter.txt": "a9995f93e32ab39607200e57bd966a2035d031d402b8804714f8165d9f81e1cd",
     "docs/oem-source-acceptance/lan-write-20261202/ui.txt": "f57ed3e33e8e6f5ca5628879b9e8e58d3f8be37fd3bf560e275528e3d25abfdf",
     "docs/oem-source-acceptance/lan-write-20261202/staged.txt": "1455706c60beb7ff19a1d60f9953f8c94b9e1f2c3d4249e9fdc49e3f47da2cd6"
   },

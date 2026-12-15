@@ -24,6 +24,7 @@ TRANSITIONS={
 }
 # Second exact reviewed staging transition, after isolated Wi-Fi regulatory CI.
 CURRENT_STAGE_PAIRS=(
+    ("64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd","aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8"),
     ("273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d","cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0"),
     ("d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14","c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e"),
     ("19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5","484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e"),
@@ -32,6 +33,8 @@ CURRENT_STAGE_PAIRS=(
     ("bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f","847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7"),
 )
 def transition_matches(old,new,p,h):
+    if p=="rebuild/oem-updated/frontend/tools.js" and h=="f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c" and (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==("64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd","aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8"):
+        return old["source_sha256"][p]==TRANSITIONS[p][0]
     if p=="rebuild/oem-updated/frontend/tools.js" and h=="f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c":
         return old["source_sha256"][p]==TRANSITIONS[p][0] and (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==("273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d","cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0")
     if p=="rebuild/oem-updated/frontend/tools.js" and h=="06ec7406e61e848fb91695b8b7a9b23398e31c420953a22cba191df3358cad57":
