@@ -1,0 +1,42 @@
+{
+  "schema": "oem-legacy-read-native-evidence.v1",
+  "source": {
+    "commit": "b155d6a4edff42d4f7301bc396c5839113ee7535",
+    "tree": "98ce5db755ac49d3d03e6c6bbd2fd81129ca2a45",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49457584679,
+  "source_sha256": {
+    ".github/workflows/oem-legacy-read.yml": "6504bd4dc4d40442d38f6b39494b394c79984ac7bf1fbc5607ecf9154bf3d97e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "scripts/ci/run-oem-legacy-read.py": "9f35e22315eb7a86397e1a5fc0cf90214b729a41a5fab168130480293bdeb55e",
+    "scripts/tests/test_oem_legacy_read_exact.py": "93e8045cf41f782f596dd031f86afa90912732294c2f0b3b437cfd6ff8d2a4a6"
+  },
+  "evidence_sha256": {
+    "report.json": "6b151ac0a4eaf40257e7913eb2d51cd766399f43a39fc62b6e21f9064f7c9276",
+    "ci-run.json": "d32a9a002a5d0b39557b259950dddcf5a929058a55d985f676c2608b619ee11e",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "3ee30011ed48be3457806b71e43f27a77657afe66f11a3007338582ff1e5b060"
+  },
+  "operations": [
+    "get_pptp_msg",
+    "get_pptp_status",
+    "get_pptp_sl_status",
+    "get_l2tp_msg",
+    "get_l2tp_status",
+    "get_l2tp_sl_status",
+    "get_n2n",
+    "get_mptcp_info"
+  ],
+  "native_test_count": 3,
+  "source_component_verified": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}
