@@ -87,5 +87,77 @@ exit 1
             gate.verify(self.image, self.sha, self.trust, fwtool=str(dummy))
 
 
+    def fake_tools(self):
+        # Real subprocess lifecycle with synthetic tool behavior. This is not
+        # real signature evidence and never produces a release receipt.
+        import sys
+        (self.trust / "existing-router-key.pub").write_text("fixture")
+        fw = self.root / "fwtool"
+        fw.write_text("#!"+sys.executable+"\n"+"""import sys, pathlib, os, time
+a=sys.argv[1:]
+if a[0]=='-i':
+ pathlib.Path(a[1]).write_text('{"supported_devices":["zbtlink,zbt-we5927"],"version":{"target":"ramips/mt76x8","version":"25.12.6"}}')
+elif a[0]=='-s':pathlib.Path(a[1]).write_bytes(b"fixture cert")
+elif a[0]=='-T':
+ pathlib.Path(os.environ["EXTRACT_PID"]).write_text(str(os.getpid()))
+ if os.environ.get("EXTRACT_MODE")=="timeout":time.sleep(30)
+ if os.environ.get("EXTRACT_MODE")=="oversize":sys.stdout.buffer.write(b"x"*100)
+ else:sys.stdout.buffer.write(b"payload")
+else:sys.exit(9)
+""")
+        uc = self.root / "ucert"
+        uc.write_text("#!"+sys.executable+"\n"+"""import sys, pathlib, os, time
+a=sys.argv[1:];assert a[0]=='-V' and a[1]=='-m' and a[2]!='-'
+assert pathlib.Path(a[2]).read_bytes()==b"payload"
+pathlib.Path(os.environ["VERIFY_PID"]).write_text(str(os.getpid()))
+if os.environ.get("VERIFY_MODE")=="timeout":time.sleep(30)
+sys.exit(1) # deliberately invalid signature
+""")
+        for p in (fw,uc):p.chmod(0o700)
+        return fw,uc
+
+    def test_early_signature_failure_reaps_extractor_and_verifier(self):
+        import os
+        from unittest.mock import patch
+        fw,uc=self.fake_tools()
+        ep=self.root/"extract-pid";vp=self.root/"verify-pid"
+        with patch.dict(os.environ,EXTRACT_PID=str(ep),VERIFY_PID=str(vp)):
+            with self.assertRaisesRegex(gate.GateError,"signature failed"):
+                gate.verify(self.image,self.sha,self.trust,str(fw),str(uc))
+        for p in (ep,vp):
+            with self.assertRaises(ProcessLookupError):os.kill(int(p.read_text()),0)
+
+    def test_invalid_extracted_payload_never_reaches_verifier(self):
+        import os
+        from unittest.mock import patch
+        fw,uc=self.fake_tools();ep=self.root/"extract-pid";vp=self.root/"verify-pid"
+        with patch.dict(os.environ,EXTRACT_PID=str(ep),VERIFY_PID=str(vp),EXTRACT_MODE="oversize"):
+            with self.assertRaisesRegex(gate.GateError,"invalid extracted"):
+                gate.verify(self.image,self.sha,self.trust,str(fw),str(uc))
+        self.assertFalse(vp.exists())
+
+    def test_extraction_and_verification_timeouts_reap_owned_children(self):
+        import os,subprocess,time
+        from unittest.mock import patch
+        fw,uc=self.fake_tools();ep=self.root/"extract-pid";vp=self.root/"verify-pid"
+        original=subprocess.run
+        def short_timeout(args,**kw):
+            if args[1] in ("-T","-V"):kw["timeout"]=0.3
+            return original(args,**kw)
+        for which in ("EXTRACT","VERIFY"):
+            for p in (ep,vp):p.unlink(missing_ok=True)
+            env=dict(EXTRACT_PID=str(ep),VERIFY_PID=str(vp),EXTRACT_MODE="",VERIFY_MODE="")
+            env[which+"_MODE"]="timeout"
+            start=time.monotonic()
+            with patch.dict(os.environ,env),patch.object(gate.subprocess,"run",side_effect=short_timeout):
+                with self.assertRaisesRegex(gate.GateError,"verifier failed"):
+                    gate.verify(self.image,self.sha,self.trust,str(fw),str(uc))
+            self.assertLess(time.monotonic()-start,5)
+            self.assertTrue((ep if which=="EXTRACT" else vp).exists())
+            for p in (ep,vp):
+                if p.exists():
+                    with self.assertRaises(ProcessLookupError):os.kill(int(p.read_text()),0)
+
+
 if __name__ == "__main__":
     unittest.main()

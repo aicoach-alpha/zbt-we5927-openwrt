@@ -89,16 +89,21 @@ def verify(image, sha, trust_dir, fwtool="fwtool", ucert="ucert"):
 
             # Match OpenWrt fwtool.sh: verify original unsigned image bytes
             # against the appended certificate using existing trusted keys.
-            with subprocess.Popen(
+            # Keep extraction and certificate verification sequential. A failed
+            # or timed-out ucert must not leave fwtool blocked on a full pipe
+            # while Popen.__exit__ waits indefinitely. The trusted fwtool reads
+            # only the size-checked firmware, and run() reaps it on timeout.
+            extracted = subprocess.run(
                 [fwtool, "-T", "-s", "/dev/null", str(image)],
-                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as unsigned:
-                verify_sig = subprocess.run(
-                    [ucert, "-V", "-m", "-", "-c", str(cert), "-P", str(trust_dir)],
-                    stdin=unsigned.stdout, capture_output=True,
-                    check=False, timeout=30)
-                unsigned.stdout.close()
-                extract_exit = unsigned.wait(timeout=20)
-            require(extract_exit == 0 and verify_sig.returncode == 0,
+                capture_output=True, check=False, timeout=20)
+            require(extracted.returncode == 0 and 0 < len(extracted.stdout) < size,
+                    "invalid extracted unsigned firmware payload")
+            message = pathlib.Path(temporary) / "unsigned.bin"
+            message.write_bytes(extracted.stdout)
+            verify_sig = subprocess.run(
+                [ucert, "-V", "-m", str(message), "-c", str(cert), "-P", str(trust_dir)],
+                capture_output=True, check=False, timeout=30)
+            require(verify_sig.returncode == 0,
                     "firmware signature failed trusted-key verification")
         except (FileNotFoundError, PermissionError, subprocess.TimeoutExpired) as error:
             raise GateError("missing verification tool or verifier failed: " +
