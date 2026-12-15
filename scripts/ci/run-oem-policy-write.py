@@ -25,8 +25,15 @@ def main():
         if rc!=0:raise SystemExit(rc if rc>0 else 2)
         actual=capture(pkg,a.vendor,ROOT)
         assert set(actual["files"])==set(proof["files"]) and len(actual["files"])==109
-        assert {n for n,h in proof["files"].items() if actual["files"][n]!=h}=={"files/www/assets/js/chunk-2d0e1dcc.1a57598e.js","files/www/assets/js/chunk-34050672.a73844bb.js"}
-        assert actual["manifest_sha256"]==proof["manifest_sha256"]
+        assert {n for n,h in proof["files"].items() if actual["files"][n]!=h}=={"development-manifest.json","files/www/assets/js/chunk-2d0e1dcc.1a57598e.js","files/www/assets/js/chunk-34050672.a73844bb.js"}
+        # The only manifest delta is the four added CGI route rewrites.
+        assert proof["manifest_sha256"]=="c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3"
+        assert actual["manifest_sha256"]=="2a399b92993ebc5976078a94b4aa7cd88bf053adaac391267e16d7cc913a1f09"
+        manifest=json.loads((pkg/"development-manifest.json").read_text())
+        assert manifest["transport_patch"]["cgi_routes_rewritten"]==143
+        manifest["transport_patch"]["cgi_routes_rewritten"]=139
+        import hashlib
+        assert hashlib.sha256((json.dumps(manifest,indent=2)+"\n").encode()).hexdigest()==proof["manifest_sha256"]
         candidate=a.out/"candidate-exact-stage.json";candidate.write_text(json.dumps(actual,indent=2)+"\n")
         env["VECI_TEST_OEM_STAGE_PROOF"]=str(candidate)
         rc,raw=bounded_test([sys.executable,"-m","unittest","-v",*IDS],ROOT,env,seconds=100,native=True)
