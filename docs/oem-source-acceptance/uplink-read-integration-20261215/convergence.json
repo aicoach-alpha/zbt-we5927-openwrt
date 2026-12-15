@@ -1,0 +1,63 @@
+{
+  "source_baseline": 119,
+  "source_candidate": 121,
+  "new_operations": [
+    "get_wifi_apclient_config",
+    "get_wifi_apclient_status"
+  ],
+  "baseline_regressions": [],
+  "renewal_valid": 32,
+  "blocked": [
+    "get_acl_rule",
+    "get_acl_status",
+    "get_dmz",
+    "get_fw_setting",
+    "get_l2tp_msg",
+    "get_l2tp_sl_status",
+    "get_l2tp_status",
+    "get_mac_blacklist",
+    "get_mptcp_info",
+    "get_n2n",
+    "get_nat_acceleration",
+    "get_openvpn_status",
+    "get_parents_ctrl_rule",
+    "get_parents_ctrl_status",
+    "get_pptp_msg",
+    "get_pptp_sl_status",
+    "get_pptp_status",
+    "get_redirect_dnat",
+    "online_upgrade_apply",
+    "reset",
+    "setWiFi2",
+    "set_acl_rule",
+    "set_acl_status",
+    "set_dmz",
+    "set_fw_setting",
+    "set_l2tp",
+    "set_mac_blacklist",
+    "set_n2n",
+    "set_nat_acceleration",
+    "set_parents_ctrl_rule",
+    "set_parents_ctrl_status",
+    "set_pptp",
+    "set_redirect_dnat",
+    "set_wifi_apclient",
+    "set_wifi_client",
+    "set_wifi_guest",
+    "sysupgrade_execute"
+  ],
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "release_blockers": 158,
+  "release_gates": [
+    "full_ui_integration",
+    "lte_policy_parity",
+    "native_service_integration",
+    "release_signing_preflight",
+    "security_regression"
+  ],
+  "flash_allowed": false
+}
