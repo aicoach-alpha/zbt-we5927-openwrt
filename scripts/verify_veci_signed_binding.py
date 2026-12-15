@@ -14,6 +14,9 @@ import sys
 import tempfile
 from verify_veci_image import GateError, MTD_MAX, require, verify
 
+MINIMUM_FREE_PARTITION_BYTES = 1048576
+FULL_IMAGE_LIMIT = MTD_MAX - MINIMUM_FREE_PARTITION_BYTES
+
 KEY_NAME = "1d8759d36251c36c"
 KEY_SHA = "ac67651a0f3a55449aea44b76040329d95374e570c0690490d8ce94f2c61d220"
 
@@ -31,8 +34,8 @@ def snapshot(path, limit, digest):
 
 
 def bind_signed(unsigned, unsigned_sha, signed, signed_sha, key, fwtool="fwtool", ucert="ucert"):
-    original = snapshot(unsigned, MTD_MAX, unsigned_sha)
-    returned = snapshot(signed, MTD_MAX, signed_sha)
+    original = snapshot(unsigned, FULL_IMAGE_LIMIT, unsigned_sha)
+    returned = snapshot(signed, FULL_IMAGE_LIMIT, signed_sha)
     public = snapshot(key, 4096, KEY_SHA)
     require(len(returned) > len(original), "signed image must include a certificate trailer")
     with tempfile.TemporaryDirectory(prefix="veci-binding-") as tmp:
@@ -50,6 +53,9 @@ def bind_signed(unsigned, unsigned_sha, signed, signed_sha, key, fwtool="fwtool"
                 "valid signature but signed payload is not the requested unsigned build")
     return {"schema": "veci-exact-signed-binding.v1", "unsigned_sha256": unsigned_sha,
             "signed_sha256": signed_sha, "signed_bytes": len(returned),
+            "firmware_partition_bytes": MTD_MAX,
+            "remaining_partition_bytes": MTD_MAX - len(returned),
+            "minimum_free_partition_reserve_bytes": MINIMUM_FREE_PARTITION_BYTES,
             "trust_fingerprint": KEY_NAME, "signature": "PASS",
             "unsigned_payload_byte_identical": True,
             "hardware_uat": "not_run", "flash_allowed": False}

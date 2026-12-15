@@ -41,3 +41,26 @@ class Binding(unittest.TestCase):
                 b.snapshot(link,10,hashlib.sha256(b"12345").hexdigest())
             with self.assertRaises(b.GateError):
                 b.snapshot(p,4,hashlib.sha256(b"12345").hexdigest())
+
+    def test_signed_trailer_cannot_consume_reserved_headroom(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp);u=d/"u";s=d/"s";k=d/"key"
+            u.write_bytes(b"original");s.write_bytes(b"original+certificate")
+            k.write_bytes(b"public")
+            h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+            with patch.object(b,"FULL_IMAGE_LIMIT",len(u.read_bytes())), patch.object(b,"KEY_SHA",h(k)), patch.object(b,"verify") as verify:
+                with self.assertRaises(b.GateError):
+                    b.bind_signed(u,h(u),s,h(s),k)
+                verify.assert_not_called()
+
+    def test_exact_headroom_boundary_is_not_flash_approval(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp);u=d/"u";s=d/"s";k=d/"key"
+            u.write_bytes(b"original");s.write_bytes(b"original+certificate")
+            k.write_bytes(b"public")
+            h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+            with patch.object(b,"FULL_IMAGE_LIMIT",s.stat().st_size), patch.object(b,"KEY_SHA",h(k)), patch.object(b,"verify",return_value={"signature_against_existing_keys":"PASS"}), patch.object(b.subprocess,"run",return_value=subprocess.CompletedProcess([],0,b"original",b"")):
+                result=b.bind_signed(u,h(u),s,h(s),k)
+            self.assertFalse(result["flash_allowed"])
+            self.assertEqual(result["remaining_partition_bytes"],b.MTD_MAX-s.stat().st_size)
+            self.assertEqual(b.FULL_IMAGE_LIMIT,b.MTD_MAX-1048576)
