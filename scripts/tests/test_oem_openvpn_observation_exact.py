@@ -32,6 +32,15 @@ elif a[:5]==["-t","3","call","service","list"]:
  print(os.environ["SERVICE"])
 else:sys.exit(97)
 ''')
+   cmd("jsonfilter",'''#!/usr/bin/env python3
+import json,sys
+try:
+ assert sys.argv[1:]==["-e","@.access"]
+ value=json.load(sys.stdin)["access"]
+ assert isinstance(value,bool)
+ print(str(value).lower())
+except (ValueError,KeyError,AssertionError,TypeError):sys.exit(1)
+''')
    cmd("uci",'#!/bin/sh\nexit 99\n')
    env=dict(os.environ,PATH=str(d)+":"+str(PREFIX/"bin")+":"+os.environ["PATH"],LD_LIBRARY_PATH=str(PREFIX/"lib"),
      HTTPS="on",REQUEST_METHOD="GET",HTTP_X_OEM_SESSION="a"*32,SERVICE="{}")
@@ -43,7 +52,7 @@ else:sys.exit(97)
     self.assertNotIn("FIXTURE_PRIVATE",body)
     return json.loads(body)
    for inv,flag in (({},"0"),({"openvpn":{"instances":{"lab":{"running":True,"command":["FIXTURE_PRIVATE"]}}}},"1"),({"openvpn":{"instances":{"lab":{"running":False}}}},"0")):
-    v=call(SERVICE=json.dumps(inv));self.assertEqual((v["code"],v["openvpn_status"],v["tunnel_verified"]),("1",flag,"false"))
+    v=call(SERVICE=json.dumps(inv));self.assertEqual(v.get("code"),"1",v);self.assertEqual((v["openvpn_status"],v["tunnel_verified"]),(flag,"false"))
    for inv in ({"openvpn":3},{"openvpn":{"instances":[]}},{"openvpn":{"instances":{"lab":{"running":"1"}}}},{"openvpn":{"instances":{"lab":{}}}}):
     self.assertEqual(call(SERVICE=json.dumps(inv))["code"],"-4")
    for kw in ({"HTTPS":"off"},{"HTTP_X_OEM_SESSION":""},{"DENY":"1"},{"REQUEST_METHOD":"POST"},{"QUERY_STRING":"op=get_openvpn_status&op=get_openvpn_status"}):
