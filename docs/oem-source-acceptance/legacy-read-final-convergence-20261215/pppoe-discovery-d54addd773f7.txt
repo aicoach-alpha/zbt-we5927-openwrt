@@ -1,0 +1,10 @@
+test_discovery_receipts (test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts) ... ok
+test_guest_and_pppoe_pending_receipt (test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt) ... ok
+test_guest_and_pppoe_read_state (test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state) ... ok
+test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok
+test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.037s
+
+OK

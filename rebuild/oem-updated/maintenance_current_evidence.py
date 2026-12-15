@@ -24,12 +24,15 @@ TRANSITIONS={
 }
 # Second exact reviewed staging transition, after isolated Wi-Fi regulatory CI.
 CURRENT_STAGE_PAIRS=(
+    ("d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14","c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e"),
     ("19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5","484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e"),
     ("0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae","484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e"),
     (TRANSITIONS[PROOF][1],TRANSITIONS["rebuild/oem-updated/stage_variant.py"][1]),
     ("bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f","847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7"),
 )
 def transition_matches(old,new,p,h):
+    if p=="rebuild/oem-updated/frontend/tools.js" and h=="06ec7406e61e848fb91695b8b7a9b23398e31c420953a22cba191df3358cad57":
+        return old["source_sha256"][p]==TRANSITIONS[p][0] and (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==("d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14","c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e")
     if p in (PROOF,"rebuild/oem-updated/stage_variant.py"):
         return old["source_sha256"][p]==TRANSITIONS[p][0]
     return (old["source_sha256"][p],h)==TRANSITIONS[p] if p in TRANSITIONS else old["source_sha256"][p]==h

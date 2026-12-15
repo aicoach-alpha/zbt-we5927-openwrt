@@ -1,6 +1,6 @@
 {
   "schema": "oem-lte-view-source-review.v1",
-  "source_base_commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
+  "source_base_commit": "57bfa61e089f9b9218c4ba1c002e4aa7e957e8ed",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_4g": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "set_4g_sim": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
@@ -21,7 +21,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "55eab7505611b0bd03a56db02db4a4e5ed48e772c65087017177a5c592748a46",
-    "rebuild/oem-updated/stage_variant.py": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",
@@ -49,14 +49,14 @@
     "source/we5927-lte/src/we5927-at.c": "9b8c075c7f68a160eccf70ff7b3c7aff3f4a4f1f21917dcd01472c2ca990c469"
   },
   "logs": {
-    "docs/oem-source-acceptance/lte-view-20261201/counter.txt": "06bdca9401283bdfdcd705b58249da069175428a93ebabd366bb42ca2262f94c",
-    "docs/oem-source-acceptance/lte-view-20261201/logs.txt": "0ce1029150d67069ee749c33ee7aa16e69542789f2fba5bf2277841d4023ed25",
-    "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt": "cf95b4f05417186eb78b0c09c2cf09de2a561475f1e43a4fc0f85c40f79d8da8",
-    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "de87c1e0b9fd4b846e9e4f8fb16323b225b2883f8697b3fa2ae4fda435c13356",
-    "docs/oem-source-acceptance/lte-view-20261201/modem.txt": "07998915a19691075337218a55e4f8e5cb23839113f102c2b718e79ef42bf749",
+    "docs/oem-source-acceptance/lte-view-20261201/counter.txt": "4154eae76392c612db8b9c587b86fc658c89296c63b6450f1503945e0918845a",
+    "docs/oem-source-acceptance/lte-view-20261201/logs.txt": "1a4e929a20ad13de67aaa99950c25e055dde83c2c1ef14cc48212ac8aa61bb0d",
+    "docs/oem-source-acceptance/lte-view-20261201/lte-read.txt": "e81241027a9a28d1928e0e2611582f505028229350459814405eca834ddaab17",
+    "docs/oem-source-acceptance/lte-view-20261201/lte-ui.txt": "d199c6ea8daaaf06b9a8bc184f4fb645db3d6342248a813c97fdf7e0550135de",
+    "docs/oem-source-acceptance/lte-view-20261201/modem.txt": "c291bde90e78fbe752eb95d781e22c76131bbfbe3855d2148ff8546ed5087088",
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "fb66ce5373190695fbbfcc9d531c5ea64314d10fe6454a706a72f86edb69a94e",
     "docs/oem-source-acceptance/lte-view-20261201/poll.txt": "2355f489569a84052376b36fd077099fe3d72017892053b899f34e16dd887673",
-    "docs/oem-source-acceptance/lte-view-20261201/signal.txt": "2e816650fef94e4f860411eeea856053d5c186411dae611f51f0666654f3099a",
+    "docs/oem-source-acceptance/lte-view-20261201/signal.txt": "29874b63a9d3a3d0ae7266666ae68c19e780f760ae5c465212c11cc61e5d4154",
     "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "6e7a6f855d957c2d3ecf8a0557f3de5680111c45d633a2b5e175a1d6f9cc2abc",
     "docs/source-acceptance/lte_apn_pin_puk.txt": "faf52e1f0793e39a7141d1b2478e04e69aaa208334428e8f45f03bb9fe5b3de0",
     "docs/source-acceptance/lte_dual_sim_manual.txt": "47e241944210dee1b23a92ae85267f14ac1f61d11dc23bd7cef73916cfb7b4dc",

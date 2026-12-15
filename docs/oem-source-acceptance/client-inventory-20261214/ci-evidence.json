@@ -1,14 +1,14 @@
 {
   "source": {
-    "commit": "d935a9659f32ffe92c122fff4e770d6a19ae08e6",
-    "tree": "da5dfa26cbb284d43426df8ed108df7dc7751abd",
+    "commit": "57bfa61e089f9b9218c4ba1c002e4aa7e957e8ed",
+    "tree": "1168d70f45e8b3bab72e3cc11aedbc03c80f5d43",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "stage": {
     "schema": "oem-exact-combined-stage.v1",
     "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
     "manifest_sha256": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
-    "source_stage_sha256": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "source_stage_sha256": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
     "files": {
       "Makefile": "b5a594eedb6d7c21503dde345e550d462056263d6eb4a5f35949a8b882d44962",
       "development-manifest.json": "c1d23c533a2b90dcf6cee619247a896748031112fb09a23cfe47bac28b8184c3",
@@ -111,11 +111,11 @@
       "files/www/oem-tools/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
       "files/www/oem-tools/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
       "files/www/oem-tools/guest-check.js": "80756b35a41bcdccb6eae1b532ab775e1f4491b275a13c5e652a5eb4345d97d3",
-      "files/www/oem-tools/index.html": "8a1d69986566a8b47f455c99f305b89070ffa32c92a19944d20e840f2519aef8",
+      "files/www/oem-tools/index.html": "94041e554eeaef378a195387d143a6046325f5cd923067dd0f680456cf1a5b2f",
       "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
       "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
       "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-      "files/www/oem-tools/tools.js": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+      "files/www/oem-tools/tools.js": "06ec7406e61e848fb91695b8b7a9b23398e31c420953a22cba191df3358cad57",
       "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
       "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
       "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
@@ -133,7 +133,7 @@
     "test_oem_client_logs.ClientLogs.test_client_logs",
     "test_oem_network_reads.NetworkReads.test_arp_lan_only"
   ],
-  "log_sha256": "04e8d0432222292b0b9ec7101fbb1c86f8c78ea6ee70f20d580d4776a2b75857",
+  "log_sha256": "4a4a1d820714fe0fa5883d159039f2242b24e8526f295f8fe3365370eb04e753",
   "passed": true,
   "flash_allowed": false
 }

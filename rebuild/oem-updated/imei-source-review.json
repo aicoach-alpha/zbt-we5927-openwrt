@@ -1,19 +1,19 @@
 {
   "schema": "oem-masked-identity-source-review.v1",
-  "source_base_commit": "67cabb62cbd49abe7bf356b3d05c8e091048688c",
+  "source_base_commit": "57bfa61e089f9b9218c4ba1c002e4aa7e957e8ed",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_imei": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "6743589b885289c96b2ecf43eefc424af6d7773e765e9088e105826a9aaff493",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/imei-20261203/stage-proof.json": "c8fd74b9abc620317c79e23984e2a5c455ad36aa9c74031c4e173d1dcb41601e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/imei-read-method.js": "44a7beed79653f62e96a26d7a5ad592b54e683d80a017f902210dcba98539bfa",
-    "rebuild/oem-updated/stage_variant.py": "a6c4b16dbafbcd25d9e94c9933127be6ef1050dbd4ea27647b28d3452b43caf6",
+    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
     "scripts/tests/test_lte_coldboot_phase.py": "a803550f9b1134aa3ec14387cc99b8cdaaaa5f43cae792d138c504f37b7e134b",
     "scripts/tests/test_lte_recovery_guard.py": "2b12601f2252821afe193bebe98858600ff4ceed365f11cedcfcd4fc7fb2038d",
     "scripts/tests/test_lte_rndis_identity.py": "9ad4841bf6921c609da2a6c8ca36577aa16b5b5acfae73a6ab06d6d6b15c1560",
@@ -25,8 +25,8 @@
     "source/we5927-lte/files/usr/sbin/we5927-lte": "4f033ef240141caf59b42f7847f293a7ee13fd87113d756b9714e2d8543aad10"
   },
   "logs": {
-    "docs/oem-source-acceptance/imei-20261203/masked.txt": "ebab3ab346aa65a6d1436193268af7edd62483ca9fca0d0b958d146d98d4903f",
-    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "8c136ebc4548a8faa6f075f3da618f5752f9e4ad6dfac58291c308798ad1bedb",
+    "docs/oem-source-acceptance/imei-20261203/masked.txt": "e81241027a9a28d1928e0e2611582f505028229350459814405eca834ddaab17",
+    "docs/oem-source-acceptance/imei-20261203/privileged.txt": "112c81e174bf5c934acb41964a72c9898b1a057bd06c5b6489eda0ed6df7bf27",
     "docs/oem-source-acceptance/imei-20261203/ui.txt": "826fcddeee03c9d6135f7678c3af3605f29761c1ae8c54353a584ea56a7f7332",
     "docs/source-acceptance/lte_rndis_data.txt": "815f9290d75ae327eeacc1e99409ab7be3404e2eaf29310807cbd5f25530a793"
   },

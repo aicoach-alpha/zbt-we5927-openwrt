@@ -1,0 +1,62 @@
+{
+  "conclusion": "success",
+  "databaseId": 49480548516,
+  "headSha": "68453c0f4698131bf23aca527abc563cc3cfa8b0",
+  "jobs": [
+    {
+      "completedAt": "2026-12-15T06:36:04Z",
+      "conclusion": "success",
+      "databaseId": 152322677063,
+      "name": "ntp-renewal",
+      "startedAt": "2026-12-15T06:35:32Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Verify only exact NTP historical batches",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain only source integration evidence",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49480548516/job/152322677063"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49480548516"
+}
