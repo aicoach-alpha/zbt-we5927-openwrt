@@ -1,0 +1,51 @@
+{
+  "schema": "oem-policy-write-component-evidence.v1",
+  "source": {
+    "commit": "0a32ad49ee831ada02377a01abecf959b419c0b6",
+    "tree": "8f31b5c3075c98a8b4b37bbdee5cfbe15917c0ff",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49522600799,
+  "operations": [
+    "set_acl_rule",
+    "set_acl_status",
+    "set_parents_ctrl_rule",
+    "set_parents_ctrl_status",
+    "set_mac_blacklist",
+    "set_wifi_client",
+    "set_dmz",
+    "set_redirect_dnat"
+  ],
+  "source_sha256": {
+    ".github/workflows/oem-policy-write.yml": "a355cf98acc0f989b2a8666b4f3142ef501d11ac3850cf37ed8783ac8a26d64f",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/forwarding-view.js": "819ea30de53c147983bfa46fcef1b69ff2fa896ea75b15f323306b475af32695",
+    "rebuild/oem-updated/frontend/tools.js": "f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c",
+    "rebuild/oem-updated/stage-modules/retired-mesh.part": "aa67b33eb418f81f1182eed517c702026085a363d34757e45254954d7abb4048",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
+    "scripts/ci/run-oem-policy-write.py": "f9cc00d9bfc9a17c653360c337b4aa9a28b5086b405feaa768dc00feeac15937",
+    "scripts/tests/test_oem_forwarding_write_view.py": "da0a4a887f74fb509a2fc25a5dafe7e974d01a64de0688fa612cec41f5b7102d",
+    "scripts/tests/test_oem_policy_write_exact.py": "4e5281ecadde245f35cb5633f9aa21784f6e64d853f52614594af08eb50c20e0"
+  },
+  "evidence_sha256": {
+    "report.json": "868cd452e947a1003131b8a3266ada9b93c433914685e0063f3cf6226574f398",
+    "ci-run.json": "d71999b9a9d6304e902d84ba9f7aac39c94f2216440e24cbf4ab64cd68a4dc3a",
+    "candidate-exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "c9b16b9e84eed6775cc4cc9aafcf34c6511d243d00e11f39c21a643b2f6191d4",
+    "baseline-exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d"
+  },
+  "changed_assets": [
+    "development-manifest.json",
+    "files/www/assets/js/chunk-2d0e1dcc.1a57598e.js",
+    "files/www/assets/js/chunk-34050672.a73844bb.js"
+  ],
+  "integrated_acceptance_promoted": false,
+  "packet_enforcement": "not_verified",
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "flash_allowed": false
+}
