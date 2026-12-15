@@ -1,0 +1,42 @@
+{
+  "schema": "oem-legacy-write-native-evidence.v1",
+  "source": {
+    "commit": "f01db88d48a71f70e2a243ea8b7c3f06fc00eb92",
+    "tree": "80f78220210ea07b89780ec41dc1398d7014f2e1",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "run": 49484578767,
+  "source_sha256": {
+    ".github/workflows/oem-legacy-write.yml": "cb9b597bdef799b547a3ba84bc8b4d16fff4a721cbf3f30efc828a2990a70bfe",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/tools.js": "06ec7406e61e848fb91695b8b7a9b23398e31c420953a22cba191df3358cad57",
+    "rebuild/oem-updated/stage_variant.py": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "scripts/ci/run-oem-legacy-write.py": "f027cb937efd7fe79d765d1053c7b5eb5339b24261c8e944e4bddc7f545af222",
+    "scripts/tests/test_oem_legacy_write_exact.py": "aa5433016657c644ea7875ceaa7379da020faca5d0ee46828eabc5de5639a806"
+  },
+  "evidence_sha256": {
+    "report.json": "e43674285112f9bfdd53be505af4f8b6602f679f1cdfa58506d200d2b365c96b",
+    "ci-run.json": "328df8e5df441ca1ba6f51160df4f59ad40498be930a53cf19d1e486b45eac41",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "tests.txt": "437170832f41541223ba2c8f02d33166c8f9276a54cad4c56cb6d93c54eadb2f"
+  },
+  "operations": [
+    "set_pptp",
+    "set_l2tp",
+    "set_n2n"
+  ],
+  "scope": "disable existing profile next boot only",
+  "native_test_count": 2,
+  "source_component_verified": true,
+  "integrated_acceptance_promoted": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run",
+  "activation_supported": false,
+  "flash_allowed": false
+}
