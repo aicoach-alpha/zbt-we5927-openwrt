@@ -1,0 +1,44 @@
+{
+  "schema": "veci-full-offline-signing-handoff.v1",
+  "build_ci": 49447181240,
+  "build_commit": "a5f04225a03441ce37ba140f33342d60ef9db5f4",
+  "verification_source_commit": "c0852b61e919c2bd3b626896240395eacafa1787",
+  "unsigned_sha256": "3d2ad8645c7f11760fc0c3090d4f472b6e592d5a68b2a13374bc68319c214287",
+  "unsigned_bytes": 5964066,
+  "firmware_partition_bytes": 7995392,
+  "minimum_reserve_bytes": 1048576,
+  "maximum_signed_bytes": 6946816,
+  "maximum_signature_overhead_bytes": 982750,
+  "metadata": {
+    "metadata_version": "1.1",
+    "compat_version": "1.0",
+    "supported_devices": [
+      "zbtlink,zbt-we5927",
+      "zbt-we5927"
+    ],
+    "version": {
+      "dist": "OpenWrt",
+      "version": "25.12.6",
+      "revision": "r33311-981c978eff",
+      "target": "ramips/mt76x8",
+      "board": "zbtlink_zbt-we5927"
+    }
+  },
+  "artifact_sha256": {
+    "SHA256SUMS": "707c63f954fd1c38274549b4346f7e1f26204a897bd445e61c3dacd48b0ac79b",
+    "OPENWRT_PIN.txt": "67c2714e9f51d57d7731e868aab103368e67b3c3c8e8c96f01fc59a8ed27256c",
+    "ROM_PAYLOADS.json": "7b5f2f1ec5984a0d81e731bf7377c099d1c1de107b4dc904aa3c2e0bee223588",
+    "OPENWRT_METADATA.json": "6e37ae26f24fb6460576f86f9f6dbd43d04b93c5fe939e8a3246e79ed8114a5d",
+    "openwrt-25.12.6-veci-v2-WE5927-2SIM-UNSIGNED.bin": "3d2ad8645c7f11760fc0c3090d4f472b6e592d5a68b2a13374bc68319c214287",
+    "DO_NOT_FLASH.txt": "c3583a0cad7f6002f7d112d8e2fff6fb02d4fefbb4c3e208a45020e4aaf6ad2f",
+    "VERIFICATION_REPORT.json": "2a6b7b77312f98284b428b8bbc3f33eebd56520036d5244c0d2448b09aba381e",
+    "BUILD_PROVENANCE.txt": "90f3e619654785a5828e3a1fd942c6d8fbc34d112e5f2c1329fdaed630b31dd0",
+    "MT7603_ROM_PROVENANCE.json": "5c4c59ca999670d7a4b4d13545cd34bc72e85edeb9b06f0cf664f0fd507dfda6"
+  },
+  "trusted_public_key_fingerprint": "1d8759d36251c36c",
+  "signed_candidate": "not_available",
+  "signer_authorization": "not_verified",
+  "hardware_uat": "not_run",
+  "recovery": "not_verified",
+  "flash_allowed": false
+}

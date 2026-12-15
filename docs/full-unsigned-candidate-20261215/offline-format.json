@@ -1,0 +1,86 @@
+{
+  "schema": "we5927-current-unsigned-offline-format.v1",
+  "build_commit": "a5f04225a03441ce37ba140f33342d60ef9db5f4",
+  "unsigned": {
+    "size_bytes": 5964066,
+    "sha256": "3d2ad8645c7f11760fc0c3090d4f472b6e592d5a68b2a13374bc68319c214287",
+    "uimage": {
+      "magic": "27051956",
+      "payload_bytes": 1959283,
+      "header_crc32": "PASS",
+      "data_crc32": "PASS",
+      "os_arch_type_comp": [
+        5,
+        5,
+        2,
+        3
+      ]
+    },
+    "squashfs": {
+      "offset": 1959347,
+      "major": 4,
+      "minor": 0,
+      "bytes_used": 3948412,
+      "block_size": 1048576
+    },
+    "trailer": {
+      "bytes_after_squashfs": 56307,
+      "class": "UNRECOGNIZED_OR_MIXED_TRAILER",
+      "deadc0de_offsets": [
+        5963776
+      ],
+      "has_openwrt_fwx0_marker": true,
+      "has_ucert_marker": false,
+      "ends_with_deadc0de": false
+    },
+    "within_exact_mtd3_size": true,
+    "image_source_verified_by_sha256": true,
+    "bootloader_http_acceptance": "NOT_VERIFIED",
+    "physical_recovery_test": "NOT_RUN",
+    "rescue_image_approved": false
+  },
+  "stock_reference": {
+    "size_bytes": 7471108,
+    "sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+    "uimage": {
+      "magic": "27051956",
+      "payload_bytes": 1184708,
+      "header_crc32": "PASS",
+      "data_crc32": "PASS",
+      "os_arch_type_comp": [
+        5,
+        5,
+        2,
+        3
+      ]
+    },
+    "squashfs": {
+      "offset": 1184772,
+      "major": 4,
+      "minor": 0,
+      "bytes_used": 6263516,
+      "block_size": 262144
+    },
+    "trailer": {
+      "bytes_after_squashfs": 22820,
+      "class": "OEM_STYLE_DEADC0DE_TERMINATOR",
+      "deadc0de_offsets": [
+        7450624,
+        7454720,
+        7471104
+      ],
+      "has_openwrt_fwx0_marker": false,
+      "has_ucert_marker": false,
+      "ends_with_deadc0de": true
+    },
+    "within_exact_mtd3_size": true,
+    "image_source_verified_by_sha256": true,
+    "bootloader_http_acceptance": "NOT_VERIFIED",
+    "physical_recovery_test": "NOT_RUN",
+    "rescue_image_approved": false
+  },
+  "signed_candidate": "absent",
+  "bootloader_acceptance": "not_verified",
+  "physical_recovery": "not_run",
+  "flash_allowed": false
+}

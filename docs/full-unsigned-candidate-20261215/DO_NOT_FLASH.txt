@@ -1,0 +1,2 @@
+UNSIGNED LABORATORY IMAGE. DO NOT FLASH.
+Hardware UAT, offline signing, router trust anchor, recovery validation still required.
