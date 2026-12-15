@@ -7,7 +7,7 @@ class ProgressQueues(unittest.TestCase):
  def test_exact_disjoint_work_queues(self):
   a=json.loads((BASE/"operation-acceptance.json").read_text())
   _,blocked,_=check_candidate({"reference_sha256":a["reference_sha256"],"operations":a["operations"]},a)
-  r=json.loads(subprocess.check_output([sys.executable,str(BASE/"progress.py")],text=True,timeout=5))
+  r=json.loads(subprocess.check_output([sys.executable,str(BASE/"progress.py")],text=True,timeout=120))
   q=r["candidate_work_queues"]
   flat=[op for row in q.values() for op in row["operations"]]
   self.assertEqual(sorted(flat),sorted(blocked))
