@@ -40,6 +40,7 @@ function clearSession() {
   resetVpn();
   resetSmbStartup();
   resetLegacyVpn();
+  resetLegacyRead();
   resetManualReboot();
   el("reset-result").textContent="";
   el("tunnel-result").textContent="";
@@ -640,6 +641,52 @@ el('tunnel-refresh').onclick=async()=>{
   }finally{b.disabled=false;}
 };
 
+let legacyReadEpoch=0;
+function resetLegacyRead(){
+  ++legacyReadEpoch;
+  el('legacy-read-refresh').disabled=false;
+  el('legacy-read-result').textContent='';
+}
+el('legacy-read-refresh').onclick=async()=>{
+  const token=sid,b=el('legacy-read-refresh'),out=el('legacy-read-result');
+  if(!token||b.disabled)return;
+  const epoch=++legacyReadEpoch; b.disabled=true;out.textContent='';
+  const current=()=>sid===token&&legacyReadEpoch===epoch;
+  const read=op=>oem(op,undefined,token);
+  const unavailable=label=>label+': observation unavailable.';
+  const safeFlag=x=>x==='0'||x==='1';
+  const observe=async proto=>{
+    const label=proto.toUpperCase();
+    try{
+      const [cfg,link,short]=await Promise.all(['msg','status','sl_status'].map(s=>read('get_'+proto+'_'+s)));
+      const flag=link[proto+'_status'];
+      if(cfg.proto!==proto||!safeFlag(cfg.enabled)||cfg.username!==''||cfg.password!==''||!safeFlag(flag)||short[proto+'_status']!==flag)throw Error('Invalid observation');
+      const vals=['uptime','rx','tx'].map(k=>link[proto+'_'+k]);
+      if(flag==='1'&&!vals.every(x=>typeof x==='string'&&/^[0-9]{1,20}$/.test(x)))throw Error('Invalid counters');
+      if(flag==='0'&&vals.some(x=>x!==''))throw Error('Stale counters');
+      return label+': startup '+(cfg.enabled==='1'?'enabled':'disabled')+'; IPv4 link '+(flag==='1'?'observed':'not observed')+'; tunnel not verified.';
+    }catch(e){return unavailable(label);}
+  };
+  const n2n=async()=>{
+    try{
+      const x=await read('get_n2n');
+      if(!Number.isInteger(x.profile_count)||x.profile_count<0||x.profile_count>8||x.configuration_supported!=='0'||!Array.isArray(x.data)||x.data.length!==x.profile_count||x.data.some(r=>!r||r.key!==''||r.subnet_name!==''))throw Error('Invalid inventory');
+      return 'N2N: '+x.profile_count+' profile(s); tunnel not verified.';
+    }catch(e){return unavailable('N2N');}
+  };
+  const mptcp=async()=>{
+    try{
+      const x=await read('get_mptcp_info');
+      const expected={unavailable:'',disabled:'0',enabled:'1'};
+      if(!Object.prototype.hasOwnProperty.call(expected,x.state)||x.kernel_enabled!==expected[x.state]||x.aggregation_verified!=='false'||x.configuration_supported!=='0')throw Error('Invalid capability');
+      return 'MPTCP: kernel '+x.state+'; aggregation not verified.';
+    }catch(e){return unavailable('MPTCP');}
+  };
+  try{
+    const rows=await Promise.all([observe('pptp'),observe('l2tp'),n2n(),mptcp()]);
+    if(current())out.textContent=rows.join('\n');
+  }finally{if(current())b.disabled=false;}
+};
 el('mesh-refresh').onclick=async()=>{
   const token=sid,b=el('mesh-refresh');if(!token||b.disabled)return;
   b.disabled=true;el('mesh-result').textContent='';
