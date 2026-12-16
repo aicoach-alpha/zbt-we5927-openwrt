@@ -16,6 +16,7 @@ from policy_read_review import OPS as POLICY_READ_OPS, review_valid as policy_re
 from legacy_write_review import OPS as LEGACY_WRITE_OPS, review_valid as legacy_write_review_valid
 from policy_write_review import OPS as POLICY_WRITE_OPS, review_valid as policy_write_review_valid
 from wifi_write_review import OPS as WIFI_WRITE_OPS, review_valid as wifi_write_review_valid
+from release_maintenance_review import OPS as RELEASE_MAINTENANCE_OPS, review_valid as release_maintenance_review_valid
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -1722,6 +1723,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or dhcp_reservation_review_valid(op, row, manifest["reference_sha256"], root)
                              or route_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or maintenance_review_valid(op, row, manifest["reference_sha256"], root)
+                             or release_maintenance_review_valid(op, row, manifest["reference_sha256"], root)
                              or route_write_review_valid(op, row, manifest["reference_sha256"], root)
                              or backup_export_review_valid(op, row, manifest["reference_sha256"], root)
                              or power_review_valid(op, row, manifest["reference_sha256"], root)
@@ -1774,6 +1776,7 @@ def main():
         current_ops.update(LEGACY_WRITE_OPS)
         current_ops.update(POLICY_WRITE_OPS)
         current_ops.update(WIFI_WRITE_OPS)
+        current_ops.update(RELEASE_MAINTENANCE_OPS)
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())

@@ -686,9 +686,13 @@
       "candidate_review": "oem-retired-actions-source-review.v1"
     },
     "online_upgrade_apply": {
-      "state": "UNIMPLEMENTED",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked",
-      "limitations": "Installation locked. Shared manual/OTA receipt and pending-reboot interlock fixtures passed with mock installer. Actual signed apply and release acceptance remain UNIMPLEMENTED."
+      "state": "SOURCE_COMPLETE",
+      "provider": "OEM release-gated maintenance CGI",
+      "replacement_route": "POST /cgi-bin/oem-maintenance?ota-apply",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "candidate_review": "oem-release-maintenance-source-review.v1",
+      "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
     "online_upgrade_check": {
       "state": "SOURCE_COMPLETE",
@@ -739,9 +743,13 @@
       "source_review": "Exact vendor component replacement, negative fixture and read-only native contract verified. No physical or browser acceptance."
     },
     "reset": {
-      "state": "UNIMPLEMENTED",
-      "evidence": "veci.v2.system:resetReadiness; scripts/tests/test_oem_manual_reboot.py#ManualReboot.test_factory_reset_readiness_never_authorizes_reset",
-      "limitations": "Read-only readiness implemented; actual factory reset remains locked and UNIMPLEMENTED until defaults/recovery acceptance."
+      "state": "SOURCE_COMPLETE",
+      "provider": "OEM release-gated maintenance CGI",
+      "replacement_route": "POST /cgi-bin/oem-maintenance?reset",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "candidate_review": "oem-release-maintenance-source-review.v1",
+      "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
     "search_ctcode_and_channals": {
       "state": "SOURCE_COMPLETE",
@@ -1134,9 +1142,13 @@
       "source_review": "Exact shared UI/CGI staging and six isolated native source tests, including file/session binding and single-flight. Actual restore and browser/release acceptance not granted."
     },
     "sysupgrade_execute": {
-      "state": "UNIMPLEMENTED",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_smb_legacy_editor_and_firmware_apply_locked",
-      "limitations": "Installation locked. Shared manual/OTA receipt and pending-reboot interlock fixtures passed with mock installer. Actual signed apply and release acceptance remain UNIMPLEMENTED."
+      "state": "SOURCE_COMPLETE",
+      "provider": "OEM release-gated maintenance CGI",
+      "replacement_route": "POST /cgi-bin/oem-maintenance?manual-apply",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "candidate_review": "oem-release-maintenance-source-review.v1",
+      "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
     "sysupgrade_upload_file": {
       "state": "SOURCE_COMPLETE",
