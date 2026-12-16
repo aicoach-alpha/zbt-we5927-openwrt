@@ -21,7 +21,10 @@ def historical(root,proof=None):
         if proof is not None and proof!=current:return None
         if sha(safe_file(root,RECEIPT))!=RECEIPT_SHA:return None
         r=read(root,RECEIPT);old=read(root,BASE+"baseline-exact-stage.json");new=read(root,BASE+"candidate-exact-stage.json")
-        if current!=new or r["schema"]!="oem-policy-write-component-evidence.v1" or set(r["operations"])!=OPS or set(r["changed_assets"])!=ASSETS:return None
+        if current!=new:
+            from maintenance_stage_transition import predecessor
+            if predecessor(root,current)!=new:return None
+        if r["schema"]!="oem-policy-write-component-evidence.v1" or set(r["operations"])!=OPS or set(r["changed_assets"])!=ASSETS:return None
         if r["flash_allowed"] is not False or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["packet_enforcement"]!="not_verified":return None
         if any(sha(safe_file(root,n))!=h for n,h in r["source_sha256"].items() if n!=PROOF):return None
         if any(sha(safe_file(root,BASE+n))!=h for n,h in r["evidence_sha256"].items()):return None
