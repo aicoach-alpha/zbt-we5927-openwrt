@@ -864,7 +864,10 @@ el('reset-check').onclick=async()=>{
   b.disabled=true;el('reset-result').textContent='';
   try{
     const x=await rpc('veci.v2.system','resetReadiness',{},token);
-    if(!x.ok||x.reset_allowed!==false)throw Error('Unexpected reset policy');
+    const flags=['factoryreset_available','writable_jffs2_overlay','expected_firmware_size','maintenance_idle'];
+    if(!x||x.ok!==true||x.reset_allowed!==false||flags.some(key=>typeof x[key]!=='boolean')){
+      throw Error('Unexpected reset policy');
+    }
     if(sid===token)el('reset-result').textContent=[
       'Factory reset utility: '+(x.factoryreset_available?'present':'unavailable'),
       'Writable JFFS2 overlay: '+(x.writable_jffs2_overlay?'observed':'not verified'),
