@@ -1,0 +1,66 @@
+name: OEM real historical signed maintenance crypto
+on:
+  push:
+    branches: [review/oem-integrated-execution-20261216]
+    paths:
+      - ".github/workflows/oem-release-maintenance-crypto.yml"
+      - "scripts/ci/provision-host-firmware-crypto.sh"
+      - "scripts/tests/test_oem_release_maintenance_crypto.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-crypto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare exact pinned host-only crypto
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq build-essential cmake pkg-config libjson-c-dev busybox
+          bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/native"
+          source "$RUNNER_TEMP/native/native-test-env.sh"
+          bash scripts/ci/provision-host-firmware-crypto.sh "$RUNNER_TEMP/crypto" "$VECI_LIBUBOX_PREFIX"
+      - name: Retrieve withdrawn test-only signed fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download veci-v3-we5927-f62bed7b-signed-lab --pattern VeCI-v2-WE5927-2SIM-f62bed7b-SIGNED-CANDIDATE-DO-NOT-FLASH.bin --dir "$RUNNER_TEMP"
+          image="$RUNNER_TEMP/VeCI-v2-WE5927-2SIM-f62bed7b-SIGNED-CANDIDATE-DO-NOT-FLASH.bin"
+          test "$(stat -c %s "$image")" = 5899090
+          echo "c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b  $image" | sha256sum -c -
+      - name: Verify real signature through both release paths and verify-only
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/native/native-test-env.sh"
+          export PYTHONPATH="$PWD/scripts/tests:$PWD/rebuild/oem-updated"
+          export VECI_TEST_SIGNED_IMAGE="$RUNNER_TEMP/VeCI-v2-WE5927-2SIM-f62bed7b-SIGNED-CANDIDATE-DO-NOT-FLASH.bin"
+          export VECI_TEST_PUBLIC_KEY="$PWD/rebuild/veci-v2/trust/1d8759d36251c36c"
+          mkdir -m 700 "$RUNNER_TEMP/evidence"
+          cp "$RUNNER_TEMP/crypto/"{source-commits.txt,host-tools-sha256.txt} "$RUNNER_TEMP/evidence/"
+          python3 -m unittest -v test_oem_release_maintenance_crypto.ReleaseMaintenanceCrypto.test_signed_manual_and_ota_with_mock_installer test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials 2>&1 | tee "$RUNNER_TEMP/evidence/tests.txt"
+          grep -Fx 'REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN' "$RUNNER_TEMP/evidence/tests.txt"
+          grep -F 'REAL_SIGNED_UPLOAD_CRYPTO=PASS;' "$RUNNER_TEMP/evidence/tests.txt"
+          python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"evidence"
+          report={"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"source_tree":subprocess.check_output(["git","rev-parse","HEAD^{tree}"],text=True).strip(),"fixture_sha256":"c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b","logs":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in out.iterdir()},"real_crypto":True,"installer":"mock_only","hardware_uat":"not_run","flash_allowed":False}
+          (out/"report.json").write_text(json.dumps(report,indent=2)+"\n")
+          PY
+      - name: Retain logs only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oem-real-crypto-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: warn
+          retention-days: 30
