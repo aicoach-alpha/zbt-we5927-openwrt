@@ -1,4 +1,5 @@
 """Exercise manual and OTA receipt binding with a local download and a dummy installer."""
+import fcntl
 import hashlib
 import json
 import os
@@ -17,7 +18,7 @@ class UpgradeReceipt(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             sub = {"/sbin/sysupgrade": "installer", "/usr/libexec/veci2-verify-image": "verify",
-                   "/etc/veci2-update-policy": "policy", "/var/run/veci2-upgrade.receipt": "receipt", "/var/run/veci2-reboot-requested": "reboot-pending"}
+                   "/etc/veci2-update-policy": "policy", "/var/run/veci2-upgrade.receipt": "receipt", "/var/run/veci2-reboot-requested": "reboot-pending", "/var/run/veci2-restore.action.lock": "restore.lock"}
             code = CGI.read_text()
             for real, fake in sub.items():
                 code = code.replace(real, str(root / fake))
@@ -50,6 +51,10 @@ class UpgradeReceipt(unittest.TestCase):
             (root / "reboot-pending").unlink()
             for verify, apply in (("", "apply"), ("stable", "stable-apply")):
                 ticket = request(verify)["ticket"]
+                with (root / "restore.lock").open("w") as held:
+                    fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self.assertEqual(request(apply, ticket)["error"], "maintenance_busy")
+                    self.assertFalse(marker.exists())
                 rejected = "verification_expired_or_replaced"
                 if verify:
                     self.assertEqual(request(apply, ticket, tag="rc2")["error"], rejected)

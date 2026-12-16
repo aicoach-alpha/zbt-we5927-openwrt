@@ -142,7 +142,12 @@ reset_readiness() {
   tool=0; overlay=0; layout=0; idle=0
   [ ! -x /sbin/factoryreset ] || tool=1
   if awk '$2=="/overlay" && $3=="jffs2" && $4 ~ /(^|,)rw(,|$)/ {ok=1} END{exit !ok}' /proc/mounts; then overlay=1; fi
-  if awk '$2=="007a0000" && $4=="\"firmware\"" {ok=1} END{exit !ok}' /proc/mtd; then layout=1; fi
+  # Use the same unique, exact-size and erase-block predicate as the image verifier.
+  if awk '$4=="\"firmware\"" {
+    count++
+    if (NF == 4 && $1 ~ /^mtd[0-9]+:$/ && tolower($2) == "007a0000" &&
+        $3 == "00010000") compatible++
+  } END{exit !(count == 1 && compatible == 1)}' /proc/mtd; then layout=1; fi
   if [ ! -e /var/run/veci2-reboot-requested ] && [ ! -L /var/run/veci2-reboot-requested ] && (reboot_locks); then idle=1; fi
   json_init; json_add_boolean ok 1
   json_add_boolean factoryreset_available "$tool"; json_add_boolean writable_jffs2_overlay "$overlay"

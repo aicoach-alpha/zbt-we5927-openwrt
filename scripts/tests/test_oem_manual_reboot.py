@@ -78,3 +78,21 @@ json_dump() { :; }
             self.assertIn(field,r.stdout)
         self.assertIn("eligible=0",self.run_rpc("rebootStatus").stdout)
         self.assertFalse((self.d/"calls").exists())
+
+
+    def test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout(self):
+        valid = 'mtd3: 007a0000 00010000 "firmware"\n'
+        for layout in (valid + valid.replace("mtd3", "mtd4"),
+                       valid.replace("00010000", "00020000"),
+                       valid.replace("mtd3", "fake"),
+                       valid.replace("007a0000", "007b0000")):
+            with self.subTest(layout=layout):
+                (self.d/"mtd").write_text(layout)
+                result=self.run_rpc("resetReadiness")
+                self.assertIn("expected_firmware_size=0",result.stdout)
+                self.assertIn("reset_allowed=0",result.stdout)
+                self.assertFalse((self.d/"calls").exists())
+        (self.d/"mtd").write_text(valid.replace("mtd3","mtd12"))
+        result=self.run_rpc("resetReadiness")
+        self.assertIn("expected_firmware_size=1",result.stdout)
+        self.assertIn("reset_allowed=0",result.stdout)
