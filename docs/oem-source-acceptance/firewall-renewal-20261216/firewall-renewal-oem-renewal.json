@@ -1,0 +1,271 @@
+{
+  "source": {
+    "commit": "4fbc96786dc8292eac2ea17d45a5c167dcfcec59",
+    "tree": "2df0241c03683c5efd46cada66ff6c176508302a",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "scopes": {
+    "tunnel-inventory": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "disk-read": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "mesh-read": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "route-read": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "imei": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "wan-read": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "smb-inventory": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "dashboard-current": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "pppoe-status": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "ttl": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "smb-disable": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "ntp": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "power": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "firewall-defaults": {
+      "status": "all_batches_pass",
+      "batches": {
+        "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": {
+          "status": "passed",
+          "ids": [
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_cidr_destination_overlap_and_ownership",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_foreign_rule_extra_conditions_are_not_overwritten",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_invalid_inputs_leave_real_uci_byte_unchanged",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_native_defaults_and_software_offload",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_native_dmz_requires_confirmation_and_rolls_back_reload_failure",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_native_mac_list_acl_and_parent_lifecycle",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_real_forward_crud_native_uci_and_owned_rule_deletion",
+            "test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_ttl_state_and_rollback",
+            "test_owner_firewall_source.FirewallOwnerSource.test_denies_other_methods",
+            "test_owner_firewall_source.FirewallOwnerSource.test_method_schema",
+            "test_owner_firewall_source.FirewallOwnerSource.test_never_loosens_wan_policy",
+            "test_owner_firewall_source.FirewallOwnerSource.test_syntax",
+            "test_owner_firewall_source.FirewallOwnerSource.test_wan_policy_and_rollback"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/3699ed4bcdfe7dc1562573406c641f9c4aa4888aa040a4aed724cbe496955fc3"
+        },
+        "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_firewall_inventory.FirewallInventory.test_snapshot",
+            "test_oem_policy_reads.PolicyReads.test_policy_and_route"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/b3e20ac9d767099c7167020aa8d52cddac8c0f521555754b2e08849a089e9c08"
+        },
+        "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed",
+            "test_oem_firewall_defaults_view.FirewallDefaultsView.test_exact_staged_firewall_components"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/997bf6eb9f553ce1dc9e2c0b42257aa84be20aa89c128e60650e51acf94fae90"
+        },
+        "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_firewall_writes.FirewallWrites.test_firewall_writes_and_response_checks"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/f339c0d2761e378efe5ed7ce5fbd39505753628ddbc4769a843b1e78ab24209e"
+        }
+      },
+      "source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/backend/read-only-adapter.sh",
+        "rebuild/oem-updated/stage_variant.py"
+      ],
+      "reason": null
+    },
+    "watchdog": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "dhcp-reservation": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "route-write": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "mandatory-read": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "lte-view": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "optional-write": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "pppoe-action": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "pppoe-discovery": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "wan-write": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "firmware-traffic": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "monitor": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "board-guest": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "optional": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "backup-export": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "restore": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "diagnostics": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "session": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "survey": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "maintenance": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "local-ui": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    },
+    "retired-actions": {
+      "status": "already_valid",
+      "batches": {},
+      "source_drift": [],
+      "reason": null
+    }
+  },
+  "executed_batches": 4,
+  "reused_batches": 0,
+  "acceptance_modified": false,
+  "flash_allowed": false
+}

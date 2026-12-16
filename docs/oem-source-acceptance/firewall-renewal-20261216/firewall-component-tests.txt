@@ -1,0 +1,13 @@
+/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt/scripts/tests/test_oem_policy_write_exact.py:21: SyntaxWarning: invalid escape sequence '\.'
+  cmd("jsonfilter",'''#!/usr/bin/env python3
+test_defaults_and_offload_through_exact_gateway (test_oem_firewall_defaults_exact.FirewallDefaultsExact.test_defaults_and_offload_through_exact_gateway) ... ok
+test_firewall_default_gateway_denials (test_oem_firewall_defaults_exact.FirewallDefaultsExact.test_firewall_default_gateway_denials) ... ok
+test_both_native_views_and_fail_closed (test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed) ... ok
+test_exact_staged_firewall_components (test_oem_firewall_defaults_view.FirewallDefaultsView.test_exact_staged_firewall_components) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.157s
+
+OK
+EXACT_FIREWALL_DEFAULTS=4/4; NATIVE_UCI_ROLLBACK=PASS; WAN_POLICY_PRESERVED=PASS; RUNTIME_NOT_VERIFIED
+EXACT_FIREWALL_DEFAULTS_AUTH=PASS; NO_LIVE_ROUTER=YES

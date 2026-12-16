@@ -1,0 +1,18 @@
+{
+  "source_commit": "4fbc96786dc8292eac2ea17d45a5c167dcfcec59",
+  "source_accepted": 155,
+  "remaining": [
+    "online_upgrade_apply",
+    "reset",
+    "sysupgrade_execute"
+  ],
+  "candidate_gates": [
+    "required_features_implemented",
+    "security_and_rollback_reviewed",
+    "unsupported_ui_handled"
+  ],
+  "valid_scopes": 35,
+  "release_blockers": 158,
+  "regressed": [],
+  "flash_allowed": false
+}
