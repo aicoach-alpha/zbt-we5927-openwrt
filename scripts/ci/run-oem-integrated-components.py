@@ -21,6 +21,10 @@ def main():
         (a.out/"stage.txt").write_text(raw)
         if rc:raise SystemExit(2)
         assert capture(pkg,a.vendor,ROOT)==proof
+        # Every native component must use the exact freshly checked stage.
+        env["VECI_TEST_OEM_STAGE_PROOF"]=str(ROOT/PROOF)
+        assert Path(env["VECI_LIBUBOX_PREFIX"],"bin/jshn").is_file()
+        assert Path(env["VECI_HOST_UCI"]).is_file()
         for name in GROUPS[a.lane]:
             ids=PASSWORD_IDS if name=="password" else importlib.import_module(name+"_review").IDS
             rc,raw=bounded_test([sys.executable,"-m","unittest","-v",*ids],ROOT,env,seconds=120,native=True)

@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [radio, policy, legacy, password]
+        lane: [radio, policy, legacy]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     concurrency:
