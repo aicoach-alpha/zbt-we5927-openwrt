@@ -34,7 +34,7 @@ LEGACY_ONLY={
     "retired-actions":(Scope("retired-actions",tuple(sorted(REVIEWED_RETIRED_OPS)),()),
                        {op:"SOURCE_DISABLED_REVIEWED" for op in REVIEWED_RETIRED_OPS},retired_review_valid),
 }
-RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","route-write","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance","board-guest","firmware-traffic","diagnostics"} | {"ntp"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
+RENEWABLE=set(ELIGIBLE) | {"optional","mandatory-read","dhcp-reservation","route-write","lte-view","optional-write","power","watchdog","smb-disable","backup-export","restore","session","ttl","survey","maintenance","board-guest","firmware-traffic","diagnostics"} | {"ntp","firewall-defaults"} | set(LEGACY_ONLY) | set(STRICT_NETWORK)
 # Exact historical abbreviated output; the named test is now executed with -v.
 ABBREVIATED_LOGS={
     ("diagnostics","docs/oem-source-acceptance/diagnostics-20261209/ui.txt"):("0b78c563d6a42187734b117d61cda4706498b32b6f4c2dd015f9c262adc55de2",["test_oem_diagnostics_ui_exact.DiagnosticsUiExact.test_original_six_node_cases"]),

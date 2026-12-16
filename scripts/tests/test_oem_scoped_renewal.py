@@ -167,7 +167,7 @@ class ScopedRenewal(unittest.TestCase):
         self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1]),REVIEWED_RETIRED_OPS)
         self.assertEqual(set(r.LEGACY_ONLY["retired-actions"][1].values()),{"SOURCE_DISABLED_REVIEWED"})
         self.assertIn("local-ui",r.RENEWABLE)
-        self.assertNotIn("firewall-defaults",r.RENEWABLE)
+        self.assertIn("firewall-defaults",r.RENEWABLE)
         self.assertIn("session",r.RENEWABLE)
         self.assertIn("maintenance",r.RENEWABLE)
         self.assertIn("pppoe-action",r.RENEWABLE)
@@ -190,7 +190,25 @@ class ScopedRenewal(unittest.TestCase):
         self.assertIn("--all-registered",commands[0])
         self.assertNotIn("--scopes",commands[0])
         self.assertTrue({"session","backup-export","restore"}<=r.RENEWABLE)
-        self.assertNotIn("firewall-defaults",r.RENEWABLE)
+        self.assertIn("firewall-defaults",r.RENEWABLE)
+
+    def test_firewall_renewal_requires_all_original_batches_without_promotion(self):
+        from scoped_stage_receipt import FIREWALL_DEFAULTS
+        from passive_stage_replay import ELIGIBLE
+        from unittest.mock import patch
+        import json
+        root=Path(__file__).resolve().parents[2]
+        self.assertNotIn("firewall-defaults",ELIGIBLE)
+        self.assertNotIn("firewall-defaults",r.LEGACY_ONLY)
+        registry=root/"rebuild/oem-updated/operation-acceptance.json"
+        before=registry.read_bytes()
+        with patch.object(r,"valid",return_value=False):
+            row=r.plan_scope(root,FIREWALL_DEFAULTS)
+        self.assertEqual(row["status"],"pending")
+        self.assertEqual(len(row["batches"]),4)
+        self.assertEqual(sum(len(b["ids"]) for b in row["batches"].values()),19)
+        self.assertEqual(registry.read_bytes(),before)
+        self.assertTrue(all(json.loads(before)["operations"][op]["state"]=="SOURCE_COMPLETE" for op in FIREWALL_DEFAULTS.operations))
 
     def test_ntp_renewal_requires_all_original_batches(self):
         from scoped_stage_receipt import NTP
