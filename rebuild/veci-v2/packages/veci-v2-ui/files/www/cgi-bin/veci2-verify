@@ -38,6 +38,12 @@ authorize
 digest=$(dd bs=1 count=64 2>/dev/null)
 case "$digest" in ''|*[!0-9a-f]*) bad ;; esac
 [ "${#digest}" -eq 64 ] || bad
+# OEM release transport pins the authenticated session and approved digest.
+if [ -n "${VECI_OEM_RELEASE_SHA256:-}" ]; then
+  [ "${VECI_OEM_VERIFY_ONLY:-1}" = 0 ] &&
+    [ "$digest" = "$VECI_OEM_RELEASE_SHA256" ] &&
+    [ "$session" = "${VECI_OEM_RELEASE_SESSION:-}" ] || deny
+fi
 if [ "$operation" = apply ]; then
   ticket=$(dd bs=1 count=64 2>/dev/null)
   case "$ticket" in ''|*[!0-9a-f]*) bad ;; esac
@@ -53,8 +59,15 @@ if [ "$ota" = true ]; then
   for part in "$tag" "$asset"; do
     case "$part" in ''|.*|*[!A-Za-z0-9._-]*) bad ;; esac
   done
+  if [ -n "${VECI_OEM_RELEASE_SHA256:-}" ]; then
+    [ "$tag" = "${VECI_OEM_RELEASE_TAG:-}" ] &&
+      [ "$asset" = "${VECI_OEM_RELEASE_ASSET:-}" ] || deny
+  fi
 else
   size=$((length - header))
+fi
+if [ -n "${VECI_OEM_RELEASE_SHA256:-}" ]; then
+  [ "$size" = "${VECI_OEM_RELEASE_SIZE:-}" ] || deny
 fi
 verify=/usr/libexec/veci2-verify-image
 exec 9<"$verify"

@@ -21,6 +21,7 @@ async function rpc(object, method, args = {}, token = sid, durationMs = 12000) {
 }
 function clearSession() {
   sid = '';
+  globalThis.OemReleaseMaintenance?.reset?.();
   globalThis.VeciSmsCenter.logout();
   globalThis.VeciDnsSettings.logout();
   el('tools').hidden = true;
