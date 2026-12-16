@@ -1,7 +1,7 @@
 name: OEM release maintenance staged execution evidence
 on:
   push:
-    branches: [review/oem-release-maintenance-execution-20261216]
+    branches: [review/oem-release-maintenance-execution-20261216, review/oem-integrated-execution-20261216]
     paths:
       - ".github/workflows/oem-release-maintenance-execution.yml"
       - "scripts/ci/run-oem-release-maintenance.py"
