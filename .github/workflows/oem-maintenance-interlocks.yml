@@ -1,5 +1,10 @@
 name: OEM maintenance exact interlock evidence
 on:
+  push:
+    branches: [review/oem-maintenance-interlocks-20261216]
+    paths:
+      - ".github/workflows/oem-maintenance-interlocks.yml"
+      - "scripts/ci/run-oem-maintenance-interlocks.py"
   workflow_dispatch:
 permissions:
   contents: read
