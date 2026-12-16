@@ -46,6 +46,7 @@ ABBREVIATED_LOGS={
 SUPPLEMENTAL_SOURCES={
     ("diagnostics","scripts/tests/test_oem_diagnostics_ui_exact.py"):"2c0b8c182f082a3d1a78946b780852b50fe3c93a08aacb93574b68d3ad3e1079",
     ("maintenance","scripts/tests/test_oem_maintenance_upload_boundary.py"):"0ab60fd40840ed843c9f2c23330700a1e78614634627ec9d04e669a964276f72",
+    ("maintenance","scripts/tests/test_veci_upgrade_receipt.py"):"8209c5e84d45313f08c0058e2722a8eae6504cffff265b53d0e2795588ccb9e1",
     ("survey","scripts/tests/test_oem_survey_exact_stage.py"):"6deb79c12f19c58a35f404ea49f2f4a583117a9eebb02295a0e4e776e34902f6",
     ("local-ui","scripts/tests/test_oem_staged_local_language.py"):"c3f3ec9c5d46e46b6a0162081390d6aacf90fe8452d96149a35054377e1dda27",
 }
@@ -61,11 +62,23 @@ TEST_TRANSITIONS={
         "08f09f059b47994642c62775553b77163c7ee9e24f0dd44d20aded695c7ce986",
         "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959"),
     ("maintenance","scripts/tests/test_oem_maintenance_staged.py"):MAINT_TRANSITIONS["scripts/tests/test_oem_maintenance_staged.py"],
+    # Exact tested interlock changes: keep all historical IDs and add the
+    # additional reset-layout and apply/restore conflict regression cases.
+    ("maintenance","scripts/tests/test_oem_manual_reboot.py"):(
+        "6e25c8674d7a44c75736cc85ae85db4a33a5a93a0c6194b08438ad0f138e0140",
+        "1d50e92d811db28874bfccb1da3488534a14747b1ad687ec068a47552b7a1787"),
+    ("maintenance","scripts/tests/test_veci_update_policy.py"):(
+        "d989fb51592d63731d0b7c3eecd9a51e099385339da91894d2b05c0c5f401db6",
+        "2c04d104758d08a4bbd1f2bad41c37f88d25ee4bedc5079c8774e6fcf8e1b911"),
+
     ("optional","scripts/tests/test_oem_optional_reads.py"):(
         "e82f0f994dfe7f6546fff1c365930b350fc6dd04c85a39c6d6c3f75ae624026d",
         "ed91df9e92de711155b3b4d1cb36bf1b7bbadf90ee45095b8bdbb1eede962ac1"),
 }
-EXTRA_BATCHES={"maintenance":{MAINT_EXTRA:[MOCK_ID]},"optional":{"additional/openvpn-observation.txt":[
+EXTRA_BATCHES={"maintenance":{MAINT_EXTRA:[MOCK_ID],
+    "additional/maintenance-interlocks.txt":[
+        "test_oem_manual_reboot.ManualReboot.test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout",
+        "test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity"]},"optional":{"additional/openvpn-observation.txt":[
     "test_oem_optional_reads.OptionalReads.test_openvpn"]},
     "local-ui":{"additional/staged-local-language.txt":[
         "test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_local_preferences_and_no_legacy_requests"]}}
