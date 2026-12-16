@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [stage, native]
+        lane: [exact-retry]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     concurrency:

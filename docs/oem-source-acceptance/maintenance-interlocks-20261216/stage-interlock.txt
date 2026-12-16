@@ -1,0 +1,16 @@
+test_confirm_stale_and_duplicate (test_oem_manual_reboot.ManualReboot.test_confirm_stale_and_duplicate) ... ok
+test_maintenance_lock_and_uncertain_result (test_oem_manual_reboot.ManualReboot.test_maintenance_lock_and_uncertain_result) ... ok
+test_factory_reset_readiness_never_authorizes_reset (test_oem_manual_reboot.ManualReboot.test_factory_reset_readiness_never_authorizes_reset) ... ok
+test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout (test_oem_manual_reboot.ManualReboot.test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout) ... ok
+test_manual_and_release_identity (test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity) ... ok
+test_saved_policy_controls_both_apply_paths (test_veci_update_policy.PolicyTest.test_saved_policy_controls_both_apply_paths) ... ok
+test_positive_verify_only_and_denials (test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials) ... ok
+test_smb_legacy_editor_and_firmware_apply_locked (test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked) ... ok
+test_exact_staged_maintenance_contracts (test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 4.718s
+
+OK
+FIXTURE_UPLOAD_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN
+EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN

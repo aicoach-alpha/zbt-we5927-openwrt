@@ -15,10 +15,10 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--vendor",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--lane",choices=("stage","native"),required=True)
+    p.add_argument("--lane",choices=("stage","native","exact-retry"),required=True)
     a=p.parse_args();a.out.mkdir(mode=0o700)
     source=snapshot(ROOT)
-    baseline=json.loads((ROOT/PROOF).read_text())
+    baseline=json.loads((ROOT/"docs/oem-source-acceptance/maintenance-interlocks-20261216/baseline-stage.json").read_text())
     assert assemble(ROOT/MODULES)==(ROOT/STAGER).read_bytes()
     assert Path(os.environ["VECI_LIBUBOX_PREFIX"],"bin/jshn").is_file()
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1")
@@ -34,6 +34,10 @@ def main():
             "test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials",
             "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked",
             "test_oem_maintenance_staged.MaintenanceStage.test_exact_staged_maintenance_contracts"]
+    elif a.lane=="exact-retry":
+        batches["exact-retry"]=["test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure",
+                                "test_oem_ntp_view.NtpView.test_exact_staged_component",
+                                "test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary"]
     else:
         planned=plan(ROOT,SCOPES)
         for name,scope in planned.items():
@@ -51,6 +55,7 @@ def main():
         delta={n for n in actual["files"] if actual["files"][n]!=baseline["files"][n]}
         assert delta=={SHARED},delta
         assert actual["files"][SHARED]==sha(ROOT/SOURCE)
+        assert actual==json.loads((ROOT/PROOF).read_text())
         assert actual["manifest_sha256"]==baseline["manifest_sha256"]
         assert actual["source_stage_sha256"]==baseline["source_stage_sha256"]
         (a.out/"exact-stage-proposal.json").write_text(json.dumps(actual,indent=2)+"\n")

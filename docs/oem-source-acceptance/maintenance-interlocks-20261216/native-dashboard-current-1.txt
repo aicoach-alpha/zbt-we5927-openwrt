@@ -1,0 +1,18 @@
+test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure) ... FAIL
+test_read_scope_and_gateway (test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway) ... ok
+test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed) ... ok
+test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
+
+======================================================================
+FAIL: test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt/scripts/tests/test_oem_dashboard_log_current.py", line 12, in test_exact_dashboard_read_and_failure
+    self.assertEqual({f.relative_to(pkg).as_posix():h(f) for f in pkg.rglob("*") if f.is_file()},proof["files"])
+AssertionError: {'development-manifest.json': '2a399b92993e[12328 chars]fa7'} != {'Makefile': 'b5a594eedb6d7c21503dde345e550[12328 chars]53f'}
+Diff is 12821 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.270s
+
+FAILED (failures=1)
