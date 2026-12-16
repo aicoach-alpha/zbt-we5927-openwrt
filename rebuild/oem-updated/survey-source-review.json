@@ -32,7 +32,7 @@
   "logs": {
     "docs/source-acceptance/wifi_survey_channel.txt": "05a7e138946e347805059c51a7e0754af4c5d97aa36d90f21ffdd34d957e819c",
     "docs/oem-source-acceptance/survey-review-20261203/adapter.txt": "e96dfc07eea9797c71ba1a104c087c59a8014c3f27d98b2764f0db624d7b10c3",
-    "docs/oem-source-acceptance/survey-review-20261203/ui.txt": "b506cc99f7921268fa8fa04c14e16dcf64bae12a0e8a947b99f74531b458f053"
+    "docs/oem-source-acceptance/survey-review-20261203/ui.txt": "75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224"
   },
   "scope": "bounded_2g_survey_source_only",
   "browser_uat": "not_run",

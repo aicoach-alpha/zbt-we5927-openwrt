@@ -4,7 +4,7 @@
   "operations": [
     "site_survey"
   ],
-  "legacy_sha256": "e9fa3199d3a16693ace5b025d0ff06c4070315e68b9d88eb3831be2ef77ca53d",
+  "legacy_sha256": "4e85200d3f17e7b19cd7f0a7a5c03feeefdec71d4e64d697d50d4e9d1a1b65fa",
   "adapters": {
     "read": {
       "layout": [
