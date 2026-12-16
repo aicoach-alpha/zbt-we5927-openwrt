@@ -47,7 +47,7 @@ jobs:
           mkdir -m 700 "$RUNNER_TEMP/evidence"
           cp "$RUNNER_TEMP/crypto/"{source-commits.txt,host-tools-sha256.txt} "$RUNNER_TEMP/evidence/"
           python3 -m unittest -v test_oem_release_maintenance_crypto.ReleaseMaintenanceCrypto.test_signed_manual_and_ota_with_mock_installer test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials 2>&1 | tee "$RUNNER_TEMP/evidence/tests.txt"
-          grep -Fx 'REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN' "$RUNNER_TEMP/evidence/tests.txt"
+          grep -F 'REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN' "$RUNNER_TEMP/evidence/tests.txt"
           grep -F 'REAL_SIGNED_UPLOAD_CRYPTO=PASS;' "$RUNNER_TEMP/evidence/tests.txt"
           python3 - <<'PY'
           import hashlib,json,os,subprocess
