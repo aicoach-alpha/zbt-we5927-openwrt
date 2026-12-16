@@ -5,7 +5,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_valid, matches_package
+from exact_stage_receipt import PROOF as CURRENT_STAGE, valid as exact_stage_valid, matches_package, REFERENCE as PINNED_OEM_REFERENCE
 from client_inventory_review import OPS as CLIENT_READ_OPS, review_valid as client_inventory_review_valid
 from wifi_regulatory_review import OP as REGULATORY_OP, review_valid as regulatory_review_valid
 from wifi_observation_review import OP as WIFI_OBSERVATION_OP, review_valid as wifi_observation_review_valid
@@ -1696,11 +1696,13 @@ def check_candidate(manifest, acceptance, root=None):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
     blocked = []
-    candidate_root = root or Path(__file__).resolve().parents[2]
-    try:
-        integrated = integrated_component_reviews(candidate_root,json.loads((candidate_root/CURRENT_STAGE).read_text()))
-    except (OSError,ValueError,TypeError):
-        integrated = {}
+    candidate_root = Path(root) if root is not None else Path(__file__).resolve().parents[2]
+    integrated = {}
+    if manifest["reference_sha256"] == PINNED_OEM_REFERENCE:
+        try:
+            integrated = integrated_component_reviews(candidate_root,json.loads((candidate_root/CURRENT_STAGE).read_text()))
+        except (OSError,ValueError,TypeError):
+            integrated = {}
     for op, row in entries.items():
         if (row["state"] not in {"SOURCE_COMPLETE", "SOURCE_DISABLED_REVIEWED",
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
@@ -1730,7 +1732,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or route_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or maintenance_review_valid(op, row, manifest["reference_sha256"], root)
                              or release_maintenance_review_valid(op, row, manifest["reference_sha256"], root)
-                             or (manifest["reference_sha256"]==acceptance["reference_sha256"] and integrated.get(op)==row)
+                             or (manifest["reference_sha256"]==PINNED_OEM_REFERENCE and integrated.get(op)==row)
                              or route_write_review_valid(op, row, manifest["reference_sha256"], root)
                              or backup_export_review_valid(op, row, manifest["reference_sha256"], root)
                              or power_review_valid(op, row, manifest["reference_sha256"], root)

@@ -18,3 +18,15 @@ class IntegratedComponents(unittest.TestCase):
             with patch("integrated_component_review.sha",side_effect=digest):
                 self.assertEqual(verified(ROOT,stage),{})
         self.assertEqual(verified(ROOT,stage|{"flash_allowed":True}),{})
+
+    def test_matching_but_unpinned_reference_cannot_reuse_integrated_evidence(self):
+        from prebuild_gate import check_candidate
+        reg=json.loads((ROOT/"rebuild/oem-updated/operation-acceptance.json").read_text())
+        # Both declarations agree with each other, but not the tested vendor.
+        reg["reference_sha256"]="0"*64
+        manifest={"reference_sha256":"0"*64,"operations":list(reg["operations"])}
+        with patch("prebuild_gate.integrated_component_reviews") as evidence:
+            _,blocked,_=check_candidate(manifest,reg,ROOT)
+            evidence.assert_not_called()
+        ops=verified(ROOT,json.loads((ROOT/PROOF).read_text()))
+        self.assertTrue(set(ops)<=set(blocked))
