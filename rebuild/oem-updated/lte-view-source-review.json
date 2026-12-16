@@ -1,6 +1,6 @@
 {
   "schema": "oem-lte-view-source-review.v1",
-  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
+  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_4g": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "set_4g_sim": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
@@ -21,7 +21,7 @@
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/lte-poll-methods.js": "623e5924cf0129b6a0ed1a071f4aa12d699c542a4d5938f29ee784fc05d34af7",
     "rebuild/oem-updated/frontend/lte-view.js": "55eab7505611b0bd03a56db02db4a4e5ed48e772c65087017177a5c592748a46",
-    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
+    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy": "c4c5c227aee4803c88ca5465a580ca30ebb70655feb5667273141c8f8f83972c",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock": "a2f03d9677296a92c03feca65108cd42a2ac243be6e045d7dc358d807567337b",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual": "3816d91ae43e1424791868be17fbb4c240ae67034b01678a70dd0815ab5bbad4",

@@ -1,0 +1,8 @@
+test_both_stock_survey_callbacks (test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+OK
+chunk-2d0a421e.a9021053.js PASS
+chunk-74ad2fa9.83e873d7.js PASS

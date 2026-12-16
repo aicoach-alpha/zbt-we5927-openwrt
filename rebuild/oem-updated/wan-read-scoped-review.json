@@ -4,7 +4,7 @@
   "operations": [
     "get_wan_config"
   ],
-  "legacy_sha256": "5864ff5142ea53584e83e204f543e59de92dc387e8d55b6ee164e2f0ded691ff",
+  "legacy_sha256": "3fb67c7328a27afb026714ae689ae177867689e1caacfe0e0dd02f8fbf3ae1e2",
   "adapters": {
     "read": {
       "layout": [
@@ -641,8 +641,8 @@
     "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "files/usr/libexec/oem-updated/shared-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
-    "files/usr/libexec/oem-updated/shared-verify": "69eaf3b359c17c886c70a5adc0d5cb0c7be2100cde0122a826674f623cfb4447",
-    "files/usr/share/rpcd/acl.d/oem-updated.json": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
+    "files/usr/libexec/oem-updated/shared-verify": "3a92132f45f909a219b24678db6b704a25bf699a83c6558396dc0645c8883dfb",
+    "files/usr/share/rpcd/acl.d/oem-updated.json": "613fe07484798d9d2c79ce4c8da92b6acaaaa616b41c02c02e6759f2198c7160",
     "files/www/assets/fonts/element-icons.535877f5.woff": "ab40a58972be2ceab32e7e35dab3131b959aae63835d7bda1a79ae51f9a73c17",
     "files/www/assets/fonts/element-icons.732389de.ttf": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",
     "files/www/assets/fonts/iconfont.03c7d63a.ttf": "1b3a6c3fe345226c27c046038853e0fc370706aaf86ee2b5f5344c366cd1addd",
@@ -722,6 +722,7 @@
     "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
     "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
     "files/www/assets/js/home.5db31f8c.js": "0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2",
+    "files/www/cgi-bin/oem-maintenance": "c09da6208cd7bb9f8855cb3fcd928a2c9684afdc73c9fc0b209af9478bd94373",
     "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
     "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",
     "files/www/cgi-bin/veci2-restore": "9901ebe565a6943ea51f42ac1dd49b8081620fed717272a4b5496c4d5e3f4c32",
@@ -734,11 +735,12 @@
     "files/www/oem-tools/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
     "files/www/oem-tools/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
     "files/www/oem-tools/guest-check.js": "80756b35a41bcdccb6eae1b532ab775e1f4491b275a13c5e652a5eb4345d97d3",
-    "files/www/oem-tools/index.html": "12558d9b2a65f2443cfbe1ba6e2abd28fb6d9ffba7aadb8ebbce1f21b164cbf0",
+    "files/www/oem-tools/index.html": "43c5a8c7ab19c53f7de0bea2d5aee9af309d26c8e8c9e2f29212b8a61ffa1154",
+    "files/www/oem-tools/release-maintenance.js": "c9aaa6f874d85923dae83f2d06df50f1b04b4790d35d1fcdfc777c6222221a38",
     "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
     "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
     "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-    "files/www/oem-tools/tools.js": "f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c",
+    "files/www/oem-tools/tools.js": "fba4a30445f3d3292e5e99f49acb74e09dc059e56a77ce9bbe224f9b2f12e388",
     "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
     "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
     "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"

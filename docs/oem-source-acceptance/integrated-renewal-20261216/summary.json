@@ -1,0 +1,17 @@
+{
+  "source_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "source_tree": "744f1b9bdc972bba97f2078d17295820056aa6df",
+  "verified_scopes": 35,
+  "test_totals": {
+    "tests": 355,
+    "batches": 157,
+    "executed": 146,
+    "reused": 11
+  },
+  "bound_scopes": 32,
+  "withheld_special_scopes": [
+    "maintenance"
+  ],
+  "release_operations_blocked": 158,
+  "flash_allowed": false
+}

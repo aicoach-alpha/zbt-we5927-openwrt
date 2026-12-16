@@ -1,0 +1,44 @@
+{
+  "schema": "oem-power-source-review.v1",
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "operations": {
+    "get_wifi_power": "SOURCE_COMPLETE",
+    "set_wifi_power": "SOURCE_COMPLETE"
+  },
+  "source_sha256": {
+    "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/frontend/power-view.js": "1ae6b03b242cfb5adb37803a7b92ced171b47b15a5b314afaff110a6eab30809",
+    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "81e2e8e07239a036e4f550c25fec8a1a4cdde529d6228f180c486db86180578a",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "695621488b7f3efc84ffee358fecff5fea01880d59b2e8efa6078ae0750ea672",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_power_staged.py": "ca0e8dfb506c988465762bf6af401d3fcd76112acf3f9ddd020b71a4fd2949c5",
+    "scripts/tests/test_oem_power_view.py": "b5eed45aedb86f561d8845f2cf200be9e2726792fc68b9d7a881d0e0f98c6a11",
+    "scripts/tests/test_oem_wifi_writes.py": "25d52a3eccfce64577410fc84a971fe39d8423645b78e5b11b743baf48b37328",
+    "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
+    "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
+    "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
+  },
+  "logs": {
+    "docs/oem-source-acceptance/power-20261201/staged.txt": "9c6f19701de61bde2da828e921aed13dbe918b67cc83fdb37fbccc80d6ab95e0",
+    "docs/oem-source-acceptance/power-20261201/read.txt": "edd3b275c193a6818b3457f2d49588d578e728d209562e3e492a733d46bf1d28",
+    "docs/source-acceptance/wifi_ap_2g.txt": "0c03a3c3baf321b40b3ed00cb37805cc87fa0edd9d85031ee6c86ccf45bbcce0"
+  },
+  "scope": "configured_wifi_power_next_boot_source_only",
+  "browser_uat": "not_run",
+  "hardware_uat": "not_run",
+  "flash_allowed": false,
+  "current_stage_source_commit": "2692003f0e8eddc363ef51c5acb4cfde9c17cc36"
+}

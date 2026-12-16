@@ -1,0 +1,328 @@
+{
+  "conclusion": "success",
+  "databaseId": 49718279113,
+  "headSha": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "jobs": [
+    {
+      "completedAt": "2026-12-16T04:28:59Z",
+      "conclusion": "success",
+      "databaseId": 153155305460,
+      "name": "maintenance (3)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305460"
+    },
+    {
+      "completedAt": "2026-12-16T04:27:44Z",
+      "conclusion": "success",
+      "databaseId": 153155305619,
+      "name": "maintenance (1)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305619"
+    },
+    {
+      "completedAt": "2026-12-16T04:28:31Z",
+      "conclusion": "success",
+      "databaseId": 153155305695,
+      "name": "maintenance (0)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305695"
+    },
+    {
+      "completedAt": "2026-12-16T04:28:24Z",
+      "conclusion": "success",
+      "databaseId": 153155305730,
+      "name": "maintenance (4)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305730"
+    },
+    {
+      "completedAt": "2026-12-16T04:27:58Z",
+      "conclusion": "success",
+      "databaseId": 153155305836,
+      "name": "maintenance (5)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305836"
+    },
+    {
+      "completedAt": "2026-12-16T04:28:08Z",
+      "conclusion": "success",
+      "databaseId": 153155305896,
+      "name": "maintenance (2)",
+      "startedAt": "2026-12-16T04:26:47Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Prepare pinned native host tools and exact public reference",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Renew only exact registered scopes in this shard",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Retain exact raw evidence only",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 10,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 11,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305896"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113",
+  "workflowName": "OEM maintenance sharded receipt renewal"
+}

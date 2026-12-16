@@ -9,13 +9,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/pppoe-status-methods.js": "462f85efbf0c7b42327bbd09658ec53e4471eb49adc23d283b1dd17afb94c14b",
-    "rebuild/oem-updated/stage_variant.py": "aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8",
+    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json": "5bac9724c1245c9b80806060853b647a71af687fce36abd7a05b1da2b65bacd0",
     "scripts/tests/test_native_pppoe_provider.py": "b78a4cd2fcccc5c2fe659413d1d10a3396107c0b80e8bca1fdb1dcc1dd6172a9",
@@ -29,5 +29,5 @@
     "docs/oem-source-acceptance/pppoe-status-20261210/status-native.txt": "270523b9ad31fe7301718bbfb75ea710e793194ac3ec9a1033ba5dd288033f45",
     "docs/oem-source-acceptance/pppoe-status-20261210/status-ui-gateway.txt": "abe7b0f7325bd174a0c8c384c9a014836c9dcfd8bedaa77fb7f916563718db4a"
   },
-  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea"
+  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8"
 }
