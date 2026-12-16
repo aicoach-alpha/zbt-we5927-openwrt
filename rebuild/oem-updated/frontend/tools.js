@@ -44,6 +44,7 @@ function clearSession() {
   resetLegacyRead();
   resetPolicyRead();
   resetManualReboot();
+  el("reset-check").disabled=false;
   el("reset-result").textContent="";
   el("tunnel-result").textContent="";
   el("mesh-result").textContent="";
@@ -876,5 +877,5 @@ el('reset-check').onclick=async()=>{
       'Reset locked: recovery and initial configuration acceptance required.'
     ].join('\n');
   }catch(e){if(sid===token)el('reset-result').textContent=e.message;}
-  finally{b.disabled=false;}
+  finally{if(sid===token)b.disabled=false;}
 };
