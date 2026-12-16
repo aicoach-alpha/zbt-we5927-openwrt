@@ -10,7 +10,7 @@
   "browser_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -29,8 +29,8 @@
     "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1"
   },
   "logs": {
-    "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt": "f8865f07b7e0fc1538315bb9c0c14f51e16c84c816ed6f5f1a4d97c319d44224",
-    "docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt": "36c5ac9c90a4633ed5a3d1a8accb0ce5fd1738083f6d5aa090dfa8ecbdbd7f5d"
+    "docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt": "03a0138c48e6f9341c3b460df3405e0983f08e35485f82fc2c1ceafe9af131fd",
+    "docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt": "eb1b3921f7d4d426cafd525a690e3a1532e71a465a7341a5aebd6a0d4d5b9d99"
   },
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369"
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea"
 }

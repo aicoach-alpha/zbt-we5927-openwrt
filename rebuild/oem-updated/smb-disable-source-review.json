@@ -9,7 +9,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -27,8 +27,8 @@
     "scripts/tests/test_oem_smb_writes.py": "763fa97ed67a2b14c0481f2b5f66472f69dd84c92716b8f601e9a44290c368b4"
   },
   "logs": {
-    "docs/oem-source-acceptance/smb-disable-20261210/smb.txt": "524d6b63745991707e048373ac22610e8fdcc9a0f62f0e53913c54df3809b951",
-    "docs/oem-source-acceptance/smb-disable-20261210/smb-write.txt": "878e3b59c46dfc06e33a7f073b8e66c6eb1cc8ba7812dd46b0d21335b5283696"
+    "docs/oem-source-acceptance/smb-disable-20261210/smb.txt": "52184b6a0313adcc4238e563b68717ea4445d35fa620b90b6d527d1b1b71e44c",
+    "docs/oem-source-acceptance/smb-disable-20261210/smb-write.txt": "9a23b538767f2490841bda339945006ffe0c22ac64a6a31bc9e552743d01d4aa"
   },
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369"
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea"
 }

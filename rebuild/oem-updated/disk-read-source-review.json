@@ -9,7 +9,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -21,8 +21,8 @@
     "scripts/tests/test_oem_monitor_reads.py": "280d00df0a7d447adcb8083423ce5c6477cdb6a6769250916440e71f735b3c06"
   },
   "logs": {
-    "docs/oem-source-acceptance/disk-view-20261210/native.txt": "c42b742b65409914a939c3a33b86b7d8702e7d2029d713a9adae2b79ea958b9c",
+    "docs/oem-source-acceptance/disk-view-20261210/native.txt": "fc5f43fba06f38948ec7d633df54831e555989eb035bc41c0199b02c8fa53232",
     "docs/oem-source-acceptance/disk-view-20261210/ui.txt": "503f2f40e84a0f7b50b90a2ed0a4c438efc4773f18dca89f017bde49b9008d6d"
   },
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369"
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea"
 }

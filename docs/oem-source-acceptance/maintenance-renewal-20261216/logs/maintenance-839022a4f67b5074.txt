@@ -1,0 +1,7 @@
+test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout (test_oem_manual_reboot.ManualReboot.test_reset_readiness_rejects_ambiguous_or_wrong_erase_layout) ... ok
+test_manual_and_release_identity (test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.142s
+
+OK

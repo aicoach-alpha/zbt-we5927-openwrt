@@ -1,6 +1,6 @@
 {
   "schema": "oem-backup-export-source-review.v1",
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "sysupgrade_backup": "SOURCE_COMPLETE"
@@ -21,12 +21,12 @@
     "scripts/tests/test_oem_backup_staged_export.py": "9ec6a4661915530940131763224f5fbf9afe48853a87269eb3b4e5cede0569a7",
     "scripts/tests/test_owner_backup_restore_native.py": "1dc656d6e5edb0417920536cc273502aa5c0b4896b690cb411b560a3357911e4",
     "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/system_backup_restore.txt": "e4e9c9c5fb693fcfef55a10b300b107b28c83f5869d9d6a5c23ed3c47ee2721a",
-    "docs/oem-source-acceptance/backup-export-20261201/export.txt": "e4f6b253bf4f95820fa42d0d4cb56ed6dd4b9cd8ba2a699cc616738abf9b7701",
+    "docs/oem-source-acceptance/backup-export-20261201/export.txt": "060659a465fed1105ad2f7a391e094a6327aea2da379c02d1022df2978a0115a",
     "docs/oem-source-acceptance/backup-export-20261201/staged.txt": "20d8bf153ca7963fe76fc5f39983429ca71d2d11aaeee717b677d0771273c975"
   },
   "scope": "authenticated_private_backup_export_source_only",

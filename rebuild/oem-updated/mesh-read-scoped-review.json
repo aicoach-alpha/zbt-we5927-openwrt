@@ -4,7 +4,7 @@
   "operations": [
     "get_mesh_topology"
   ],
-  "legacy_sha256": "5be54ab5cd25a12ad7472737aca0398f3e8d32a484a3a2b88a06cff94a943f48",
+  "legacy_sha256": "906fe69c6a1d5ec256c0e98f4bfd6924971a0ee4cf2bacf3d44647eaa5aec705",
   "adapters": {
     "read": {
       "layout": [
@@ -633,7 +633,7 @@
     "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "files/usr/libexec/oem-updated/shared-backup": "daf2ac646604f9d6fce15ad3970b81896cbac4b73719bfce5c30c745b8a2b417",
-    "files/usr/libexec/oem-updated/shared-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
+    "files/usr/libexec/oem-updated/shared-verify": "69eaf3b359c17c886c70a5adc0d5cb0c7be2100cde0122a826674f623cfb4447",
     "files/usr/share/rpcd/acl.d/oem-updated.json": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
     "files/www/assets/fonts/element-icons.535877f5.woff": "ab40a58972be2ceab32e7e35dab3131b959aae63835d7bda1a79ae51f9a73c17",
     "files/www/assets/fonts/element-icons.732389de.ttf": "a30f5b3ba6a48822eae041e0ca5412a289125e4ba661d047dae565ac43b4a6b2",

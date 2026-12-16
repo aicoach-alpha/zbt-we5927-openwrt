@@ -1,6 +1,6 @@
 {
   "schema": "oem-route-read-source-review.v1",
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_static_route": "SOURCE_COMPLETE"
@@ -21,12 +21,12 @@
     "scripts/tests/test_oem_route_staged_read.py": "a66fc178e34b386944d05eade22c119d551642905ffe2544802513816274c7a2",
     "scripts/tests/test_owner_routes_acceptance.py": "abfa936334f48d9677b083a92bcc1ed62e1342298315ea6139f840f2c4d5f903",
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/oem-source-acceptance/route-read-20261201/staged.txt": "42444b308aded93d122f36d56e9794af36061024e90b3a8d9690695f3d37e6ea",
-    "docs/oem-source-acceptance/route-read-20261201/adapter.txt": "795f052f9808e5da6a6eda9cad4f8f0a5943e91f9094f1891493eb0f37b5679d",
+    "docs/oem-source-acceptance/route-read-20261201/adapter.txt": "e8f29614f05bec3f0f6fb8e13a45d388b364a26dc121c86bdaec722bd4333c54",
     "docs/source-acceptance/static_routes_policy.txt": "5ec1f2f1c14bdd3e9b5de2998669dd788c7fcd453a5d699f63e5487c96f7a522"
   },
   "scope": "configured_ipv4_route_inventory_source_only",

@@ -12,7 +12,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -30,9 +30,10 @@
     "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
   },
   "logs": {
-    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "0df6a1971d4b5a1689dfb8c66f96c2630f7045769e26a063ec22d713092d6efb",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "5268634fb5e6bd4dc7108f017ca83c1ce65493a192aaf2af5171924339a7d44c",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "214bffeb3a1daeae47854b9c71bf218c4f6f1abcf9283cba6b054040a93769f8",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "2a13c98326b8fb585f2c04466adc82f4fd847367cd08b3c5c3e82f792a1268b0"
-  }
+    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "e3aa36745c8ee04ceb0f628de33987ccdc68aec7430c0d90a7e154c775bf7340",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "32cdbdae7ae3e7968a16d2f9b69cd20a65253d7d51c0547c48bf45bee5ccdfe4",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "cc80da4d2466aaf75f0038f26fe8ffc9db5a4022b5b8ac0429c088a214b2f394",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "d21f5dd6df9d45a9090f709ade0ade2bdf92e9e4a284b0c6c36a7e50a636c6e8"
+  },
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-write-source-review.v1",
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "set_ddns": "SOURCE_COMPLETE",
@@ -25,14 +25,14 @@
     "scripts/tests/test_oem_optional_native.py": "a01061b3e211e4639c419d31b7722a846ea957e727cc0f12d89b1b3bcc2ff32d",
     "scripts/tests/test_oem_optional_transaction_view.py": "cd9671b8dbed4453c6c77190d28ea5a0a53f54a9a0a65cf3845d0b5eb3eb254c",
     "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "9c9a80cdc7d3817d244a2e14798da33e3d59727964649229d898d740525247ee",
-    "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "d4e86a3e8b4e44b8cd8e4b514f4be8c4a4f81d49fc3431a37485e4a5e57621bd",
-    "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "5749746517bffac2ba194bf1db5ad6fa52eeaaa006573f1419218339a23cd90c",
-    "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "fa1dd12bab7f59d4399d8913777cc45e76e1c8cac8f9cc59e99f98c802aa0cf2"
+    "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "b5b5e37c9bce81aa0fcff32d0f999bcd92f6769788a892ede08ac6db05bf306c",
+    "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "583284ad53a1482700d92431f6ca94640fbf5ea86949366f996c000b0e5ae1ac",
+    "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "fa03f8be83e3cdb6012021753ab67e5a584539327513884270481ff61d8906eb"
   },
   "scope": "optional_config_transaction_and_lookup_source_only",
   "browser_uat": "not_run",
