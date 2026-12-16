@@ -1,0 +1,36 @@
+{
+  "schema": "oem-integrated-config-evidence.v1",
+  "source_commit": "f5e70f4d59f215a77aad083287c689554d1cb739",
+  "openwrt_commit": "64900e756efa667774214f9c6b17c113222e01f7",
+  "ci_run": 49725118598,
+  "artifact_id": 16965268763,
+  "archive_sha256": "2c40a20caf4936c6365ee8d9365deed57b7a54224ea61d2144ef607abdd2945d",
+  "resolved_config_sha256": "a6d13ac7abad4d98cce95c42a9b3167a557ee566e79a80c3add998c9d0ba2640",
+  "feeds": {
+    "luci": "75a306df84a020c57a631ef5b4c02ace56d93387",
+    "packages": "093d551675b1119a06ef224d419905e8d6b2af1a",
+    "routing": "48c808034414a2112cf9d5261a20a320e8d0d170",
+    "telephony": "2618106d5846a4a542fdf5809f0d3ed228ce439b",
+    "video": "094bf58da6682f895255a35a84349a79dab4bf95"
+  },
+  "maintenance_packages": [
+    "busybox",
+    "ca-bundle",
+    "coreutils-timeout",
+    "flock",
+    "fstools",
+    "fwtool",
+    "jsonfilter",
+    "libustream-mbedtls",
+    "procd",
+    "rpcd",
+    "ubus",
+    "ucert",
+    "uclient-fetch",
+    "uhttpd",
+    "uhttpd-mod-ubus"
+  ],
+  "configuration_verified": true,
+  "firmware_built": false,
+  "flash_allowed": false
+}
