@@ -157,12 +157,19 @@
             '<article><h2>Factory reset readiness</h2><p>Read-only preflight. Factory reset remains locked until recovery and initial configuration are verified.</p>'
             '<button id="reset-check" type="button">Check readiness</button><pre id="reset-result" role="status"></pre></article>'
             + backup_panel +
+            '<article><h2>Release maintenance</h2><p>Only an explicitly approved signed release permits execution. Development images remain locked.</p>'
+            '<button id="release-refresh" type="button">Check release availability</button>'
+            '<label>Approved firmware BIN<input type="file" id="release-image" accept=".bin"></label>'
+            '<button id="release-manual" type="button" disabled>Verify approved BIN</button>'
+            '<button id="release-ota" type="button" disabled>Verify approved online release</button>'
+            '<button id="release-apply" type="button" disabled>Install verified release</button>'
+            '<button id="release-reset" type="button" disabled>Factory reset</button><p id="release-result" role="status"></p></article>'
             '<article><h2>Firmware verification (no install)</h2><form id="firmware-form">'
             '<label>Firmware BIN<input id="firmware-image" type="file" accept=".bin" required></label>'
             '<label>Expected SHA-256<input id="firmware-sha" maxlength="64" required></label>'
             '<button id="firmware-submit">Verify only</button></form><p id="firmware-result" role="status"></p></article></main>'
             '<script src="sms-codec.js"></script><script src="sms-center.js"></script>'
-            '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="wifi-observation.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script></body></html>')
+            '<script src="dns-settings.js"></script><script src="tools.js"></script><script src="wifi-observation.js"></script><script src="guest-check.js"></script><script src="uplink.js"></script><script src="backup.js"></script><script src="release-maintenance.js"></script></body></html>')
         from frontend.service_navigation import add_navigation
         service_page = tools / "index.html"
         service_page.write_text(add_navigation(service_page.read_text()))
@@ -181,6 +188,11 @@
         verify_gate = cgi.parent / "oem-verify"
         shutil.copyfile(HERE / "backend/verify-only.sh", verify_gate)
         verify_gate.chmod(0o755)
+        maintenance = cgi.parent / "oem-maintenance"
+        shutil.copyfile(HERE / "backend/release-maintenance.sh", maintenance)
+        maintenance.chmod(0o755)
+        shutil.copyfile(HERE / "frontend/release-maintenance.js", tools / "release-maintenance.js")
+        subprocess.run(["sh", "-n", str(maintenance)], check=True)
         for script in (cgi, adapter, writer, diagnostics, home_adapter, backup, verify, verify_gate, cgi.parent / "veci2-backup", cgi.parent / "veci2-restore"):
             subprocess.run(["sh", "-n", str(script)], check=True)
         acl = files / "usr/share/rpcd/acl.d/oem-updated.json"
@@ -190,6 +202,9 @@
             "read": {"ubus": {"oem.updated": ["read"]}}},
             "oem-updated-write": {"description": "Authenticated OEM configuration API",
                 "write": {"ubus": {"oem.updated": ["write"]}}},
+            "oem-maintenance-admin": {
+                "description": "Release-approved explicit factory reset",
+                "write": {"ubus": {"oem.updated": ["factoryReset"]}}},
             "oem-password-admin": {
                 "description": "Rotate root password after current credential verification",
                 "write": {"ubus": {"rpc-sys": ["password_set"]}}}}, indent=2)+"\n")
