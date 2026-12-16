@@ -23,7 +23,10 @@ TRANSITIONS={
  "scripts/tests/test_oem_maintenance_staged.py":("45925235530f35feff1d6c5472275bf2ad76845204ee5997ea222e38c8f4ba59","138ef9a8c5c8d1152402be287d6720ed08ded5950a835986dfd8fb1e91c51e5c"),
 }
 # Second exact reviewed staging transition, after isolated Wi-Fi regulatory CI.
+INTERLOCK_PAIR=('9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24', 'aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8')
+INTERLOCK_TRANSITIONS={'scripts/tests/test_oem_manual_reboot.py': ('6e25c8674d7a44c75736cc85ae85db4a33a5a93a0c6194b08438ad0f138e0140', '1d50e92d811db28874bfccb1da3488534a14747b1ad687ec068a47552b7a1787'), 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin': ('f9999a5c41bdb75593687c53949d6089fbd34460b22887a5911e6b5f8204b4a0', 'b9285bcc99e083d34c7adf88f82d22396f03a81c8175017b0c4a10997efabe04'), 'scripts/tests/test_veci_update_policy.py': ('d989fb51592d63731d0b7c3eecd9a51e099385339da91894d2b05c0c5f401db6', '2c04d104758d08a4bbd1f2bad41c37f88d25ee4bedc5079c8774e6fcf8e1b911'), 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify': ('eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef', '69eaf3b359c17c886c70a5adc0d5cb0c7be2100cde0122a826674f623cfb4447')}
 CURRENT_STAGE_PAIRS=(
+    INTERLOCK_PAIR,
     ("64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd","aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8"),
     ("273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d","cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0"),
     ("d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14","c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e"),
@@ -33,6 +36,9 @@ CURRENT_STAGE_PAIRS=(
     ("bb943e071d51577ff8f86d926ce29bba29f772ba3391ae5cacf7230bdb89aa0f","847bd27b47b2d9e36ff43b8b69719c4d73e9795072b1eac1677ac621b14100f7"),
 )
 def transition_matches(old,new,p,h):
+    if (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==INTERLOCK_PAIR:
+        if p in INTERLOCK_TRANSITIONS:return (old["source_sha256"][p],h)==INTERLOCK_TRANSITIONS[p]
+        if p=="rebuild/oem-updated/frontend/tools.js" and h=="f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c":return old["source_sha256"][p]==TRANSITIONS[p][0]
     if p=="rebuild/oem-updated/frontend/tools.js" and h=="f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c" and (new["source_sha256"].get(PROOF),new["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==("64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd","aeeaa5693f00f0fbd71db9a4ca8d27e12fdf153cb69a77b1597ec15b875dd3f8"):
         return old["source_sha256"][p]==TRANSITIONS[p][0]
     if p=="rebuild/oem-updated/frontend/tools.js" and h=="f93ce888221cfd76e1c01392f05ec670ff21a8d7bed67bdc3373e55e31dbc27c":
@@ -64,8 +70,15 @@ def valid(root,receipt,stage):
             or e["stage"]!=stage or e["source"]["commit"]!=receipt["source_base_commit"]
             or e["run"]["headSha"]!=e["source"]["commit"] or e["run"]["status"]!="completed"
             or e["run"]["conclusion"]!="success"):return False
-        jobs=[j for j in e["run"]["jobs"] if j["name"]=="passive-renewal" and j["status"]=="completed" and j["conclusion"]=="success"]
-        if len(jobs)!=1 or not any(s["name"]=="Revalidate only pending registered passive scope batches" and s["status"]=="completed" and s["conclusion"]=="success" for s in jobs[0]["steps"]):return False
+        interlock=(receipt["source_sha256"].get(PROOF),receipt["source_sha256"].get("rebuild/oem-updated/stage_variant.py"))==INTERLOCK_PAIR
+        if interlock:
+            if e.get("shard")!=1 or e["run"]["databaseId"]!=49704192471 or e["source"]["commit"]!="1000748d932bb5272a939a7251acda1a685e40ea":return False
+            job,step="maintenance (1)","Renew only exact registered scopes in this shard"
+        else:
+            if "shard" in e:return False
+            job,step="passive-renewal","Revalidate only pending registered passive scope batches"
+        jobs=[j for j in e["run"]["jobs"] if j["name"]==job and j["status"]=="completed" and j["conclusion"]=="success"]
+        if len(jobs)!=1 or not any(s["name"]==step and s["status"]=="completed" and s["conclusion"]=="success" for s in jobs[0]["steps"]):return False
         if set(e["batches"])!={STAGED_LOG,EXTRA}:return False
         for name,ids,marker in ((STAGED_LOG,[STAGE_ID],"EXACT_MAINTENANCE_STAGE=PASS; VERIFY_ONLY_UI=PASS; BROWSER_UAT=NOT_RUN"),(EXTRA,[MOCK_ID],"EXACT_VERIFY_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN; INSTALL=NOT_RUN")):
             b=e["batches"][name];meta=b["checkpoint"];identity=meta["identity"];raw=b["raw"]
