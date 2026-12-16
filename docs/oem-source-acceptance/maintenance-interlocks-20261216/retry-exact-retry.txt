@@ -1,0 +1,9 @@
+test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure) ... ok
+test_exact_staged_component (test_oem_ntp_view.NtpView.test_exact_staged_component) ... ok
+test_exact_staged_verify_boundary (test_oem_maintenance_upload_boundary.MaintenanceUploadBoundary.test_exact_staged_verify_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.341s
+
+OK
+EXACT_VERIFY_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN; INSTALL=NOT_RUN
