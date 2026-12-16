@@ -2,7 +2,7 @@
   "schema": "oem-password-current-stage.v1",
   "source_sha256": {
     ".github/workflows/oem-updated-lab-image.yml": "ce57fa4ae132125e2adad4c9ea749b981ebbbfeca0edc4d86cd64be413775522",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "8f67b03bb113b5376e5eb66a0efd03f07f3deea9d9b4622de72ab8e8bd9622bf",
     "docs/oem-source-acceptance/password-integration-20261203/dialog.txt": "1f8fd3e98d41d9ea2621b6bbbfd34e8a4ce504b6edda6b25afdc0c85dfb3fcd7",
     "docs/oem-source-acceptance/password-integration-20261203/https-receipt.json": "f9056c08b21722cb97b93ec3262d5825e28fa9aac5baab9406176a344bc8b760",
@@ -20,6 +20,6 @@
   "flash_allowed": false,
   "footer_transition": {
     "path": "docs/oem-source-acceptance/password-integration-20261203/footer-transition.json",
-    "sha256": "679c3a051909dc991cddb206c3468315895443f750fcf925124873ec62a15dc9"
+    "sha256": "ae3f0f0fb2da41399a298a6b45cd6f9e90c7230b2663cf6fce91c4778b393cdd"
   }
 }
