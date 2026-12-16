@@ -1,0 +1,16 @@
+test_development_never_mints_ticket_or_resets (test_oem_release_maintenance.ReleaseMaintenance.test_development_never_mints_ticket_or_resets) ... ok
+test_exact_manual_and_ota_release_binding (test_oem_release_maintenance.ReleaseMaintenance.test_exact_manual_and_ota_release_binding) ... ok
+test_reset_denials_and_exact_execution (test_oem_release_maintenance.ReleaseMaintenance.test_reset_denials_and_exact_execution) ... ok
+test_reset_failure_never_reboots_or_retries (test_oem_release_maintenance.ReleaseMaintenance.test_reset_failure_never_reboots_or_retries) ... ok
+test_upgrade_policy_and_bad_rom_metadata (test_oem_release_maintenance.ReleaseMaintenance.test_upgrade_policy_and_bad_rom_metadata) ... ok
+test_ui_confirmation_session_and_receipts (test_oem_release_maintenance_ui.ReleaseMaintenanceUI.test_ui_confirmation_session_and_receipts) ... ok
+test_staged_execution_entrypoints_and_no_approval_files (test_oem_release_maintenance_ui.ReleaseMaintenanceUI.test_staged_execution_entrypoints_and_no_approval_files) ... ok
+test_positive_verify_only_and_denials (test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials) ... ok
+test_manual_and_release_identity (test_veci_upgrade_receipt.UpgradeReceipt.test_manual_and_release_identity) ... ok
+test_smb_legacy_editor_and_firmware_apply_locked (test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 12.930s
+
+OK
+FIXTURE_UPLOAD_BOUNDARY=PASS; REAL_CRYPTO=NOT_RUN
