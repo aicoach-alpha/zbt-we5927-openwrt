@@ -1,0 +1,56 @@
+name: OEM integrated component renewal
+on:
+  push:
+    branches: [review/oem-integrated-execution-20261216]
+    paths:
+      - ".github/workflows/oem-integrated-components.yml"
+      - "scripts/ci/run-oem-integrated-components.py"
+      - "scripts/tests/test_oem_password_integrated_stage.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  component:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [radio, policy, legacy, password]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    concurrency:
+      group: oem-integrated-components-${{ matrix.lane }}-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      VECI_RESOURCE_WAIT_SECONDS: "75"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare pinned native host tools and exact public reference
+        shell: bash
+        run: |
+          set -euo pipefail
+          # This hosted Ubuntu lane needs no third-party Microsoft feed.
+          # Keep APT signature validation enabled; restrict to Ubuntu sources.
+          test -f /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update -qq
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y -qq build-essential cmake pkg-config libjson-c-dev busybox squashfs-tools
+          bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/veci-host-test-tools"
+          vendor="$RUNNER_TEMP/oem-reference.bin"
+          curl --fail --location --retry 2 --max-time 120 --max-filesize 8000000 'https://cdn.shopify.com/s/files/1/0760/0416/3873/files/WE2825-2SIM_V26.03.04_V26.08.09.bin?v=1786953217' -o "$vendor"
+          test "$(stat -c %s "$vendor")" = 7471108
+          echo "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9  $vendor" | sha256sum -c -
+      - name: Verify current exact component contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          export PYTHONPATH="$PWD/rebuild/oem-updated:$PWD/scripts/tests"
+          python3 scripts/ci/run-oem-integrated-components.py --vendor "$RUNNER_TEMP/oem-reference.bin" --out "$RUNNER_TEMP/component-evidence" --lane "${{ matrix.lane }}"
+      - name: Retain only source integration evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: oem-integrated-components-${{ matrix.lane }}-${{ github.sha }}
+          path: ${{ runner.temp }}/component-evidence/
+          if-no-files-found: warn
+          retention-days: 30
