@@ -9,7 +9,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -21,8 +21,8 @@
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5"
   },
   "logs": {
-    "docs/oem-source-acceptance/mesh-view-20261210/native.txt": "050202506861a5b6c47e44d787011e7456c025963af9ab624f935898d339d14e",
-    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "e734f221624bd2e602f3e76333653a32b81a7b96242d0e0f57ae6601b1b8f210"
+    "docs/oem-source-acceptance/mesh-view-20261210/native.txt": "c3e6c1475628fa1ac0fd3a45516b5d5ae4fa1eba294a65bc36963457ffb2f250",
+    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt": "4a7319ac373d79d3043afe71c9026a1a603e602d1a6373b67fa946ca341592a6"
   },
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8"
+  "source_base_commit": "63437d2d07289aa9733a9c750f0466c1035bcc31"
 }
