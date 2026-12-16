@@ -6,6 +6,6 @@ test_authenticated_read_and_confirmed_write_route (test_oem_ttl_gateway.TtlGatew
 test_revision_and_receipt_guards (test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 10.735s
+Ran 6 tests in 28.806s
 
 OK
