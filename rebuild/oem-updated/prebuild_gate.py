@@ -17,6 +17,7 @@ from legacy_write_review import OPS as LEGACY_WRITE_OPS, review_valid as legacy_
 from policy_write_review import OPS as POLICY_WRITE_OPS, review_valid as policy_write_review_valid
 from wifi_write_review import OPS as WIFI_WRITE_OPS, review_valid as wifi_write_review_valid
 from release_maintenance_review import OPS as RELEASE_MAINTENANCE_OPS, review_valid as release_maintenance_review_valid
+from integrated_component_review import verified as integrated_component_reviews
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
                   "native_service_integration", "release_signing_preflight"}
@@ -1695,6 +1696,11 @@ def check_candidate(manifest, acceptance, root=None):
     counts, _, _ = check(manifest, acceptance)
     entries = acceptance["operations"]
     blocked = []
+    candidate_root = root or Path(__file__).resolve().parents[2]
+    try:
+        integrated = integrated_component_reviews(candidate_root,json.loads((candidate_root/CURRENT_STAGE).read_text()))
+    except (OSError,ValueError,TypeError):
+        integrated = {}
     for op, row in entries.items():
         if (row["state"] not in {"SOURCE_COMPLETE", "SOURCE_DISABLED_REVIEWED",
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
@@ -1724,6 +1730,7 @@ def check_candidate(manifest, acceptance, root=None):
                              or route_read_review_valid(op, row, manifest["reference_sha256"], root)
                              or maintenance_review_valid(op, row, manifest["reference_sha256"], root)
                              or release_maintenance_review_valid(op, row, manifest["reference_sha256"], root)
+                             or (manifest["reference_sha256"]==acceptance["reference_sha256"] and integrated.get(op)==row)
                              or route_write_review_valid(op, row, manifest["reference_sha256"], root)
                              or backup_export_review_valid(op, row, manifest["reference_sha256"], root)
                              or power_review_valid(op, row, manifest["reference_sha256"], root)
