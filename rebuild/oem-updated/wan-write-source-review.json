@@ -11,7 +11,7 @@
   "flash_allowed": false,
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
@@ -41,9 +41,9 @@
     "docs/oem-source-acceptance/wan-write-20261210/run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
     "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "9487da5663529092522a1ca3d399698cb83e238b73f048563a914d35555f8962"
   },
-  "source_base_commit": "9aee8256eed0f24d4a8f94a1a6ee15b3b8fb9369",
+  "source_base_commit": "1000748d932bb5272a939a7251acda1a685e40ea",
   "native_ci_review": {
     "path": "docs/oem-source-acceptance/strict-network-ci/wan-write.json",
-    "sha256": "7b6ff339bb0b6aa22fb270e90a59c5c8864c65cdd0b0c916c171662378001ef8"
+    "sha256": "8132759cd7a67602f5b7e4e04d3db0ae573d3b3f66baa00f31994c73500492a6"
   }
 }

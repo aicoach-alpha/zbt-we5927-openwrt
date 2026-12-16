@@ -46,6 +46,22 @@ def evidence_path(scope):
     if scope not in SPECS:raise ValueError("unregistered strict network scope")
     return "docs/oem-source-acceptance/strict-network-ci/"+scope+".json"
 
+def native_job_valid(run,scope,shard=None):
+    # Retain the historical single-job path. The new workflow partitions all
+    # registered scopes and strict network always belongs to shard 4.
+    if shard is None:
+        name="passive-renewal"
+        step="Revalidate only pending registered passive scope batches"
+    else:
+        if type(shard) is not int or shard!=4 or scope not in SPECS:return False
+        if run.get("workflowName")!="OEM maintenance sharded receipt renewal":return False
+        if {j["name"] for j in run["jobs"]}!={f"maintenance ({i})" for i in range(6)} or len(run["jobs"])!=6:return False
+        if not all(j["status"]=="completed" and j["conclusion"]=="success" for j in run["jobs"]):return False
+        name="maintenance (4)"
+        step="Renew only exact registered scopes in this shard"
+    jobs=[j for j in run["jobs"] if j["name"]==name and j["status"]=="completed" and j["conclusion"]=="success"]
+    return len(jobs)==1 and any(s["name"]==step and s["status"]=="completed" and s["conclusion"]=="success" for s in jobs[0]["steps"])
+
 def valid(root,receipt,scope):
     """The original gate still checks operation inventory, exact stage and UI.
     This verifies a new, exact native CI batch in place of the immutable old CI
@@ -72,8 +88,7 @@ def valid(root,receipt,scope):
             or run["headSha"]!=source["commit"] or run["status"]!="completed"
             or run["conclusion"]!="success" or not isinstance(run["databaseId"],int)
             or run["databaseId"]<=0):return False
-        jobs=[j for j in run["jobs"] if j["name"]=="passive-renewal" and j["status"]=="completed" and j["conclusion"]=="success"]
-        if len(jobs)!=1 or not any(s["name"]=="Revalidate only pending registered passive scope batches" and s["status"]=="completed" and s["conclusion"]=="success" for s in jobs[0]["steps"]):return False
+        if not native_job_valid(run,scope,e.get("shard")):return False
         import hashlib
         if (identity["schema"]!="oem-passive-renewal-checkpoint.v1"
             or identity["source"]!=source or identity["stage"]!=proof
