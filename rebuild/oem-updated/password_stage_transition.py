@@ -13,6 +13,27 @@ SOURCES=("rebuild/oem-updated/frontend/footer-clock.js",
          "rebuild/oem-updated/password_stage_transition.py",
          "scripts/tests/test_oem_password_stage_transition.py")
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def integrated_acl_valid(root,stage,delta):
+    """Check the actual successful current-stage test; historical ACL remains pinned."""
+    from passive_stage_replay import parse_log
+    from client_inventory_review import safe_file
+    base=DIR+"integrated-20261216/"
+    p=safe_file(root,base+"binding.json")
+    if sha(p)!="b7700a813bdde39f163f54c138c7e707068e2a110a2df52a6178f8a8daaf05a7":return False
+    b=json.loads(p.read_text())
+    if b["schema"]!="oem-password-integrated-stage.v1" or b["historical_https_reused"] is not True or b["fresh_https_run"] is not False or b["flash_allowed"] is not False:return False
+    if any(sha(safe_file(root,n))!=h for n,h in b["source_sha256"].items()):return False
+    if any(sha(safe_file(root,base+n))!=h for n,h in b["logs"].items()):return False
+    r=json.loads(safe_file(root,base+"report.json").read_text());c=json.loads(safe_file(root,base+"ci.json").read_text())
+    v=r["components"]["password"];log=safe_file(root,base+"password.txt").read_text()
+    if c["databaseId"]!=49719547475 or c["headSha"]!=r["source"]["commit"] or c["status"]!="completed":return False
+    if not any(j["name"]=="component (password)" and j["conclusion"]=="success" and any(s["name"]=="Verify current exact component contracts" and s["conclusion"]=="success" for s in j["steps"]) for j in c["jobs"]):return False
+    return (r["stage"]==stage and r["flash_allowed"] is False and r["hardware_uat"]=="not_run"
+            and v["passed"] is True and v["exit_code"]==0 and v["log_sha256"]==b["logs"]["password.txt"]
+            and parse_log(log)==v["ids"] and len(v["ids"])==3
+            and "EXACT_PASSWORD_APP_AND_REVERSED_ACL=PASS; HISTORICAL_HTTPS=REUSED; FRESH_HTTPS=NOT_RUN" in log.splitlines()
+            and delta["changed"][ACL]["after"]=="267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278")
+
 def valid(root,current,stage,delta):
     try:
         pointer=current["footer_transition"]
@@ -23,7 +44,8 @@ def valid(root,current,stage,delta):
         return (e["schema"]==SCHEMA and e["historical_app_sha256"]==OLD==delta["changed"][APP]["after"]
             and e["staged_app_sha256"]==NEW==stage["files"][APP]
             and e["reversed_app_sha256"]==OLD
-            and e["acl_sha256"]==stage["files"][ACL]==delta["changed"][ACL]["after"]
+            and e["acl_sha256"]==delta["changed"][ACL]["after"]
+            and (stage["files"][ACL]==e["acl_sha256"] or integrated_acl_valid(root,stage,delta))
             and e["stage_sha256"]==current["source_sha256"]["docs/oem-source-acceptance/combined-20261209/exact-stage.json"]
             and e["replacements"]==["footer-timezone-payload","footer-clock"]
             and set(e["source_sha256"])==set(SOURCES)
