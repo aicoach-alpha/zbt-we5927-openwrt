@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Fetch immutable historical regression fixture
         run: |
           git cat-file -e 76afacd68b890156abca9476fe99958577cacecf^{commit} || git fetch --no-tags --depth=1 origin 76afacd68b890156abca9476fe99958577cacecf
@@ -89,6 +91,8 @@ jobs:
       VECI_RESOURCE_WAIT_SECONDS: "75"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Validate only renewal infrastructure
         run: |
           python3 -m unittest discover -s scripts/tests -p 'test_oem_scoped_renewal.py' -v

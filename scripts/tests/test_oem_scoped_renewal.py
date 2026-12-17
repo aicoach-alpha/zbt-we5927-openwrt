@@ -4,92 +4,29 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"rebuild/oem-updated"))
 import scoped_renewal as r
 
-def copy_receipt_inputs(root,target,receipt,paths):
-    """Test the original positive proof against its exact captured inputs.
-    A newer staging is expected to reject the stale receipt, not stop renewal.
-    Only the independently verified Wi-Fi transition may supply historic bytes.
-    """
-    import hashlib,shutil,json
-    from exact_stage_receipt import PROOF
-    from wifi_regulatory_review import BASELINE,OLD_STAGE,OLD_STAGER,verified
-    from stage_modules import partition,STAGER
-    pins=receipt["source_sha256"]
-    stale={n for n,h in pins.items() if r.sha(root/n)!=h}
-    if stale:
-        from policy_write_review import historical as write_predecessor
-        ctx=write_predecessor(root)
-        if ctx is not None:
-            historical=dict(ctx[1])
-            # WAN receipt pins the owner ledger before the exact three
-            # renewed Wi-Fi providers; reconstruct only those archived rows.
-            owner="rebuild/veci-v2/contracts/owner-final-source-evidence.json"
-            if owner in stale:
-                base=root/"docs/oem-source-acceptance/wifi-provider-renewal-20261215"
-                receipt_hashes=json.loads((base/"receipt.json").read_text())["evidence_sha256"]
-                ledger=json.loads((root/owner).read_text())
-                for module in ("wifi_ap_2g","wifi_clients_access_control","wifi_survey_channel"):
-                    prior=module+"-prior.json"
-                    assert r.sha(base/prior)==receipt_hashes[prior]
-                    ledger["modules"][module]=json.loads((base/prior).read_text())
-                historical[owner]=(json.dumps(ledger,indent=2)+"\n").encode()
-            if stale<=set(historical) and all(hashlib.sha256(historical[n]).hexdigest()==pins[n] for n in stale):
-                for name in set(paths)|set(pins):
-                    dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
-                    if name in stale:dst.write_bytes(historical[name])
-                    else:shutil.copyfile(root/name,dst)
-                assert all(r.sha(target/n)==h for n,h in pins.items())
-                return True
-        from policy_read_review import historical as policy_predecessor
-        ctx=policy_predecessor(root)
-        if ctx is not None and stale<=set(ctx[1]) and all(hashlib.sha256(ctx[1][n]).hexdigest()==pins[n] for n in stale):
-            for name in set(paths)|set(pins):
-                dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
-                if name in stale:dst.write_bytes(ctx[1][name])
-                else:shutil.copyfile(root/name,dst)
-            assert all(r.sha(target/n)==h for n,h in pins.items())
-            return True
-        from legacy_read_review import historical
-        ctx=historical(root)
-        if ctx is not None and stale<=set(ctx[1]) and all(hashlib.sha256(ctx[1][n]).hexdigest()==pins[n] for n in stale):
-            for name in set(paths)|set(pins):
-                dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
-                if name in stale:dst.write_bytes(ctx[1][name])
-                else:shutil.copyfile(root/name,dst)
-            assert all(r.sha(target/n)==h for n,h in pins.items())
-            return True
-        if stale=={PROOF}:
-            from openvpn_observation_review import prior_proof,BASE as VPN_BASE,BASELINE_SHA as VPN_BASELINE
-            proof=json.loads((root/PROOF).read_text())
-            prior=prior_proof(root,proof)
-            assert prior is not None and pins[PROOF]==VPN_BASELINE
-            historical={PROOF:(root/VPN_BASE/"baseline-exact-stage.json").read_bytes()}
-            for name in set(paths)|set(pins):
-                dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
-                if name in historical:dst.write_bytes(historical[name])
-                else:shutil.copyfile(root/name,dst)
-            assert all(r.sha(target/n)==h for n,h in pins.items())
-            return True
-        if stale!={PROOF,str(STAGER)}:
-            raise AssertionError("unreviewed receipt source drift: "+str(stale))
-        proof=json.loads((root/PROOF).read_text())
-        from wifi_observation_review import previous_stager,BASE as OBS_BASE,BASELINE_SHA
-        from wifi_regulatory_review import retained
-        prior=previous_stager(root,proof)
-        if prior is not None and pins[PROOF]==BASELINE_SHA and hashlib.sha256(prior).hexdigest()==pins[str(STAGER)]:
-            historical={PROOF:(root/OBS_BASE/"baseline-exact-stage.json").read_bytes(),str(STAGER):prior}
-        elif pins[PROOF]==OLD_STAGE and pins[str(STAGER)]==OLD_STAGER and retained(root,proof):
-            parts=partition(prior if prior is not None else (root/STAGER).read_bytes())
-            parts.pop("wifi-regulatory")
-            historical={PROOF:(root/BASELINE).read_bytes(),str(STAGER):b"".join(parts.values())}
-        else:
-            raise AssertionError("unreviewed historical stage transition")
-    else:historical={}
-    for name in set(paths)|set(pins):
-        dst=target/name;dst.parent.mkdir(parents=True,exist_ok=True)
-        if name in historical:dst.write_bytes(historical[name])
-        else:shutil.copyfile(root/name,dst)
-    assert all(r.sha(target/n)==h for n,h in pins.items())
+def pinned_blob(root, commit, path, digest):
+    """Read a captured input from its receipt commit and check its content hash."""
+    import hashlib, re, subprocess
+    if not re.fullmatch("[0-9a-f]{40}", commit):
+        raise ValueError("invalid fixture commit")
+    data = subprocess.check_output(["git", "show", commit + ":" + path], cwd=root, timeout=15)
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError("historical input disagrees with receipt: " + path)
+    return data
+
+
+def copy_receipt_inputs(root, target, receipt, paths):
+    pins = receipt["source_sha256"]
+    stale = {name for name, digest in pins.items() if r.sha(root / name) != digest}
+    for name in set(paths) | set(pins):
+        dest = target / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        data = (pinned_blob(root, receipt["source_base_commit"], name, pins[name])
+                if name in stale else (root / name).read_bytes())
+        dest.write_bytes(data)
+    assert all(r.sha(target / name) == digest for name, digest in pins.items())
     return bool(stale)
+
 
 class ScopedRenewal(unittest.TestCase):
     def test_native_unknown_and_known_lanes(self):
@@ -187,7 +124,10 @@ class ScopedRenewal(unittest.TestCase):
         workflow=(root/".github/workflows/oem-updated-source.yml").read_text()
         commands=[line for line in workflow.splitlines() if "python3 rebuild/oem-updated/scoped_renewal.py" in line]
         self.assertEqual(len(commands),1)
-        self.assertIn("--all-registered",commands[0])
+        self.assertIn('"${scope_args[@]}"',commands[0])
+        self.assertIn("scope_args=(--all-registered)", workflow)
+        self.assertIn("scope_args=(--scopes pppoe-action pppoe-discovery wan-write)", workflow)
+        self.assertIn('if [[ "${{ inputs.profile }}" == strict-network ]]; then', workflow)
         self.assertNotIn("--scopes",commands[0])
         self.assertTrue({"session","backup-export","restore"}<=r.RENEWABLE)
         self.assertIn("firewall-defaults",r.RENEWABLE)
@@ -298,6 +238,27 @@ class ScopedRenewal(unittest.TestCase):
         if "footer_transition" not in current:return
         delta=json.loads((root/DIR/"stage-delta.json").read_text())
         stage=json.loads((root/"docs/oem-source-acceptance/combined-20261209/exact-stage.json").read_text())
+        from exact_stage_receipt import PROOF
+        import shutil
+        digest = current["source_sha256"][PROOF]
+        same_stage = r.sha(root / PROOF) == digest
+        self.assertEqual(valid(root,current,stage,delta), same_stage)
+        if not same_stage:
+            # The immutable integrated app/ACL fixture predates the tools UI change.
+            fixture_commit = "e2a3d3654a10675514127faed118337e5262ad8a"
+            temp = tempfile.TemporaryDirectory()
+            self.addCleanup(temp.cleanup)
+            fixture = Path(temp.name)
+            shutil.copytree(root / DIR, fixture / DIR)
+            binding = json.loads((root / DIR / "integrated-20261216/binding.json").read_text())
+            footer = json.loads((root / DIR / "footer-transition.json").read_text())
+            for path, expected in {**binding["source_sha256"], **footer["source_sha256"]}.items():
+                dest = fixture / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(pinned_blob(root, fixture_commit, path, expected))
+            self.assertEqual(r.sha(fixture / PROOF), digest)
+            root = fixture
+            stage = json.loads((root / PROOF).read_text())
         self.assertTrue(valid(root,current,stage,delta))
         changed=copy.deepcopy(current)
         changed["footer_transition"]["sha256"]="0"*64
