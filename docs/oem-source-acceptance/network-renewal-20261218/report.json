@@ -1,0 +1,114 @@
+{
+  "source": {
+    "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
+    "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
+    "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
+  },
+  "scopes": {
+    "pppoe-action": {
+      "status": "all_batches_pass",
+      "batches": {
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/a98975c6e8384fb9dde528237871db233a484924653fc249d68847b310a0dfbd"
+        },
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+            "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+            "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/9472ccadd8e225cecf68ab955f36a897f5211798d4e6a3f3fb3259b97b9f9fd4"
+        },
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/d7c447bf4c61b74d28c9b583a9714788434140a483a34826179db76065a1ca3d"
+        }
+      },
+      "source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json"
+      ],
+      "reason": null
+    },
+    "pppoe-discovery": {
+      "status": "all_batches_pass",
+      "batches": {
+        "docs/oem-source-acceptance/pppoe-20261210/discovery-native.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_pppoe_native_discovery.NativeDiscovery.test_native_discovery_never_creates_session"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/cafdb3c27d13a48b88ac339905e8dcdd9687c44da40998b6f3284e19bde44229"
+        },
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-gateway.txt": {
+          "status": "reused",
+          "ids": [
+            "test_oem_pppoe_exact_scope.PppoeExactScope.test_stage_and_gateway"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/a98975c6e8384fb9dde528237871db233a484924653fc249d68847b310a0dfbd"
+        },
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-native-ci.txt": {
+          "status": "reused",
+          "ids": [
+            "test_oem_discovery_writes.DiscoveryWrites.test_discovery_receipts",
+            "test_oem_guest_pppoe_writes.GuestPppoeWrites.test_guest_and_pppoe_pending_receipt",
+            "test_oem_network_reads.NetworkReads.test_guest_and_pppoe_read_state",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/9472ccadd8e225cecf68ab955f36a897f5211798d4e6a3f3fb3259b97b9f9fd4"
+        },
+        "docs/oem-source-acceptance/pppoe-20261210/pppoe-ui.txt": {
+          "status": "reused",
+          "ids": [
+            "test_oem_pppoe_staged.PppoeView.test_action_confirmation_and_pending_receipts"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/d7c447bf4c61b74d28c9b583a9714788434140a483a34826179db76065a1ca3d"
+        }
+      },
+      "source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json"
+      ],
+      "reason": null
+    },
+    "wan-write": {
+      "status": "all_batches_pass",
+      "batches": {
+        "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
+            "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/371039ad7640a1b3d6e892ec4c1b73f64e9718b4eb5c4ed70c18f115f98d15de"
+        },
+        "docs/oem-source-acceptance/wan-write-20261210/staged.txt": {
+          "status": "passed",
+          "ids": [
+            "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards",
+            "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence"
+          ],
+          "checkpoint": "/home/runner/work/_temp/oem-renewal-checkpoints/68a62eeb7f8ff98c130fcbaeb934b45fa05915cd3d93e390e951dabd795f75b8"
+        }
+      },
+      "source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json"
+      ],
+      "reason": null
+    }
+  },
+  "executed_batches": 6,
+  "reused_batches": 3,
+  "acceptance_modified": false,
+  "flash_allowed": false
+}

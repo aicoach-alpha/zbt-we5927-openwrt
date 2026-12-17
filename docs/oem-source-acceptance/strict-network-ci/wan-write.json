@@ -2,13 +2,13 @@
   "schema": "oem-strict-network-ci.v1",
   "scope": "wan-write",
   "source": {
-    "commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
-    "tree": "744f1b9bdc972bba97f2078d17295820056aa6df",
+    "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
+    "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
@@ -35,15 +35,15 @@
   },
   "run": {
     "conclusion": "success",
-    "databaseId": 49718279113,
-    "headSha": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+    "databaseId": 50147724531,
+    "headSha": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
     "jobs": [
       {
-        "completedAt": "2026-12-16T04:28:59Z",
+        "completedAt": "2026-12-17T20:15:57Z",
         "conclusion": "success",
-        "databaseId": 153155305460,
-        "name": "maintenance (3)",
-        "startedAt": "2026-12-16T04:26:47Z",
+        "databaseId": 154636791649,
+        "name": "passive-renewal",
+        "startedAt": "2026-12-17T20:15:11Z",
         "status": "completed",
         "steps": [
           {
@@ -60,314 +60,70 @@
           },
           {
             "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
+            "name": "Validate only renewal infrastructure",
             "number": 3,
             "status": "completed"
           },
           {
             "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
+            "name": "Prepare pinned host-only tools and public stock reference",
             "number": 4,
             "status": "completed"
           },
           {
             "conclusion": "success",
-            "name": "Retain exact raw evidence only",
+            "name": "Revalidate only pending registered passive scope batches",
             "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "skipped",
+            "name": "Verify exact client inventory read integration",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Retain raw test evidence only, never vendor or staged assets",
+            "number": 7,
             "status": "completed"
           },
           {
             "conclusion": "success",
             "name": "Post Run actions/checkout@v4",
-            "number": 10,
+            "number": 14,
             "status": "completed"
           },
           {
             "conclusion": "success",
             "name": "Complete job",
-            "number": 11,
+            "number": 15,
             "status": "completed"
           }
         ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305460"
+        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/50147724531/job/154636791649"
       },
       {
-        "completedAt": "2026-12-16T04:27:44Z",
-        "conclusion": "success",
-        "databaseId": 153155305619,
-        "name": "maintenance (1)",
-        "startedAt": "2026-12-16T04:26:47Z",
+        "completedAt": "2026-12-17T20:15:09Z",
+        "conclusion": "skipped",
+        "databaseId": 154636793345,
+        "name": "source-gate",
+        "startedAt": "2026-12-17T20:15:09Z",
         "status": "completed",
-        "steps": [
-          {
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Run actions/checkout@v4",
-            "number": 2,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
-            "number": 3,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
-            "number": 4,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain exact raw evidence only",
-            "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@v4",
-            "number": 10,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 11,
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305619"
-      },
-      {
-        "completedAt": "2026-12-16T04:28:31Z",
-        "conclusion": "success",
-        "databaseId": 153155305695,
-        "name": "maintenance (0)",
-        "startedAt": "2026-12-16T04:26:47Z",
-        "status": "completed",
-        "steps": [
-          {
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Run actions/checkout@v4",
-            "number": 2,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
-            "number": 3,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
-            "number": 4,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain exact raw evidence only",
-            "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@v4",
-            "number": 10,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 11,
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305695"
-      },
-      {
-        "completedAt": "2026-12-16T04:28:24Z",
-        "conclusion": "success",
-        "databaseId": 153155305730,
-        "name": "maintenance (4)",
-        "startedAt": "2026-12-16T04:26:47Z",
-        "status": "completed",
-        "steps": [
-          {
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Run actions/checkout@v4",
-            "number": 2,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
-            "number": 3,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
-            "number": 4,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain exact raw evidence only",
-            "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@v4",
-            "number": 10,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 11,
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305730"
-      },
-      {
-        "completedAt": "2026-12-16T04:27:58Z",
-        "conclusion": "success",
-        "databaseId": 153155305836,
-        "name": "maintenance (5)",
-        "startedAt": "2026-12-16T04:26:47Z",
-        "status": "completed",
-        "steps": [
-          {
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Run actions/checkout@v4",
-            "number": 2,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
-            "number": 3,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
-            "number": 4,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain exact raw evidence only",
-            "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@v4",
-            "number": 10,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 11,
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305836"
-      },
-      {
-        "completedAt": "2026-12-16T04:28:08Z",
-        "conclusion": "success",
-        "databaseId": 153155305896,
-        "name": "maintenance (2)",
-        "startedAt": "2026-12-16T04:26:47Z",
-        "status": "completed",
-        "steps": [
-          {
-            "conclusion": "success",
-            "name": "Set up job",
-            "number": 1,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Run actions/checkout@v4",
-            "number": 2,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Prepare pinned native host tools and exact public reference",
-            "number": 3,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Renew only exact registered scopes in this shard",
-            "number": 4,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain exact raw evidence only",
-            "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Post Run actions/checkout@v4",
-            "number": 10,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Complete job",
-            "number": 11,
-            "status": "completed"
-          }
-        ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113/job/153155305896"
+        "steps": [],
+        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/50147724531/job/154636793345"
       }
     ],
     "status": "completed",
-    "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/49718279113",
-    "workflowName": "OEM maintenance sharded receipt renewal"
+    "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/50147724531",
+    "workflowName": "OEM Updated isolated source gate"
   },
-  "shard": 4,
   "checkpoint": {
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
-        "tree": "744f1b9bdc972bba97f2078d17295820056aa6df",
+        "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
+        "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
@@ -483,7 +239,7 @@
           "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
           "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
           "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-          "files/www/oem-tools/tools.js": "fba4a30445f3d3292e5e99f49acb74e09dc059e56a77ce9bbe224f9b2f12e388",
+          "files/www/oem-tools/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
           "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
           "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
           "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
@@ -494,12 +250,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/a65cea5effbe63ed49ba6fa6e5ec9aa29dc091c65885412889367dc7cc8654ee/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/ac7184a50db3a0a88857e1ba3e1cbddf656c05b0a976b98f4b94e6287550aaa6/package",
       "runner": "39699f72e740b78d026c10edfcb766bc4fd9036555d20216c7ad8941c4c1998e",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "9eb59599b3b504a3c7b6ec0dc556da5501f787a0749809e331192baf765f7b74",
+        "environment_sha256": "e9e0d4ce5bb31ad9a1072a794b5163475b43e5b25e45b4fd0961bd8ac1ee00db",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -558,7 +314,7 @@
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
     ],
-    "log_sha256": "79edd0af03601bebaed027eee5ed633e73d9bd168689848deb85f58a8324a4bd"
+    "log_sha256": "74a9f55efa8520f9cdee0175087ad19e9de231a8448a22e20a1886d2dacfe5a7"
   },
   "attempt": {
     "exit_code": 0,
@@ -570,8 +326,8 @@
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
-        "tree": "744f1b9bdc972bba97f2078d17295820056aa6df",
+        "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
+        "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
@@ -687,7 +443,7 @@
           "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
           "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
           "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-          "files/www/oem-tools/tools.js": "fba4a30445f3d3292e5e99f49acb74e09dc059e56a77ce9bbe224f9b2f12e388",
+          "files/www/oem-tools/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
           "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
           "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
           "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
@@ -698,12 +454,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/a65cea5effbe63ed49ba6fa6e5ec9aa29dc091c65885412889367dc7cc8654ee/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/ac7184a50db3a0a88857e1ba3e1cbddf656c05b0a976b98f4b94e6287550aaa6/package",
       "runner": "39699f72e740b78d026c10edfcb766bc4fd9036555d20216c7ad8941c4c1998e",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "9eb59599b3b504a3c7b6ec0dc556da5501f787a0749809e331192baf765f7b74",
+        "environment_sha256": "e9e0d4ce5bb31ad9a1072a794b5163475b43e5b25e45b4fd0961bd8ac1ee00db",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -757,8 +513,8 @@
       ]
     }
   },
-  "key": "a03dc469303fcc347ba1d8a9b6493bcb494aa6cf1a18dc6ae423c46d2a4cc6ca",
-  "raw": "test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 6.549s\n\nOK\n",
+  "key": "371039ad7640a1b3d6e892ec4c1b73f64e9718b4eb5c4ed70c18f115f98d15de",
+  "raw": "test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 6.586s\n\nOK\n",
   "flash_allowed": false,
   "hardware_uat": "not_run"
 }

@@ -1,0 +1,15 @@
+test_pptp_l2tp_profile_and_status (test_oem_legacy_read_exact.LegacyReadExact.test_pptp_l2tp_profile_and_status) ... ok
+test_n2n_inventory_and_mptcp_capability (test_oem_legacy_read_exact.LegacyReadExact.test_n2n_inventory_and_mptcp_capability) ... ok
+test_all_eight_authentication_boundaries (test_oem_legacy_read_exact.LegacyReadExact.test_all_eight_authentication_boundaries) ... ok
+test_source_view (test_oem_legacy_read_view.LegacyReadView.test_source_view) ... ok
+test_exact_staged_view (test_oem_legacy_read_view.LegacyReadView.test_exact_staged_view) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.373s
+
+OK
+EXACT_LEGACY_TUNNEL_READS=6/6; NO_CREDENTIAL_READ=PASS; STALE_COUNTERS_CLEARED=PASS
+EXACT_N2N_MPTCP_READS=2/2; NO_TUNNEL_OR_AGGREGATION_CLAIM=PASS
+EXACT_LEGACY_READ_AUTH=8/8; NATIVE_JSON=PASS; NO_LIVE_ROUTER=YES
+LEGACY_OBSERVATION_VIEW=PASS; STALE_SESSION_REJECTED=PASS; GET_ONLY=PASS
+LEGACY_OBSERVATION_VIEW=PASS; STALE_SESSION_REJECTED=PASS; GET_ONLY=PASS
