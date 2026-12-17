@@ -1,6 +1,6 @@
 {
   "schema": "oem-power-source-review.v1",
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "source_base_commit": "12a303844eaaf786f18bb9beb856444b4f10025e",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_wifi_power": "SOURCE_COMPLETE",
@@ -28,12 +28,12 @@
     "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
     "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/power-20261201/staged.txt": "9c6f19701de61bde2da828e921aed13dbe918b67cc83fdb37fbccc80d6ab95e0",
-    "docs/oem-source-acceptance/power-20261201/read.txt": "edd3b275c193a6818b3457f2d49588d578e728d209562e3e492a733d46bf1d28",
+    "docs/oem-source-acceptance/power-20261201/staged.txt": "1decb1b6d5eca7417f925ef0646a76cae5852d4da386c29ffb8da744b0beaa02",
+    "docs/oem-source-acceptance/power-20261201/read.txt": "3f2b51a71008bcae46614e3161a4c6814e42d0850ad75114a952a24d656c58c7",
     "docs/source-acceptance/wifi_ap_2g.txt": "0c03a3c3baf321b40b3ed00cb37805cc87fa0edd9d85031ee6c86ccf45bbcce0"
   },
   "scope": "configured_wifi_power_next_boot_source_only",
