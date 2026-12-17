@@ -12,7 +12,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -30,10 +30,10 @@
     "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
   },
   "logs": {
-    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "e3aa36745c8ee04ceb0f628de33987ccdc68aec7430c0d90a7e154c775bf7340",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "32cdbdae7ae3e7968a16d2f9b69cd20a65253d7d51c0547c48bf45bee5ccdfe4",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "cc80da4d2466aaf75f0038f26fe8ffc9db5a4022b5b8ac0429c088a214b2f394",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "d21f5dd6df9d45a9090f709ade0ade2bdf92e9e4a284b0c6c36a7e50a636c6e8"
+    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "ee5ec3164cb48966dda585641d86e73602803f5f8dfc278614a9039f40e14c09",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "0256b815cfe546d9825ab8c7808ae0be38f60598911214867a400557b8909fc8",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "b02e39129d526482f218cbfaf709e014daa4740f91ecc231022df568b23cf33c",
+    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "303f56d25de1149f7688672731dd7708c6f55f5adb2ba34def70c8d0c22cad2f"
   },
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8"
+  "source_base_commit": "9481f1cac29ca778ffd37c3639d09c971ca57740"
 }

@@ -9,13 +9,13 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/frontend/tools.js": "fba4a30445f3d3292e5e99f49acb74e09dc059e56a77ce9bbe224f9b2f12e388",
+    "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
     "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
@@ -27,8 +27,8 @@
     "scripts/tests/test_oem_smb_writes.py": "763fa97ed67a2b14c0481f2b5f66472f69dd84c92716b8f601e9a44290c368b4"
   },
   "logs": {
-    "docs/oem-source-acceptance/smb-disable-20261210/smb.txt": "52184b6a0313adcc4238e563b68717ea4445d35fa620b90b6d527d1b1b71e44c",
-    "docs/oem-source-acceptance/smb-disable-20261210/smb-write.txt": "9a23b538767f2490841bda339945006ffe0c22ac64a6a31bc9e552743d01d4aa"
+    "docs/oem-source-acceptance/smb-disable-20261210/smb.txt": "68b3bfa427135643c736948a426aceaf5f7baa708042697cd802836580f06512",
+    "docs/oem-source-acceptance/smb-disable-20261210/smb-write.txt": "d5724477663c3ae287334e877190514712de00873556fc5edb60bcb23f7e97fb"
   },
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8"
+  "source_base_commit": "9481f1cac29ca778ffd37c3639d09c971ca57740"
 }

@@ -14,6 +14,6 @@ test_syntax (test_owner_firewall_source.FirewallOwnerSource.test_syntax) ... ok
 test_wan_policy_and_rollback (test_owner_firewall_source.FirewallOwnerSource.test_wan_policy_and_rollback) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 7.991s
+Ran 14 tests in 20.571s
 
 OK
