@@ -24,3 +24,16 @@ class PasswordPackageBinding(unittest.TestCase):
             ), contextlib.redirect_stdout(output), self.assertRaises(SystemExit):
                 prebuild_gate.main()
             self.assertIn("change_password", json.loads(output.getvalue())["blocked_operations"])
+
+    def test_package_match_cannot_approve_a_different_manifest_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            manifest = Path(directory) / "development-manifest.json"
+            manifest.write_text("{}")
+            output = io.StringIO()
+            argv = ["prebuild_gate.py", "--candidate", str(manifest), str(manifest)]
+            with patch.object(sys, "argv", argv), patch.object(
+                prebuild_gate, "check_candidate", return_value=({}, [], [])
+            ), patch.object(prebuild_gate, "matches_package", return_value=True), contextlib.redirect_stdout(output):
+                with self.assertRaises(SystemExit):
+                    prebuild_gate.main()
+            self.assertIn("change_password", json.loads(output.getvalue())["blocked_operations"])

@@ -1771,7 +1771,8 @@ def main():
     p.add_argument("--candidate", action="store_true", help="source-complete lab build only; never release approval")
     a = p.parse_args()
     verifier = check_candidate if a.candidate else check
-    counts, blocked, missing = verifier(json.loads(a.manifest.read_text()), json.loads(a.acceptance.read_text()))
+    manifest_bytes = a.manifest.read_bytes()
+    counts, blocked, missing = verifier(json.loads(manifest_bytes), json.loads(a.acceptance.read_text()))
     if a.candidate:
         current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
         from scoped_stage_receipt import SCOPES
@@ -1790,7 +1791,8 @@ def main():
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
-                package_ok=matches_package(a.manifest.parent,proof)
+                package_ok = (hashlib.sha256(manifest_bytes).hexdigest() == proof["manifest_sha256"]
+                              and matches_package(a.manifest.parent, proof))
             except (OSError,ValueError,KeyError,TypeError):
                 package_ok=False
             if not package_ok:
