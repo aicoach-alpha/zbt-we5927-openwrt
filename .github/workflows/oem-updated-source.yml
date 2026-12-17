@@ -14,7 +14,7 @@ on:
       profile:
         description: "Full existing source gate or pending passive scopes only"
         type: choice
-        options: [full, passive-renewal, client-inventory]
+        options: [full, passive-renewal, client-inventory, strict-network]
         default: full
 permissions:
   contents: read
@@ -112,13 +112,17 @@ jobs:
           cat "$RUNNER_TEMP/oem-stage.json"
           exit "$rc"
       - name: Revalidate only pending registered passive scope batches
-        if: inputs.profile == 'passive-renewal'
+        if: inputs.profile == 'passive-renewal' || inputs.profile == 'strict-network'
         shell: bash
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
           pkg=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")
-          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --all-registered --output "$RUNNER_TEMP/oem-renewal.json"
+          scope_args=(--all-registered)
+          if [[ "${{ inputs.profile }}" == strict-network ]]; then
+            scope_args=(--scopes pppoe-action pppoe-discovery wan-write)
+          fi
+          python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$RUNNER_TEMP/oem-reference.bin" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" "${scope_args[@]}" --output "$RUNNER_TEMP/oem-renewal.json"
       - name: Verify exact client inventory read integration
         if: inputs.profile == 'client-inventory'
         shell: bash
