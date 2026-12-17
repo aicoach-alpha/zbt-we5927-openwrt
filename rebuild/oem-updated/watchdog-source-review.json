@@ -1,13 +1,13 @@
 {
   "schema": "oem-watchdog-source-review.v1",
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "source_base_commit": "57471a0d205704e83f5112b4db37df8b68639614",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_netwatchdog": "SOURCE_COMPLETE",
     "set_netwatchdog": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json": "5094d99941b0aa348fed56c361b1b7c9c182210e0803631c70cc699a9882d0bd",
     "docs/oem-source-acceptance/network35-20261202/stage-delta.json": "a150718e960f21c90f5b340b8ddaa0fe6a1e7e4ab7df2d794b14545c9737a6d2",
@@ -53,8 +53,8 @@
   "logs": {
     "docs/oem-source-acceptance/lte-view-20261201/native-policy.txt": "fb66ce5373190695fbbfcc9d531c5ea64314d10fe6454a706a72f86edb69a94e",
     "docs/oem-source-acceptance/lte-view-20261201/writes.txt": "6e7a6f855d957c2d3ecf8a0557f3de5680111c45d633a2b5e175a1d6f9cc2abc",
-    "docs/oem-source-acceptance/network35-20261202/read.txt": "96a2dd3cc7c4aae56b0ca050d78134b6282dbbfde9fa016467d5fedc949b0db6",
-    "docs/oem-source-acceptance/network35-20261202/staged.txt": "d6a1c6a5359dcdc4c9f31d5bbaff321e7cf58b811f86ad1222d99a53b9b09a79"
+    "docs/oem-source-acceptance/network35-20261202/read.txt": "9312a20763906ff0a2f212bcc5d8b5526739d960cd8c378c7721e9b31098d137",
+    "docs/oem-source-acceptance/network35-20261202/staged.txt": "ed2ba26dcb8806fb054f583b5d833e12c6a6704cff795bf04cfb2ab847a725b6"
   },
   "scope": "native_lte_monitor_interval_source_only",
   "browser_uat": "not_run",

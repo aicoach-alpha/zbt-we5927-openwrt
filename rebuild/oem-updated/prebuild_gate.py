@@ -1786,6 +1786,7 @@ def main():
         current_ops.update(POLICY_WRITE_OPS)
         current_ops.update(WIFI_WRITE_OPS)
         current_ops.update(RELEASE_MAINTENANCE_OPS)
+        current_ops.add("change_password")
         if current_ops-set(blocked):
             try:
                 proof=json.loads((Path(__file__).resolve().parents[2]/CURRENT_STAGE).read_text())
