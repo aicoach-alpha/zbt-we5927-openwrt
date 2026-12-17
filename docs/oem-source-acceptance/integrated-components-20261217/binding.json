@@ -1,0 +1,713 @@
+{
+  "schema": "oem-integrated-components-source.v1",
+  "commit": "c36da9a560c04b593dd5735a40d3c2d0aaf95f7e",
+  "tree": "dc031600ac713ac279420eccdcda2d9bb71ff8f5",
+  "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
+  "source_sha256": {
+    ".github/workflows/oem-openvpn-observation.yml": "52e8f9df13cf65e8aa727db47a914d074e24237365207fdcefdf7c926c4dac51",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
+    "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
+    "rebuild/oem-updated/frontend/optional-view.js": "965bfc4fd271e5664768a4b11a84a6a73703a82f2f49380b6a95f1295e07c5c8",
+    "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
+    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "scripts/ci/run-oem-openvpn-observation.py": "f1dba6f9b56d238b89fcae4c622f5806fbc3897047b53ff9390a785fe7ec42ef",
+    "scripts/tests/test_oem_openvpn_observation_exact.py": "445717041d95e8a6d7dcb11f9fa1fe513af4d84db11d7ec68a55eb5917c73f2b",
+    "scripts/tests/test_oem_optional_view.py": "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/receipt.json": "9d481c2e2451b6a9c3e614103235666b4d6edd56af60bf47b0fe243abcab290e",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/report.json": "e6c1446bcc4a0a86a4b163a01ac87bb3e64bf656e87bb78abb6dffd25645b73b",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/ci-run.json": "451de57d918e0502049edba816c1934d35f97a63512a86089df9f3f7f61371cc",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/candidate-exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/tests.txt": "0abf48b74661c7e990f967160e2d10580467fbf5aeb794c58eaf62cf4f0220d8",
+    "docs/oem-source-acceptance/openvpn-observation-integration-20261215/baseline-exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "rebuild/oem-updated/openvpn_observation_review.py": "3d31fd30a3d0bcb703821e528e543db55cab150128c7a1af6e70f68d164a5fc5",
+    ".github/workflows/oem-legacy-read.yml": "0b14953a1d1e4da103dca446f51a468201d50c5977bae64c8a2e1aa379c229e1",
+    "rebuild/oem-updated/stage-modules/shared-package.part": "2101748bf2056bdad734c7d189302f119ee02737fef6cf9f9227fe2581369d4c",
+    "rebuild/oem-updated/stage_modules.py": "c6823df25262c2b6713f037fbe5181b8946a646e20ddf591af1ac78a39334d2b",
+    "scripts/ci/run-oem-legacy-read.py": "4793fb5b48f1619bc9319c75a3ea51aba3d743b4dd1fb6258f5549e7519261ea",
+    "scripts/tests/test_oem_legacy_read_exact.py": "93e8045cf41f782f596dd031f86afa90912732294c2f0b3b437cfd6ff8d2a4a6",
+    "scripts/tests/test_oem_legacy_read_view.py": "aff2ad5cb7b33fe47a21d0c68a07a212c24000b2888e41e1420d00d998dc0bdd",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json": "5a79b89b7330175f7f04878d6866a9d4b7d963f55f702bc6c00ea3ade0db74ed",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/report.json": "c86b0c82ab3d345a452aa518a9aeb9805f7c3a8698f4b0c9ad5c0deab86dc343",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/ci-run.json": "8c931215dda2fb980e1ac5494ba427518538321ee7649e2dc16a190ac0292e87",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/candidate-exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/prior-tools.txt": "43d3a2e65cc809d251f3b9d256602005ac2765c8e1bd166647f2f2864977ee76",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/prior-stager.txt": "484930a7e206c446cea48517b279d2c7d8712fc38bb34412f094d67475c9d98e",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt": "a7b0471a76e9e39aa468bea0ba7d27a4d7406fc88457497b5c4555489e132fc3",
+    "docs/oem-source-acceptance/legacy-read-integration-20261215/baseline-exact-stage.json": "19105d40bc23e8a9d58ff3f48a054891ab4f060cabce607953a4bfad2b5678f5",
+    "rebuild/oem-updated/legacy_read_review.py": "42b6be5e33bb4aeea464dcc1abc6125a0cfe28bd4db886eea6346f8a6ece7f39",
+    ".github/workflows/oem-legacy-write.yml": "9be9c84148ab51163d1daf4b3ef2f44225c09662ed453524020723ee41e1a6e9",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "scripts/ci/run-oem-legacy-write.py": "0f44f443ae043266cd787480813e213b50982cfb84b428f1d9014693d9da7677",
+    "scripts/tests/test_oem_legacy_write_exact.py": "aa5433016657c644ea7875ceaa7379da020faca5d0ee46828eabc5de5639a806",
+    "scripts/tests/test_oem_legacy_write_view.py": "022c414b44e48331aac14f44c37e50e3bfd6cc036ddc787116764d36968a7af9",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json": "373710608f1b5b506d4cebae89164ff7509cc2320bc7c506a464bb820a237db4",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/tested-exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/report.json": "c34cdf60c6d2a64a59d3a76ef6684d4bc5c267f8fa5219640fd9bbac8e80ba60",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/ci-run.json": "1a8a0842b2e461edd87ded5dc7bd61670dac598fd12ed62e10d29b64964b701d",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt": "065e25a825acda9555da7f1d502168a8f65071259c2f3088ddf40eef73591446",
+    "rebuild/oem-updated/legacy_write_review.py": "6c772f4f75d9275a09313ca5d430b7c511db77a068fd4795a26cc735502942ae",
+    ".github/workflows/oem-policy-read.yml": "378d1bdecc7d083fad073bc93737940551f32df9b684fbdd806bcdb03228bb36",
+    "scripts/ci/run-oem-policy-read.py": "f5724842cad90a6805a2f2c031c1494024bf0101fe925ec05322e2bbfca801ca",
+    "scripts/tests/test_oem_policy_read_exact.py": "77cae237d6cb8b0d0118a909f89162874389355ccb8b94a5b463bfdcc75a9324",
+    "scripts/tests/test_oem_policy_read_view.py": "69c61a203f3d5218278260aeea57a72e0e23ac518e1b8ff434faacd088d74837",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json": "d1371ca7c1f2e34629e941bbf1fae1641aa5911b9eda12a9e5e5441120658c9a",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/report.json": "c1414eef5cb9046fc7297286da816721ba9a503dbd6bbaaafc5488d1442c50b9",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/ci-run.json": "b3834f670239912fb8534ba868871d855ae1a766d1ee99b4c6641271d3a3349c",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/candidate-exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/prior-tools.txt": "06ec7406e61e848fb91695b8b7a9b23398e31c420953a22cba191df3358cad57",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/prior-stager.txt": "c2f73c6c34c9ed463817acb30a219816ea65c52d3a2a3c73f3730b8e6667536e",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt": "7347dd5ca95e3133346a37d374653ac3d9ab5c820da1d3dfaf6ca0a9d5ea17f9",
+    "docs/oem-source-acceptance/policy-read-integration-20261215/baseline-exact-stage.json": "d8b82e9f2b0bc150af0cb90cf1a00f1c2d01ab41614727c377a69cb5ff7eff14",
+    "rebuild/oem-updated/policy_read_review.py": "504fe8d3ab41f2a570e7c0f138aaf8aaede87847c58cf24566186fe05c19d3c1",
+    ".github/workflows/oem-policy-write.yml": "a355cf98acc0f989b2a8666b4f3142ef501d11ac3850cf37ed8783ac8a26d64f",
+    "rebuild/oem-updated/frontend/forwarding-view.js": "819ea30de53c147983bfa46fcef1b69ff2fa896ea75b15f323306b475af32695",
+    "rebuild/oem-updated/stage-modules/retired-mesh.part": "aa67b33eb418f81f1182eed517c702026085a363d34757e45254954d7abb4048",
+    "scripts/ci/run-oem-policy-write.py": "f9cc00d9bfc9a17c653360c337b4aa9a28b5086b405feaa768dc00feeac15937",
+    "scripts/tests/test_oem_forwarding_write_view.py": "da0a4a887f74fb509a2fc25a5dafe7e974d01a64de0688fa612cec41f5b7102d",
+    "scripts/tests/test_oem_policy_write_exact.py": "4e5281ecadde245f35cb5633f9aa21784f6e64d853f52614594af08eb50c20e0",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
+    "scripts/tests/test_owner_firewall_native_acceptance.py": "658d90e71fe89496260057c4fd659c359fa03054cf5c593ad4efd7d49d19aef1",
+    "scripts/ci/provision-native-uci-tests.sh": "ea2924fb1286193ea402ed5710c1e224164f2a6cb72ca3c022a8bde94479790a",
+    "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json": "9b97b46554b15f4bff27d6804088574999f1232fe47eca648e8776ba5baeb5ec",
+    "docs/oem-source-acceptance/policy-write-component-20261215/report.json": "868cd452e947a1003131b8a3266ada9b93c433914685e0063f3cf6226574f398",
+    "docs/oem-source-acceptance/policy-write-component-20261215/ci-run.json": "d71999b9a9d6304e902d84ba9f7aac39c94f2216440e24cbf4ab64cd68a4dc3a",
+    "docs/oem-source-acceptance/policy-write-component-20261215/candidate-exact-stage.json": "64d708f24069293ac4a31c0060dac61e0edf980204a36ad58231798c178e95cd",
+    "docs/oem-source-acceptance/policy-write-component-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt": "c9b16b9e84eed6775cc4cc9aafcf34c6511d243d00e11f39c21a643b2f6191d4",
+    "docs/oem-source-acceptance/policy-write-component-20261215/baseline-exact-stage.json": "273a2e987fccf5f15177c6a3e646a6124ff690e8f6df93304796b847de0bf76d",
+    "docs/oem-source-acceptance/policy-write-component-20261215/prior-stager.txt": "cd339027a5faf15afbdb2931447ba54c65291e650490a0cbe375da0c12f92da0",
+    "docs/oem-source-acceptance/policy-write-component-20261215/prior-retired-mesh.txt": "d814a2b40d1b3b2a4a6185c177b67d369e19a1c22b9c0949a1e42852d908345f",
+    "rebuild/oem-updated/policy_write_review.py": "67023f842f8612d79edc339530c8b80a7e9b7856f137dbb9a19d1b33fcb33cbe",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
+    "scripts/tests/test_oem_wifi_write_exact.py": "5ef0d26879883a1a6b062b767d1485c4aa4edc76f5adae7d5cb571a8f1e56e34",
+    "scripts/tests/test_oem_wwan_native.py": "821e8b8e7857c19f6c47dbe09487577de8a00ee9712d9bb750536805ddea520d",
+    "scripts/tests/test_oem_native_guest.py": "6b39a9d55fe0b56a6d297765cbc5f719ce47a8b192aa5367ea9d71deddc47cad",
+    "scripts/ci/run-oem-wifi-write.py": "c80f8e817eb0b2b1ee01eb4a81267d8755f5b68fe03596e833d52b2288851544",
+    ".github/workflows/oem-wifi-write.yml": "f36d1e95917c7f4bddbf047b27914c16cbd96f54c7c3ae9d29fc66b4493d7a73",
+    "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json": "e4458f6baf92e13ee7155789dbd27342e02b5976369b3a6be45f45d57b76cb38",
+    "rebuild/oem-updated/wifi_write_review.py": "be81098fa66d6288cb6e6255cd91da8fe418970fa188fbb25cd199f90945b636",
+    ".github/workflows/oem-updated-source.yml": "c072bd6e3ac930c2d4e31af76ff8c9d93abb05848a7115ee80e2639bf3732248",
+    "rebuild/oem-updated/client_inventory_review.py": "a9e2d7fd7fc093ab9e4f5de101056cc85e3dde8a4509435afc612d469e50a683",
+    "rebuild/oem-updated/frontend/client-inventory-methods.js": "51f0c93a3a34b2406bf68e72eba64821070b9c0db4545a65a0760775ef93e7ea",
+    "scripts/tests/test_oem_client_inventory_exact.py": "c40ccceebf9c09728e6626a427a0e47a18125f4d5880593fceb545c402e09725",
+    "scripts/tests/test_oem_client_inventory_staged.py": "5473854c5e29b3d1b9d97b0866b9a62755c99888239f15b0d0021290af4f6b90",
+    "scripts/tests/test_oem_client_logs.py": "ec9b29216ba510bdb1682efcb40294327c5052671ad9be1d07d158c03230b090",
+    "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "rebuild/oem-updated/client-inventory-source-review.json": "128165fc2fc9cb7b770d1ce7e9f44f8a17b235d30946a955508393685de42d25",
+    "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt": "e63f52f2532fa5353b76294a72881ae25defb011d4cdf0869cbeead58836c771",
+    "docs/oem-source-acceptance/client-inventory-20261214/ci-evidence.json": "da1649445947273fb7a7c6ae0adb58a30f88e9a891aea20da66920da0676d8e5",
+    "rebuild/oem-updated/stage-modules/wifi-regulatory.part": "9afbd3e5077002f9acde4f470e6d6ef57410b649bd6b497ef28755dc4adacae8",
+    "rebuild/oem-updated/staged_development.py": "fbc1744541d28871e719f5b8296e98f662c4b5ce73c2c687f27d92239cd107f5",
+    "rebuild/oem-updated/frontend/wifi-regulatory-method.js": "69966f50c6960c5b4a4da91f350f7e6ea21182f5016dd76520693bc9ab99a2b4",
+    "scripts/tests/test_oem_wifi_regulatory_integration.py": "4068831966e4f867d3edceab3d4e527111c6af91b5db82ac688d6b303bc3ec76",
+    "scripts/tests/test_oem_regulatory_cgi_native.py": "246ced06701e43fe84f13a31b5088e6ff3ef4a3e61d3b24f6f22db81162703d5",
+    "scripts/tests/test_oem_board_radio_reads.py": "45937dec35aa15e2a8acf325740f6917ae8d5788d72e7786a71a5c8e661d6b5d",
+    "scripts/ci/run-oem-component-integration.py": "be42097bb1477a2a5a086a1343924e855fcd7b6e5032b86ca58ca056e73e526b",
+    ".github/workflows/oem-component-integration.yml": "eb533ceceffd08830cc66da61e97355e1d83020d70fb28c7bfb00487f4127b78",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/receipt.json": "b7e02522a1e2ef27f6f006a86165413b537601ccbcf7fd36148a9d755570d063",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/actual-impact.json": "9f948b65a9962c9e5e5d0d8e79d24e9292cfbfa640c2bfead1d3d9b89d9fbb5c",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/ci-run.json": "6000e875f1a138162ce94b7237d82887490e0ed6e7700c7e8060b07ee38897c3",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/development-plan.json": "1a21775f71761e14cabd25719fde2991008cd6278ddd5360b5218e825605e3eb",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/planner-tests.txt": "d35440c435e3123ff192c11ed2cd6ba8b0205e9913d687f2476382e5421ed358",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/report.json": "95e3a26cd906d921770bbfd8985570a25ca59df38c78631f93183b9705364f3a",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/tests.txt": "d355aa5cd2624f50a5a033832d97bcf14b7191e8fa5cf56824c409f8543369a8",
+    "rebuild/oem-updated/wifi_regulatory_review.py": "80cc50885c282b0021c287e346f66742af9700a7ee10f722919a63bd122002c6",
+    "rebuild/oem-updated/stage-modules/dashboard.part": "1653d509e1aaaccd390f32f4c8d7f1b7afd6f01036274d0287c31b0652c32b3c",
+    "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
+    "scripts/tests/test_oem_wifi_observation_exact.py": "e648c9af8ad2aad5e0a0b1d3e6bb4af37b0cbfbc2eee28d2f6c3c0b43753ae7d",
+    "scripts/ci/run-oem-wifi-observation.py": "0aafd75c4a61423bf9ddd4e5b2a743b941cbb42b5f6e6f5bc3446a526b564ef2",
+    ".github/workflows/oem-wifi-observation.yml": "e7f6969ef02cb84b8ff4dbda56c89cda43a1b5de56f6ab3b9322b4a8486f51ad",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/receipt.json": "bbc17aff8413d084141bd8356d95d5e750e3c8c9b76d7984401b5b922a16b192",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/report.json": "878b89c644593c5516e41b39c5d3ffcaeb805c9f30e1d5d8c2128c59278519bb",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/ci-run.json": "702076b67b2d1185d75b674322c64afb8064fa35647085da2f1135a07c0fb52c",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/candidate-exact-stage.json": "0088549e523524ea071b3dc099b1eb2802988dfb51edddbae012b3485fa702ae",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/stage-module-tests.txt": "8f56f7c024f8fb8a026d333b5863257446b1df704601fee9bcc79e48f164327d",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/wifi-observation-integration-20261215/tests.txt": "e919da5646cca8913899d9f9a47ed384e0de3c5fe8e16faf248f2506dcf99209",
+    "rebuild/oem-updated/wifi_observation_review.py": "6bc8f227136a6750d3c4bcfc53c89b59dcaf5d5f070f1772fab1321850e7f9a3",
+    ".github/workflows/oem-uplink-read.yml": "1165b107931684d52a6cf42d53724d8af53ce4ad7c5b97ef885b1e4d782b9dc0",
+    "scripts/ci/run-oem-uplink-read.py": "f13718fefc2dcf662f7d839c83ad45f5011ee41f565cb33c9593c8cd80995d00",
+    "scripts/tests/test_oem_uplink_read_exact.py": "2ab697ac232b6928b0b55dd2621a42b7ca1b2ad2e1db5575afef2382a525e792",
+    "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json": "b04ee8a0b5bdc487960930a3b40ecf7a5f02ef396b8217d16fdf69fec760f559",
+    "docs/oem-source-acceptance/uplink-read-integration-20261215/report.json": "6c189186ca8a1eab3502978250a79726d0d64d2bb5bac34067a86c22c66cfb3d",
+    "docs/oem-source-acceptance/uplink-read-integration-20261215/ci-run.json": "29a48b4e470fa0fe5c1b0b990d96df90bf9178f8fd0a144404ac8e5f2c368ed5",
+    "docs/oem-source-acceptance/uplink-read-integration-20261215/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt": "2630ef85858719659feac4b23e54133f0ea048c97f243f13281ea4234a6e8633",
+    "rebuild/oem-updated/uplink_read_review.py": "38bbf8c5d9239efc303f32a01588f3d85285019a697a74d8fc25b45ae82dd6ab",
+    "scripts/ci/run-oem-integrated-components.py": "a1e8749fa92864d3b5d78729db703178a70cc3650d8fa32403fd803dba728f01",
+    ".github/workflows/oem-integrated-components.yml": "1496f9e050c3a6cb5e4079f1e7ca59a767ae29ba1b6edddb885b0d3d43012c81",
+    "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "80ac0fd16c0c55f623f3d56aa939a2b76a0d741cb0f1b908ec5c25dde49a0628",
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "695621488b7f3efc84ffee358fecff5fea01880d59b2e8efa6078ae0750ea672",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "81e2e8e07239a036e4f550c25fec8a1a4cdde529d6228f180c486db86180578a",
+    "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
+    "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
+    "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
+    "docs/source-acceptance/wifi_ap_2g.txt": "0c03a3c3baf321b40b3ed00cb37805cc87fa0edd9d85031ee6c86ccf45bbcce0",
+    "docs/source-acceptance/wifi_clients_access_control.txt": "425621ac30a1e21568c62c07712e65aa95af324e51772abffc99f4e44eb5c46b",
+    "docs/source-acceptance/wifi_survey_channel.txt": "05a7e138946e347805059c51a7e0754af4c5d97aa36d90f21ffdd34d957e819c",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js": "c5572c2fb4b7175ecdb29f49dda59a28f4282532a7856ffe2639b7795456e465",
+    "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21",
+    "docs/source-acceptance/firewall_zones_nat.txt": "52d532027d41ab0a5492ef250ec3e94e01e7f2cb5eb0212564e4af4d088492e9"
+  },
+  "evidence_sha256": {
+    "ci.json": "bb281acd718a493594437a6acfdff8e000a5bc77b56b16a317c202902000224a",
+    "radio/wifi_regulatory.txt": "5505e41316b19521d10ec9b6042a0ad9e99173ae1b619b47993267afd81bed31",
+    "radio/report.json": "fe7ffe7708d840c8dd4f3c8ee3736fc5fbc7d2f2ea5c35769838d05131f5a7db",
+    "radio/uplink_read.txt": "3c273b69af9ead347dd3c67f7106dc1386c070a6c5be619ce3d57c257465d151",
+    "radio/client_inventory.txt": "1ec5f397ae4bb4f3aad63927c525ee9de2a6844ae06324e46915e8cce85b3517",
+    "radio/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "radio/wifi_observation.txt": "7819f436c658b16d18cefbdeb32332089026035d2b674c40adbb5d6872c19871",
+    "legacy/legacy_read.txt": "a1e0df1aedd7a24f93a594752870a66037a04f98fbc9d70a2e7e9cc612ac5723",
+    "legacy/report.json": "7808b38dd29f33a577ee222dfb075acea9233fd2e14c9a697b1193691cee5975",
+    "legacy/legacy_write.txt": "bf402df1f618eb23ecfdce7984d1330710e9dd067075199b18ef3b6cfc41a0b5",
+    "legacy/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
+    "legacy/openvpn_observation.txt": "73a6336baaa5eeea12abe1878ed20d7448ab5a33e33f18f9b54f1c0cb536dece",
+    "policy/wifi_write.txt": "ecce94a6364e280ff8a28e53cd6c472a91dcc47ecfd230e91e918e4bdeebecaa",
+    "policy/report.json": "393786cb2683913763df12f7af1b9636e68ddfce2db2cf954d575118a488d1ad",
+    "policy/policy_write.txt": "87dd2a211f03a54994612ed53170ae0f9c86ceb7438bb492225b4b399209d68a",
+    "policy/policy_read.txt": "ce7b368ae325bf98f6c27533c8e29486bdc58e057f5bb6f9d86d5cc8ae925e37",
+    "policy/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b"
+  },
+  "components": {
+    "openvpn_observation": {
+      "lane": "legacy",
+      "operations": [
+        "get_openvpn_status"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/receipt.json",
+      "prior_registry": {
+        "get_openvpn_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "procd service list/openvpn instances",
+          "evidence": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/tests.txt",
+          "release_limitations": "Procd running process only, no tunnel proof. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact staged authenticated CGI and process observation UI verified with synthetic procd; no real tunnel, browser or hardware acceptance.",
+          "candidate_review": "oem-openvpn-observation-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/openvpn-observation-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_openvpn_observation_exact.OpenVPNObservationExact.test_authenticated_native_process_observation",
+        "test_oem_openvpn_observation_exact.OpenVPNObservationExact.test_actual_staged_openvpn_view",
+        "test_oem_optional_view.OptionalView.test_native_contract_and_no_legacy_write",
+        "test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets"
+      ],
+      "log_sha256": "73a6336baaa5eeea12abe1878ed20d7448ab5a33e33f18f9b54f1c0cb536dece",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "legacy_read": {
+      "lane": "legacy",
+      "operations": [
+        "get_l2tp_msg",
+        "get_l2tp_sl_status",
+        "get_l2tp_status",
+        "get_mptcp_info",
+        "get_n2n",
+        "get_pptp_msg",
+        "get_pptp_sl_status",
+        "get_pptp_status"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json",
+      "prior_registry": {
+        "get_l2tp_msg": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_l2tp_sl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_l2tp_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_mptcp_info": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "Linux MPTCP sysctl observation",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Read-only kernel capability; no aggregation, path configuration or hardware/browser acceptance claimed. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_n2n": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "OpenWrt UCI/netifd public profile inventory",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Existing named profiles only, optional service not provisioned. No credentials or tunnel configuration. Native runtime and original OEM form compatibility pending; inventory is not proof of tunnel or traffic success. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_pptp_msg": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_pptp_sl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        },
+        "get_pptp_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "netifd/UCI existing named tunnel profile",
+          "evidence": "docs/oem-source-acceptance/legacy-read-integration-20261215/tests.txt",
+          "release_limitations": "Source adapter only; optional plugin and integrated OEM screen pending. Credential fields intentionally empty. Exact native authenticated read CGI and supplemental observation UI verified with isolated providers; original legacy form, real tunnel/aggregation, browser and hardware not verified.",
+          "candidate_review": "oem-legacy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-read-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_legacy_read_exact.LegacyReadExact.test_pptp_l2tp_profile_and_status",
+        "test_oem_legacy_read_exact.LegacyReadExact.test_n2n_inventory_and_mptcp_capability",
+        "test_oem_legacy_read_exact.LegacyReadExact.test_all_eight_authentication_boundaries",
+        "test_oem_legacy_read_view.LegacyReadView.test_source_view",
+        "test_oem_legacy_read_view.LegacyReadView.test_exact_staged_view"
+      ],
+      "log_sha256": "a1e0df1aedd7a24f93a594752870a66037a04f98fbc9d70a2e7e9cc612ac5723",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage-modules/shared-package.part",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "legacy_write": {
+      "lane": "legacy",
+      "operations": [
+        "set_l2tp",
+        "set_n2n",
+        "set_pptp"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json",
+      "prior_registry": {
+        "set_l2tp": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.addon:disableLegacyTunnel",
+          "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+          "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+          "candidate_review": "oem-legacy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
+        },
+        "set_n2n": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.addon:disableLegacyTunnel",
+          "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+          "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+          "candidate_review": "oem-legacy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
+        },
+        "set_pptp": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.addon:disableLegacyTunnel",
+          "evidence": "docs/oem-source-acceptance/legacy-write-integration-20261215/tests.txt",
+          "release_limitations": "Disable existing named profile startup ONLY. Scope is narrower than original OEM create/edit/enable operation. Isolated native config mutation, rollback and adapter ACL fixtures passed; actual native UCI, browser, package and runtime acceptance pending. Full legacy VPN functionality not implemented. Exact staged CGI, isolated native UCI disable and rollback, and supplemental UI tested; provisioning, activation, original browser parity and real hardware not verified.",
+          "candidate_review": "oem-legacy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/legacy-write-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_legacy_write_exact.LegacyWriteExact.test_three_next_boot_disables_and_preserve_other_configuration",
+        "test_oem_legacy_write_exact.LegacyWriteExact.test_denials_stale_revision_and_rollback",
+        "test_oem_legacy_write_view.LegacyWriteView.test_existing_controls_use_only_disable_contract"
+      ],
+      "log_sha256": "bf402df1f618eb23ecfdce7984d1330710e9dd067075199b18ef3b6cfc41a0b5",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "policy_read": {
+      "lane": "policy",
+      "operations": [
+        "get_acl_rule",
+        "get_acl_status",
+        "get_dmz",
+        "get_mac_blacklist",
+        "get_parents_ctrl_rule",
+        "get_parents_ctrl_status",
+        "get_redirect_dnat"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json",
+      "prior_registry": {
+        "get_acl_rule": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "OpenWrt firewall UCI + native firewall status",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Owned per-rule slot inventory; original OEM browser mapping and packet enforcement pending. Isolated fixture acceptance only. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_acl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "OpenWrt firewall UCI + native firewall status",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Owned enabled-slot counts, not global ACL switch; runtime enforcement pending. Isolated fixture acceptance only. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_dmz": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:status",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Canonical full-port managed DMZ only; arbitrary OEM ranges unsupported. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_mac_blacklist": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:status",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Owned LAN-to-WAN unicast MAC list, duplicate rejection and bounded inventory. Isolated fixture acceptance only; original OEM browser UAT pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_parents_ctrl_rule": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:parentStatus",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Owned schedule slots, UTC, duplicate/oversized rejection. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_parents_ctrl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:parentStatus",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Per-rule enabled count and consistent UTC schedule inventory. Native libubox serialization and isolated provider fixture only; original OEM browser and real runtime pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        },
+        "get_redirect_dnat": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:status",
+          "evidence": "docs/oem-source-acceptance/policy-read-integration-20261215/tests.txt",
+          "release_limitations": "Bounded forwarding index and ownership, before/after revision check; real concurrent UCI and UI pending. Isolated fixture acceptance only; original OEM browser UAT pending. Exact native read CGI and supplemental policy observation panel verified with isolated providers; original browser parity and real packet enforcement not verified.",
+          "candidate_review": "oem-policy-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-read-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_policy_read_exact.PolicyReadExact.test_owned_acl_and_schedule",
+        "test_oem_policy_read_exact.PolicyReadExact.test_mac_dmz_and_forward_inventory",
+        "test_oem_policy_read_exact.PolicyReadExact.test_seven_read_boundaries",
+        "test_oem_policy_read_view.PolicySourceView.test_source_lifecycle",
+        "test_oem_policy_read_view.PolicyStagedView.test_exact_native_responses_in_staged_view"
+      ],
+      "log_sha256": "ce7b368ae325bf98f6c27533c8e29486bdc58e057f5bb6f9d86d5cc8ae925e37",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage-modules/shared-package.part",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "policy_write": {
+      "lane": "policy",
+      "operations": [
+        "set_acl_rule",
+        "set_acl_status",
+        "set_dmz",
+        "set_mac_blacklist",
+        "set_parents_ctrl_rule",
+        "set_parents_ctrl_status",
+        "set_redirect_dnat",
+        "set_wifi_client"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json",
+      "prior_registry": {
+        "set_acl_rule": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:saveAcl",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Eight owned LAN-to-WAN MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_acl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:saveAcl",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Per-slot toggle, not global ACL. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_dmz": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:setDmz",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Explicit full-port canonical DMZ add/delete of owned rule only. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_mac_blacklist": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:setMacBlock",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Owned LAN-to-WAN MAC list (max 16). Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_parents_ctrl_rule": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:saveParent",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Eight UTC same-day scheduled MAC deny slots, save/delete. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_parents_ctrl_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:saveParent",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Per-slot schedule toggle, not global parental control. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_redirect_dnat": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:addForward/deleteForward",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Single-port TCP/UDP add/delete of owned rules only; CIDR LAN validation and conservative overlap rejection. Native UCI and isolated adapter tests passed. fw4 compilation, reload, routes and ubus simulated; original OEM form, real packet enforcement and runtime UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        },
+        "set_wifi_client": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.firewall:status/setMacBlock",
+          "evidence": "docs/oem-source-acceptance/policy-write-component-20261215/tests.txt",
+          "release_limitations": "Individual block/unblock in owned LAN-to-WAN list. Native UCI configuration lifecycle, rollback, ownership/offload guards and isolated adapter receipts passed. fw4 and reload simulated; established flows, actual nft enforcement, clock sync and browser UAT pending. Exact staged native UCI mutation and rollback; guarded UI source tested, no real packet enforcement, browser or hardware UAT.",
+          "candidate_review": "oem-policy-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/policy-write-component-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_policy_write_exact.PolicyWriteExact.test_owned_acl_and_schedule_crud",
+        "test_oem_policy_write_exact.PolicyWriteExact.test_mac_list_and_client_preserve_other_entries",
+        "test_oem_policy_write_exact.PolicyWriteExact.test_dmz_and_dnat_owned_rules",
+        "test_oem_policy_write_exact.PolicyWriteExact.test_gateway_and_provider_denials",
+        "test_oem_forwarding_write_view.ForwardingWriteView.test_source_controls",
+        "test_oem_forwarding_write_view.ForwardingWriteView.test_exact_webpack_controls"
+      ],
+      "log_sha256": "87dd2a211f03a54994612ed53170ae0f9c86ceb7438bb492225b4b399209d68a",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "wifi_write": {
+      "lane": "policy",
+      "operations": [
+        "setWiFi2",
+        "set_wifi_apclient",
+        "set_wifi_guest"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json",
+      "prior_registry": {
+        "setWiFi2": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.wifi:setSsid/setChannel/setAutoChannel/setVisibility/setAuth/setAccess",
+          "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+          "release_limitations": "Single explicit action SSID, visibility, auto/manual channel, security and MAC access; shared staged UCI rollback and activation interlock. Native UCI/libubox with simulated RF and ubus passed. Original OEM combined forms and physical activation pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+          "candidate_review": "oem-wifi-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
+        },
+        "set_wifi_apclient": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.wifi:saveUplink/provisionWwan",
+          "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+          "release_limitations": "Host native UCI config-only provisioning and STA lifecycle plus mocked CGI ACL/status verification passed. fw4 check mocked, default WAN topology only. Real AP/STA association, traffic routing/priority, browser and original OEM form pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+          "candidate_review": "oem-wifi-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
+        },
+        "set_wifi_guest": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.guest:setNativeStartup / veci.v2.addon:setPortalStartup",
+          "evidence": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/component-tests.txt",
+          "release_limitations": "Native disabled-first provisioning and next-boot toggle, AP activation interlock and scoped legacy portal adapter; actual radio isolation and original form pending. Isolated fixture acceptance only. Original page now reads startup status only; manual provisioning and activation use existing native controls. Browser and hardware acceptance remain pending. Exact staged native UCI mutation, credential preservation and startup-only behavior tested; browser parity, RF activation and real guest isolation unverified.",
+          "candidate_review": "oem-wifi-write-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/wifi-provider-renewal-20261215/write-source-binding.json"
+        }
+      },
+      "ids": [
+        "test_oem_wifi_write_exact.RadioWriteExact.test_primary_ap_saves_no_activation",
+        "test_oem_wifi_write_exact.RadioWriteExact.test_uplink_existing_profile_startup_only",
+        "test_oem_wifi_write_exact.GuestWriteExact.test_native_guest_startup_only",
+        "test_oem_wwan_native.WwanNative.test_native_wwan_and_sta_lifecycle",
+        "test_oem_wwan_native.WwanNative.test_reject_and_rollback",
+        "test_oem_wwan_native.WwanNative.test_oem_uplink_adapter_scope_and_acl"
+      ],
+      "log_sha256": "ecce94a6364e280ff8a28e53cd6c472a91dcc47ecfd230e91e918e4bdeebecaa",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "client_inventory": {
+      "lane": "radio",
+      "operations": [
+        "get_arp",
+        "get_wifi_client"
+      ],
+      "prior_receipt": "rebuild/oem-updated/client-inventory-source-review.json",
+      "prior_registry": {
+        "get_arp": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "Linux /proc/net/arp",
+          "evidence": "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt",
+          "source_review": "rebuild/oem-updated/client-inventory-source-review.json",
+          "candidate_review": "oem-client-inventory-exact-source-review.v1",
+          "release_limitations": "Complete LAN neighbours only; actual device and OEM UI integration pending. Source review uses exact staged CGI and UI with synthetic providers; actual router, browser, connectivity and packet enforcement not verified."
+        },
+        "get_wifi_client": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.wifi:info + LAN ARP",
+          "evidence": "docs/oem-source-acceptance/client-inventory-20261214/native-and-stage.txt",
+          "source_review": "rebuild/oem-updated/client-inventory-source-review.json",
+          "candidate_review": "oem-client-inventory-exact-source-review.v1",
+          "release_limitations": "Bounded deduplicated primary AP clients, ARP and owned blacklist membership, not actual connectivity or all firewall rules. Isolated fixture acceptance only; target and browser UAT pending. Source review uses exact staged CGI and UI with synthetic providers; actual router, browser, connectivity and packet enforcement not verified."
+        }
+      },
+      "ids": [
+        "test_oem_client_inventory_exact.ClientInventoryExact.test_native_serialization_and_authenticated_read_boundary",
+        "test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle",
+        "test_oem_client_logs.ClientLogs.test_client_logs",
+        "test_oem_network_reads.NetworkReads.test_arp_lan_only"
+      ],
+      "log_sha256": "1ec5f397ae4bb4f3aad63927c525ee9de2a6844ae06324e46915e8cce85b3517",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "wifi_regulatory": {
+      "lane": "radio",
+      "operations": [
+        "search_ctcode_and_channals"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/receipt.json",
+      "prior_registry": {
+        "search_ctcode_and_channals": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.wifi:info",
+          "evidence": "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/tests.txt",
+          "release_limitations": "Current 2.4GHz regulatory channels, duplicate and out-of-range rejection; no country modification. Isolated fixture acceptance only; target and browser UAT pending. Exact staged two-view GET and native serialization verified; real radio/browser not tested.",
+          "candidate_review": "oem-wifi-regulatory-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/wifi-regulatory-integration-20261214/native-ci-20261214/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_shared_source_contract",
+        "test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_both_staged_wifi_views",
+        "test_oem_regulatory_cgi_native.RegulatoryNative.test_exact_gateway_and_regulatory_inventory",
+        "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"
+      ],
+      "log_sha256": "5505e41316b19521d10ec9b6042a0ad9e99173ae1b619b47993267afd81bed31",
+      "reviewed_source_drift": [
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "wifi_observation": {
+      "lane": "radio",
+      "operations": [
+        "getWiFi2"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/wifi-observation-integration-20261215/receipt.json",
+      "prior_registry": {
+        "getWiFi2": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "veci.v2.wifi:info/status + OpenWrt UCI",
+          "evidence": "docs/oem-source-acceptance/wifi-observation-integration-20261215/tests.txt",
+          "release_limitations": "Primary 2.4GHz configured AP, native uplink enabled state and no stored key; live radio and original UI pending. Isolated fixture acceptance only. Exact staged authenticated CGI and dashboard stale-data clearing verified with synthetic native providers; browser and physical Wi-Fi UAT pending.",
+          "candidate_review": "oem-wifi-observation-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/wifi-observation-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_wifi_observation_exact.WifiObservationExact.test_authenticated_native_wifi_read",
+        "test_oem_wifi_observation_exact.WifiObservationExact.test_dashboard_clears_failed_wifi_observations"
+      ],
+      "log_sha256": "7819f436c658b16d18cefbdeb32332089026035d2b674c40adbb5d6872c19871",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    },
+    "uplink_read": {
+      "lane": "radio",
+      "operations": [
+        "get_wifi_apclient_config",
+        "get_wifi_apclient_status"
+      ],
+      "prior_receipt": "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json",
+      "prior_registry": {
+        "get_wifi_apclient_config": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "OpenWrt wireless UCI and netifd",
+          "evidence": "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt",
+          "release_limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending. Exact staged read CGI and dashboard config mapping verified using synthetic UCI/netifd; separate legacy status/form parity, actual RF and hardware UAT not verified.",
+          "candidate_review": "oem-uplink-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json"
+        },
+        "get_wifi_apclient_status": {
+          "state": "SOURCE_COMPLETE",
+          "provider": "OpenWrt netifd and native counters",
+          "evidence": "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt",
+          "release_limitations": "Named single STA inventory and DHCP WWAN counter fixtures passed; credentials omitted and stale link data cleared. Native write, real association, physical connectivity and original OEM form pending. Exact staged read CGI and dashboard config mapping verified using synthetic UCI/netifd; separate legacy status/form parity, actual RF and hardware UAT not verified.",
+          "candidate_review": "oem-uplink-read-source-review.v1",
+          "source_review": "docs/oem-source-acceptance/uplink-read-integration-20261215/receipt.json"
+        }
+      },
+      "ids": [
+        "test_oem_uplink_read_exact.UplinkReadExact.test_native_gateway_and_dashboard_inventory"
+      ],
+      "log_sha256": "3c273b69af9ead347dd3c67f7106dc1386c070a6c5be619ce3d57c257465d151",
+      "reviewed_source_drift": [
+        "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
+        "rebuild/oem-updated/frontend/tools.js",
+        "rebuild/oem-updated/stage_variant.py"
+      ]
+    }
+  },
+  "flash_allowed": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run"
+}

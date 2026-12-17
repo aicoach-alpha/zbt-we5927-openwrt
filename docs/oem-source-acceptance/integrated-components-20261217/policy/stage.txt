@@ -1,0 +1,15 @@
+Parallel unsquashfs: Using 4 processors
+86 inodes (94 blocks) to write
+
+
+created 86 files
+created 7 directories
+created 0 symlinks
+created 0 devices
+created 0 fifos
+created 0 sockets
+created 0 hardlinks
+OEM_UPDATED_PACKAGE_STAGED=YES
+OEM_UI_TRANSPORT_PATCH=PASS
+FIRMWARE_BUILT=NO
+FLASH_ALLOWED=NO
