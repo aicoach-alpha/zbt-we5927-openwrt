@@ -1,6 +1,6 @@
 {
   "schema": "oem-mandatory-read-source-review.v1",
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "source_base_commit": "551934c804edef3541d83337bb2a8b60a977b415",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_lan_config": "SOURCE_COMPLETE",
@@ -59,24 +59,24 @@
     "scripts/uat/test-cron-host.py": "6477f6d21c16a86a302025e910e10784ab3308d30a2e787a7b92572f885295a3",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
     "scripts/uat/test-owner-dhcp-dns.py": "f211576495cd552037e39231da64271302733c5d4a5017afbb6435fda1581bd5",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt": "1f3fc140029304c469eb9a40c3e554471cfe313d68557619f26558601381b83e",
-    "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt": "4fed7a778feffd8cbd8b34c81bf6b6f8fc83e2855767007dba8f6921cf95a33d",
-    "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt": "f101006b6c5854f2e36e53c583e7910c91d51692d34a5f4c5cbdcddaeb29dd53",
+    "docs/oem-source-acceptance/mandatory-reads-20261201/lan.txt": "2526b1ca84d709717952e21d1c9ae6e8ef22c8d6d913e07c814e019294009756",
+    "docs/oem-source-acceptance/mandatory-reads-20261201/schedule.txt": "2bfa9df6d9b47be38076aaba3aec8371bf6b5143b3b28346b612e74625fa9b00",
+    "docs/oem-source-acceptance/mandatory-reads-20261201/staged.txt": "b0030c368d967f82541a58eeede1587a0cffde42fd32df159061858e5e2fa58f",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
     "docs/source-acceptance/dhcp_dns_static_leases.txt": "135f6da24e38adda588e791bf5263faa2f50f1bf4bc537249e4feb1ab40a9b06",
     "docs/source-acceptance/system_cron_scheduler.txt": "006ee6afe3390ec74702005a20210145d25edcbf685f383a4d701697cd0b7f1e",
-    "docs/oem-source-acceptance/network36-20261202/frontend.txt": "d04cbf43463c6074d383fec8ec6ab763092c21ca113ae081396ba0a29aa06995",
-    "docs/oem-source-acceptance/network36-20261202/lease-read.txt": "fa4d39dbc53ada470e13e092c592ab7cbee5bab998c867b04131d364b0272cd1",
-    "docs/oem-source-acceptance/network36-20261202/staged.txt": "dd9bafd0bc901ebf9e10569e88bf0100c5b0b05a3c8e1230d602753c4050e49f",
-    "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt": "53b1eacd9e487efb9a00e2d0d4eab8a301497d3cfda87680381a545e4c97570c",
+    "docs/oem-source-acceptance/network36-20261202/frontend.txt": "4fee8c783af5ec456e98cd67835b3d7dd2b1f00915b7650867363944d5651b5a",
+    "docs/oem-source-acceptance/network36-20261202/lease-read.txt": "213a542229123f06b477456adff0e01c9e49ae6b1db19cbc6f055bd2923a7f9b",
+    "docs/oem-source-acceptance/network36-20261202/staged.txt": "591cf3cdc3b8ad281109126f5baa3716f8bb32483e1df796ba834f9e1d44cd31",
+    "docs/oem-source-acceptance/lan-pool-20261202/pool-ui.txt": "8a439c2207ccb192b982b37675a75638ea713869bc04a1c618697d253362d06e",
     "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt": "915c29340c71070fa8c426f3a83ec62d2573990daccd6cd764c61203f3e65041",
-    "docs/oem-source-acceptance/lan-write-20261202/adapter.txt": "68c0a6994f56fb291ee640c4e955d3d0b5ac7686a124ccb8060395e0caf5b804",
-    "docs/oem-source-acceptance/lan-write-20261202/ui.txt": "f57ed3e33e8e6f5ca5628879b9e8e58d3f8be37fd3bf560e275528e3d25abfdf",
-    "docs/oem-source-acceptance/lan-write-20261202/staged.txt": "1455706c60beb7ff19a1d60f9953f8c94b9e1f2c3d4249e9fdc49e3f47da2cd6"
+    "docs/oem-source-acceptance/lan-write-20261202/adapter.txt": "375681980f4f501ff1183c140228c8cba276ddad129849646ad358b909767d46",
+    "docs/oem-source-acceptance/lan-write-20261202/ui.txt": "6f65806c8fc3653607f84c853578c04287153de59857478eec77824be4e5cbd6",
+    "docs/oem-source-acceptance/lan-write-20261202/staged.txt": "ebd12dc611372ee2c18e7036e865f1022ba882b0f712c7451017599709fb298d"
   },
   "scope": "lan_dhcp_schedule_reads_and_guarded_pool_lan_write_source_only",
   "browser_uat": "not_run",

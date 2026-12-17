@@ -1,6 +1,6 @@
 {
   "schema": "oem-wan-read-source-review.v1",
-  "source_base_commit": "67ebe1a9a11765240ac96333efc5b05615516ec8",
+  "source_base_commit": "551934c804edef3541d83337bb2a8b60a977b415",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_wan_config": "SOURCE_COMPLETE"
@@ -22,14 +22,14 @@
     "scripts/tests/test_oem_wan_guard.py": "2d7313de6659b2487c066a4737b38ec0277aa7546d6a95566c3be92ac9e6cf89",
     "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "c5fb73a1d244f5da767956e33658a638246778fc5cdcaed82005b0b6e14116c9",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
-    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "84231af5f86f49f8eed1eb20cd182b69cad5cde0b1087aa4e5a4bfdf135f51e4",
-    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "5d19b27cd54ab1bcdd5c3c4852fefff33e89b8aa46785cf193f3faf4413e39ae",
-    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "abcf8f093210a033dfc2da2709be224174a812cf195cf0919dac203774a7ba31"
+    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "a0fd3a37cb45df5eb279cf69041a8bf01f82a298aaee8eb047794d1e4606a4be",
+    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "f3d77d1b71eebd26c0e371c5eabee4655241303bf630d6338566229b18a49d51",
+    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "7db5f540eaf1ac23f324154f5ee4cc7fe088edd7ae9018cce75d95ca7ef4aaf2"
   },
   "scope": "guarded_wan_read_source_only",
   "browser_uat": "not_run",
