@@ -6,6 +6,12 @@ on:
       - ".github/workflows/oem-maintenance-renewal.yml"
       - "scripts/ci/oem-maintenance-renewal-shards.py"
   workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        description: Source checks to run
+        options: [all, maintenance-only]
+        default: all
 permissions:
   contents: read
 jobs:
@@ -13,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: ${{ fromJSON(inputs.profile == 'maintenance-only' && '[1]' || '[0,1,2,3,4,5]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     concurrency:
@@ -24,6 +30,8 @@ jobs:
       VECI_RESOURCE_WAIT_SECONDS: "75"
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Prepare pinned native host tools and exact public reference
         shell: bash
         run: |
@@ -46,6 +54,9 @@ jobs:
           python3 rebuild/oem-updated/persistent_stage.py --vendor "$vendor" --cache "$RUNNER_TEMP/oem-exact-cache" > "$RUNNER_TEMP/oem-stage.json"
           pkg=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["package"])' "$RUNNER_TEMP/oem-stage.json")
           read -r -a scopes <<< "$(python3 scripts/ci/oem-maintenance-renewal-shards.py ${{ matrix.shard }})"
+          if [[ "${{ inputs.profile }}" == maintenance-only ]]; then
+            scopes=(maintenance)
+          fi
           python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$vendor" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes "${scopes[@]}" --output "$RUNNER_TEMP/oem-renewal.json"
       - name: Retain exact raw evidence only
         if: always()
