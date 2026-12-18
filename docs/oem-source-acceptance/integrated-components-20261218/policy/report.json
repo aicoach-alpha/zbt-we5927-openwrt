@@ -1,8 +1,8 @@
 {
   "schema": "oem-integrated-component-source.v1",
   "source": {
-    "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
-    "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
+    "commit": "27ef9010e7732197b3218cb4b6ded3fa284e6166",
+    "tree": "1dc677dc0927285eaa713093586a421158c680c6",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "stage": {
@@ -141,7 +141,7 @@
       ],
       "exit_code": 0,
       "passed": true,
-      "log_sha256": "a195283ed852e0e358c7a5e20f31eff004f2d6d53ac0ac605e97ccb159f74ff3"
+      "log_sha256": "36e216538b0b18cef1391b2e5d880834215b014db23146679e219c0fe4218d4c"
     },
     "policy_write": {
       "ids": [
@@ -154,7 +154,7 @@
       ],
       "exit_code": 0,
       "passed": true,
-      "log_sha256": "a0264e400f4e5e597cd54494a91ad9f793e475537695a7de5baba43520dc7020"
+      "log_sha256": "ac3c928e3802c438584d2972e1fb7f70f20c6fa5a59e07022f848f5f035e07cb"
     },
     "wifi_write": {
       "ids": [
@@ -167,7 +167,7 @@
       ],
       "exit_code": 0,
       "passed": true,
-      "log_sha256": "3ae82131a653bf855391dd196d698398635f434f35e6c22d6fad5054c72927d1"
+      "log_sha256": "706729b695de7b5fff1196336d37521f2bf2ba0e19d199d8d3e26815b8ad0e9c"
     }
   },
   "flash_allowed": false,

@@ -1,7 +1,7 @@
 {
   "schema": "oem-integrated-components-source.v1",
-  "commit": "979a9e75568c7962a7569ce5c1c001dbcd9a22ed",
-  "tree": "50230597b755c28f30288e4e2cf3f5b988b908de",
+  "commit": "27ef9010e7732197b3218cb4b6ded3fa284e6166",
+  "tree": "1dc677dc0927285eaa713093586a421158c680c6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "source_sha256": {
     ".github/workflows/oem-openvpn-observation.yml": "52e8f9df13cf65e8aa727db47a914d074e24237365207fdcefdf7c926c4dac51",
@@ -147,7 +147,7 @@
     "docs/oem-source-acceptance/uplink-read-integration-20261215/tests.txt": "2630ef85858719659feac4b23e54133f0ea048c97f243f13281ea4234a6e8633",
     "rebuild/oem-updated/uplink_read_review.py": "38bbf8c5d9239efc303f32a01588f3d85285019a697a74d8fc25b45ae82dd6ab",
     "scripts/ci/run-oem-integrated-components.py": "a1e8749fa92864d3b5d78729db703178a70cc3650d8fa32403fd803dba728f01",
-    ".github/workflows/oem-integrated-components.yml": "1496f9e050c3a6cb5e4079f1e7ca59a767ae29ba1b6edddb885b0d3d43012c81",
+    ".github/workflows/oem-integrated-components.yml": "e5afa11b1c0e4b57ade7d0a4e9c13f5e792f4ead6a8f04c6134c6e419a48bc28",
     "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "80ac0fd16c0c55f623f3d56aa939a2b76a0d741cb0f1b908ec5c25dde49a0628",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "02d0773cb8a956917b20f63c3126d302955762b59f04d68fdbc687ac455ce802",
@@ -165,22 +165,22 @@
     "docs/source-acceptance/firewall_zones_nat.txt": "52d532027d41ab0a5492ef250ec3e94e01e7f2cb5eb0212564e4af4d088492e9"
   },
   "evidence_sha256": {
-    "ci.json": "c58b9fbee0415e0e250ee40049dec8c099731b382c2241acaeb183e45b53c999",
-    "radio/wifi_regulatory.txt": "fd7629d71a73b0bbe779ae6d53ef7a1d18b77f27b20db39bfee58e2479bfce3d",
-    "radio/report.json": "826569a12ecd1fc0325f894d089eb70690cf7c9968dda1fff5ad92d243da73fd",
-    "radio/uplink_read.txt": "2fc941dcf88561a01718a4e40e79da24bc154b2e6c15dfd0da1e9a42ac548017",
-    "radio/client_inventory.txt": "0fd5c269149542a530bda1fe9387df1294373168108452e1ab6fdf7a3fa2fa80",
+    "ci.json": "6807025a109c3ca1e6266394f2172e6904f7ce38ef65cbd8bc4f9ebe23b9fd97",
+    "radio/wifi_regulatory.txt": "10a9f415ea8b34edfa98e837dbc52d03b37a2a5921db95d8fd7220dee09c4b9d",
+    "radio/report.json": "43f641dfcd393cc69b5ebf878ef520af97a9c4e22a3a459b70aa028c40e8dc87",
+    "radio/uplink_read.txt": "12927e12f891caf612098039c83f00734a9626710a6ac11611025eba014987fc",
+    "radio/client_inventory.txt": "2dac804e1a6eaab42567e4975502114b60c191f81d1475c046761e0d070ccd4f",
     "radio/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
-    "radio/wifi_observation.txt": "cbfdbb6c0896cdc314759ff20bad6445565ddc45f41b58b6e81c971fa8eb89a5",
-    "legacy/legacy_read.txt": "5fb45e8da42a066bde46716b55654d1cc1b3bd4dce51ac6136a19868b0ee5191",
-    "legacy/report.json": "598760bc8bdaf434629e057f025564d6faa7ebc08cac50b66a30031e6f01a6b7",
-    "legacy/legacy_write.txt": "cf2464abd5930406b18a988b58f1959610a0a123bf0878163dfcf70b05d62f81",
+    "radio/wifi_observation.txt": "79fc345e67fe2bcad0c9d6198856175800202d9537372c39a46aee3b3a3d6045",
+    "legacy/legacy_read.txt": "2d95f7c910459154562f044a9875d9bc172e8f983cd9265f3d874233fdb7d64b",
+    "legacy/report.json": "a23a1333bc00698b76ce3992bf46b24055cc35a1867b06aadf4f95efd14ddcec",
+    "legacy/legacy_write.txt": "175eba7ba484cd9b00ee5411215eaeb21e45e8c178e9c9faa10550e00caee5ae",
     "legacy/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b",
-    "legacy/openvpn_observation.txt": "abaa2c9a8c8d295f832d004366e4caa04da6d5227a3ff05303e2f2725ee8bad7",
-    "policy/wifi_write.txt": "3ae82131a653bf855391dd196d698398635f434f35e6c22d6fad5054c72927d1",
-    "policy/report.json": "336c7688e958de0c025d59b36ebb2db39539d844e8978ab6679a011b1f7b7c86",
-    "policy/policy_write.txt": "a0264e400f4e5e597cd54494a91ad9f793e475537695a7de5baba43520dc7020",
-    "policy/policy_read.txt": "a195283ed852e0e358c7a5e20f31eff004f2d6d53ac0ac605e97ccb159f74ff3",
+    "legacy/openvpn_observation.txt": "ccd77842b31fe1ab72b920d1e4d45b3b5a9707cdefb24f4ca9eebeadd65d9dfb",
+    "policy/wifi_write.txt": "706729b695de7b5fff1196336d37521f2bf2ba0e19d199d8d3e26815b8ad0e9c",
+    "policy/report.json": "eb6abfb3b8923791a325fee8ef07506eb647a4629cef9966a292c7713523f9f9",
+    "policy/policy_write.txt": "ac3c928e3802c438584d2972e1fb7f70f20c6fa5a59e07022f848f5f035e07cb",
+    "policy/policy_read.txt": "36e216538b0b18cef1391b2e5d880834215b014db23146679e219c0fe4218d4c",
     "policy/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b"
   },
   "components": {
@@ -206,7 +206,7 @@
         "test_oem_optional_view.OptionalView.test_native_contract_and_no_legacy_write",
         "test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets"
       ],
-      "log_sha256": "abaa2c9a8c8d295f832d004366e4caa04da6d5227a3ff05303e2f2725ee8bad7",
+      "log_sha256": "ccd77842b31fe1ab72b920d1e4d45b3b5a9707cdefb24f4ca9eebeadd65d9dfb",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -299,7 +299,7 @@
         "test_oem_legacy_read_view.LegacyReadView.test_source_view",
         "test_oem_legacy_read_view.LegacyReadView.test_exact_staged_view"
       ],
-      "log_sha256": "5fb45e8da42a066bde46716b55654d1cc1b3bd4dce51ac6136a19868b0ee5191",
+      "log_sha256": "2d95f7c910459154562f044a9875d9bc172e8f983cd9265f3d874233fdb7d64b",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -346,7 +346,7 @@
         "test_oem_legacy_write_exact.LegacyWriteExact.test_denials_stale_revision_and_rollback",
         "test_oem_legacy_write_view.LegacyWriteView.test_existing_controls_use_only_disable_contract"
       ],
-      "log_sha256": "cf2464abd5930406b18a988b58f1959610a0a123bf0878163dfcf70b05d62f81",
+      "log_sha256": "175eba7ba484cd9b00ee5411215eaeb21e45e8c178e9c9faa10550e00caee5ae",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -430,7 +430,7 @@
         "test_oem_policy_read_view.PolicySourceView.test_source_lifecycle",
         "test_oem_policy_read_view.PolicyStagedView.test_exact_native_responses_in_staged_view"
       ],
-      "log_sha256": "a195283ed852e0e358c7a5e20f31eff004f2d6d53ac0ac605e97ccb159f74ff3",
+      "log_sha256": "36e216538b0b18cef1391b2e5d880834215b014db23146679e219c0fe4218d4c",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -525,7 +525,7 @@
         "test_oem_forwarding_write_view.ForwardingWriteView.test_source_controls",
         "test_oem_forwarding_write_view.ForwardingWriteView.test_exact_webpack_controls"
       ],
-      "log_sha256": "a0264e400f4e5e597cd54494a91ad9f793e475537695a7de5baba43520dc7020",
+      "log_sha256": "ac3c928e3802c438584d2972e1fb7f70f20c6fa5a59e07022f848f5f035e07cb",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -574,7 +574,7 @@
         "test_oem_wwan_native.WwanNative.test_reject_and_rollback",
         "test_oem_wwan_native.WwanNative.test_oem_uplink_adapter_scope_and_acl"
       ],
-      "log_sha256": "3ae82131a653bf855391dd196d698398635f434f35e6c22d6fad5054c72927d1",
+      "log_sha256": "706729b695de7b5fff1196336d37521f2bf2ba0e19d199d8d3e26815b8ad0e9c",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",
@@ -612,7 +612,7 @@
         "test_oem_client_logs.ClientLogs.test_client_logs",
         "test_oem_network_reads.NetworkReads.test_arp_lan_only"
       ],
-      "log_sha256": "0fd5c269149542a530bda1fe9387df1294373168108452e1ab6fdf7a3fa2fa80",
+      "log_sha256": "2dac804e1a6eaab42567e4975502114b60c191f81d1475c046761e0d070ccd4f",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/stage_variant.py"
@@ -640,7 +640,7 @@
         "test_oem_regulatory_cgi_native.RegulatoryNative.test_exact_gateway_and_regulatory_inventory",
         "test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels"
       ],
-      "log_sha256": "fd7629d71a73b0bbe779ae6d53ef7a1d18b77f27b20db39bfee58e2479bfce3d",
+      "log_sha256": "10a9f415ea8b34edfa98e837dbc52d03b37a2a5921db95d8fd7220dee09c4b9d",
       "reviewed_source_drift": [
         "rebuild/oem-updated/stage_variant.py"
       ]
@@ -665,7 +665,7 @@
         "test_oem_wifi_observation_exact.WifiObservationExact.test_authenticated_native_wifi_read",
         "test_oem_wifi_observation_exact.WifiObservationExact.test_dashboard_clears_failed_wifi_observations"
       ],
-      "log_sha256": "cbfdbb6c0896cdc314759ff20bad6445565ddc45f41b58b6e81c971fa8eb89a5",
+      "log_sha256": "79fc345e67fe2bcad0c9d6198856175800202d9537372c39a46aee3b3a3d6045",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/stage_variant.py"
@@ -699,7 +699,7 @@
       "ids": [
         "test_oem_uplink_read_exact.UplinkReadExact.test_native_gateway_and_dashboard_inventory"
       ],
-      "log_sha256": "2fc941dcf88561a01718a4e40e79da24bc154b2e6c15dfd0da1e9a42ac548017",
+      "log_sha256": "12927e12f891caf612098039c83f00734a9626710a6ac11611025eba014987fc",
       "reviewed_source_drift": [
         "docs/oem-source-acceptance/combined-20261209/exact-stage.json",
         "rebuild/oem-updated/frontend/tools.js",

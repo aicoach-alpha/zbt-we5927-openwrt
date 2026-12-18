@@ -5,7 +5,7 @@ test_source_lifecycle (test_oem_policy_read_view.PolicySourceView.test_source_li
 test_exact_native_responses_in_staged_view (test_oem_policy_read_view.PolicyStagedView.test_exact_native_responses_in_staged_view) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 6.546s
+Ran 5 tests in 9.277s
 
 OK
 EXACT_ACL_PARENT_READS=4/4; OWNED_SCOPE=PASS; RUNTIME_NOT_VERIFIED

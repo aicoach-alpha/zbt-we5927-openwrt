@@ -5,7 +5,7 @@ test_source_view (test_oem_legacy_read_view.LegacyReadView.test_source_view) ...
 test_exact_staged_view (test_oem_legacy_read_view.LegacyReadView.test_exact_staged_view) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 3.373s
+Ran 5 tests in 2.346s
 
 OK
 EXACT_LEGACY_TUNNEL_READS=6/6; NO_CREDENTIAL_READ=PASS; STALE_COUNTERS_CLEARED=PASS

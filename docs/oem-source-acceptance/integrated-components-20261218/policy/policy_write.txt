@@ -8,7 +8,7 @@ test_source_controls (test_oem_forwarding_write_view.ForwardingWriteView.test_so
 test_exact_webpack_controls (test_oem_forwarding_write_view.ForwardingWriteView.test_exact_webpack_controls) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 11.176s
+Ran 6 tests in 16.064s
 
 OK
 EXACT_ACL_PARENT_WRITES=4/4; NATIVE_UCI_ROLLBACK=PASS; PACKET_ENFORCEMENT_NOT_VERIFIED
