@@ -1,8 +1,8 @@
 {
   "schema": "oem-release-maintenance-source-test.v1",
   "source": {
-    "commit": "63c63780eca71cbe6ff75f7a8928f9c3677bbafd",
-    "tree": "dfc769a4e4022b4254b3c94855ea558dc656dc9d",
+    "commit": "ea29bd322e4e1069d57eb7947b8158e54cbec278",
+    "tree": "4d8c73d103ee4cf9d17b6f63904f6d41ee6f9573",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "stage": {
@@ -118,7 +118,7 @@
       "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",
       "files/www/oem-tools/sms-codec.js": "f4dd195be0995e7bf381f09cffc84d3a0a079f6eb3d6b51ada6cf077bc7a83e0",
       "files/www/oem-tools/tools.css": "c6455a8e55969b5475c5d10b045c389dc315874d85084db4d897be6138f5dfbf",
-      "files/www/oem-tools/tools.js": "fba4a30445f3d3292e5e99f49acb74e09dc059e56a77ce9bbe224f9b2f12e388",
+      "files/www/oem-tools/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
       "files/www/oem-tools/uplink.js": "e35078d858e12dad128da348f9fd2feda69d1be86f5e4679fedc4a0d1c30e3df",
       "files/www/oem-tools/wifi-observation.js": "ae4c401d6dc55a94980945cc6d445b4a6dc57dace089b673db23bbc2a77efc64",
       "files/www/robots.txt": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f"
@@ -152,7 +152,7 @@
     "test_oem_module_status.ModuleStatus.test_smb_legacy_editor_and_firmware_apply_locked"
   ],
   "exit_code": 0,
-  "log_sha256": "3a9cc88ff2d312e9ae8d9c0b07fd50ea30cf50d1947512f5b17ac11d5a0377cb",
+  "log_sha256": "5d8f03f2381f7b607f6b5e1463476dc0b029fec73e33179f6b17f9b2e2f6e140",
   "passed": true,
   "release_approval_files_present": false,
   "hardware_uat": "not_run",
