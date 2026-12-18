@@ -31,6 +31,15 @@ def main():
   (a.out/"stage.txt").write_text(raw)
   if rc:raise SystemExit(2)
   actual=capture(pkg,a.vendor,ROOT)
+  # Once maintenance ships in the source stage, require exact reproduction
+  # before checking the original, independently pinned integration delta.
+  if "files/www/cgi-bin/oem-maintenance" in before["files"]:
+   if actual != before:
+    raise ValueError("restaged maintenance package differs from the reviewed stage")
+   historical = ROOT / "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/prior-exact-stage.json"
+   if sha(historical) != "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24":
+    raise ValueError("prior maintenance stage digest mismatch")
+   before = json.loads(historical.read_bytes())
   added=set(actual["files"])-set(before["files"]);removed=set(before["files"])-set(actual["files"])
   changed={n for n in actual["files"].keys()&before["files"].keys() if actual["files"][n]!=before["files"][n]}
   assert added=={"files/www/cgi-bin/oem-maintenance","files/www/oem-tools/release-maintenance.js"} and not removed,(added,removed)
