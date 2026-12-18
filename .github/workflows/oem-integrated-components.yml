@@ -7,6 +7,12 @@ on:
       - "scripts/ci/run-oem-integrated-components.py"
       - "scripts/tests/test_oem_password_integrated_stage.py"
   workflow_dispatch:
+    inputs:
+      profile:
+        description: Component contracts to renew
+        type: choice
+        options: [integrated, password]
+        default: integrated
 permissions:
   contents: read
 jobs:
@@ -14,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [radio, policy, legacy]
+        lane: ${{ fromJSON(inputs.profile == 'password' && '["password"]' || '["radio","policy","legacy"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     concurrency:
