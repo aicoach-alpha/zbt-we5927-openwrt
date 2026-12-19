@@ -1,0 +1,9 @@
+test_signed_manual_and_ota_with_mock_installer (test_oem_release_maintenance_crypto.ReleaseMaintenanceCrypto.test_signed_manual_and_ota_with_mock_installer) ... REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN
+ok
+test_positive_verify_only_and_denials (test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials) ... REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT=f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.055s
+
+OK

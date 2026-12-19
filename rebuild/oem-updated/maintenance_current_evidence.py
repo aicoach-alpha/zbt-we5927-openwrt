@@ -55,9 +55,60 @@ def closure(root,old,new):
         and all(sha(root/p)==h for p,h in new["source_sha256"].items())
         and old["logs"][REAL_LOG]==new["logs"][REAL_LOG]==REAL_HASH
         and sha(root/REAL_LOG)==REAL_HASH)
+INTEGRATED = "docs/oem-source-acceptance/maintenance-integrated-20261218/receipt.json"
+INTEGRATED_SHA = "c7bb28640a3627e36d2f28b0730fca6cd36ab24ec014ab1a96f705c3656fb32a"
+
+def integrated_valid(root, receipt, stage):
+    from client_inventory_review import safe_file
+    from release_maintenance_review import MARKERS, CRYPTO_IDS
+    path = safe_file(root, INTEGRATED)
+    if receipt["current_stage_renewal"] != {"path": INTEGRATED, "sha256": INTEGRATED_SHA} or sha(path) != INTEGRATED_SHA:
+        return False
+    proof = json.loads(path.read_bytes())
+    if proof["stage"] != stage or proof["source"]["commit"] != receipt["source_base_commit"]:
+        return False
+    if sha(safe_file(root, OLD_RECEIPT)) != proof["historical_receipt_sha256"] or proof["historical_receipt_sha256"] != OLD_HASH:
+        return False
+    pins = proof["source_sha256"]
+    if any(pins.get(n) != h for n, h in receipt["source_sha256"].items()):
+        return False
+    if any(sha(safe_file(root,n)) != h for n,h in pins.items()):
+        return False
+    for name, run_id in (("renew",50246844418),("crypto",50246860622)):
+        run = proof["runs"][name]
+        if run["databaseId"] != run_id or run["headSha"] != proof["source"]["commit"] or run["conclusion"] != "success" or run["status"] != "completed":
+            return False
+    for batch in proof["batches"].values():
+        meta = batch["checkpoint"]
+        identity = meta["identity"]
+        raw = batch["raw"]
+        if identity["source"] != proof["source"] or identity["stage"] != stage or canonical(identity) != batch["key"]:
+            return False
+        if identity["flash_allowed"] is not False or identity["mode"] != "native" or meta["exit_code"] != 0:
+            return False
+        if hashlib.sha256(raw.encode()).hexdigest() != meta["log_sha256"] or parse_log(raw) != meta["ids"] or meta["ids"] != identity["ids"]:
+            return False
+    crypto = proof["crypto"]
+    if crypto["source_commit"] != proof["source"]["commit"] or crypto["source_tree"] != proof["source"]["tree"]:
+        return False
+    if crypto["real_crypto"] is not True or crypto["installer"] != "mock_only" or crypto["flash_allowed"] is not False:
+        return False
+    for n,h in crypto["logs"].items():
+        if sha(safe_file(root,str(Path(INTEGRATED).parent/n))) != h:
+            return False
+    raw = (path.parent/"tests.txt").read_text()
+    for marker in MARKERS:
+        line = " ... "+marker+"\nok\n"
+        if raw.count(line) != 1:
+            return False
+        raw = raw.replace(line," ... ok\n")
+    return parse_log(raw) == CRYPTO_IDS
+
 def valid(root,receipt,stage):
     try:
         root=Path(root);ptr=receipt["current_stage_renewal"]
+        if ptr.get("path")==INTEGRATED:
+            return integrated_valid(root,receipt,stage)
         if set(ptr)!={"path","sha256"} or ptr["path"]!=CURRENT:return False
         if (root/CURRENT).is_symlink() or sha(root/CURRENT)!=ptr["sha256"]:return False
         if (root/OLD_RECEIPT).is_symlink() or sha(root/OLD_RECEIPT)!=OLD_HASH:return False
