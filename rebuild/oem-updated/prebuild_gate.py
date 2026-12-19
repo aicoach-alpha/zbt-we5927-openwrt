@@ -35,6 +35,9 @@ def check(manifest, acceptance):
         state = row["state"]
         # Denying an unsafe/nonexistent hardware feature must be reviewed and
         # its UI disabled and negative behavior tested, not silently counted.
+        if state == "REVIEWED_DISABLED_PASS" and op not in DISABLED_SOURCE_OPS:
+            blocked.append(op)
+            continue
         if state not in {"FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"} or not row.get("evidence") or row.get("limitations") or row.get("release_limitations") or row.get("candidate_review"):
             blocked.append(op)
     gates = acceptance["additional_gates"]
@@ -53,6 +56,15 @@ CANDIDATE_GATES = {
 REVIEWED_RETIRED_OPS = {"mesh_botton", "set_disk", "set_port",
     "config_ss_redir", "config_ss_tunnel_dns", "config_ss_tunnel_server",
     "enable_mptcp_set", "url_upgrade"}
+# Board limitations, retired vendor entry points, and their reviewed native replacements.
+DISABLED_SOURCE_OPS = REVIEWED_RETIRED_OPS | {
+    "activate_ngrokc", "get_cloud_login", "set_cloud_login", "get_ac_info",
+    "set_ac_info", "get_ac_switch", "set_ac_switch", "bootflag", "setbootflag",
+    "getWiFi5", "setWiFi5", "setWiFi5_nocommit", "get_wifi_guest5", "set_wifi_guest5",
+    "change_password_nocommit", "setWiFi2_nocommit", "set_wan_config_nocommit",
+    "guide_commit", "send_at", "set_imei", "get_gps", "get_voice", "set_voice",
+    "set_samba_info",
+}
 RETIRED_REVIEW_SCHEMA = "oem-retired-actions-source-review.v1"
 REVIEW_SOURCE_FILES = {
     "rebuild/oem-updated/backend/webapi", "rebuild/oem-updated/stage_variant.py",
@@ -1704,6 +1716,9 @@ def check_candidate(manifest, acceptance, root=None):
         except (OSError,ValueError,TypeError):
             integrated = {}
     for op, row in entries.items():
+        if row["state"] in {"SOURCE_DISABLED_REVIEWED", "REVIEWED_DISABLED_PASS"} and op not in DISABLED_SOURCE_OPS:
+            blocked.append(op)
+            continue
         if (row["state"] not in {"SOURCE_COMPLETE", "SOURCE_DISABLED_REVIEWED",
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
                 or not row.get("evidence") or row.get("limitations")
