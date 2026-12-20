@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-source-review.v1",
-  "source_base_commit": "aa5cf634d7019fa39e826219af2eebd2a71d7f68",
+  "source_base_commit": "53aa4908eef4c79263658798c21e1937ee02f49e",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_ddns": "SOURCE_COMPLETE",
@@ -11,19 +11,23 @@
     "get_openvpn_msg": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/optional-view.js": "965bfc4fd271e5664768a4b11a84a6a73703a82f2f49380b6a95f1295e07c5c8",
     "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
     "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b9285bcc99e083d34c7adf88f82d22396f03a81c8175017b0c4a10997efabe04",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
+    "scripts/tests/test_oem_optional_controls_staged.py": "4c1fd42e2e9a61169859caa99672f1d5eac921cff95f0fad9b0b20c45a59daf5",
     "scripts/tests/test_oem_optional_native.py": "a01061b3e211e4639c419d31b7722a846ea957e727cc0f12d89b1b3bcc2ff32d",
     "scripts/tests/test_oem_optional_reads.py": "ed91df9e92de711155b3b4d1cb36bf1b7bbadf90ee45095b8bdbb1eede962ac1",
     "scripts/tests/test_oem_optional_view.py": "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959",
@@ -32,15 +36,16 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261201/optional.txt": "b85db03e9e798ac3e3ac72e786b6759cc2c2829938d253f99a42a8f712c906ce",
-    "docs/oem-source-acceptance/optional-20261201/ddns.txt": "ad45bcb32d83d5661b28d96a3f0a4aa4a96226c18224b3ecb57ba0bcd27c5b60",
-    "docs/oem-source-acceptance/optional-20261201/sqm.txt": "9dcce26d112ab9f927eec51e55c6f4406cf78dd9fdc07fde388ab956b4c781d5",
-    "docs/oem-source-acceptance/optional-20261201/openvpn.txt": "3f17b4a983e36de6d3823be7edac8fda999194eb90e348fe8475c2c4c96d6dd0",
-    "docs/oem-source-acceptance/optional-20261201/ddns-log.txt": "29eb81b943df8a3c51f746a40a3e45d3b9e20e1f125118c9b3536e6b3091e705",
-    "docs/oem-source-acceptance/optional-20261201/native-addon.txt": "629eb45b103c3546dcfaba6d45d435c10361cdf9a335ef9b23a84298bc150fe3",
-    "docs/oem-source-acceptance/optional-20261201/writes.txt": "11143ff85e5d69e7d5409ecf2d3b093da22f4f2baa35c0a3b0e595a9c45e5b09",
-    "docs/oem-source-acceptance/optional-20261201/addon.txt": "adb39e026f17bce3be7bd10ba1b69f19ca3bd6406c6d6f318c44d6693b074d40",
-    "docs/oem-source-acceptance/optional-20261201/navigation.txt": "d6e35b68861e8d17741c77522e121753ac56162ec81c97efd571d90a586581df"
+    "docs/oem-source-acceptance/optional-20261221/optional.txt": "62f43daac3d23a758be692aab27c9545aead0b8824075f7126faddc59f70e2ed",
+    "docs/oem-source-acceptance/optional-20261221/ddns.txt": "be762053c1378a524ec83d5d79b09c7f49e2995088758040239e4c296ad4ca48",
+    "docs/oem-source-acceptance/optional-20261221/sqm.txt": "e3733c72af5a52a76d1eaeb70264510458eb348debd535c9fed1c48e58cdff21",
+    "docs/oem-source-acceptance/optional-20261221/openvpn.txt": "19d33a4323fc5bb2783310d88ee2ebbad8579443e201ef378644659aeabe3e9b",
+    "docs/oem-source-acceptance/optional-20261221/ddns-log.txt": "7931a3dd8f5eebb55bc7ddaaec34d8f66e2982ef82d9c2b0e96fea30b8139400",
+    "docs/oem-source-acceptance/optional-20261221/native-addon.txt": "bed304df57462d1d555d7d5c5e3b5507a5e7b78e8bd1477cc7cd89e798a5873e",
+    "docs/oem-source-acceptance/optional-20261221/writes.txt": "0c2bddc8b662ca8c377ecd6ffc9133e370e6e5c4fe9d8c66d12abf8b7f97ad63",
+    "docs/oem-source-acceptance/optional-20261221/addon.txt": "5bda3585c6382e719b4db0a6115173a80362e52712dcbb3167a36ad5fd32c201",
+    "docs/oem-source-acceptance/optional-20261221/navigation.txt": "4f65d43e68e5dd00f30c124dc41e34639fd1b4250e4c97c15d10e914e6029cca",
+    "docs/oem-source-acceptance/optional-controls-20261221/staged.txt": "8e828de862b7347f95a5727083fcad8698b563b162c7b0409aca37253a9f143f"
   },
   "scope": "native_optional_profile_read_only_ui_source",
   "browser_uat": "not_run",

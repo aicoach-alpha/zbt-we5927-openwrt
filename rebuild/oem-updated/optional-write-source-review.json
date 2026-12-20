@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-write-source-review.v1",
-  "source_base_commit": "aa5cf634d7019fa39e826219af2eebd2a71d7f68",
+  "source_base_commit": "53aa4908eef4c79263658798c21e1937ee02f49e",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "set_ddns": "SOURCE_COMPLETE",
@@ -10,29 +10,32 @@
     "ddns_detection": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json": "804e062850ca0e58f84329a66ea018b1da0934fa758486fa03ca78a53205278d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
     "rebuild/oem-updated/frontend/optional-view.js": "965bfc4fd271e5664768a4b11a84a6a73703a82f2f49380b6a95f1295e07c5c8",
     "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon": "4e27bdb2c4582a568268f5cf503f787bfbdd1da370d66ee1acce7513c438fe8e",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json": "c994fa5473ba2f8f4944e706d42ab95ac3360ad72fe2174ec1a9a69458c6b0e1",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles": "ac9ffbab34be2aca81918c367f2cb9528458c0d9deadab48e1dd0741883ef9ff",
     "scripts/tests/test_oem_discovery_writes.py": "dda6decf31a3473ad7f516a42973554030883663e7dddbff0a0292fc6102068f",
+    "scripts/tests/test_oem_optional_controls_staged.py": "4c1fd42e2e9a61169859caa99672f1d5eac921cff95f0fad9b0b20c45a59daf5",
     "scripts/tests/test_oem_optional_native.py": "a01061b3e211e4639c419d31b7722a846ea957e727cc0f12d89b1b3bcc2ff32d",
     "scripts/tests/test_oem_optional_transaction_view.py": "cd9671b8dbed4453c6c77190d28ea5a0a53f54a9a0a65cf3845d0b5eb3eb254c",
-    "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
-    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
+    "scripts/tests/test_oem_optional_writes.py": "5bca5c9fbbe75a37fb2223eb62e4fe4803aa92251c230bc1fb146444264cca38"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-writes-20261201/transaction.txt": "f1c0348ee16ed0511300113a436218f0eb12402b4239bf661671b63d6b7ca02d",
-    "docs/oem-source-acceptance/optional-writes-20261201/native.txt": "535ba2c4cc795297b66608fd27fd24a792c2c40d3dd645269c149638ac9a3852",
-    "docs/oem-source-acceptance/optional-writes-20261201/discovery.txt": "f781da49f2aba6b526f00b1ad4f7a324421aeaed320b393a089f225d03a8c001",
-    "docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt": "6eda994ce8108162feeb159dfb95979e24209850ed381a75dffa0c8d23809c6a"
+    "docs/oem-source-acceptance/optional-writes-20261221/transaction.txt": "fb6fa643cdf2a179d232f05b657cb056e2be9d353edcf9c82a7e29a59f909491",
+    "docs/oem-source-acceptance/optional-writes-20261221/native.txt": "bed304df57462d1d555d7d5c5e3b5507a5e7b78e8bd1477cc7cd89e798a5873e",
+    "docs/oem-source-acceptance/optional-writes-20261221/discovery.txt": "ebb698351b0eb7cb7afeae715fdb6f10579d77547688a3db2b0f6959a5808789",
+    "docs/oem-source-acceptance/optional-writes-20261221/writes-reused.txt": "0c2bddc8b662ca8c377ecd6ffc9133e370e6e5c4fe9d8c66d12abf8b7f97ad63",
+    "docs/oem-source-acceptance/optional-controls-20261221/staged.txt": "8e828de862b7347f95a5727083fcad8698b563b162c7b0409aca37253a9f143f"
   },
   "scope": "optional_config_transaction_and_lookup_source_only",
   "browser_uat": "not_run",
