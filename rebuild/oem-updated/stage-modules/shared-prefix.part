@@ -49,7 +49,7 @@ REPLACEMENTS = (
 MAKEFILE = """include $(TOPDIR)/rules.mk
 PKG_NAME:=oem-updated-ui-dev
 PKG_VERSION:=0.1
-PKG_RELEASE:=9
+PKG_RELEASE:=10
 include $(INCLUDE_DIR)/package.mk
 define Package/oem-updated-ui-dev
   SECTION:=admin
@@ -125,6 +125,23 @@ def stage(image, out):
             profile_path = files / "www" / profile
             menu = apply_menu_policy(json.loads(profile_path.read_text()))
             profile_path.write_text(json.dumps(menu, indent=2) + "\n")
+        # Bookmarks can load either retired cloud page even when both menus hide it.
+        # Keep its webpack module identity so saved routes render locally.
+        cloud_routes = (
+            ("chunk-2d213e6a.55213edf.js", "chunk-2d213e6a", "af3b"),
+            ("chunk-2d0ac0aa.35b5718e.js", "chunk-2d0ac0aa", "189f"),
+        )
+        for filename, chunk, module in cloud_routes:
+            asset = files / "www/assets/js" / filename
+            # The complete vendor asset set has already passed ASSET_DIGEST above.
+            notice = "Cloud management is unavailable on this firmware."
+            asset.write_text(
+                '(window.webpackJsonp = window.webpackJsonp || []).push([['
+                + json.dumps(chunk) + '], {' + json.dumps(module)
+                + ': function(module, exports, require) { require.r(exports);'
+                + ' exports.default = { render: function(h) { return h("p", '
+                + json.dumps(notice) + '); } }; } }]);\n'
+            )
         app = files / APP
         original = app.read_text()
         code = original
