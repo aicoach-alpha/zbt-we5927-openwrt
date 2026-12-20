@@ -1,32 +1,34 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "078261150d682878a72f7e48942aad739dce4443",
+  "source_base_commit": "04322b0d49e19be16e28dc47f7b1f0862401339c",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
     "get_wifi_guest": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "890e8b3605439f9af60e5d662512447f825acf233e65c2ca1d658ef3e70d549e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
     "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
-    "rebuild/oem-updated/stage_variant.py": "beb9998b6fe8e479b62dc19c99cab129cbd8df16347ae1b7652f1c777f977ef8",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
     "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",
-    "scripts/tests/test_oem_board_guest_source_review.py": "7611b8eb9a45f79ac691a42b363f304bf2528db7bf4c982c46b9180055850008",
+    "scripts/tests/test_oem_board_guest_source_review.py": "7f7d7e1cf2e270fc7604ec4552c651f3495f5a352f517f4c32bd9bf45e322147",
     "scripts/tests/test_oem_board_radio_reads.py": "45937dec35aa15e2a8acf325740f6917ae8d5788d72e7786a71a5c8e661d6b5d",
     "scripts/tests/test_oem_guest_observation_reads.py": "e9827d21ff51e7c6d8e54aed6d8d7286f22dbb543af9e736bb63e2a26f4f59d1",
     "scripts/tests/test_oem_guest_view.py": "4b8b815aee44a18d3f2bb6d26add421228b199d4c3128215ab00011b65d49193"
   },
   "logs": {
-    "docs/oem-source-acceptance/board-guest-20261220/board.txt": "3248aed3243543dee241ffaaf2f8640a1c3f7f6d101c4bf7f1fbb8ffcdd7abb8",
-    "docs/oem-source-acceptance/board-guest-20261220/guest-native.txt": "aa7752e36b149cc8fb2cbc1b54c5967e3d01819bdf4f17bbd41157126725e418",
-    "docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt": "c4fd3a77a8fda3df82ce5fa4574ae9d13bf9a6e7da60a97a650c66838fafc766",
-    "docs/oem-source-acceptance/board-guest-20261220/guest-view.txt": "340deecce915f54320abbb581ab4c42462d3d171a3287020dea4f73efaaa4008",
-    "docs/oem-source-acceptance/board-guest-20261220/staged.txt": "a5851511616286af356bb65e5663a1f02f138bc75e77bc70011fc782f42a874d"
+    "docs/oem-source-acceptance/board-guest-20261220/board.txt": "851823b39e2505aa32addac4b5311e05b28af873edce316fad327b05405d1ab3",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt": "c59613ec1b0fb4ff21ea6babf042d0361ec5a2bebbcd413b67a90c2c8a2a215a",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-view.txt": "b41b1774cd07e92c5ea513609efd87bf943a7e322cb897c8926830bb18bdbc15",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-native.txt": "fc58436784e2ed9e51f690a4c543d95f61a0cd2db51181b6deaa1a92b1a6946c",
+    "docs/oem-source-acceptance/board-guest-20261220/staged.txt": "6a65c192d41a720aee524c1029cf3d29f9983531989b26c890da288752bda81e"
   },
   "scope": "board_identity_and_guest_observation_source_only",
   "browser_uat": "not_run",

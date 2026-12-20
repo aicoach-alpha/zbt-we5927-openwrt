@@ -5,7 +5,7 @@
     "get_web_msg",
     "get_wifi_guest"
   ],
-  "legacy_sha256": "2e17e0c998685d3854efc53d2e16e3844e77a09335109b4fd59b2ab8b7cae8a3",
+  "legacy_sha256": "c5b13857205281e21808413d835eff774c23c215d6e97d5fea9ed82441725bb4",
   "adapters": {
     "read": {
       "layout": [
@@ -635,7 +635,7 @@
     }
   },
   "other_stage_files": {
-    "Makefile": "62ac4f85f450d88948ecdf998626c7f10fb9891b109707e16b52c90b3bf5bce0",
+    "Makefile": "8635211e81d5b3f11bd6a5d40c9e8097e5b81bf155c41d01e368624a1e25e5e1",
     "development-manifest.json": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
     "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
     "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
@@ -734,7 +734,7 @@
     "files/www/menu_conf1.json": "3f1bafa0f8fba4f38eb1124a092f7bfd50f6bb53011aee5fe0d1dc986ac12ca8",
     "files/www/oem-tools/backup.js": "6b3cf4ad19764d47fb8c7f0e3e575890e9a152f1ce87eea4a668c955b122c0b4",
     "files/www/oem-tools/dns-settings.js": "39d2c75630d3ab3bd1f1dd7af21462eff0675757d60693f4f27d5f24dd1f11fa",
-    "files/www/oem-tools/guest-check.js": "80756b35a41bcdccb6eae1b532ab775e1f4491b275a13c5e652a5eb4345d97d3",
+    "files/www/oem-tools/guest-check.js": "3bba004b94bd54d78765b7e889b1ac8c52872db5ccd5d236e882fe90f48d9bc7",
     "files/www/oem-tools/index.html": "43c5a8c7ab19c53f7de0bea2d5aee9af309d26c8e8c9e2f29212b8a61ffa1154",
     "files/www/oem-tools/release-maintenance.js": "c9aaa6f874d85923dae83f2d06df50f1b04b4790d35d1fcdfc777c6222221a38",
     "files/www/oem-tools/sms-center.js": "a27379bf7f615a601ca4a2df44d58d5e5417f820fe4e8340149351d5ca55f3de",

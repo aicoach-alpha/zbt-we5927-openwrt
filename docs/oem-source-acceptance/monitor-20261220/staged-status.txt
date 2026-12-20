@@ -1,7 +1,7 @@
 test_exact_interface_status_components (test_oem_monitor_staged.MonitorStaged.test_exact_interface_status_components) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.908s
+Ran 1 test in 0.692s
 
 OK
 COMPONENT_SHA256 chunk-2d22c110.8a7728fb.js f246e11e1eb73065aebd05e8cd4a2b8d20c93321e57dff45045de4ba01a6c134
@@ -9,3 +9,4 @@ COMPONENT_SHA256 chunk-4f3e33ae.e79f6535.js c14988ef8823400665133985a7bb77852232
 COMPONENT_SHA256 home.5db31f8c.js 0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2
 STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=20875b22ce120b4044dd31cf0b5bca6182a13ed962616d2151bbc0a5896b747b
