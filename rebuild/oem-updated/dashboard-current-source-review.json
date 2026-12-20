@@ -12,18 +12,19 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/system-log-method.js": "b2e2c717e37386cfa4644b87c1b77f01b3e49484bac4b7d9fa356e091976dfa0",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b9285bcc99e083d34c7adf88f82d22396f03a81c8175017b0c4a10997efabe04",
     "scripts/tests/test_oem_client_logs.py": "ec9b29216ba510bdb1682efcb40294327c5052671ad9be1d07d158c03230b090",
-    "scripts/tests/test_oem_dashboard_log_current.py": "6cfb6fbf07145d253cc9a8db69d8c4b751cb43ca9752f42909bf37c53ba68720",
+    "scripts/tests/test_oem_dashboard_log_current.py": "c6a0b105bbe3cc27a79d371f02e7199644366c486b6f1e73b5d99c23176abf9f",
     "scripts/tests/test_oem_dashboard_truth.py": "f7e2eca0bfa41bfb6b1a38d4bc4fd115cd856d813c3682390bbb9d8dd00ec782",
     "scripts/tests/test_oem_home_parallel.py": "bc2d1058ca046dc06419befd055cd74440b011f447337fea0f95f05d748d3b59",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
@@ -32,8 +33,8 @@
     "scripts/tests/test_oem_system_log_staged.py": "3180b31ab98b3722675caef505f39af39213920594dbced3761e85ee64cee6be"
   },
   "logs": {
-    "docs/oem-source-acceptance/monitor-current-20261210/native.txt": "c330124ddd55c26e6da6410540d955e9f9f6876c3d1106345524da9014505712",
-    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt": "0d625fa37a12bfb9ec3adf789d0d58afd58c53b25f8422ffbe2ebfc19c6ffe86"
+    "docs/oem-source-acceptance/monitor-current-20261221/ui.txt": "3060cb631ddefcaacab3562328e607779bc40dde11a901f3252190dc60795fb4",
+    "docs/oem-source-acceptance/monitor-current-20261221/native.txt": "c660997837a3b96f6a1004115868005de52681b5649790da9f6490a58dddaa02"
   },
-  "source_base_commit": "63437d2d07289aa9733a9c750f0466c1035bcc31"
+  "source_base_commit": "65f28e33f5dd02e1bf3898a62550f0e620b38d0c"
 }
