@@ -307,6 +307,9 @@ OPTIONAL_OPS = {'get_ddns': 'SOURCE_COMPLETE', 'get_ddns_stat': 'SOURCE_COMPLETE
 OPTIONAL_SCHEMA = "oem-optional-source-review.v1"
 OPTIONAL_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/service_navigation.py', 'scripts/tests/test_oem_optional_view.py', 'scripts/tests/test_oem_optional_reads.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_owner_addon_profiles_source.py', 'scripts/tests/test_oem_service_navigation.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin'])
 OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261201/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261201/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261201/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261201/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261201/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261201/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261201/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261201/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261201/navigation.txt': 1}
+OPTIONAL_FILES.update({CURRENT_STAGE, "rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py", "scripts/tests/test_oem_optional_controls_staged.py"})
+OPTIONAL_LOGS["docs/oem-source-acceptance/optional-controls-20261221/staged.txt"] = 1
+
 def optional_review_valid(op, row, reference, root=None):
     if (op not in OPTIONAL_OPS or row.get("state") != OPTIONAL_OPS[op]
             or row.get("candidate_review") != OPTIONAL_SCHEMA
@@ -324,10 +327,8 @@ def optional_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import OPTIONAL_READ, dependencies_valid
         if not dependencies_valid(root,r,reference,OPTIONAL_READ):
             return False
-        for name,count in OPTIONAL_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, OPTIONAL_LOGS, "docs/oem-source-acceptance/optional-controls-20261221/staged.txt", r):
+            return False
         log=(root/"docs/oem-source-acceptance/optional-20261201/optional.txt").read_text()
         return "EXACT_OPTIONAL_COMPONENTS=3/3; BROWSER_UAT=NOT_RUN" in log and "STAGED_OPTIONAL_VIEWS=3/3; NATIVE_TARGETS=2/2; BROWSER_UAT=NOT_RUN" in log
     except (OSError, ValueError, KeyError, TypeError):
@@ -337,6 +338,9 @@ OPTIONAL_WRITE_OPS = {'set_ddns': 'SOURCE_COMPLETE', 'set_qos': 'SOURCE_COMPLETE
 OPTIONAL_WRITE_SCHEMA = 'oem-optional-write-source-review.v1'
 OPTIONAL_WRITE_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'scripts/tests/test_oem_optional_transaction_view.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_oem_discovery_writes.py', 'docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json'])
 OPTIONAL_WRITE_LOGS = {'docs/oem-source-acceptance/optional-writes-20261201/transaction.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261201/native.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261201/discovery.txt': 1, 'docs/oem-source-acceptance/optional-writes-20261201/writes-reused.txt': 1}
+OPTIONAL_WRITE_FILES.update({CURRENT_STAGE, "rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py", "scripts/tests/test_oem_optional_controls_staged.py"})
+OPTIONAL_WRITE_LOGS["docs/oem-source-acceptance/optional-controls-20261221/staged.txt"] = 1
+
 def optional_write_review_valid(op, row, reference, root=None):
     if (op not in OPTIONAL_WRITE_OPS or row.get("state") != OPTIONAL_WRITE_OPS[op]
             or row.get("candidate_review") != OPTIONAL_WRITE_SCHEMA
@@ -354,10 +358,8 @@ def optional_write_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import OPTIONAL_WRITE, dependencies_valid
         if not dependencies_valid(root,r,reference,OPTIONAL_WRITE):
             return False
-        for name,count in OPTIONAL_WRITE_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, OPTIONAL_WRITE_LOGS, "docs/oem-source-acceptance/optional-controls-20261221/staged.txt", r):
+            return False
         stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
                 and stage.get("flash_allowed") is False
@@ -1837,6 +1839,7 @@ def main():
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)
         current_ops.update(FIRMWARE_TRAFFIC_OPS)
+        current_ops.update(OPTIONAL_OPS)
         current_ops.update(BOARD_GUEST_OPS)
         current_ops.update(MONITOR_OPS)
         current_ops.update(LOCAL_UI_OPS)
