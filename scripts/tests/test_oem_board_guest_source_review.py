@@ -1,5 +1,5 @@
 """Staged component contract, exact adapter bytes, no hardware claims."""
-import os,sys,json,unittest
+import hashlib,json,os,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/"rebuild/oem-updated"
@@ -24,3 +24,4 @@ class BoardGuestReview(unittest.TestCase):
   self.assertNotIn("op=set_wifi_guest",guest)
   self.assertIn('id="guest-status-read"',(www/"oem-tools/index.html").read_text())
   print("BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN")
+  print("STAGED_MANIFEST_SHA256=" + hashlib.sha256((p/"development-manifest.json").read_bytes()).hexdigest())
