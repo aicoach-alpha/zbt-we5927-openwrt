@@ -360,23 +360,24 @@ class PrebuildGate(unittest.TestCase):
     def test_local_ui_scope_receipt_preserves_release_block(self):
         import tempfile, shutil
         from prebuild_gate import LOCAL_UI_OPS, LOCAL_UI_FILES, LOCAL_UI_LOGS, local_ui_review_valid
+        acceptance = json.loads((BASE/"operation-acceptance.json").read_text())
         ops=set(LOCAL_UI_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         for op in ops:
-            row=self.a["operations"][op]
-            self.assertFalse(local_ui_review_valid(op,row,"wrong_reference", self.base.parents[1]))
-            self.assertFalse(local_ui_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+            row=acceptance["operations"][op]
+            self.assertFalse(local_ui_review_valid(op,row,"wrong_reference", BASE.parents[1]))
+            self.assertFalse(local_ui_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"], BASE.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in LOCAL_UI_FILES|set(LOCAL_UI_LOGS)|{"rebuild/oem-updated/local-ui-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["language_get"]
-            self.assertTrue(local_ui_review_valid("language_get",row,self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["language_get"]
+            self.assertTrue(local_ui_review_valid("language_get",row,acceptance["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/smb-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
-            self.assertFalse(local_ui_review_valid("language_get",row,self.a["reference_sha256"],root))
+            self.assertFalse(local_ui_review_valid("language_get",row,acceptance["reference_sha256"],root))
 
     def test_firmware_traffic_receipt_is_source_only_and_drift_reopens(self):
         import tempfile, shutil
