@@ -327,19 +327,21 @@ class PrebuildGate(unittest.TestCase):
 
     def test_retired_review_only_clears_source_gate_not_release(self):
         from prebuild_gate import REVIEWED_RETIRED_OPS
+        root = BASE.parents[1]
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=REVIEWED_RETIRED_OPS
         self.assertEqual(len(ops),8)
-        _,candidate,_=check_candidate(self.m,self.a)
-        _,release,_=check(self.m,self.a)
+        _,candidate,_=actual_check_candidate(self.m, acceptance, root)
+        _,release,_=check(self.m, acceptance)
         self.assertFalse(ops.intersection(candidate))
         self.assertTrue(ops.issubset(release))
         for op in ops:
-            row=self.a["operations"][op]
-            self.assertFalse(retired_review_valid(op,row,"wrong_reference", self.base.parents[1]))
-            self.assertFalse(retired_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+            row=acceptance["operations"][op]
+            self.assertFalse(retired_review_valid(op,row,"wrong_reference", BASE.parents[1]))
+            self.assertFalse(retired_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], BASE.parents[1]))
             row["state"]="REVIEWED_DISABLED_PASS"
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check_candidate(self.m,self.a)[1]))
+        self.assertTrue(ops.issubset(check(self.m, acceptance)[1]))
+        self.assertTrue(ops.issubset(actual_check_candidate(self.m, acceptance, root)[1]))
 
     def test_changed_source_reopens_retired_review(self):
         import tempfile,shutil
@@ -348,8 +350,8 @@ class PrebuildGate(unittest.TestCase):
             root=Path(tmp)
             for name in REVIEW_SOURCE_FILES|set(REVIEW_LOGS)|{"rebuild/oem-updated/retired-actions-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["set_port"]
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=json.loads((BASE/"operation-acceptance.json").read_text())["operations"]["set_port"]
             self.assertTrue(retired_review_valid("set_port",row,self.a["reference_sha256"],root))
             path=root/"rebuild/oem-updated/backend/webapi"
             path.write_text(path.read_text()+"\n# drift\n")

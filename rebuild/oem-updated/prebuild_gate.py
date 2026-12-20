@@ -67,6 +67,7 @@ DISABLED_SOURCE_OPS = REVIEWED_RETIRED_OPS | {
 }
 RETIRED_REVIEW_SCHEMA = "oem-retired-actions-source-review.v1"
 REVIEW_SOURCE_FILES = {
+    CURRENT_STAGE,
     "rebuild/oem-updated/backend/webapi", "rebuild/oem-updated/stage_variant.py",
     "rebuild/oem-updated/frontend/menu_policy.py",
     "scripts/tests/test_oem_retired_actions.py", "scripts/tests/test_oem_module_status.py",
@@ -76,10 +77,10 @@ REVIEW_SOURCE_FILES = {
     "scripts/tests/test_oem_retired_staged_review.py",
 }
 REVIEW_LOGS = {
-    "docs/oem-source-acceptance/retired-actions-20261201/retired-actions.txt": 2,
-    "docs/oem-source-acceptance/retired-actions-20261201/module-status.txt": 16,
-    "docs/oem-source-acceptance/retired-actions-20261201/menu-policy.txt": 1,
-    "docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261220/retired-actions.txt": 2,
+    "docs/oem-source-acceptance/retired-actions-20261220/module-status.txt": 16,
+    "docs/oem-source-acceptance/retired-actions-20261220/menu-policy.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt": 1,
 }
 def retired_review_valid(op, row, reference, root=None):
     """Only source-level denial, never a substitute for browser or release UAT."""
@@ -102,6 +103,11 @@ def retired_review_valid(op, row, reference, root=None):
             path = root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 return False
+        proof = json.loads((root / CURRENT_STAGE).read_text())
+        staged_log = (root / "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt").read_text()
+        if ("STAGED_MANIFEST_SHA256=" + proof["manifest_sha256"] not in staged_log.splitlines()
+                or proof["source_stage_sha256"] != r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]):
+            return False
         for name, count in REVIEW_LOGS.items():
             log = (root/name).read_text()
             if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
@@ -109,7 +115,7 @@ def retired_review_valid(op, row, reference, root=None):
         return (
             "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
             and "RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in
-            (root/"docs/oem-source-acceptance/retired-actions-20261201/staged-review.txt").read_text()
+            (root/"docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt").read_text()
         )
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -1817,6 +1823,7 @@ def main():
         current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)
+        current_ops.update(REVIEWED_RETIRED_OPS)
         current_ops.update(CLIENT_READ_OPS)
         current_ops.update((REGULATORY_OP,WIFI_OBSERVATION_OP))
         current_ops.update(UPLINK_READ_OPS)
