@@ -552,30 +552,34 @@ class PrebuildGate(unittest.TestCase):
     def test_dhcp_reservation_source_receipt_retains_runtime_gate(self):
         import tempfile, shutil
         from prebuild_gate import DHCP_RESERVATION_OPS,DHCP_RESERVATION_FILES,DHCP_RESERVATION_LOGS,dhcp_reservation_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(DHCP_RESERVATION_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in DHCP_RESERVATION_FILES|set(DHCP_RESERVATION_LOGS)|{"rebuild/oem-updated/dhcp-reservation-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["delete_static_dhcp"]
-            self.assertTrue(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))
-            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["delete_static_dhcp"]
+            self.assertTrue(dhcp_reservation_review_valid("delete_static_dhcp",row,acceptance["reference_sha256"],root))
+            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"],root))
             path=root/"scripts/tests/test_oem_dhcp_staged_transactions.py"
             path.write_text(path.read_text()+"\n# drift\n")
-            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row,self.a["reference_sha256"],root))
+            self.assertFalse(dhcp_reservation_review_valid("delete_static_dhcp",row,acceptance["reference_sha256"],root))
 
     def test_route_read_and_reservation_add_source_only(self):
         from prebuild_gate import route_read_review_valid,dhcp_reservation_review_valid
-        accepted={"get_static_route","set_static_dhcp"}
-        self.assertFalse(accepted.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(accepted.issubset(check(self.m,self.a)[1]))
-        for op,valid in (("get_static_route",route_read_review_valid),("set_static_dhcp",dhcp_reservation_review_valid)):
-            row=self.a["operations"][op]
-            self.assertTrue(valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
-            self.assertFalse(valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+        current = json.loads((BASE / "operation-acceptance.json").read_text())
+        for op, valid, acceptance, root in (
+            ("get_static_route", route_read_review_valid, self.a, self.base.parents[1]),
+            ("set_static_dhcp", dhcp_reservation_review_valid, current, BASE.parents[1]),
+        ):
+            self.assertNotIn(op, actual_check_candidate(self.m, acceptance, root)[1])
+            self.assertIn(op, check(self.m, acceptance)[1])
+            row = acceptance["operations"][op]
+            self.assertTrue(valid(op, row, acceptance["reference_sha256"], root))
+            self.assertFalse(valid(op, row | {"state":"FUNCTIONAL_PASS"}, acceptance["reference_sha256"], root))
         # Read-only evidence cannot authorize a write by itself.
         row=self.a["operations"]["set_static_route"]
         self.a["operations"]["set_static_route"]=row|{"candidate_review":"oem-route-read-source-review.v1"}

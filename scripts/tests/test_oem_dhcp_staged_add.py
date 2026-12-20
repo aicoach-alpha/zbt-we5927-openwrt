@@ -36,4 +36,7 @@ const v={...methods,add_value:row,isCompatibleIP:()=>true,corporation:'SL',$mess
   self.assertEqual(r['status'],'pass')
   for f,h in r['source_sha256'].items():self.assertEqual(sha(ROOT/f),h,f)
   self.assertEqual(sha(ROOT/r['receipt']['log_file']),r['receipt']['log_sha256'])
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(p/'development-manifest.json'))
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print('EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN')
