@@ -158,10 +158,24 @@ def local_ui_review_valid(op, row, reference, root=None):
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
+def staged_logs_match(root, counts, stage_log, receipt):
+    from passive_stage_replay import parse_log
+    proof = json.loads((root / CURRENT_STAGE).read_bytes())
+    if (receipt["source_sha256"][CURRENT_STAGE] != hashlib.sha256((root / CURRENT_STAGE).read_bytes()).hexdigest()
+            or proof["source_stage_sha256"] != receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"]):
+        return False
+    manifest_line = "STAGED_MANIFEST_SHA256=" + proof["manifest_sha256"]
+    return (manifest_line in (root / stage_log).read_text().splitlines()
+            and all(len(parse_log((root / name).read_text())) == count for name, count in counts.items()))
+
 FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
 FIRMWARE_TRAFFIC_SCHEMA = "oem-firmware-traffic-source-review.v1"
 FIRMWARE_TRAFFIC_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/traffic-view.js', 'scripts/tests/test_oem_firmware_traffic_source_review.py', 'scripts/tests/test_owner_24x7_observability_native.py', 'scripts/tests/test_oem_traffic_view.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_verify_boundary.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json'])
-FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261201/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261201/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261201/denial.txt': 1}
+FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261220/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/denial.txt': 1}
+FIRMWARE_TRAFFIC_FILES.add(CURRENT_STAGE)
+FIRMWARE_TRAFFIC_FILES.add("scripts/tests/test_oem_catalog_traffic_staged.py")
+FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261220/staged.txt"] = 1
+
 def firmware_traffic_review_valid(op, row, reference, root=None):
     if (op not in FIRMWARE_TRAFFIC_OPS or row.get("state") != FIRMWARE_TRAFFIC_OPS[op]
             or row.get("candidate_review") != FIRMWARE_TRAFFIC_SCHEMA
@@ -181,20 +195,20 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import FIRMWARE_TRAFFIC, dependencies_valid
         if not dependencies_valid(root,r,reference,FIRMWARE_TRAFFIC):
             return False
-        for name,count in FIRMWARE_TRAFFIC_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
-        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261201/components.txt").read_text()
+        if not staged_logs_match(root, FIRMWARE_TRAFFIC_LOGS, "docs/oem-source-acceptance/firmware-traffic-20261220/staged.txt", r):
+            return False
+        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261220/components.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
 MONITOR_OPS = {'get_port': 'SOURCE_COMPLETE', 'get_network_topology': 'SOURCE_COMPLETE', 'get_wan_traffic': 'SOURCE_COMPLETE', 'get_lan_status': 'SOURCE_COMPLETE', 'get_wan_status': 'SOURCE_COMPLETE'}
 MONITOR_SCHEMA = "oem-monitor-source-review.v1"
 MONITOR_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/home-adapter.sh', 'scripts/tests/test_oem_topology_reads.py', 'scripts/tests/test_oem_monitor_reads.py', 'scripts/tests/test_oem_monitor_source_review.py', 'scripts/tests/test_oem_home_parallel.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json'])
-MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261201/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261201/home.txt': 1}
+MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261220/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261220/home.txt': 1}
 MONITOR_FILES.update({'scripts/tests/test_oem_interface_status_view.py', 'rebuild/oem-updated/frontend/interface-status-methods.js', 'scripts/tests/test_oem_monitor_staged.py'})
-MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261201/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261201/staged-status.txt': 1})
+MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261220/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/staged-status.txt': 1})
+MONITOR_FILES.add(CURRENT_STAGE)
+
 def monitor_review_valid(op, row, reference, root=None):
     if (op not in MONITOR_OPS or row.get("state") != MONITOR_OPS[op]
             or row.get("candidate_review") != MONITOR_SCHEMA
@@ -212,12 +226,10 @@ def monitor_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import MONITOR, dependencies_valid
         if not dependencies_valid(root,r,reference,MONITOR):
             return False
-        for name,count in MONITOR_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
-        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/source.txt").read_text()
-                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261201/staged-status.txt").read_text())
+        if not staged_logs_match(root, MONITOR_LOGS, "docs/oem-source-acceptance/monitor-20261220/staged-status.txt", r):
+            return False
+        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261220/source.txt").read_text()
+                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261220/staged-status.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1828,6 +1840,8 @@ def main():
         current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)
+        current_ops.update(FIRMWARE_TRAFFIC_OPS)
+        current_ops.update(MONITOR_OPS)
         current_ops.update(LOCAL_UI_OPS)
         current_ops.update(REVIEWED_RETIRED_OPS)
         current_ops.update(CLIENT_READ_OPS)

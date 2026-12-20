@@ -1,0 +1,7 @@
+test_installed_components (test_oem_catalog_traffic_staged.CatalogTrafficStaged.test_installed_components) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14

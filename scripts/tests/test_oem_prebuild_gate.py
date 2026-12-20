@@ -382,44 +382,46 @@ class PrebuildGate(unittest.TestCase):
     def test_firmware_traffic_receipt_is_source_only_and_drift_reopens(self):
         import tempfile, shutil
         from prebuild_gate import FIRMWARE_TRAFFIC_OPS,FIRMWARE_TRAFFIC_FILES,FIRMWARE_TRAFFIC_LOGS,firmware_traffic_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(FIRMWARE_TRAFFIC_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m, acceptance, BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         for op in ops:
-            row=self.a["operations"][op]
-            self.assertFalse(firmware_traffic_review_valid(op,row,"wrong_reference", self.base.parents[1]))
-            self.assertFalse(firmware_traffic_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+            row=acceptance["operations"][op]
+            self.assertFalse(firmware_traffic_review_valid(op,row,"wrong_reference", BASE.parents[1]))
+            self.assertFalse(firmware_traffic_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"], BASE.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in FIRMWARE_TRAFFIC_FILES|set(FIRMWARE_TRAFFIC_LOGS)|{"rebuild/oem-updated/firmware-traffic-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["get_days_traffic"]
-            self.assertTrue(firmware_traffic_review_valid("get_days_traffic",row,self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["get_days_traffic"]
+            self.assertTrue(firmware_traffic_review_valid("get_days_traffic",row,acceptance["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/traffic-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
-            self.assertFalse(firmware_traffic_review_valid("get_days_traffic",row,self.a["reference_sha256"],root))
+            self.assertFalse(firmware_traffic_review_valid("get_days_traffic",row,acceptance["reference_sha256"],root))
 
     def test_monitor_source_review_and_drift(self):
         import tempfile, shutil
         from prebuild_gate import MONITOR_OPS,MONITOR_FILES,MONITOR_LOGS,monitor_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(MONITOR_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m, acceptance, BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         for op in ops:
-            row=self.a["operations"][op]
-            self.assertFalse(monitor_review_valid(op,row,"wrong_reference", self.base.parents[1]))
-            self.assertFalse(monitor_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+            row=acceptance["operations"][op]
+            self.assertFalse(monitor_review_valid(op,row,"wrong_reference", BASE.parents[1]))
+            self.assertFalse(monitor_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"], BASE.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in MONITOR_FILES|set(MONITOR_LOGS)|{"rebuild/oem-updated/monitor-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["get_port"]
-            self.assertTrue(monitor_review_valid("get_port",row,self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["get_port"]
+            self.assertTrue(monitor_review_valid("get_port",row,acceptance["reference_sha256"],root))
             path=root/"rebuild/oem-updated/backend/read-only-adapter.sh"
             path.write_text(path.read_text()+"\n# drift\n")
-            self.assertFalse(monitor_review_valid("get_port",row,self.a["reference_sha256"],root))
+            self.assertFalse(monitor_review_valid("get_port",row,acceptance["reference_sha256"],root))
 
     def test_board_guest_scope_preserves_release_and_detects_drift(self):
         import tempfile, shutil
