@@ -1,0 +1,6 @@
+test_default_unknown_and_explicit_native_navigation (test_oem_guest_view.GuestView.test_default_unknown_and_explicit_native_navigation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.368s
+
+OK

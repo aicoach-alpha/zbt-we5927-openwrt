@@ -236,7 +236,9 @@ def monitor_review_valid(op, row, reference, root=None):
 BOARD_GUEST_OPS = {'get_web_msg': 'SOURCE_COMPLETE', 'get_wifi_guest': 'SOURCE_COMPLETE'}
 BOARD_GUEST_SCHEMA = 'oem-board-guest-source-review.v1'
 BOARD_GUEST_FILES = set(['rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/guest-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check', 'scripts/tests/test_guest_live_observation.py', 'scripts/tests/test_oem_board_guest_source_review.py', 'scripts/tests/test_oem_board_radio_reads.py', 'scripts/tests/test_oem_guest_observation_reads.py', 'scripts/tests/test_oem_guest_view.py'])
-BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261201/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261201/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261201/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261201/staged.txt': 1}
+BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261220/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/staged.txt': 1}
+
+BOARD_GUEST_FILES.add(CURRENT_STAGE)
 
 def board_guest_review_valid(op, row, reference, root=None):
     if (op not in BOARD_GUEST_OPS or row.get("state") != BOARD_GUEST_OPS[op]
@@ -257,11 +259,9 @@ def board_guest_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import BOARD_GUEST, dependencies_valid
         if not dependencies_valid(root,r,reference,BOARD_GUEST):
             return False
-        for name,count in BOARD_GUEST_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
-        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261201/staged.txt").read_text()
+        if not staged_logs_match(root, BOARD_GUEST_LOGS, "docs/oem-source-acceptance/board-guest-20261220/staged.txt", r):
+            return False
+        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261220/staged.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1841,6 +1841,7 @@ def main():
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)
         current_ops.update(FIRMWARE_TRAFFIC_OPS)
+        current_ops.update(BOARD_GUEST_OPS)
         current_ops.update(MONITOR_OPS)
         current_ops.update(LOCAL_UI_OPS)
         current_ops.update(REVIEWED_RETIRED_OPS)

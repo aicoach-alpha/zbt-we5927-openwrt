@@ -1,31 +1,32 @@
 {
   "schema": "oem-board-guest-source-review.v1",
-  "source_base_commit": "9481f1cac29ca778ffd37c3639d09c971ca57740",
+  "source_base_commit": "078261150d682878a72f7e48942aad739dce4443",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_web_msg": "SOURCE_COMPLETE",
     "get_wifi_guest": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "890e8b3605439f9af60e5d662512447f825acf233e65c2ca1d658ef3e70d549e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/frontend/guest-view.js": "7999cda41b3750bcc533718cc4fb5fce1b34bc7f24b954607ca48821b91302c1",
     "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_variant.py": "beb9998b6fe8e479b62dc19c99cab129cbd8df16347ae1b7652f1c777f977ef8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json": "c01476cdbc8ef0e774b70f8f16bc0d74584ae7dc235a972e1f69b9b621407d14",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check": "11c3482bc85a388fa91add41a911fbd56af0b15804eb54ff54dc04f09f20a6d5",
     "scripts/tests/test_guest_live_observation.py": "5edb66c16a05b40aa711fc83b123edab5c16534ffc0642fee269166b753ff9e9",
-    "scripts/tests/test_oem_board_guest_source_review.py": "6c0c949906abe28a8bd7663194e4321632fa87384ef684026e229cbe3130b07b",
+    "scripts/tests/test_oem_board_guest_source_review.py": "7611b8eb9a45f79ac691a42b363f304bf2528db7bf4c982c46b9180055850008",
     "scripts/tests/test_oem_board_radio_reads.py": "45937dec35aa15e2a8acf325740f6917ae8d5788d72e7786a71a5c8e661d6b5d",
     "scripts/tests/test_oem_guest_observation_reads.py": "e9827d21ff51e7c6d8e54aed6d8d7286f22dbb543af9e736bb63e2a26f4f59d1",
     "scripts/tests/test_oem_guest_view.py": "4b8b815aee44a18d3f2bb6d26add421228b199d4c3128215ab00011b65d49193"
   },
   "logs": {
-    "docs/oem-source-acceptance/board-guest-20261201/board.txt": "d8deec5ca61f5adb4ba4cbdcb12d56d1fe1cbda897cbac8f517b470689d6cd51",
-    "docs/oem-source-acceptance/board-guest-20261201/guest-observe.txt": "31efc1814885d3c1d6b6c44a64fc713733b5cdd48882d855feeeebfac7e5b1d3",
-    "docs/oem-source-acceptance/board-guest-20261201/guest-view.txt": "e2be72bc8267b277f0eb4affa51a404739139d0278f38fee70c2404fa8a5857b",
-    "docs/oem-source-acceptance/board-guest-20261201/guest-native.txt": "9fb958b97b5db66bced3ca45e7d63106b5755e958859025df5a21bc05c948690",
-    "docs/oem-source-acceptance/board-guest-20261201/staged.txt": "30940c21f85241b55c1baa82f9a7ae409c2441e8afffb75505649957b6142075"
+    "docs/oem-source-acceptance/board-guest-20261220/board.txt": "3248aed3243543dee241ffaaf2f8640a1c3f7f6d101c4bf7f1fbb8ffcdd7abb8",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-native.txt": "aa7752e36b149cc8fb2cbc1b54c5967e3d01819bdf4f17bbd41157126725e418",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt": "c4fd3a77a8fda3df82ce5fa4574ae9d13bf9a6e7da60a97a650c66838fafc766",
+    "docs/oem-source-acceptance/board-guest-20261220/guest-view.txt": "340deecce915f54320abbb581ab4c42462d3d171a3287020dea4f73efaaa4008",
+    "docs/oem-source-acceptance/board-guest-20261220/staged.txt": "a5851511616286af356bb65e5663a1f02f138bc75e77bc70011fc782f42a874d"
   },
   "scope": "board_identity_and_guest_observation_source_only",
   "browser_uat": "not_run",
