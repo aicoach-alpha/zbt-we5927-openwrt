@@ -38,7 +38,8 @@
         ? 'Aktif: DNS otomatis operator' : 'Aktif: ' + state.primary + (state.secondary ? ' · ' + state.secondary : '');
       modeUI();
     } catch (err) {
-      if (loggedIn() && sequence === version) el('dns-status').textContent = 'Gagal membaca DNS: ' + err.message;
+      if (!loggedIn() || sequence !== version) return;
+      el('dns-status').textContent = 'Gagal membaca DNS: ' + err.message;
       el('dns-save').disabled = true;
     }
   }
@@ -73,18 +74,21 @@
       const msg = mode === 'AUTO' ? 'Kembalikan DNS ke operator?' :
         'Gunakan DNS manual ' + primary + (secondary ? ' dan ' + secondary : '') + '? DNS LAN berhenti sebentar saat diterapkan.';
       if (!window.confirm(msg)) return;
-      saving = true; ++version; modeUI();
+      const sequence = ++version;
+      saving = true; modeUI();
       el('dns-status').textContent = 'Menyimpan DNS dan memeriksa dnsmasq…';
       try {
         const output = await api('veci.v2.dns', 'set', {mode, primary:mode==='AUTO'?'':primary, secondary:mode==='AUTO'?'':secondary});
-        if (!loggedIn()) return;
+        if (!loggedIn() || sequence !== version) return;
         if (output.ok !== true) throw Error(output.error || 'Gagal menyimpan DNS');
         el('dns-status').textContent = 'DNS diterapkan. Verifikasi koneksi klien sebelum menganggap DNS sehat.';
       } catch (err) {
-        if (loggedIn()) el('dns-status').textContent = 'Gagal menerapkan DNS: ' + err.message;
+        if (loggedIn() && sequence === version) el('dns-status').textContent = 'Gagal menerapkan DNS: ' + err.message;
       } finally {
-        saving = false; modeUI();
-        if (loggedIn()) refresh();
+        if (sequence === version) {
+          saving = false; modeUI();
+          if (loggedIn()) refresh();
+        }
       }
     });
   }
