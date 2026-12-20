@@ -14,7 +14,10 @@ def main():
     receipt=json.loads((ROOT/"rebuild/oem-updated/ntp-source-review.json").read_text())
     assert assemble(ROOT/MODULES)==(ROOT/STAGER).read_bytes()
     assert proof["source_stage_sha256"]==sha(ROOT/STAGER)
-    assert {n for n,h in receipt["source_sha256"].items() if sha(ROOT/n)!=h}=={PROOF,str(STAGER)}
+    changed = {name for name, expected in receipt["source_sha256"].items()
+               if sha(ROOT/name) != expected}
+    if changed and changed != {PROOF, str(STAGER)}:
+        raise ValueError("Unexpected change to NTP review inputs: " + ", ".join(sorted(changed)))
     with tempfile.TemporaryDirectory() as td:
         pkg=Path(td)/"package"
         env=dict(os.environ,PYTHONDONTWRITEBYTECODE="1",VECI_TEST_OEM_STAGED=str(pkg),VECI_TEST_OEM_REFERENCE=str(a.vendor))

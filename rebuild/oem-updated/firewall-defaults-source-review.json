@@ -12,17 +12,18 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/firewall-defaults-view.js": "3f0b2bb7a2c4c78ecb6273c67c06b349a067ffe81fd45e2aa20c6200417daec8",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-firewall": "f89230a387b2896450cec1d6ec510935fa9676a8e4a85e346315f6d54a38edc3",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
-    "scripts/tests/test_oem_firewall_defaults_view.py": "b6eec3a5091d8f76ad89c9d1b590646738df06488646ea68ec1169f610e6d880",
+    "scripts/tests/test_oem_firewall_defaults_view.py": "7322d96f118ebb5449b77a36700c81f0d77a82619e496d71e861ebd61adafbd4",
     "scripts/tests/test_oem_firewall_inventory.py": "b396e67dae00d5f4d5e51584846f01201e3bb52297f81a93bad0455adfd006db",
     "scripts/tests/test_oem_firewall_writes.py": "34e493d4024fb63a8bf750442d76d47d538049cd84feb103f493c24eb621e8dd",
     "scripts/tests/test_oem_policy_reads.py": "652d1871f53b52c0ddcf82d52dcf8c0487d93082875c150f085b58ce4728a2dd",
@@ -30,10 +31,10 @@
     "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
   },
   "logs": {
-    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt": "ee5ec3164cb48966dda585641d86e73602803f5f8dfc278614a9039f40e14c09",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt": "0256b815cfe546d9825ab8c7808ae0be38f60598911214867a400557b8909fc8",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt": "b02e39129d526482f218cbfaf709e014daa4740f91ecc231022df568b23cf33c",
-    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt": "303f56d25de1149f7688672731dd7708c6f55f5adb2ba34def70c8d0c22cad2f"
+    "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt": "252cd51775b7ab789c99edb48cd02275a873b0192bf66cb02200c0874a1cce70",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/read.txt": "8f40384a9f60465314d9602aba47aad04c03c989d07a944cf701af1cfe303acf",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/write.txt": "353999fe7d7315af6ed88513a612c8131ec955c388a2416473789e61b7327249",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/native.txt": "21387746e72266e3514f45b11fc037c43ad2508010937d10c21ca257a8cba27f"
   },
-  "source_base_commit": "9481f1cac29ca778ffd37c3639d09c971ca57740"
+  "source_base_commit": "c10a0be6ac18d1a6bb2ef4f02fd8968a8683d4c0"
 }
