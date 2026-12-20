@@ -165,7 +165,10 @@ def staged_logs_match(root, counts, stage_log, receipt):
             or proof["source_stage_sha256"] != receipt["source_sha256"]["rebuild/oem-updated/stage_variant.py"]):
         return False
     manifest_line = "STAGED_MANIFEST_SHA256=" + proof["manifest_sha256"]
-    return (manifest_line in (root / stage_log).read_text().splitlines()
+    from stage_inventory_digest import inventory_digest
+    inventory_line = "STAGED_INVENTORY_SHA256=" + inventory_digest(proof["files"])
+    lines = (root / stage_log).read_text().splitlines()
+    return (lines.count(manifest_line) == 1 and lines.count(inventory_line) == 1
             and all(len(parse_log((root / name).read_text())) == count for name, count in counts.items()))
 
 FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
@@ -173,6 +176,7 @@ FIRMWARE_TRAFFIC_SCHEMA = "oem-firmware-traffic-source-review.v1"
 FIRMWARE_TRAFFIC_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/traffic-view.js', 'scripts/tests/test_oem_firmware_traffic_source_review.py', 'scripts/tests/test_owner_24x7_observability_native.py', 'scripts/tests/test_oem_traffic_view.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_verify_boundary.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json'])
 FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261220/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/denial.txt': 1}
 FIRMWARE_TRAFFIC_FILES.add(CURRENT_STAGE)
+FIRMWARE_TRAFFIC_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 FIRMWARE_TRAFFIC_FILES.add("scripts/tests/test_oem_catalog_traffic_staged.py")
 FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261220/staged.txt"] = 1
 
@@ -208,6 +212,7 @@ MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261220/topology.txt': 1, '
 MONITOR_FILES.update({'scripts/tests/test_oem_interface_status_view.py', 'rebuild/oem-updated/frontend/interface-status-methods.js', 'scripts/tests/test_oem_monitor_staged.py'})
 MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261220/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/staged-status.txt': 1})
 MONITOR_FILES.add(CURRENT_STAGE)
+MONITOR_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 
 def monitor_review_valid(op, row, reference, root=None):
     if (op not in MONITOR_OPS or row.get("state") != MONITOR_OPS[op]
@@ -239,6 +244,7 @@ BOARD_GUEST_FILES = set(['rebuild/oem-updated/backend/read-only-adapter.sh', 're
 BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261220/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/staged.txt': 1}
 
 BOARD_GUEST_FILES.add(CURRENT_STAGE)
+BOARD_GUEST_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 
 def board_guest_review_valid(op, row, reference, root=None):
     if (op not in BOARD_GUEST_OPS or row.get("state") != BOARD_GUEST_OPS[op]

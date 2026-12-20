@@ -6,6 +6,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 
+import sys
+sys.path.insert(0, str(ROOT / "rebuild/oem-updated"))
+from stage_inventory_digest import package_digest
+
 @unittest.skipUnless(os.getenv("VECI_TEST_OEM_STAGED"), "exact stage required")
 class CatalogTrafficStaged(unittest.TestCase):
     def test_installed_components(self):
@@ -22,3 +26,4 @@ class CatalogTrafficStaged(unittest.TestCase):
                     self.assertNotIn("op=" + op, installed)
         manifest = (stage / "development-manifest.json").read_bytes()
         print("STAGED_MANIFEST_SHA256=" + hashlib.sha256(manifest).hexdigest())
+        print("STAGED_INVENTORY_SHA256=" + package_digest(stage))

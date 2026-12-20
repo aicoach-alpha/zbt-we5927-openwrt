@@ -3,6 +3,10 @@ import hashlib,json,os,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE=ROOT/"rebuild/oem-updated"
+import sys
+sys.path.insert(0, str(ROOT / "rebuild/oem-updated"))
+from stage_inventory_digest import package_digest
+
 @unittest.skipUnless(os.environ.get("VECI_TEST_OEM_STAGED"),"exact staged reference required")
 class BoardGuestReview(unittest.TestCase):
  def test_board_and_guest_staged_contract(self):
@@ -25,3 +29,4 @@ class BoardGuestReview(unittest.TestCase):
   self.assertIn('id="guest-status-read"',(www/"oem-tools/index.html").read_text())
   print("BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN")
   print("STAGED_MANIFEST_SHA256=" + hashlib.sha256((p/"development-manifest.json").read_bytes()).hexdigest())
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
