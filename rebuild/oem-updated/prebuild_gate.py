@@ -1779,6 +1779,29 @@ def check_candidate(manifest, acceptance, root=None):
     missing = sorted(k for k, v in gates.items() if v is not True)
     return counts, blocked, missing
 
+CLOUD_OPERATIONS = {"activate_ngrokc", "get_cloud_login", "set_cloud_login",
+                    "get_ac_info", "set_ac_info", "get_ac_switch", "set_ac_switch"}
+# Hashes of the route components exercised by the staged direct-navigation test.
+CLOUD_ROUTES = {
+    "chunk-2d213e6a.55213edf.js": "2c8a0bd320d0dd641891631c2bf17befd854a15a2d5ee923b8cb5109bbe91e8d",
+    "chunk-2d0ac0aa.35b5718e.js": "a6a42556fc24ebd7e54d61619220f61707b891321b8466147272cca02f5d5423",
+}
+
+def cloud_ui_disabled(package):
+    www = package / "files/www"
+    try:
+        for file, expected in CLOUD_ROUTES.items():
+            if hashlib.sha256((www / "assets/js" / file).read_bytes()).hexdigest() != expected:
+                return False
+        for file in ("menu_conf.json", "menu_conf1.json"):
+            services = json.loads((www / file).read_bytes())["srv"]
+            for key in ("srv_cloud_login", "srv_cloud_control", "cloudReport"):
+                if type(services[key]) is not int or services[key] != 0:
+                    return False
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
+    return True
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("manifest", type=Path)
@@ -1789,6 +1812,8 @@ def main():
     manifest_bytes = a.manifest.read_bytes()
     counts, blocked, missing = verifier(json.loads(manifest_bytes), json.loads(a.acceptance.read_text()))
     if a.candidate:
+        if not cloud_ui_disabled(a.manifest.parent):
+            blocked = sorted(set(blocked) | CLOUD_OPERATIONS)
         current_ops=set(OPTIONAL_WRITE_OPS)|set(LTE_VIEW_OPS)|set(WATCHDOG_OPS)|set(SESSION_OPS)|{"get_imei","get_samba_info"}|set(DIAGNOSTIC_OPS)|set(NTP_OPS)|set(MAINTENANCE_OPS)|set(FIREWALL_DEFAULTS_OPS)|set(DASHBOARD_CURRENT_OPS)|set(SMB_DISABLE_OPS)|set(WAN_WRITE_OPS)|set(DISK_READ_OPS)|set(MESH_READ_OPS)|set(PPPOE_ACTION_OPS)|set(PPPOE_DISCOVERY_OPS)|set(PPPOE_STATUS_OPS)|set(TUNNEL_INVENTORY_OPS)|set(TTL_OPS)
         from scoped_stage_receipt import SCOPES
         current_ops.update(op for scope in SCOPES for op in scope.operations)

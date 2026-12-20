@@ -5,7 +5,7 @@
     "activate_ngrokc": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "app_home": {
       "state": "SOURCE_COMPLETE",
@@ -121,12 +121,12 @@
     "get_ac_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "get_ac_switch": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "get_acl_rule": {
       "state": "SOURCE_COMPLETE",
@@ -155,7 +155,7 @@
     "get_cloud_login": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "get_days_traffic": {
       "state": "SOURCE_COMPLETE",
@@ -814,12 +814,12 @@
     "set_ac_info": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "set_ac_switch": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "set_acl_rule": {
       "state": "SOURCE_COMPLETE",
@@ -840,7 +840,7 @@
     "set_cloud_login": {
       "state": "SOURCE_DISABLED_REVIEWED",
       "provider": "Vendor proprietary cloud/tunnel omitted; local authenticated management retained.",
-      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused"
+      "evidence": "rebuild/oem-updated/backend/webapi; scripts/tests/test_oem_module_status.py#test_legacy_cloud_and_bootflag_refused; scripts/tests/test_oem_cloud_routes.cjs; rebuild/oem-updated/prebuild_gate.py#cloud_ui_disabled"
     },
     "set_ddns": {
       "state": "SOURCE_COMPLETE",
