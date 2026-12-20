@@ -45,6 +45,11 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
   component=P.read_text().strip().replace('/webapi?','/cgi-bin/webapi?')
   chunk=(pkg/'files/www/assets/js/chunk-2d21dbcb.d508d1ac.js').read_text()
   self.assertEqual(chunk.count('var o='+component+',i=o.render,s=[]'),1)
+  import sys
+  sys.path.insert(0, str(root / "rebuild/oem-updated"))
+  from stage_inventory_digest import inventory_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(pkg/"development-manifest.json"))
+  print("STAGED_INVENTORY_SHA256=" + inventory_digest(proof["files"]))
   with tempfile.TemporaryDirectory() as tmp:
    f=Path(tmp)/'actual-component.js';f.write_text(component)
    self.run_component(f,'/cgi-bin/webapi')

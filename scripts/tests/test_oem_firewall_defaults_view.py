@@ -49,6 +49,11 @@ const factory=vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),{window
   for name,kind,prefix,suffix in [('chunk-f69e95a2.1b05a45e.js','defaults','var l=',',i=l.render,s=[]'),('chunk-2d2266bc.9711a822.js','offload','var c=',',n=c.render,i=[]')]:
    chunk=(pkg/'files/www/assets/js'/name).read_text()
    self.assertEqual(chunk.count(prefix+component+'('+json.dumps(kind)+')'+suffix),1)
+  import sys
+  sys.path.insert(0, str(root / "rebuild/oem-updated"))
+  from stage_inventory_digest import inventory_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(pkg/"development-manifest.json"))
+  print("STAGED_INVENTORY_SHA256=" + inventory_digest(proof["files"]))
   with tempfile.TemporaryDirectory() as tmp:
    f=Path(tmp)/'actual-component.js';f.write_text(component)
    self.run_component(f,'/cgi-bin/webapi')

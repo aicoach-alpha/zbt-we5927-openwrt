@@ -1066,11 +1066,12 @@ NTP_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_system_writes.py",
     "scripts/tests/test_owner_ntp_acceptance.py",
 }
+NTP_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 NTP_LOGS = {
-    "docs/oem-source-acceptance/ntp-20261209/ui.txt":2,
-    "docs/oem-source-acceptance/ntp-20261209/read.txt":4,
-    "docs/oem-source-acceptance/ntp-20261209/write.txt":1,
-    "docs/oem-source-acceptance/ntp-20261209/native.txt":2,
+    "docs/oem-source-acceptance/ntp-20261221/ui.txt":2,
+    "docs/oem-source-acceptance/ntp-20261221/read.txt":4,
+    "docs/oem-source-acceptance/ntp-20261221/write.txt":1,
+    "docs/oem-source-acceptance/ntp-20261221/native.txt":2,
 }
 def ntp_review_valid(op,row,reference,root=None):
     if (op not in NTP_OPS or row.get("state")!=NTP_OPS[op]
@@ -1089,10 +1090,8 @@ def ntp_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import NTP, dependencies_valid
         if not dependencies_valid(root,r,reference,NTP):
             return False
-        for name,count in NTP_LOGS.items():
-            log=(root/name).read_text()
-            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, NTP_LOGS, "docs/oem-source-acceptance/ntp-20261221/ui.txt", r):
+            return False
         return current_stage_valid(root,r,reference,NTP_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
         return False
@@ -1119,11 +1118,12 @@ FIREWALL_DEFAULTS_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_owner_firewall_native_acceptance.py",
     "scripts/tests/test_owner_firewall_source.py",
 }
+FIREWALL_DEFAULTS_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 FIREWALL_DEFAULTS_LOGS = {
-    "docs/oem-source-acceptance/firewall-defaults-20261209/ui.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261209/read.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261209/write.txt":1,
-    "docs/oem-source-acceptance/firewall-defaults-20261209/native.txt":14,
+    "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261221/read.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261221/write.txt":1,
+    "docs/oem-source-acceptance/firewall-defaults-20261221/native.txt":14,
 }
 def firewall_defaults_review_valid(op,row,reference,root=None):
     if (op not in FIREWALL_DEFAULTS_OPS or row.get("state")!=FIREWALL_DEFAULTS_OPS[op]
@@ -1142,10 +1142,8 @@ def firewall_defaults_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import FIREWALL_DEFAULTS, dependencies_valid
         if not dependencies_valid(root,r,reference,FIREWALL_DEFAULTS):
             return False
-        for name,count in FIREWALL_DEFAULTS_LOGS.items():
-            log=(root/name).read_text()
-            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, FIREWALL_DEFAULTS_LOGS, "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt", r):
+            return False
         return current_stage_valid(root,r,reference,FIREWALL_DEFAULTS_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
         return False
