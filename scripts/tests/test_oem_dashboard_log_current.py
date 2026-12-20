@@ -30,6 +30,9 @@ const tick=()=>new Promise(r=>setImmediate(r));
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(pkg/"files/www/assets/js/home.5db31f8c.js")],check=True,timeout=8)
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + h(pkg/"development-manifest.json"))
+  print("STAGED_INVENTORY_SHA256=" + package_digest(pkg))
  def test_read_scope_and_gateway(self):
   f=module_status.ModuleStatus();f.setUp();self.addCleanup(f.doCleanups)
   for op in ("get_system_status","app_home"):

@@ -232,21 +232,22 @@ class PrebuildGate(unittest.TestCase):
     def test_current_dashboard_scope_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import DASHBOARD_CURRENT_OPS,DASHBOARD_CURRENT_FILES,DASHBOARD_CURRENT_LOGS,dashboard_current_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(DASHBOARD_CURRENT_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in DASHBOARD_CURRENT_FILES|set(DASHBOARD_CURRENT_LOGS)|{"rebuild/oem-updated/dashboard-current-source-review.json"}:
                 dest=root/name;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,dest)
+                shutil.copyfile(BASE.parents[1]/name,dest)
             for op in ops:
-                row=self.a["operations"][op]
-                self.assertTrue(dashboard_current_review_valid(op,row,self.a["reference_sha256"],root))
+                row=acceptance["operations"][op]
+                self.assertTrue(dashboard_current_review_valid(op,row,acceptance["reference_sha256"],root))
                 self.assertFalse(dashboard_current_review_valid(op,row,"wrong-reference",root))
             path=root/"rebuild/oem-updated/frontend/system-log-method.js"
             path.write_text(path.read_text()+"\\n// drift\\n")
-            self.assertFalse(dashboard_current_review_valid("get_log_list",self.a["operations"]["get_log_list"],self.a["reference_sha256"],root))
+            self.assertFalse(dashboard_current_review_valid("get_log_list",acceptance["operations"]["get_log_list"],acceptance["reference_sha256"],root))
 
     def test_firewall_defaults_exact_source_scope_and_drift(self):
         import tempfile,shutil

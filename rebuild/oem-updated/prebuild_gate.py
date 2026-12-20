@@ -1174,9 +1174,10 @@ DASHBOARD_CURRENT_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_client_logs.py",
     "scripts/tests/test_oem_module_status.py",
 }
+DASHBOARD_CURRENT_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 DASHBOARD_CURRENT_LOGS = {
-    "docs/oem-source-acceptance/monitor-current-20261210/ui.txt":4,
-    "docs/oem-source-acceptance/monitor-current-20261210/native.txt":5,
+    "docs/oem-source-acceptance/monitor-current-20261221/ui.txt":4,
+    "docs/oem-source-acceptance/monitor-current-20261221/native.txt":5,
 }
 def dashboard_current_review_valid(op,row,reference,root=None):
     if (op not in DASHBOARD_CURRENT_OPS or row.get("state")!=DASHBOARD_CURRENT_OPS[op]
@@ -1195,10 +1196,8 @@ def dashboard_current_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import DASHBOARD, dependencies_valid
         if not dependencies_valid(root,r,reference,DASHBOARD):
             return False
-        for name,count in DASHBOARD_CURRENT_LOGS.items():
-            log=(root/name).read_text()
-            if f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, DASHBOARD_CURRENT_LOGS, "docs/oem-source-acceptance/monitor-current-20261221/ui.txt", r):
+            return False
         return current_stage_valid(root,r,reference,DASHBOARD_CURRENT_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
         return False
