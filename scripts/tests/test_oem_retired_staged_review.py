@@ -5,6 +5,8 @@ BASE=Path(__file__).resolve().parents[2]/"rebuild/oem-updated"
 sys.path.insert(0,str(BASE))
 from frontend.legacy_request_audit import audit,RETIRED
 SIX=RETIRED-{"mesh_botton","set_disk","set_port"}
+from stage_inventory_digest import package_digest
+
 @unittest.skipUnless(os.environ.get("VECI_TEST_OEM_STAGED"),"reviewed staged package required")
 class StagedReview(unittest.TestCase):
  def test_exact_retired_assets(self):
@@ -27,3 +29,4 @@ class StagedReview(unittest.TestCase):
   self.assertEqual((p/"files/www/cgi-bin/webapi").read_bytes(),(BASE/"backend/webapi").read_bytes())
   print("RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN")
   print("STAGED_MANIFEST_SHA256="+hashlib.sha256((p/"development-manifest.json").read_bytes()).hexdigest())
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))

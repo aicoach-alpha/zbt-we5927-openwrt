@@ -3,6 +3,8 @@ import ast,hashlib,json,os,unittest
 from pathlib import Path
 from exact_stage_receipt import matches_package
 ROOT=Path(__file__).resolve().parents[2]
+from stage_inventory_digest import package_digest
+
 @unittest.skipUnless(os.getenv("VECI_TEST_OEM_STAGED"),"exact stage required")
 class StagedLocalLanguage(unittest.TestCase):
     def test_exact_stage_local_preferences_and_no_legacy_requests(self):
@@ -33,3 +35,4 @@ class StagedLocalLanguage(unittest.TestCase):
                 self.assertNotIn("op=set_samba_info", code)
         manifest = (pkg / "development-manifest.json").read_bytes()
         print("STAGED_MANIFEST_SHA256=" + hashlib.sha256(manifest).hexdigest())
+        print("STAGED_INVENTORY_SHA256=" + package_digest(pkg))

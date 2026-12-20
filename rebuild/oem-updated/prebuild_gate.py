@@ -82,6 +82,8 @@ REVIEW_LOGS = {
     "docs/oem-source-acceptance/retired-actions-20261220/menu-policy.txt": 1,
     "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt": 1,
 }
+REVIEW_SOURCE_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
+
 def retired_review_valid(op, row, reference, root=None):
     """Only source-level denial, never a substitute for browser or release UAT."""
     if (op not in REVIEWED_RETIRED_OPS or row.get("state") != "SOURCE_DISABLED_REVIEWED"
@@ -103,15 +105,8 @@ def retired_review_valid(op, row, reference, root=None):
             path = root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 return False
-        proof = json.loads((root / CURRENT_STAGE).read_text())
-        staged_log = (root / "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt").read_text()
-        if ("STAGED_MANIFEST_SHA256=" + proof["manifest_sha256"] not in staged_log.splitlines()
-                or proof["source_stage_sha256"] != r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]):
+        if not staged_logs_match(root, REVIEW_LOGS, "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt", r):
             return False
-        for name, count in REVIEW_LOGS.items():
-            log = (root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
         return (
             "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
             and "RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in
@@ -125,6 +120,8 @@ LOCAL_UI_OPS = {"language_get":"SOURCE_COMPLETE", "language_set":"SOURCE_COMPLET
 LOCAL_UI_SCHEMA = "oem-local-ui-source-review.v1"
 LOCAL_UI_FILES = {CURRENT_STAGE, 'scripts/tests/test_oem_staged_local_language.py', 'rebuild/oem-updated/exact_stage_receipt.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'scripts/tests/test_oem_smb_view.py', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_language_view.py', 'scripts/tests/test_oem_local_ui_source_review.py'}
 LOCAL_UI_LOGS = {'docs/oem-source-acceptance/local-ui-20261220/local_ui_source_review.txt': 1, 'docs/oem-source-acceptance/local-ui-20261220/language_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261220/smb_view.txt': 1, 'docs/oem-source-acceptance/retired-actions-20261220/module-status.txt': 16, 'docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt': 2}
+LOCAL_UI_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
+
 def local_ui_review_valid(op, row, reference, root=None):
     if (op not in LOCAL_UI_OPS or row.get("state") != LOCAL_UI_OPS[op]
             or row.get("candidate_review") != LOCAL_UI_SCHEMA
@@ -145,14 +142,7 @@ def local_ui_review_valid(op, row, reference, root=None):
             path = root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 return False
-        from passive_stage_replay import parse_log
-        for name, count in LOCAL_UI_LOGS.items():
-            if len(parse_log((root / name).read_text())) != count:
-                return False
-        proof = json.loads((root / CURRENT_STAGE).read_text())
-        staged = (root / "docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt").read_text()
-        if ("STAGED_MANIFEST_SHA256=" + proof["manifest_sha256"] not in staged.splitlines()
-                or proof["source_stage_sha256"] != r["source_sha256"]["rebuild/oem-updated/stage_variant.py"]):
+        if not staged_logs_match(root, LOCAL_UI_LOGS, "docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt", r):
             return False
         return "EXACT_LOCAL_UI_SOURCE=PASS; LANGUAGE=2; SMB_EDITORS=2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/local-ui-20261220/local_ui_source_review.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):

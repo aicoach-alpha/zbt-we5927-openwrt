@@ -245,17 +245,21 @@ class ScopedRenewal(unittest.TestCase):
         self.assertEqual(valid(root,current,stage,delta), same_stage)
         if not same_stage:
             # The immutable integrated app/ACL fixture predates the tools UI change.
-            fixture_commit = "e2a3d3654a10675514127faed118337e5262ad8a"
+            integrated = root / DIR / "integrated-20261218"
+            fixture_commit = json.loads((integrated / "ci.json").read_text())["headSha"]
             temp = tempfile.TemporaryDirectory()
             self.addCleanup(temp.cleanup)
             fixture = Path(temp.name)
             shutil.copytree(root / DIR, fixture / DIR)
-            binding = json.loads((root / DIR / "integrated-20261216/binding.json").read_text())
+            binding = json.loads((integrated / "binding.json").read_text())
             footer = json.loads((root / DIR / "footer-transition.json").read_text())
             for path, expected in {**binding["source_sha256"], **footer["source_sha256"]}.items():
                 dest = fixture / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_bytes(pinned_blob(root, fixture_commit, path, expected))
+                # The footer receipt pins the validator introduced after the app fixture.
+                commit = ("ab709958b024860a2bc127cf63331bde6f813620"
+                          if path == "rebuild/oem-updated/password_stage_transition.py" else fixture_commit)
+                dest.write_bytes(pinned_blob(root, commit, path, expected))
             self.assertEqual(r.sha(fixture / PROOF), digest)
             root = fixture
             stage = json.loads((root / PROOF).read_text())
