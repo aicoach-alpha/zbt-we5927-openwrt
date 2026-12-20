@@ -1,0 +1,20 @@
+/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt/scripts/tests/test_oem_policy_write_exact.py:21: SyntaxWarning: invalid escape sequence '\.'
+  cmd("jsonfilter",'''#!/usr/bin/env python3
+test_owned_acl_and_schedule_crud (test_oem_policy_write_exact.PolicyWriteExact.test_owned_acl_and_schedule_crud) ... ok
+test_mac_list_and_client_preserve_other_entries (test_oem_policy_write_exact.PolicyWriteExact.test_mac_list_and_client_preserve_other_entries) ... ok
+test_dmz_and_dnat_owned_rules (test_oem_policy_write_exact.PolicyWriteExact.test_dmz_and_dnat_owned_rules) ... ok
+test_gateway_and_provider_denials (test_oem_policy_write_exact.PolicyWriteExact.test_gateway_and_provider_denials) ... ok
+test_source_controls (test_oem_forwarding_write_view.ForwardingWriteView.test_source_controls) ... ok
+test_exact_webpack_controls (test_oem_forwarding_write_view.ForwardingWriteView.test_exact_webpack_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 15.749s
+
+OK
+EXACT_ACL_PARENT_WRITES=4/4; NATIVE_UCI_ROLLBACK=PASS; PACKET_ENFORCEMENT_NOT_VERIFIED
+EXACT_MAC_CLIENT_WRITES=2/2; OTHER_MACS_PRESERVED=PASS; NATIVE_UCI_ROLLBACK=PASS
+EXACT_DMZ_DNAT_WRITES=2/2; FOREIGN_RULE_AND_WAN_POLICY_PRESERVED=PASS; NATIVE_UCI_ROLLBACK=PASS
+EXACT_POLICY_WRITE_DENIALS=PASS; NO_LIVE_ROUTER=YES
+FORWARDING_WRITE_VIEW=PASS; STALE_INVENTORY_DENIED=PASS; READBACK_REQUIRED=PASS; NO_PACKET_ENFORCEMENT_CLAIM
+FORWARDING_WRITE_VIEW=PASS; STALE_INVENTORY_DENIED=PASS; READBACK_REQUIRED=PASS; NO_PACKET_ENFORCEMENT_CLAIM
+FORWARDING_WRITE_VIEW=PASS; STALE_INVENTORY_DENIED=PASS; READBACK_REQUIRED=PASS; NO_PACKET_ENFORCEMENT_CLAIM
