@@ -1,0 +1,13 @@
+test_shared_source_contract (test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_shared_source_contract) ... ok
+test_both_staged_wifi_views (test_oem_wifi_regulatory_integration.RegulatoryIntegration.test_both_staged_wifi_views) ... ok
+test_exact_gateway_and_regulatory_inventory (test_oem_regulatory_cgi_native.RegulatoryNative.test_exact_gateway_and_regulatory_inventory) ... ok
+test_board_and_channels (test_oem_board_radio_reads.BoardRadioReads.test_board_and_channels) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.167s
+
+OK
+wifi-regulatory-method.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
+chunk-6ddd92d1.596da49b.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
+chunk-67c1125f.01200281.js REGULATORY_GET_ONLY=PASS; NO_AUTO_CHANNEL_WRITE=PASS; SESSION_STALE_REJECTED=PASS
+EXACT_REGULATORY_CGI=PASS; NATIVE_JSON=PASS; NO_ROUTER_WRITE=YES

@@ -1,0 +1,10 @@
+test_native_serialization_and_authenticated_read_boundary (test_oem_client_inventory_exact.ClientInventoryExact.test_native_serialization_and_authenticated_read_boundary) ... ok
+test_inventory_validation_and_lifecycle (test_oem_client_inventory_staged.ClientInventory.test_inventory_validation_and_lifecycle) ... ok
+test_client_logs (test_oem_client_logs.ClientLogs.test_client_logs) ... ok
+test_arp_lan_only (test_oem_network_reads.NetworkReads.test_arp_lan_only) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.334s
+
+OK
+EXACT_CLIENT_READ_CGI=PASS; NATIVE_JSON=PASS; NO_LIVE_ROUTER=YES; BROWSER_UAT=NOT_RUN
