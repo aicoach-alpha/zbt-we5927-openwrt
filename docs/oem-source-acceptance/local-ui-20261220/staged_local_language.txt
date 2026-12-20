@@ -2,7 +2,8 @@ test_exact_stage_local_preferences_and_no_legacy_requests (test_oem_staged_local
 test_exact_stage_redirects_both_retired_smb_editors (test_oem_staged_local_language.StagedLocalLanguage.test_exact_stage_redirects_both_retired_smb_editors) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.116s
+Ran 2 tests in 0.134s
 
 OK
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=20875b22ce120b4044dd31cf0b5bca6182a13ed962616d2151bbc0a5896b747b

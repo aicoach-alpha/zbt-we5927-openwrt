@@ -1,6 +1,6 @@
 {
   "schema": "oem-local-ui-source-review.v1",
-  "source_commit": "189feed279b6452c9e7c92a02d9fd10a1a60c2ed",
+  "source_commit": "1267b6eadfa7fcc25be19a99eac477c2f31e19af",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "language_get": "SOURCE_COMPLETE",
@@ -8,23 +8,24 @@
     "set_samba_info": "SOURCE_DISABLED_REVIEWED"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "890e8b3605439f9af60e5d662512447f825acf233e65c2ca1d658ef3e70d549e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
-    "rebuild/oem-updated/stage_variant.py": "beb9998b6fe8e479b62dc19c99cab129cbd8df16347ae1b7652f1c777f977ef8",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "scripts/tests/test_oem_language_view.py": "200cb8171bfe4b8041779737925a15fbd2a59894cae2c90f4fb2028bec86c065",
     "scripts/tests/test_oem_local_ui_source_review.py": "a5e76c6ae776e3d2c946f8a89b8a802678dbee6093f3cafffe0907453f62042d",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_smb_view.py": "314225da6495987c8df78a347c900c18a03314a06d458ae78dababa85183240b",
-    "scripts/tests/test_oem_staged_local_language.py": "93bf3786235d580f5e7a6a4d55bf5d073a84b17ee170691a17dd2416f9830de6"
+    "scripts/tests/test_oem_staged_local_language.py": "1102637ab9077f29375543fd220605fb3a812f4cb4f832f8b2d124c4bc2b0c11"
   },
   "logs": {
-    "docs/oem-source-acceptance/local-ui-20261220/local_ui_source_review.txt": "0d9577f4beba7bdd3d0ec90da7ac07aaf10689525f145cce5f5182bf5b01865c",
-    "docs/oem-source-acceptance/local-ui-20261220/language_view.txt": "8e0b4b76c99f974f6b7faae7de83e71db3fcc786198036e578f2bc9dcf413511",
-    "docs/oem-source-acceptance/local-ui-20261220/smb_view.txt": "ab57950749e0aaa56ca9e0a3518469d4e0062e1b0e6e068aa42576317170662c",
-    "docs/oem-source-acceptance/retired-actions-20261220/module-status.txt": "fddf208af6d542fc1f9c7347f0d121b43544a7e77b93c9e36873f09fccbfab19",
-    "docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt": "0f490c65f26902b7ed2f547df295ce35bdf693dd0599b26186fbd07477482783"
+    "docs/oem-source-acceptance/local-ui-20261220/local_ui_source_review.txt": "24d83b3f4cda93f44e1bffdf412a73746a18f0a920391835b6b54912b1cabfdb",
+    "docs/oem-source-acceptance/local-ui-20261220/language_view.txt": "a3dccc463bc699b07d68a1df6a7bd875a1a113dee91bde880811e0fec2457cfc",
+    "docs/oem-source-acceptance/local-ui-20261220/smb_view.txt": "2c37e27417cbb87b87f2ba18f6d709f1b8671e638fba7df74624987b1f44150b",
+    "docs/oem-source-acceptance/retired-actions-20261220/module-status.txt": "dbedb6bd1480d538cad6709b7870146bb069441a5dfa6291a90ba0c390f3de7c",
+    "docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt": "38968f251c49e967c6b66dd875c69cddca114869301532644082a1bc92aaa3f1"
   },
   "scope": "local_preference_and_disabled_editor_source_only",
   "browser_uat": "not_run",
