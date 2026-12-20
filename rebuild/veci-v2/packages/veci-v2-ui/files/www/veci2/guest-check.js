@@ -15,9 +15,14 @@
     try{
       const x=await rpc('veci.v2.guest','status',{},session,20000);
       if(session!==sid)return;
-      if(!x.ok)throw Error(x.error||'Status guest tidak tersedia');
+      if(!x || x.ok !== true)throw Error(x && x.error||'Status guest tidak tersedia');
       status.textContent=x.configuration_state+' · Isolasi runtime belum terverifikasi.';
       if(x.mode!=='native'||!/^[0-9a-f]{64}$/.test(x.revision||''))return;
+      if ([x.configured, x.enabled_configured, x.native_eligible].some(value => typeof value !== 'boolean') ||
+          (!x.configured && x.enabled_configured)) {
+        status.textContent='Status guest tidak lengkap. Baca ulang sebelum mengubah konfigurasi.';
+        return;
+      }
       profile=x;el('guest-native-ssid').value=x.ssid||'';
       el('guest-native-save').disabled=x.configured||!x.native_eligible;
       el('guest-native-enable').disabled=!x.configured||x.enabled_configured||!x.native_eligible;
