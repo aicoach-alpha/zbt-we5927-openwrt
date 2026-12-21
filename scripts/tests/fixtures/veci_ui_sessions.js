@@ -45,6 +45,8 @@ async function exercise(destroyCode) {
     }
   });
   vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), context);
+  const backupScript = require('node:path').join(require('node:path').dirname(process.argv[2]), 'backup.js');
+  vm.runInContext(fs.readFileSync(backupScript, 'utf8'), context);
   document.DOMContentLoaded();
   element('username').value = 'observer';
   function submit() {
@@ -74,7 +76,15 @@ async function exercise(destroyCode) {
   assert.equal(element('session-permissions').textContent,
     'veci-v2-runtime (baca) · veci-v2-sms-admin (baca, tulis)');
   assert.equal(element('workspace').hidden, false);
+  element('backup-restore-file').value = 'previous-session.tgz';
+  element('backup-restore-apply').disabled = false;
+  element('backup-restore-message').textContent = 'Inspected';
+  element('backup-message').textContent = 'Previous export digest';
   const logout = element('logout').click();
+  assert.equal(element('backup-restore-file').value, '');
+  assert.equal(element('backup-restore-apply').disabled, true);
+  assert.equal(element('backup-restore-message').textContent, '');
+  assert.equal(element('backup-message').textContent, '');
   assert.equal(vm.runInContext('sid', context), '');
   assert.equal(element('workspace').hidden, true);
   await submit();

@@ -312,6 +312,10 @@ function showLogin() {
   el('firmware-channel-result').textContent = '';
   resetFirmwareResult();
   firmwareForm.reset();
+  const archiveInput = el('backup-restore-file');
+  archiveInput.value = '';
+  archiveInput.onchange?.();
+  el('backup-message').textContent = '';
   globalThis.VeciInterfaces?.reset();
   globalThis.VeciRoutes?.reset();
   globalThis.VeciAccess?.reset();
