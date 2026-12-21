@@ -682,12 +682,13 @@ class PrebuildGate(unittest.TestCase):
 
     def test_watchdog_scope_stays_source_only(self):
         from prebuild_gate import WATCHDOG_OPS,watchdog_review_valid
-        self.assertFalse(set(WATCHDOG_OPS).intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(set(WATCHDOG_OPS).issubset(check(self.m,self.a)[1]))
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
+        self.assertFalse(set(WATCHDOG_OPS).intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(set(WATCHDOG_OPS).issubset(check(self.m,acceptance)[1]))
         for op in WATCHDOG_OPS:
-            row=self.a["operations"][op]
-            self.assertTrue(watchdog_review_valid(op,row,self.a["reference_sha256"], self.base.parents[1]))
-            self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+            row=acceptance["operations"][op]
+            self.assertTrue(watchdog_review_valid(op,row,acceptance["reference_sha256"], BASE.parents[1]))
+            self.assertFalse(watchdog_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"], BASE.parents[1]))
 
     def test_active_lease_read_source_only(self):
         from prebuild_gate import mandatory_read_review_valid

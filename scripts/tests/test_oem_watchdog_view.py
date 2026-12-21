@@ -19,6 +19,12 @@ const v={...c.data(),...c.methods,$req:{get:async()=>response,post:(url,body)=>{
  resolve({code:'1'});await p;assert.equal(v.snapshot,null);
  response={code:'-4'};await v.refresh();assert.equal(v.snapshot,null);await v.save();assert.equal(posts.length,1);
  v.$req.get=()=>new Promise(r=>resolve=r);const q=v.refresh();await Promise.resolve();v.invalidate();resolve({code:'1',data:{action:'lte_recovery',detect_host1:'192.0.2.1',detect_host2:'',detect_itv:'60',fail_threshold:'3'}});await q;assert.equal(v.snapshot,null);
+ let reads=0;
+ v.$req.get=async()=>{reads++;return response};
+ const queuedRead=v.refresh();c.deactivated.call(v);await queuedRead;assert.equal(reads,0);
+ response={code:'1',data:{action:'lte_recovery',detect_host1:'192.0.2.1',detect_host2:'',detect_itv:'60',fail_threshold:'3'}};
+ await v.refresh();v.interval='30';const queuedSave=v.save();c.beforeDestroy.call(v);await queuedSave;
+ assert.equal(posts.length,1);assert.equal(v.busy,false);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(['node','-e',js,str(P)],check=True,timeout=5)

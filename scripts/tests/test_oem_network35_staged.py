@@ -26,4 +26,7 @@ class NetworkStage(unittest.TestCase):
     self.assertEqual(asset.read_text().count(source),1)
     f=Path(tmp)/name;f.write_text(source)
     with patch.object(mod,'P',f):getattr(test,test._testMethodName)()
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(p/'development-manifest.json'))
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print('EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN')

@@ -9,7 +9,7 @@
   refresh(){
    if(this.busy)return;
    this.invalidate();const epoch=this.epoch;this.busy=true;this.message='';
-   return Promise.resolve().then(()=>this.$req.get('/webapi?op=get_netwatchdog')).then(r=>{
+   return Promise.resolve().then(()=>epoch===this.epoch && this.$req.get('/webapi?op=get_netwatchdog')).then(r=>{
     if(epoch!==this.epoch)return;
     const d=r&&r.data;
     if(!r||r.code!=='1'||!d||d.action!=='lte_recovery'||d.detect_host2!==''||typeof d.detect_host1!=='string'||!d.detect_host1||!/^(?:[5-9]|[1-9][0-9]|1[01][0-9]|120)$/.test(d.detect_itv)||!/^(?:[2-9]|1[0-9]|20)$/.test(d.fail_threshold))throw Error('Invalid monitor state');
@@ -22,7 +22,7 @@
    if(!window.confirm('Save LTE recovery monitor interval?'))return;
    const body={detect_itv:this.interval,expected:this.snapshot.interval,detect_host1:this.snapshot.host,detect_host2:'',action:'lte_recovery'};
    this.invalidate();const epoch=this.epoch;this.busy=true;
-   return Promise.resolve().then(()=>this.$req.post('/webapi?op=set_netwatchdog',body)).then(r=>{
+   return Promise.resolve().then(()=>epoch===this.epoch && this.$req.post('/webapi?op=set_netwatchdog',body)).then(r=>{
     if(!r||r.code!=='1')throw Error('Unconfirmed');
     if(epoch===this.epoch)this.message='Monitor configuration accepted. Refresh to read back; physical recovery not verified.';
    }).catch(()=>{if(epoch===this.epoch)this.message='Change not confirmed. Refresh before retrying.';}).finally(()=>{if(epoch===this.epoch)this.busy=false;});

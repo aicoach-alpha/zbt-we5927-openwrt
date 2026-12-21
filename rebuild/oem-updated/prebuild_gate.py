@@ -724,8 +724,9 @@ def restore_review_valid(op, row, reference, root=None):
 WATCHDOG_OPS = {'get_netwatchdog': 'SOURCE_COMPLETE', 'set_netwatchdog': 'SOURCE_COMPLETE'}
 WATCHDOG_SCHEMA = 'oem-watchdog-source-review.v1'
 WATCHDOG_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'docs/oem-source-acceptance/network35-20261202/stage-delta.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/dhcp-lease-method.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/frontend/watchdog-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_dhcp_lease_view.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network35_staged.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_watchdog_view.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
-WATCHDOG_LOGS = {'docs/oem-source-acceptance/network35-20261202/staged.txt': 1, 'docs/oem-source-acceptance/network35-20261202/read.txt': 2, 'docs/oem-source-acceptance/lte-view-20261201/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261201/native-policy.txt': 1}
+WATCHDOG_LOGS = {'docs/oem-source-acceptance/watchdog-20261221/staged.txt': 1, 'docs/oem-source-acceptance/watchdog-20261221/read.txt': 2, 'docs/oem-source-acceptance/watchdog-20261221/writes.txt': 1, 'docs/oem-source-acceptance/watchdog-20261221/native-policy.txt': 1}
 WATCHDOG_FILES.update(CURRENT_STAGE_FILES)
+WATCHDOG_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def watchdog_review_valid(op, row, reference, root=None):
     if (op not in WATCHDOG_OPS or row.get("state") != WATCHDOG_OPS[op]
             or row.get("candidate_review") != WATCHDOG_SCHEMA
@@ -745,17 +746,15 @@ def watchdog_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import WATCHDOG, dependencies_valid
         if not dependencies_valid(root,r,reference,WATCHDOG):
             return False
-        for name,count in WATCHDOG_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, WATCHDOG_LOGS, "docs/oem-source-acceptance/watchdog-20261221/staged.txt", r):
+            return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-cf453918.561907ef.js",
                     "files/www/assets/js/chunk-003dfc75.536cfc93.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter",
                     "files/usr/libexec/oem-updated/write-adapter"))
-                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/network35-20261202/staged.txt").read_text())
+                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/watchdog-20261221/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
