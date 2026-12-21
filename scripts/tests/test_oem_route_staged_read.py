@@ -35,4 +35,7 @@ const v={...c.data(),...c.methods,$req:{get:async url=>{assert.equal(url,'/cgi-b
   self.assertEqual(r['status'],'pass');self.assertEqual(r['receipt']['exit_code'],0)
   for f,h in r['source_sha256'].items():self.assertEqual(sha(ROOT/f),h,f)
   self.assertEqual(sha(ROOT/r['receipt']['log_file']),r['receipt']['log_sha256'])
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(p/'development-manifest.json'))
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print('EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN')

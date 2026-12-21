@@ -40,4 +40,7 @@ const v={...c.data(),...c.methods,$req:{get:async url=>{assert.equal(url,'/cgi-b
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(asset)],check=True,timeout=8)
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + sha(p/'development-manifest.json'))
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print("EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN")

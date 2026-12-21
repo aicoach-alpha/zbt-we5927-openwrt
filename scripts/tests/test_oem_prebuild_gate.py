@@ -572,7 +572,7 @@ class PrebuildGate(unittest.TestCase):
         from prebuild_gate import route_read_review_valid,dhcp_reservation_review_valid
         current = json.loads((BASE / "operation-acceptance.json").read_text())
         for op, valid, acceptance, root in (
-            ("get_static_route", route_read_review_valid, self.a, self.base.parents[1]),
+            ("get_static_route", route_read_review_valid, current, BASE.parents[1]),
             ("set_static_dhcp", dhcp_reservation_review_valid, current, BASE.parents[1]),
         ):
             self.assertNotIn(op, actual_check_candidate(self.m, acceptance, root)[1])
@@ -607,20 +607,21 @@ class PrebuildGate(unittest.TestCase):
     def test_route_write_receipt_retains_release_and_drift_gate(self):
         import tempfile, shutil
         from prebuild_gate import ROUTE_WRITE_FILES,ROUTE_WRITE_LOGS,route_write_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         op="set_static_route"
-        self.assertNotIn(op,check_candidate(self.m,self.a)[1])
-        self.assertIn(op,check(self.m,self.a)[1])
-        row=self.a["operations"][op]
-        self.assertFalse(route_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"], self.base.parents[1]))
+        self.assertNotIn(op,actual_check_candidate(self.m,acceptance,BASE.parents[1])[1])
+        self.assertIn(op,check(self.m,acceptance)[1])
+        row=acceptance["operations"][op]
+        self.assertFalse(route_write_review_valid(op,row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"], BASE.parents[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in ROUTE_WRITE_FILES|set(ROUTE_WRITE_LOGS)|{"rebuild/oem-updated/route-write-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            self.assertTrue(route_write_review_valid(op,row,self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            self.assertTrue(route_write_review_valid(op,row,acceptance["reference_sha256"],root))
             path=root/"scripts/tests/test_oem_route_staged_write.py"
             path.write_text(path.read_text()+"\n# drift\n")
-            self.assertFalse(route_write_review_valid(op,row,self.a["reference_sha256"],root))
+            self.assertFalse(route_write_review_valid(op,row,acceptance["reference_sha256"],root))
 
     def test_backup_export_receipt_does_not_accept_restore(self):
         import tempfile, shutil
