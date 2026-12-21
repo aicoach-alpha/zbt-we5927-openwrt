@@ -61,8 +61,8 @@
         return data;
       }
       const data = await call(method, args);
-      if (method === 'setAuth' && sid === session) void globalThis.VeciWifiActivation?.refresh?.();
       if (gen !== generation || sid !== session) return;
+      if (method === 'setAuth') void globalThis.VeciWifiActivation?.refresh?.();
       if (method === 'survey') {
         el('scan-results').textContent = data.networks.map(n => (n.ssid || '(tersembunyi)') + ' · ' +
           n.bssid + ' · ' + n.frequency_mhz + ' MHz · ' + (n.signal_dbm ?? '?') + ' dBm').join('\n') || 'Tidak ada jaringan terdeteksi.';
