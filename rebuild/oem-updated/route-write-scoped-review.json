@@ -4,7 +4,7 @@
   "operations": [
     "set_static_route"
   ],
-  "legacy_sha256": "73526c45bd04027b900ad6554c2f164082dea293c161fa0f38f664337b9b71e8",
+  "legacy_sha256": "e8a2486aa0be5ba4d0632e6fa0b1244a9c14c3ec22567e9ab95ec40bb649b00d",
   "adapters": {
     "read": {
       "layout": [
@@ -716,7 +716,7 @@
     "files/www/assets/js/chunk-74ad2fa9.83e873d7.js": "b191e7313462362d11759955e0a274d5d088b3a4ae526a619a226c9751a1b4c2",
     "files/www/assets/js/chunk-74b534eb.83542645.js": "2d67dbeb5cf8f56f5a0417ae5ea37c16b86b84f268720223934cdecb47213c61",
     "files/www/assets/js/chunk-bcfb963a.0b89faf7.js": "89dacd5524df952ffa2461009fa5b3c575264073500fe5f0b9ac80ec48b6b79a",
-    "files/www/assets/js/chunk-cf453918.561907ef.js": "8eb761776b55c8c2a919fa7c203304997a874ab32150c1ab0bfbecd6b438f86e",
+    "files/www/assets/js/chunk-cf453918.561907ef.js": "cdcba7db9960b5a3258f3e973dd475a3a6334e5e928a227c6e826c761e6bc313",
     "files/www/assets/js/chunk-d5178aea.a4005ff5.js": "86409bcf1069f377caf14938ad8416ebaed6e63de7780daf1ff2baa84e387723",
     "files/www/assets/js/chunk-f4abe284.0366174d.js": "c226f38a61e18341a7ba802c632ecfd7e19959db023ec54ce425962537fb4fed",
     "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",

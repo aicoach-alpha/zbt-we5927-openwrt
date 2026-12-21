@@ -1,9 +1,9 @@
 test_exact_private_export_and_digest_session_guard (test_oem_backup_staged_export.BackupStagedExport.test_exact_private_export_and_digest_session_guard) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.367s
+Ran 1 test in 0.455s
 
 OK
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
-STAGED_INVENTORY_SHA256=20875b22ce120b4044dd31cf0b5bca6182a13ed962616d2151bbc0a5896b747b
+STAGED_INVENTORY_SHA256=b1883852885de4df8e228bc5d74f417ce00c981acc2b1101c780d6ab021897a4
 EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN

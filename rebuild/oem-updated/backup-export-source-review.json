@@ -6,7 +6,7 @@
     "sysupgrade_backup": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "b051d4ad58fa80f71e491ef81063f1eea5eb3f7e8df4e4582a1971c7399fee0e",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/restore-20261202/stage-delta.json": "bc5dad9bb1d567b05780818674999a32d3606b471d98c168e94d630ff75991e1",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
@@ -26,13 +26,13 @@
     "scripts/tests/test_veci_backup_export.py": "c4456f3062d4d0ae1c4a1aa8e84fe0b376f15727970e0ef370ec9efa171a2091"
   },
   "logs": {
-    "docs/oem-source-acceptance/backup-native-20261221/system_backup_restore.txt": "83f476f1ac07ef4b3c4c18a595f8f52020b475c15b1b62a35ac1c9c3636272dc",
-    "docs/oem-source-acceptance/backup-export-20261221/export.txt": "548028a7d7c4b52b188edb4eaf3be8e49a7ab05e8ff4c24b949727946f82ac3f",
-    "docs/oem-source-acceptance/backup-export-20261221/staged.txt": "28c421d724337fa6da650218a9638330d894af8e18d86b9a6759ad8d55b0a9bc"
+    "docs/oem-source-acceptance/backup-native-20261221/system_backup_restore.txt": "732581bfddfc3c7521f62abe28dc9f9fa31bd2a56dd6641bc5311a5ec5960411",
+    "docs/oem-source-acceptance/backup-export-20261221/export.txt": "9b7298a6862dce8e75640f552b3c559feceea2b894aedaccd73397d89005677c",
+    "docs/oem-source-acceptance/backup-export-20261221/staged.txt": "33b2b703ee1fd6e4e924f3d91f78a44c21bb52c916d1e1e217a33d0d0cdef774"
   },
   "scope": "authenticated_private_backup_export_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "8b5f6d8a8893f6385db4aa5b6bbc79e472d6ca89"
+  "current_stage_source_commit": "8753a5568a32f15a45d8fad5a136b277ec7dd102"
 }

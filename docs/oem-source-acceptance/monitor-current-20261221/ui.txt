@@ -4,8 +4,8 @@ test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.t
 test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 1.802s
+Ran 4 tests in 1.632s
 
 OK
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
-STAGED_INVENTORY_SHA256=20875b22ce120b4044dd31cf0b5bca6182a13ed962616d2151bbc0a5896b747b
+STAGED_INVENTORY_SHA256=b1883852885de4df8e228bc5d74f417ce00c981acc2b1101c780d6ab021897a4
