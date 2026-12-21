@@ -1,0 +1,9 @@
+test_watchdog_and_lease_contracts (test_oem_network35_staged.NetworkStage.test_watchdog_and_lease_contracts) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.636s
+
+OK
+STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=b1883852885de4df8e228bc5d74f417ce00c981acc2b1101c780d6ab021897a4
+EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN
