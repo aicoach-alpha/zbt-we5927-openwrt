@@ -42,4 +42,7 @@ vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),ctx);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(script)],check=True,timeout=8)
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + hashlib.sha256((p/'development-manifest.json').read_bytes()).hexdigest())
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print("EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN")

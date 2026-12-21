@@ -17,4 +17,7 @@ class RestoreStage(unittest.TestCase):
    self.assertEqual(html.count('id="'+name+'"'),1)
   self.assertIn('id="backup-restore-apply" type="button" disabled',html)
   self.assertIn('src="backup.js"',html)
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + hashlib.sha256((p/'development-manifest.json').read_bytes()).hexdigest())
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print("EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN")

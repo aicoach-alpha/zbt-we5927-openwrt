@@ -626,20 +626,21 @@ class PrebuildGate(unittest.TestCase):
     def test_backup_export_receipt_does_not_accept_restore(self):
         import tempfile, shutil
         from prebuild_gate import BACKUP_EXPORT_FILES,BACKUP_EXPORT_LOGS,backup_export_review_valid
-        self.assertNotIn("sysupgrade_backup",check_candidate(self.m,self.a)[1])
-        self.assertTrue({"sysupgrade_backup","sysupgrade_backup_execute","sysupgrade_backup_upload"}.issubset(check(self.m,self.a)[1]))
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
+        self.assertNotIn("sysupgrade_backup",actual_check_candidate(self.m,acceptance,BASE.parents[1])[1])
+        self.assertTrue({"sysupgrade_backup","sysupgrade_backup_execute","sysupgrade_backup_upload"}.issubset(check(self.m,acceptance)[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in BACKUP_EXPORT_FILES|set(BACKUP_EXPORT_LOGS)|{"rebuild/oem-updated/backup-export-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["sysupgrade_backup"]
-            self.assertTrue(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))
-            self.assertFalse(backup_export_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
-            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
-            path=root/"docs/oem-source-acceptance/backup-export-20261201/staged.txt"
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["sysupgrade_backup"]
+            self.assertTrue(backup_export_review_valid("sysupgrade_backup",row,acceptance["reference_sha256"],root))
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup_execute",row,acceptance["reference_sha256"],root))
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"],root))
+            path=root/"docs/oem-source-acceptance/backup-export-20261221/staged.txt"
             path.write_text(path.read_text()+"\n# drift\n")
-            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row,self.a["reference_sha256"],root))
+            self.assertFalse(backup_export_review_valid("sysupgrade_backup",row,acceptance["reference_sha256"],root))
 
     def test_power_scope_source_only_and_drift(self):
         import tempfile,shutil
@@ -662,20 +663,21 @@ class PrebuildGate(unittest.TestCase):
     def test_restore_review_source_only_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import RESTORE_OPS,RESTORE_FILES,RESTORE_LOGS,restore_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(RESTORE_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for name in RESTORE_FILES|set(RESTORE_LOGS)|{"rebuild/oem-updated/restore-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["sysupgrade_backup_execute"]
-            self.assertTrue(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
-            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["sysupgrade_backup_execute"]
+            self.assertTrue(restore_review_valid("sysupgrade_backup_execute",row,acceptance["reference_sha256"],root))
+            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"],root))
             path=root/"docs/oem-source-acceptance/restore-20261202/stage-delta.json"
             path.write_text(path.read_text()+"\n")
-            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row,self.a["reference_sha256"],root))
+            self.assertFalse(restore_review_valid("sysupgrade_backup_execute",row,acceptance["reference_sha256"],root))
 
     def test_watchdog_scope_stays_source_only(self):
         from prebuild_gate import WATCHDOG_OPS,watchdog_review_valid
