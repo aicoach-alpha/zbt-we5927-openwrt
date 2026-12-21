@@ -6,12 +6,15 @@
     "set_static_route": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/route-view.js": "4f91a7f67bb0a345191aa0aba598ae444d33e4f683472e0124e01fb39beae03f",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes": "cffcc7b124b806c0182a5770e1ee1f836e274eb7265571136607b566c2687c23",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json": "f4ceaff61b58e31ac7c93484055d88bce670da1799fdd1aa81ea0b38257efa18",
@@ -19,24 +22,22 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js": "a6ee9fb3134c3012fe1e9531b58f7ef0aa0c60886cb9bda83c403ee948034849",
     "scripts/tests/test_oem_policy_reads.py": "652d1871f53b52c0ddcf82d52dcf8c0487d93082875c150f085b58ce4728a2dd",
-    "scripts/tests/test_oem_route_staged_read.py": "a66fc178e34b386944d05eade22c119d551642905ffe2544802513816274c7a2",
-    "scripts/tests/test_oem_route_staged_write.py": "443b68b3667830f4a58e40a0e1b9c54a1480fafc18437231f642f0ba09576445",
+    "scripts/tests/test_oem_route_staged_read.py": "eb3ca76fa4937bcbbe139d02dcf5fdcd8773e315a08008aaa7a55d27dcebf6bf",
+    "scripts/tests/test_oem_route_staged_write.py": "6f974ebed75cdf719bb2b4576703776a43542f0cd47ca18d3807f4a9f17bc620",
     "scripts/tests/test_oem_route_ttl_writes.py": "2c8bc2a01dd1829763fac83500518c49c330a249b5942b2b1463bea5d2cc00a2",
     "scripts/tests/test_oem_route_view.py": "b998ce8476ad85e8c4f3c633094092c2bda51bbba5180c0762dffb264ad4641c",
     "scripts/tests/test_owner_routes_acceptance.py": "abfa936334f48d9677b083a92bcc1ed62e1342298315ea6139f840f2c4d5f903",
-    "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
-    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
+    "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb"
   },
   "logs": {
-    "docs/source-acceptance/static_routes_policy.txt": "5ec1f2f1c14bdd3e9b5de2998669dd788c7fcd453a5d699f63e5487c96f7a522",
-    "docs/oem-source-acceptance/route-write-20261201/staged.txt": "55d9576173a2a577f4f262e806cfede67cde657444683352cc4b3d1d16488502",
-    "docs/oem-source-acceptance/route-write-20261201/route-adapter.txt": "4fe30d226d0dfae4797bd19be54e7e18a76b4cdbe3ea8cdab90bd38f6727f614",
-    "docs/oem-source-acceptance/route-write-20261201/route-ui.txt": "b3201a8d27ef0c492cd7ed0afe7b364298b9d84bb90d202e587690e1332da42f"
+    "docs/oem-source-acceptance/routes-native-20261221/static_routes_policy.txt": "eb6aa6643df868a2acca3c2859dc8d92d2353cc04eeb3b4ef52021919e89351c",
+    "docs/oem-source-acceptance/route-write-20261221/staged.txt": "8a0d5cc76ac0812c818ed6fcd9de6eaf39113b7a1fd87409318658bd57827f09",
+    "docs/oem-source-acceptance/route-write-20261221/route-adapter.txt": "58f400134ae0f1d34b933c77524366559ed9db06a012a16d52c1c455ff296fd1",
+    "docs/oem-source-acceptance/route-write-20261221/route-ui.txt": "bac1a1d111f6fb288725c0e13fa582551517438e18b5627ffabfce875dea0431"
   },
   "scope": "managed_ipv4_route_transaction_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "7ced4ec86c2d341c467e059e14d8ac818c1202a9"
+  "current_stage_source_commit": "5f6e9e4f2a3740c9b99669e45327f4295ce1e149"
 }
