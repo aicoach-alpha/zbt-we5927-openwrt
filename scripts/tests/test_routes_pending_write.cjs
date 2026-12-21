@@ -1,0 +1,35 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+test('route changes require a valid snapshot and only one request can use it', async () => {
+  const nodes = new Map(), calls = [];
+  function el(id) {
+    if (!nodes.has(id)) nodes.set(id, { replaceChildren() {}, elements: {} });
+    return nodes.get(id);
+  }
+  for (const key of ['name','kind','prefix','table','interface','gateway','priority']) {
+    el('route-form').elements[key] = {value:''};
+  }
+  const ctx = {el, sid:'session', window:{confirm:()=>true},
+    rpc: (_, method, args) => new Promise(resolve => calls.push({method,args,resolve}))};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,
+    '../../rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js'),'utf8'),ctx);
+  const submit = () => el('route-form').onsubmit({preventDefault() {}});
+  submit(); assert.equal(calls.length,0);
+  let read = el('route-read').onclick();
+  calls[0].resolve({ok:true,revision:'invalid',entries:[]}); await read;
+  submit(); assert.equal(calls.length,1);
+  const revision = 'a'.repeat(64);
+  read = el('route-read').onclick();
+  calls[1].resolve({ok:true,revision,entries:[]}); await read;
+  submit(); submit(); await el('route-read').onclick();
+  assert.equal(calls.length,3);
+  assert.equal(calls[2].method,'save'); assert.equal(calls[2].args.revision, revision);
+  calls[2].resolve({ok:false,error:'stale_configuration'});
+  await new Promise(resolve=>setImmediate(resolve));
+  submit(); assert.equal(calls.length,3);
+  assert.equal(el('route-fields').disabled,true); assert.equal(el('route-read').disabled,false);
+});

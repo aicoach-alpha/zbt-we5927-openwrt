@@ -4,21 +4,24 @@
   let revision = '', sequence = 0;
   const keys = ['name','kind','prefix','table','interface','gateway','priority'];
   async function request(method, args = {}) {
-    const session = sid, current = ++sequence;
-    if (!session) return;
+    const session = sid;
+    if (!session || el('route-read').disabled || (method !== 'status' && !revision)) return;
+    const current = ++sequence, expectedRevision = revision;
+    revision = '';
     fields.disabled = true;
     el('route-read').disabled = true;
     list.replaceChildren();
     try {
-      const data = await rpc('veci.v2.routes', method, {...args, revision}, session);
+      const data = await rpc('veci.v2.routes', method, {...args, revision:expectedRevision}, session);
       if (session !== sid || current !== sequence) return;
-      if (!data.ok) throw Error(data.error);
-      revision = data.revision;
+      if (data?.ok !== true) throw Error(data?.error || 'Status rute tidak tersedia.');
+      if (typeof data.revision !== 'string' || !/^[0-9a-f]{64}$/.test(data.revision) ||
+          !Array.isArray(data.entries)) throw Error('Respons rute tidak valid.');
       for (const row of data.entries) {
         const item = document.createElement('li');
         item.textContent = [row.section, row.kind, row.target || row.src, row.dest, row.gateway, row.interface,
           'tabel ' + (row.table || row.lookup || 'default'), row.priority].filter(Boolean).join(' · ');
-        if (row.editable) {
+        if (row.editable === true) {
           const name = row.section.slice('veci2_route_'.length);
           const edit = document.createElement('button'), remove = document.createElement('button');
           edit.type = remove.type = 'button';
@@ -33,10 +36,14 @@
         }
         list.append(item);
       }
+      revision = data.revision;
       fields.disabled = false;
       message.textContent = method === 'status' ? '' : 'Tersimpan untuk startup berikutnya.';
     } catch (error) {
-      if (session === sid && current === sequence) message.textContent = error.message;
+      if (session === sid && current === sequence) {
+        list.replaceChildren();
+        message.textContent = error.message;
+      }
     } finally {
       if (current === sequence) el('route-read').disabled = false;
     }
@@ -44,6 +51,7 @@
   el('route-read').onclick = () => request('status');
   form.onsubmit = event => {
     event.preventDefault();
+    if (fields.disabled || !revision) return;
     if (window.confirm('Simpan preferensi routing untuk startup berikutnya?')) {
       request('save', Object.fromEntries(keys.map(key => [key, form.elements[key].value.trim()])));
     }
