@@ -645,20 +645,21 @@ class PrebuildGate(unittest.TestCase):
     def test_power_scope_source_only_and_drift(self):
         import tempfile,shutil
         from prebuild_gate import POWER_OPS,POWER_FILES,POWER_LOGS,power_review_valid
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
         ops=set(POWER_OPS)
-        self.assertFalse(ops.intersection(check_candidate(self.m,self.a)[1]))
-        self.assertTrue(ops.issubset(check(self.m,self.a)[1]))
+        self.assertFalse(ops.intersection(actual_check_candidate(self.m,acceptance,BASE.parents[1])[1]))
+        self.assertTrue(ops.issubset(check(self.m,acceptance)[1]))
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             for f in POWER_FILES|set(POWER_LOGS)|{"rebuild/oem-updated/power-source-review.json"}:
                 dest=root/f;dest.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/f,dest)
-            row=self.a["operations"]["set_wifi_power"]
-            self.assertTrue(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
-            self.assertFalse(power_review_valid("set_wifi_power",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/f,dest)
+            row=acceptance["operations"]["set_wifi_power"]
+            self.assertTrue(power_review_valid("set_wifi_power",row,acceptance["reference_sha256"],root))
+            self.assertFalse(power_review_valid("set_wifi_power",row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/power-view.js"
             path.write_text(path.read_text()+"\n// drift\n")
-            self.assertFalse(power_review_valid("set_wifi_power",row,self.a["reference_sha256"],root))
+            self.assertFalse(power_review_valid("set_wifi_power",row,acceptance["reference_sha256"],root))
 
     def test_restore_review_source_only_and_drift(self):
         import tempfile,shutil
@@ -739,19 +740,20 @@ class PrebuildGate(unittest.TestCase):
     def test_survey_scope_retains_release_gate(self):
         import tempfile,shutil
         from prebuild_gate import SURVEY_FILES,SURVEY_LOGS,survey_review_valid
-        self.assertNotIn("site_survey",check_candidate(self.m,self.a)[1])
-        self.assertIn("site_survey",check(self.m,self.a)[1])
+        acceptance = json.loads((BASE / "operation-acceptance.json").read_text())
+        self.assertNotIn("site_survey",actual_check_candidate(self.m,acceptance,BASE.parents[1])[1])
+        self.assertIn("site_survey",check(self.m,acceptance)[1])
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
-            for name in SURVEY_FILES|SURVEY_LOGS|{"rebuild/oem-updated/survey-source-review.json"}:
+            for name in SURVEY_FILES|set(SURVEY_LOGS)|{"rebuild/oem-updated/survey-source-review.json"}:
                 target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(self.base.parents[1]/name,target)
-            row=self.a["operations"]["site_survey"]
-            self.assertTrue(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))
-            self.assertFalse(survey_review_valid("site_survey",row|{"state":"FUNCTIONAL_PASS"},self.a["reference_sha256"],root))
+                shutil.copyfile(BASE.parents[1]/name,target)
+            row=acceptance["operations"]["site_survey"]
+            self.assertTrue(survey_review_valid("site_survey",row,acceptance["reference_sha256"],root))
+            self.assertFalse(survey_review_valid("site_survey",row|{"state":"FUNCTIONAL_PASS"},acceptance["reference_sha256"],root))
             path=root/"rebuild/oem-updated/frontend/survey-method.js"
             path.write_text(path.read_text()+"\n// drift\n")
-            self.assertFalse(survey_review_valid("site_survey",row,self.a["reference_sha256"],root))
+            self.assertFalse(survey_review_valid("site_survey",row,acceptance["reference_sha256"],root))
 
     def test_wan_read_retains_write_and_release_gates(self):
         import tempfile,shutil

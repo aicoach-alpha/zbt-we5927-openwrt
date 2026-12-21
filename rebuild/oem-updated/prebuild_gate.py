@@ -654,8 +654,9 @@ def backup_export_review_valid(op, row, reference, root=None):
 POWER_OPS = {'get_wifi_power': 'SOURCE_COMPLETE', 'set_wifi_power': 'SOURCE_COMPLETE'}
 POWER_SCHEMA = 'oem-power-source-review.v1'
 POWER_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/power-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_power_staged.py', 'scripts/tests/test_oem_power_view.py', 'scripts/tests/test_oem_wifi_writes.py', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
-POWER_LOGS = {'docs/oem-source-acceptance/power-20261201/staged.txt': 2, 'docs/oem-source-acceptance/power-20261201/read.txt': 1, 'docs/source-acceptance/wifi_ap_2g.txt': 4}
+POWER_LOGS = {'docs/oem-source-acceptance/power-20261221/staged.txt': 2, 'docs/oem-source-acceptance/power-20261221/read.txt': 1, 'docs/oem-source-acceptance/wifi-native-20261221/wifi_ap_2g.txt': 4}
 POWER_FILES.update(CURRENT_STAGE_FILES)
+POWER_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "scripts/tests/test_oem_power_staged.py"})
 def power_review_valid(op, row, reference, root=None):
     if (op not in POWER_OPS or row.get("state") != POWER_OPS[op]
             or row.get("candidate_review") != POWER_SCHEMA
@@ -675,16 +676,14 @@ def power_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import POWER, dependencies_valid
         if not dependencies_valid(root,r,reference,POWER):
             return False
-        for name,count in POWER_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
-                return False
+        if not staged_logs_match(root, POWER_LOGS, "docs/oem-source-acceptance/power-20261221/staged.txt", r):
+            return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-2d0de517.2890033a.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter",
                     "files/usr/libexec/oem-updated/write-adapter"))
-                and "EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/power-20261201/staged.txt").read_text())
+                and "EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/power-20261221/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -794,8 +793,9 @@ def session_review_valid(op, row, reference, root=None):
 
 SURVEY_SCHEMA = 'oem-survey-source-review.v1'
 SURVEY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/survey-review-20261203/exact-stage.json', 'docs/oem-source-acceptance/survey-view-20261202/stage-delta.json', 'rebuild/oem-updated/backend/diagnostics-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/survey-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_diagnostics_adapter.py', 'scripts/tests/test_oem_survey_view.cjs', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
-SURVEY_LOGS = set(['docs/oem-source-acceptance/survey-review-20261203/adapter.txt', 'docs/oem-source-acceptance/survey-review-20261203/ui.txt', 'docs/source-acceptance/wifi_survey_channel.txt'])
+SURVEY_LOGS = {"docs/oem-source-acceptance/survey-20261221/adapter.txt": 1, "docs/oem-source-acceptance/survey-20261221/ui.txt": 1, "docs/oem-source-acceptance/wifi-native-20261221/wifi_ap_2g.txt": 4}
 SURVEY_FILES.update(CURRENT_STAGE_FILES)
+SURVEY_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "scripts/tests/test_oem_survey_exact_stage.py"})
 def survey_review_valid(op, row, reference, root=None):
     if op != "site_survey" or row.get("state") != "SOURCE_COMPLETE" or row.get("candidate_review") != SURVEY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
         return False
@@ -804,16 +804,16 @@ def survey_review_valid(op, row, reference, root=None):
         r=json.loads((root/"rebuild/oem-updated/survey-source-review.json").read_text())
         if (r["schema"]!=SURVEY_SCHEMA or r["reference_sha256"]!=reference or r["operations"]!={"site_survey":"SOURCE_COMPLETE"}
             or r["scope"]!="bounded_2g_survey_source_only" or r["hardware_uat"]!="not_run" or r["browser_uat"]!="not_run" or r["flash_allowed"] is not False
-            or set(r["source_sha256"])!=SURVEY_FILES or set(r["logs"])!=SURVEY_LOGS):
+            or set(r["source_sha256"])!=SURVEY_FILES or set(r["logs"])!=set(SURVEY_LOGS)):
             return False
         from scoped_stage_receipt import SURVEY, dependencies_valid
         if not dependencies_valid(root,r,reference,SURVEY):
             return False
-        for name,count in (("docs/source-acceptance/wifi_survey_channel.txt",4),("docs/oem-source-acceptance/survey-review-20261203/adapter.txt",1)):
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
-        ui=(root/"docs/oem-source-acceptance/survey-review-20261203/ui.txt").read_text().splitlines()
-        return (ui==["chunk-2d0a421e.a9021053.js PASS","chunk-74ad2fa9.83e873d7.js PASS"]
+        if not staged_logs_match(root, SURVEY_LOGS, "docs/oem-source-acceptance/survey-20261221/ui.txt", r):
+            return False
+        lines = (root/"docs/oem-source-acceptance/survey-20261221/ui.txt").read_text().splitlines()
+        return (all(lines.count(asset + " PASS") == 1 for asset in (
+                    "chunk-2d0a421e.a9021053.js", "chunk-74ad2fa9.83e873d7.js"))
                 and current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-2d0a421e.a9021053.js",
                     "files/www/assets/js/chunk-74ad2fa9.83e873d7.js",

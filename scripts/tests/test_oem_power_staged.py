@@ -29,6 +29,9 @@ class PowerStage(unittest.TestCase):
   self.assertEqual(r['status'],'pass');self.assertEqual(r['receipt']['exit_code'],0)
   for f,h in r['source_sha256'].items():self.assertEqual(sha(ROOT/f),h,f)
   self.assertEqual(sha(ROOT/r['receipt']['log_file']),r['receipt']['log_sha256'])
+  from stage_inventory_digest import package_digest
+  print("STAGED_MANIFEST_SHA256=" + hashlib.sha256((p/"development-manifest.json").read_bytes()).hexdigest())
+  print("STAGED_INVENTORY_SHA256=" + package_digest(p))
   print('EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN')
  def test_power_adapter_confirmation_and_receipt(self):
   self.assertTrue(Path(writes.PREFIX,'bin/jshn').is_file())
