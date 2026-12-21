@@ -6,13 +6,16 @@
     "site_survey": "SOURCE_COMPLETE"
   },
   "source_sha256": {
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/survey-review-20261203/exact-stage.json": "79ef5ddff48d3104b199dc52d3d076e56e1aff0940e241fb9bad6792d834c7af",
     "docs/oem-source-acceptance/survey-view-20261202/stage-delta.json": "44ac96f1a9a8b81b26177e14cdf26547e22fffdc3856a0b8e608ab75864fd47f",
     "rebuild/oem-updated/backend/diagnostics-adapter.sh": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/survey-method.js": "3dc72ff8dd7706c15d23dc4c8738d2042cb7bce19041df3a833358aff1354b2b",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
@@ -22,21 +25,20 @@
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "f2e88bfb403b387edd189624613d7137cc8d54a124294ef66e6f90e769277c7a",
     "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "695621488b7f3efc84ffee358fecff5fea01880d59b2e8efa6078ae0750ea672",
     "scripts/tests/test_oem_diagnostics_adapter.py": "13658770d91020af0cf6f8d8dde82cbd37ddb5d8023f46288ab14f2d06e9f8f6",
+    "scripts/tests/test_oem_survey_exact_stage.py": "98991321e8168931291b58f498d2a61739ce87a480f58dfb9f44c71357a23628",
     "scripts/tests/test_oem_survey_view.cjs": "44967298e6d98c7eb98df41d831ce913fa45a5dab6fec64b63be2b2b0cf69f37",
     "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
     "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
-    "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
-    "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
+    "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145"
   },
   "logs": {
-    "docs/source-acceptance/wifi_survey_channel.txt": "05a7e138946e347805059c51a7e0754af4c5d97aa36d90f21ffdd34d957e819c",
-    "docs/oem-source-acceptance/survey-review-20261203/adapter.txt": "15b83913b5f33a20c614b2db97663064493e500a678d2b111dea143a981c9255",
-    "docs/oem-source-acceptance/survey-review-20261203/ui.txt": "75c45d9c5b5107fa23bd7ac70a6c32085be2ff1ee5441f4486e97722cf4e5224"
+    "docs/oem-source-acceptance/survey-20261221/adapter.txt": "73e34afac8fc1f2e630f3654989fbc919aa419663be89c51dc73962cdea834b4",
+    "docs/oem-source-acceptance/survey-20261221/ui.txt": "c6682e45b7e6a15af9f9a894dc966d2f0c52cab0261917eb42bbab175b551abe",
+    "docs/oem-source-acceptance/wifi-native-20261221/wifi_ap_2g.txt": "5befe5bdc85bcd4690d67d462f9bff662b15f78f68d3e4d3d416069c7a552673"
   },
   "scope": "bounded_2g_survey_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "ad133aa3d73f0eb0a0f876f097887f6730d506a0"
+  "current_stage_source_commit": "a5a7d17abecf2b3d0320ae6660c3acb927543ee2"
 }
