@@ -12,7 +12,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "b051d4ad58fa80f71e491ef81063f1eea5eb3f7e8df4e4582a1971c7399fee0e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -31,10 +31,10 @@
     "scripts/tests/test_owner_firewall_source.py": "aec5fb2444ec3ba5c0b4b0a2cd69707e5fdd94461a98b93608b98885947f5f21"
   },
   "logs": {
-    "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt": "252cd51775b7ab789c99edb48cd02275a873b0192bf66cb02200c0874a1cce70",
-    "docs/oem-source-acceptance/firewall-defaults-20261221/read.txt": "8f40384a9f60465314d9602aba47aad04c03c989d07a944cf701af1cfe303acf",
-    "docs/oem-source-acceptance/firewall-defaults-20261221/write.txt": "353999fe7d7315af6ed88513a612c8131ec955c388a2416473789e61b7327249",
-    "docs/oem-source-acceptance/firewall-defaults-20261221/native.txt": "21387746e72266e3514f45b11fc037c43ad2508010937d10c21ca257a8cba27f"
+    "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt": "6183b8a14c294f04bd31f192e96d59643428c5645def1ff6d12bd9f5cc7688b1",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/read.txt": "27d30d082933cac8267946711bc996524cdaf0db12d6bdacb560030322c394f4",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/write.txt": "c55abd6e6583e3cf63037b9413cccbf06cdd9b3d12ff2b523455ef2a8bea9e30",
+    "docs/oem-source-acceptance/firewall-defaults-20261221/native.txt": "2c61f30b8eae72dadbdcc675dd8ea732541eb0734c3319a1af6a4ec451c24ad3"
   },
-  "source_base_commit": "c10a0be6ac18d1a6bb2ef4f02fd8968a8683d4c0"
+  "source_base_commit": "f4a17a04d360b7f0a61f4452735db819e9ec10c1"
 }

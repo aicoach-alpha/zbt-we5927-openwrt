@@ -10,7 +10,7 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "b051d4ad58fa80f71e491ef81063f1eea5eb3f7e8df4e4582a1971c7399fee0e",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -26,10 +26,10 @@
     "scripts/tests/test_owner_ntp_acceptance.py": "dea8b528ce3f9ed413cc08fda7b0d10c301f852774fe714e2f90696398de300a"
   },
   "logs": {
-    "docs/oem-source-acceptance/ntp-20261221/ui.txt": "d85f1a3f6c4339ede14d0beb94eace1ace7ee023e4e0947626dfa192ecccc300",
-    "docs/oem-source-acceptance/ntp-20261221/read.txt": "df57a3e50a2ad69a12a71657a2fdf22a14e752e9198d68dceed253168e873b52",
-    "docs/oem-source-acceptance/ntp-20261221/write.txt": "2d93889c8219a781f3f2a092319fc204b7cf12e1a0a7fe1dddae53570f49061d",
-    "docs/oem-source-acceptance/ntp-20261221/native.txt": "bb5c5f41731f73d3fd770c3494f61941ae8c0fc4e0bc31768cf2a154090e68b7"
+    "docs/oem-source-acceptance/ntp-20261221/ui.txt": "a6f4623fbc889c61878efa7a57163c5eff315f11459c8d33ca7252ae002eb43c",
+    "docs/oem-source-acceptance/ntp-20261221/read.txt": "6371e65e895a25f14b048b00d8cee67211b7bd57f16d0fd1f3975c3456569c51",
+    "docs/oem-source-acceptance/ntp-20261221/write.txt": "002858fbdcb9a4056f0ed088cf79da1f330801914b434991011f7b55a3250997",
+    "docs/oem-source-acceptance/ntp-20261221/native.txt": "2ca773069a4b4f61f39bf59d03708aa857cf9f4ce8522fd6754b1c1097bef2e5"
   },
-  "source_base_commit": "c10a0be6ac18d1a6bb2ef4f02fd8968a8683d4c0"
+  "source_base_commit": "f4a17a04d360b7f0a61f4452735db819e9ec10c1"
 }

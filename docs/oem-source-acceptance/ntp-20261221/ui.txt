@@ -2,8 +2,8 @@ test_exact_staged_component (test_oem_ntp_view.NtpView.test_exact_staged_compone
 test_read_only_flags_and_guarded_server_update (test_oem_ntp_view.NtpView.test_read_only_flags_and_guarded_server_update) ... ok
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.466s
+Ran 2 tests in 0.737s
 
 OK
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
-STAGED_INVENTORY_SHA256=20875b22ce120b4044dd31cf0b5bca6182a13ed962616d2151bbc0a5896b747b
+STAGED_INVENTORY_SHA256=b1883852885de4df8e228bc5d74f417ce00c981acc2b1101c780d6ab021897a4
