@@ -13,7 +13,11 @@
     try {
       const result = await rpc('veci.v2.watchdog', 'status', {}, session);
       if (pending !== request || session !== sid) return;
-      if (!result.ok) throw Error(result.error || 'Status tidak tersedia');
+      if (result?.ok !== true) throw Error(result?.error || 'Status tidak tersedia');
+      if (!['registered', 'unconfirmed', 'ambiguous'].includes(result.registration) ||
+          !['active', 'inactive', 'unknown'].includes(result.kernel_state)) {
+        throw Error('Respons status watchdog tidak valid');
+      }
       output.textContent = 'GPIO37: ' + result.registration + ' · Kernel: ' + result.kernel_state +
         ' (baca status, bukan uji watchdog fisik)';
     } catch (error) {

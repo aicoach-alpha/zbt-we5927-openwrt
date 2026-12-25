@@ -16,6 +16,17 @@ test('a reset frees the status control and discards the prior read', async () =>
   assert.equal(calls.length,2);
   calls[0]({ok:true,registration:'old',kernel_state:'old'}); await prior;
   assert.equal(button.disabled,true); assert.doesNotMatch(output.textContent,/old/);
-  calls[1]({ok:true,registration:'current',kernel_state:'ready'}); await current;
-  assert.equal(button.disabled,false); assert.match(output.textContent,/current/);
+  calls[1]({ok:true,registration:'registered',kernel_state:'active'}); await current;
+  assert.equal(button.disabled,false); assert.match(output.textContent,/registered/);
+});
+
+test('incomplete status can be retried without displaying a kernel result', async () => {
+  const button = {addEventListener(type, handler) {this[type] = handler;}}, output = {};
+  const ctx = {sid:'session', document:{getElementById:id=>id==='watchdog-read'?button:output},
+    rpc:async()=>({ok:true,registration:'registered'})};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,
+    '../../rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/watchdog-status.js'),'utf8'),ctx);
+  await button.click();
+  assert.equal(output.textContent, 'Respons status watchdog tidak valid');
+  assert.equal(button.disabled,false);
 });
