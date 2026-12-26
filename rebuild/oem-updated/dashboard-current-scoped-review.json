@@ -7,7 +7,7 @@
     "get_system_status",
     "home_json"
   ],
-  "legacy_sha256": "d61ffbd5909825336bbe7ce714fc170925978e4a3e04b47df19f311f1b5437fd",
+  "legacy_sha256": "a2d1870aaeee08b452657f83b120ba008e54de5eea76fa9774dc01793d405d83",
   "adapters": {
     "read": {
       "layout": [
@@ -725,7 +725,7 @@
     "files/www/assets/js/chunk-35f2fde8.10293474.js": "9031aaa491cb5c43140849dde6c87490f5816337d782bcd5885385c5bd061923",
     "files/www/assets/js/chunk-370d98c8.4e937c0e.js": "c73debca9182a26516fa1111f41c80233081ac66f286b1d607ad2f8936cbb3cb",
     "files/www/assets/js/chunk-3f852184.f3bb6d12.js": "41740b66dc476599af3d245d760fc269c68a2bc6be41a0414b5e51239e8b27c1",
-    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": "c14988ef8823400665133985a7bb778522325f2f0c3dbe485d237ca887a44d89",
+    "files/www/assets/js/chunk-4f3e33ae.e79f6535.js": "548474fdfad6262f497e919374f9aa6e039cfe1a622f3510f5f5542512fb1973",
     "files/www/assets/js/chunk-5eec3b63.ab3cc2c2.js": "02a23a290401d1ceb1ec90273bdfbb85c191f0fe7fefb9f888d29af7d4567541",
     "files/www/assets/js/chunk-65a398f0.81d8f32f.js": "7572ba78bee2aec1013722c7123542c9f829621a1f91355157d0b028f57e21a2",
     "files/www/assets/js/chunk-67a9aa7e.bc7a8d2d.js": "0cb05e183cfa5ad6426768c4646195b9975adee243abf9f635fe3608b4716c89",

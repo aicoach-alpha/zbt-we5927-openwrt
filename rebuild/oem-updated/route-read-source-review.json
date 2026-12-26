@@ -6,7 +6,7 @@
     "get_static_route": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "b051d4ad58fa80f71e491ef81063f1eea5eb3f7e8df4e4582a1971c7399fee0e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -26,13 +26,13 @@
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb"
   },
   "logs": {
-    "docs/oem-source-acceptance/route-read-20261221/staged.txt": "501315918c207586a4948023de2d1c8fd2b6ac686cae40d82be21bf61deaea65",
-    "docs/oem-source-acceptance/route-read-20261221/adapter.txt": "25e0f8dfaaa33929e3b1515e090bf2af9cc85d7457d6fec40e3843e8982a5dc7",
-    "docs/oem-source-acceptance/routes-native-20261221/static_routes_policy.txt": "8e8e8d5fa27f5d0366e5da6f85b54bf19500176609154413b922c49a9ca879b4"
+    "docs/oem-source-acceptance/route-read-20261221/staged.txt": "6ca4004172a81a7a2b0bec1ea3d53a0209fed7dfa622200516724c48b9a8ac41",
+    "docs/oem-source-acceptance/route-read-20261221/adapter.txt": "e22f50928b51949209329dd3dfaa36cec52ee657fc0ca4fffa532f0875733dc7",
+    "docs/oem-source-acceptance/routes-native-20261221/static_routes_policy.txt": "1c4a7c86b6da0b1cd7a8bc51782cc7d561b1001819a3620a8a8a85582f3c364d"
   },
   "scope": "configured_ipv4_route_inventory_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "8753a5568a32f15a45d8fad5a136b277ec7dd102"
+  "current_stage_source_commit": "65124457ed89f8561bdcee7c4b9459f93adfe76c"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "oem-optional-source-review.v1",
-  "source_base_commit": "f4a17a04d360b7f0a61f4452735db819e9ec10c1",
+  "source_base_commit": "65124457ed89f8561bdcee7c4b9459f93adfe76c",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_ddns": "SOURCE_COMPLETE",
@@ -11,7 +11,7 @@
     "get_openvpn_msg": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "b051d4ad58fa80f71e491ef81063f1eea5eb3f7e8df4e4582a1971c7399fee0e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/backend/write-adapter.sh": "cd6aeab7ba5fc0d8c6d364e652d13fa91f8ec16f28b18f15bbd284da6fc0a0fe",
@@ -36,16 +36,16 @@
     "scripts/tests/test_owner_addon_profiles_source.py": "cf70cee4d03c1eb7d5f514311b524091474ce59981bcb4d74d093ff8a09aa69e"
   },
   "logs": {
-    "docs/oem-source-acceptance/optional-20261221/optional.txt": "12d8e20762bb27a88c74cf839675d267e09c9d1bff074f092c6a8047a6a49ebb",
-    "docs/oem-source-acceptance/optional-20261221/ddns.txt": "0724e85bddbcddde0ddae4cc64b300a8d7d35f08654805e745ea2d2c337d8b48",
-    "docs/oem-source-acceptance/optional-20261221/sqm.txt": "a31777a982a4f69b4c432044104620fd01bae628592671398096c4fe6202d3ea",
-    "docs/oem-source-acceptance/optional-20261221/openvpn.txt": "b44506cb60918e12866a2054764b186d226041a7b721cba6fb635447db9ce4d4",
-    "docs/oem-source-acceptance/optional-20261221/ddns-log.txt": "a3310b964ecb8510e62a75d9643d31a95960f495d1c809d2d8b74640993e20c9",
-    "docs/oem-source-acceptance/optional-20261221/native-addon.txt": "b317cb95d6e1a0a4353542d2cea7c1d8b1e32eabb80569c6069940732db56359",
-    "docs/oem-source-acceptance/optional-20261221/writes.txt": "5f7d537fc5cda24ccef87d313e37bbc02d14609f8e2bc0824d99722725a2f309",
-    "docs/oem-source-acceptance/optional-20261221/addon.txt": "0106a8ed167b6eae2506723dba9860b9bcc7d042c3b3973493efc8c34c04bf63",
-    "docs/oem-source-acceptance/optional-20261221/navigation.txt": "f67e9aee98ee4ddfe0b1b7917d9c2db6e7a49a5a524318ee4fe5ef9692b09573",
-    "docs/oem-source-acceptance/optional-controls-20261221/staged.txt": "80b78db57a8b3d3e30c7c19c29c8d3f112b0a4da9c269fd28debbbb3b0facd14"
+    "docs/oem-source-acceptance/optional-20261221/optional.txt": "7acb6cdbafe9f9e6aa4d799d5bfccb7581722ffe867401bdac421de96e800578",
+    "docs/oem-source-acceptance/optional-20261221/ddns.txt": "d1f7ef7e8e6a2e91bd96bbf37faaf156605c654749ba9cf0ac65d5a6231cf6d2",
+    "docs/oem-source-acceptance/optional-20261221/sqm.txt": "d5657e295ff882db532a9f9c8fe4c664e100084b97745de1b16d164ac7bb8ef1",
+    "docs/oem-source-acceptance/optional-20261221/openvpn.txt": "b15b7d6daa9f6b97ae88b4adb0302bd47763f24572c4563dfa2568416d0499a5",
+    "docs/oem-source-acceptance/optional-20261221/ddns-log.txt": "f04d0e37263feca1db305976de055c769e7d195f9ad8db8fe2b2a63fe633ed34",
+    "docs/oem-source-acceptance/optional-20261221/native-addon.txt": "02c481dca78cd427ccbb7ebf4cdd5e8efba5f94298ff8c07d55a5222acb9e2ff",
+    "docs/oem-source-acceptance/optional-20261221/writes.txt": "32d2e82c3d620bab9785ec293fd36760c9795d556b35ae410bea90e0e5c25413",
+    "docs/oem-source-acceptance/optional-20261221/addon.txt": "35550a85ed11a916af198da32e6bc4bcfe4053e5eda4857461fe508e516b3ad4",
+    "docs/oem-source-acceptance/optional-20261221/navigation.txt": "d6e35b68861e8d17741c77522e121753ac56162ec81c97efd571d90a586581df",
+    "docs/oem-source-acceptance/optional-controls-20261221/staged.txt": "8d6c3920b50439871efe183d57d49540a80ddfaa107a2dec21e067118f283728"
   },
   "scope": "native_optional_profile_read_only_ui_source",
   "browser_uat": "not_run",

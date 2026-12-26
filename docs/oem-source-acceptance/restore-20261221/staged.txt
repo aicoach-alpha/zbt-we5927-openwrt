@@ -1,9 +1,9 @@
 test_exact_shared_restore_stage (test_oem_restore_staged.RestoreStage.test_exact_shared_restore_stage) ... ok
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.052s
+Ran 1 test in 0.028s
 
 OK
 STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
-STAGED_INVENTORY_SHA256=b1883852885de4df8e228bc5d74f417ce00c981acc2b1101c780d6ab021897a4
+STAGED_INVENTORY_SHA256=9bd4ad95f537fa3c24236412634d66ee297147e1ac0e823b32b7628dede34d4f
 EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN
