@@ -101,7 +101,8 @@
       toggleWan();
       fields.controls.disabled = false;
       el('interface-message').textContent = save ? 'Tersimpan dan dibaca ulang. Jaringan aktif tetap berjalan hingga aktivasi berikutnya.' :
-        (originalMode === 'pppoe' ? 'Profil PPPoE yang ada dipertahankan kecuali diganti dengan konfirmasi eksplisit.' : '');
+        (!validSubnets(data) ? 'Konfigurasi terbaca. Periksa alamat host, subnet LAN/WAN dan gateway sebelum menyimpan.' :
+        originalMode === 'pppoe' ? 'Profil PPPoE yang ada dipertahankan kecuali diganti dengan konfirmasi eksplisit.' : '');
     } catch (err) {
       if (active()) {
         clear();

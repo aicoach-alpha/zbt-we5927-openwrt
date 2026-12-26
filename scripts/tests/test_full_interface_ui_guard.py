@@ -34,6 +34,7 @@ const row=(mode='pppoe',r='a',patch={})=>({ok:true,revision:r.repeat(64),lan:'19
   for(const [n,v] of Object.entries(patch))fields[n].value=v;
   const before=calls.length;await save();assert.equal(calls.length,before);assert(el('interface-message').textContent.includes('subnet'));
  }
+ response=row('static','e',{gateway:'198.51.100.1'});await read();assert(!fields.controls.disabled);assert.equal(fields.gateway.value,'198.51.100.1');assert(el('interface-message').textContent.includes('gateway'));
  response=row('dhcp','f',{revision:'invalid'});await read();assert(fields.controls.disabled);
  response=()=>new Promise(r=>resolve=r);const old=read();assert.equal(el('interface-message').textContent,'Membaca konfigurasi…');ctx.VeciInterfaces.reset();ctx.sid='b'.repeat(32);response=row('dhcp','f');await read();resolve(row('pppoe','a'));await old;assert.equal(fields.wan_mode.value,'dhcp');assert(!fields.controls.disabled);
 })().catch(e=>{console.error(e);process.exit(1)});
