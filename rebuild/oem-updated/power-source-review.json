@@ -1,13 +1,13 @@
 {
   "schema": "oem-power-source-review.v1",
-  "source_base_commit": "12a303844eaaf786f18bb9beb856444b4f10025e",
+  "source_base_commit": "3bfa50beb8049b2f382db246b3732922310a48a3",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_wifi_power": "SOURCE_COMPLETE",
     "set_wifi_power": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -33,9 +33,9 @@
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145"
   },
   "logs": {
-    "docs/oem-source-acceptance/power-20261221/staged.txt": "50182bc7b058bcbaaead943a3ca5747707191cf05fb9f1e716072460a84c6eb9",
-    "docs/oem-source-acceptance/power-20261221/read.txt": "b26d6d97fd8ba273b3fc33c8f2b31877c5a764a68d2690bb211d427e33d21f3c",
-    "docs/oem-source-acceptance/wifi-native-20261221/wifi_ap_2g.txt": "3753ef94e8d16b5d157d84a85f8e06264727a4c77f3c8b96dacf074b7747ec67"
+    "docs/oem-source-acceptance/power-20261227/staged.txt": "6368720225578c2138a1ab32fc847b87452372a25422ede35cf6a0e070b47597",
+    "docs/oem-source-acceptance/power-20261227/read.txt": "18935ed0b0b442de4d90dfa138950b3608bec7eb2e14308649694433d78aae0a",
+    "docs/oem-source-acceptance/wifi-native-20261227/wifi_ap_2g.txt": "ab286e31a58ceee30f5a1f8bfaf46aab5a3f498ce44558413ffcf13497e4ff66"
   },
   "scope": "configured_wifi_power_next_boot_source_only",
   "browser_uat": "not_run",

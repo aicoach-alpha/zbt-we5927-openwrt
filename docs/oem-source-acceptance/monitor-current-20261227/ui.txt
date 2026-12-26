@@ -1,0 +1,11 @@
+test_exact_dashboard_read_and_failure (test_oem_dashboard_log_current.DashboardCurrent.test_exact_dashboard_read_and_failure) ... ok
+test_read_scope_and_gateway (test_oem_dashboard_log_current.DashboardCurrent.test_read_scope_and_gateway) ... ok
+test_high_cpu_not_randomly_suppressed (test_oem_dashboard_truth.DashboardTruth.test_high_cpu_not_randomly_suppressed) ... ok
+test_empty_malformed_and_concurrent_logs (test_oem_system_log_staged.SystemLogStage.test_empty_malformed_and_concurrent_logs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.395s
+
+OK
+STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=d3c39d5c8ae0501b13e3b57e08e9a514ece61ee5ed934309634de0c1af609d1b
