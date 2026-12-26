@@ -1,0 +1,9 @@
+test_both_native_views_and_fail_closed (test_oem_firewall_defaults_view.FirewallDefaultsView.test_both_native_views_and_fail_closed) ... ok
+test_exact_staged_firewall_components (test_oem_firewall_defaults_view.FirewallDefaultsView.test_exact_staged_firewall_components) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.230s
+
+OK
+STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=d3c39d5c8ae0501b13e3b57e08e9a514ece61ee5ed934309634de0c1af609d1b

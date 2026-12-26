@@ -1,0 +1,8 @@
+test_profile_changes_require_refresh (test_oem_optional_controls_staged.OptionalControls.test_profile_changes_require_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+OK
+STAGED_MANIFEST_SHA256=deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14
+STAGED_INVENTORY_SHA256=d3c39d5c8ae0501b13e3b57e08e9a514ece61ee5ed934309634de0c1af609d1b

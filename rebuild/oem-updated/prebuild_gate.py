@@ -312,9 +312,9 @@ def mandatory_read_review_valid(op, row, reference, root=None):
 OPTIONAL_OPS = {'get_ddns': 'SOURCE_COMPLETE', 'get_ddns_stat': 'SOURCE_COMPLETE', 'get_ddns_log': 'SOURCE_COMPLETE', 'get_qos': 'SOURCE_COMPLETE', 'get_qos_status': 'SOURCE_COMPLETE', 'get_openvpn_msg': 'SOURCE_COMPLETE'}
 OPTIONAL_SCHEMA = "oem-optional-source-review.v1"
 OPTIONAL_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/service_navigation.py', 'scripts/tests/test_oem_optional_view.py', 'scripts/tests/test_oem_optional_reads.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_owner_addon_profiles_source.py', 'scripts/tests/test_oem_service_navigation.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin'])
-OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261221/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261221/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261221/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261221/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261221/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261221/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261221/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261221/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261221/navigation.txt': 1}
+OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261227/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261227/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261227/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261227/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261227/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261227/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261227/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261227/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261227/navigation.txt': 1}
 OPTIONAL_FILES.update({CURRENT_STAGE, "rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py", "scripts/tests/test_oem_optional_controls_staged.py"})
-OPTIONAL_LOGS["docs/oem-source-acceptance/optional-controls-20261221/staged.txt"] = 1
+OPTIONAL_LOGS["docs/oem-source-acceptance/optional-controls-20261227/staged.txt"] = 1
 
 def optional_review_valid(op, row, reference, root=None):
     if (op not in OPTIONAL_OPS or row.get("state") != OPTIONAL_OPS[op]
@@ -333,9 +333,9 @@ def optional_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import OPTIONAL_READ, dependencies_valid
         if not dependencies_valid(root,r,reference,OPTIONAL_READ):
             return False
-        if not staged_logs_match(root, OPTIONAL_LOGS, "docs/oem-source-acceptance/optional-controls-20261221/staged.txt", r):
+        if not staged_logs_match(root, OPTIONAL_LOGS, "docs/oem-source-acceptance/optional-controls-20261227/staged.txt", r):
             return False
-        log=(root/"docs/oem-source-acceptance/optional-20261221/optional.txt").read_text()
+        log=(root/"docs/oem-source-acceptance/optional-20261227/optional.txt").read_text()
         return "EXACT_OPTIONAL_COMPONENTS=3/3; BROWSER_UAT=NOT_RUN" in log and "STAGED_OPTIONAL_VIEWS=3/3; NATIVE_TARGETS=2/2; BROWSER_UAT=NOT_RUN" in log
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -1068,10 +1068,10 @@ NTP_FILES = CURRENT_STAGE_FILES | {
 }
 NTP_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 NTP_LOGS = {
-    "docs/oem-source-acceptance/ntp-20261221/ui.txt":2,
-    "docs/oem-source-acceptance/ntp-20261221/read.txt":4,
-    "docs/oem-source-acceptance/ntp-20261221/write.txt":1,
-    "docs/oem-source-acceptance/ntp-20261221/native.txt":2,
+    "docs/oem-source-acceptance/ntp-20261227/ui.txt":2,
+    "docs/oem-source-acceptance/ntp-20261227/read.txt":4,
+    "docs/oem-source-acceptance/ntp-20261227/write.txt":1,
+    "docs/oem-source-acceptance/ntp-20261227/native.txt":2,
 }
 def ntp_review_valid(op,row,reference,root=None):
     if (op not in NTP_OPS or row.get("state")!=NTP_OPS[op]
@@ -1090,7 +1090,7 @@ def ntp_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import NTP, dependencies_valid
         if not dependencies_valid(root,r,reference,NTP):
             return False
-        if not staged_logs_match(root, NTP_LOGS, "docs/oem-source-acceptance/ntp-20261221/ui.txt", r):
+        if not staged_logs_match(root, NTP_LOGS, "docs/oem-source-acceptance/ntp-20261227/ui.txt", r):
             return False
         return current_stage_valid(root,r,reference,NTP_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
@@ -1120,10 +1120,10 @@ FIREWALL_DEFAULTS_FILES = CURRENT_STAGE_FILES | {
 }
 FIREWALL_DEFAULTS_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 FIREWALL_DEFAULTS_LOGS = {
-    "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261221/read.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261221/write.txt":1,
-    "docs/oem-source-acceptance/firewall-defaults-20261221/native.txt":14,
+    "docs/oem-source-acceptance/firewall-defaults-20261227/ui.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261227/read.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261227/write.txt":1,
+    "docs/oem-source-acceptance/firewall-defaults-20261227/native.txt":14,
 }
 def firewall_defaults_review_valid(op,row,reference,root=None):
     if (op not in FIREWALL_DEFAULTS_OPS or row.get("state")!=FIREWALL_DEFAULTS_OPS[op]
@@ -1142,7 +1142,7 @@ def firewall_defaults_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import FIREWALL_DEFAULTS, dependencies_valid
         if not dependencies_valid(root,r,reference,FIREWALL_DEFAULTS):
             return False
-        if not staged_logs_match(root, FIREWALL_DEFAULTS_LOGS, "docs/oem-source-acceptance/firewall-defaults-20261221/ui.txt", r):
+        if not staged_logs_match(root, FIREWALL_DEFAULTS_LOGS, "docs/oem-source-acceptance/firewall-defaults-20261227/ui.txt", r):
             return False
         return current_stage_valid(root,r,reference,FIREWALL_DEFAULTS_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
