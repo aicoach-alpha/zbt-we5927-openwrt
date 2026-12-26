@@ -22,6 +22,11 @@
     return parts.every(x => x >= 0 && x <= 255) &&
       parts[0] !== 0 && parts[0] !== 127 && parts[0] < 224;
   }
+  function clearSettings() {
+    ready = false;
+    for (const id of ['dns-mode','dns-primary','dns-secondary','dns-preset']) el(id).value = '';
+    modeUI();
+  }
   async function refresh() {
     if (!api || !loggedIn() || saving) return;
     const sequence = ++version;
@@ -47,14 +52,13 @@
     } catch (err) {
       if (!loggedIn() || sequence !== version) return;
       el('dns-status').textContent = 'Gagal membaca DNS: ' + err.message;
-      el('dns-save').disabled = true;
+      clearSettings();
     }
   }
   function logout() {
-    ++version; ready = false;
+    ++version;
     saving = false;
-    for (const id of ['dns-primary','dns-secondary']) el(id).value = '';
-    el('dns-save').disabled = true;
+    clearSettings();
     el('dns-status').textContent = 'Login diperlukan.';
   }
   function init(rpc, auth) {
@@ -62,7 +66,7 @@
     el('dns-mode').addEventListener('change', modeUI);
     el('dns-preset').addEventListener('change', event => {
       const pair = presets[event.target.value];
-      if (!pair || saving) return;
+      if (!pair || saving || !ready) return;
       el('dns-mode').value = 'CUSTOM';
       [el('dns-primary').value, el('dns-secondary').value] = pair;
       modeUI();

@@ -24,7 +24,11 @@ test('stale DNS reads and writes cannot modify the current session', async () =>
   const prior = submit();
   dns.logout();
   await submit(); assert.equal(requests.length, 3);
+  for (const id of ['dns-mode','dns-primary','dns-secondary','dns-preset']) {
+    assert.equal(element(id).value, ''); element(id).value = 'stale';
+  }
   const bad = dns.refresh(); requests[3].resolve({ok:true,mode:'unexpected'}); await bad;
+  for (const id of ['dns-mode','dns-primary','dns-secondary','dns-preset']) assert.equal(element(id).value,'');
   element('dns-mode').change(); await submit(); assert.equal(requests.length,4);
   const fresh = dns.refresh(); requests[4].resolve({ok:true,mode:'AUTO'}); await fresh;
   const current = submit();
