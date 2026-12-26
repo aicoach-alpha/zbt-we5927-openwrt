@@ -1,12 +1,12 @@
 {
   "schema": "oem-survey-source-review.v1",
-  "source_base_commit": "12f3c6469b38c590a277b415637a862f9df95554",
+  "source_base_commit": "953c1b67b6ac8745d48d44948d45cb3c53ff67d6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "site_survey": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/survey-review-20261203/exact-stage.json": "79ef5ddff48d3104b199dc52d3d076e56e1aff0940e241fb9bad6792d834c7af",
     "docs/oem-source-acceptance/survey-view-20261202/stage-delta.json": "44ac96f1a9a8b81b26177e14cdf26547e22fffdc3856a0b8e608ab75864fd47f",
@@ -32,9 +32,9 @@
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145"
   },
   "logs": {
-    "docs/oem-source-acceptance/survey-20261221/adapter.txt": "103d0dc6e429edd85a36932a1a1b465a7c0a521828db8e380408b4a72030dd4a",
-    "docs/oem-source-acceptance/survey-20261221/ui.txt": "0fbba9eed08535347041f0cbe0cb9cd697841782e7e00c04dbf613f2c214458b",
-    "docs/oem-source-acceptance/wifi-native-20261221/wifi_ap_2g.txt": "3753ef94e8d16b5d157d84a85f8e06264727a4c77f3c8b96dacf074b7747ec67"
+    "docs/oem-source-acceptance/survey-20261227/adapter.txt": "d12289f6c85d7e0543d0116e7e2e38d161c0bda7a8e7933117bd5f63d4d78ecb",
+    "docs/oem-source-acceptance/survey-20261227/ui.txt": "a841823765184246c73df32587ac39eee2ced39059e0aef1ad2bdafb31b31bbe",
+    "docs/oem-source-acceptance/wifi-native-20261227/wifi_ap_2g.txt": "ab286e31a58ceee30f5a1f8bfaf46aab5a3f498ce44558413ffcf13497e4ff66"
   },
   "scope": "bounded_2g_survey_source_only",
   "browser_uat": "not_run",
