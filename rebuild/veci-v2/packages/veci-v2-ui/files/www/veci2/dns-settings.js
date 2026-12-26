@@ -8,13 +8,13 @@
     quad9: ['9.9.9.9', '149.112.112.112'],
     adguard: ['94.140.14.14', '94.140.15.15']
   };
-  let api, loggedIn, saving = false, version = 0;
+  let api, loggedIn, saving = false, ready = false, version = 0;
   function modeUI() {
     const manual = el('dns-mode').value === 'CUSTOM';
     for (const id of ['dns-primary','dns-secondary','dns-preset'])
       el(id).disabled = !manual || saving;
     el('dns-primary').required = manual;
-    el('dns-save').disabled = !loggedIn() || saving;
+    el('dns-save').disabled = !loggedIn() || saving || !ready;
   }
   function parseIPv4(addr) {
     if (!/^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(addr)) return false;
@@ -25,11 +25,18 @@
   async function refresh() {
     if (!api || !loggedIn() || saving) return;
     const sequence = ++version;
+    ready = false; modeUI();
     el('dns-status').textContent = 'Membaca konfigurasi DNS…';
     try {
       const state = await api('veci.v2.dns','status');
       if (!loggedIn() || sequence !== version) return;
       if (state.ok !== true) throw Error(state.error || 'Status DNS tidak tersedia');
+      if (state.mode !== 'AUTO' && !(state.mode === 'CUSTOM' &&
+          typeof state.primary === 'string' && parseIPv4(state.primary) &&
+          (state.secondary === '' || (typeof state.secondary === 'string' && parseIPv4(state.secondary) && state.secondary !== state.primary)))) {
+        throw Error('Konfigurasi DNS tidak valid');
+      }
+      ready = true;
       el('dns-mode').value = state.mode;
       el('dns-primary').value = state.primary || '';
       el('dns-secondary').value = state.secondary || '';
@@ -44,7 +51,7 @@
     }
   }
   function logout() {
-    ++version;
+    ++version; ready = false;
     saving = false;
     for (const id of ['dns-primary','dns-secondary']) el(id).value = '';
     el('dns-save').disabled = true;
@@ -62,7 +69,7 @@
     });
     el('dns-form').addEventListener('submit', async event => {
       event.preventDefault();
-      if (saving || !loggedIn()) return;
+      if (saving || !ready || !loggedIn()) return;
       const mode = el('dns-mode').value;
       const primary = el('dns-primary').value.trim();
       const secondary = el('dns-secondary').value.trim();
