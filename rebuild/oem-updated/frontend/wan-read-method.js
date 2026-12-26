@@ -3,9 +3,9 @@ get_wan_config:function(){
  if(t._wanRead)return t._wanRead;
  t._wanRevision='';
  const epoch=t._wanEpoch||0;
- const req=Promise.resolve().then(()=>t.$req.get('/webapi?op=get_wan_config')).then(r=>{
+ const req=Promise.resolve().then(()=>(t._wanEpoch||0)===epoch && t.$req.get('/webapi?op=get_wan_config')).then(r=>{
   const d=r&&r.data;
-  if(!r||r.code!=='1'||!/^[a-f0-9]{64}$/.test(r.revision||'')||!d||!['dhcp','static','pppoe'].includes(d.proto)||
+  if(!r||r.code!=='1'||typeof r.revision!=='string'||!/^[a-f0-9]{64}$/.test(r.revision||'')||!d||!['dhcp','static','pppoe'].includes(d.proto)||
      ['dns_primary','dns_secondary','ipaddr','netmask','gateway','username','password','ac','service'].some(k=>typeof d[k]!=='string')||d.username!==''||d.password!=='')throw Error('WAN unavailable');
   if((t._wanEpoch||0)!==epoch)return false;
   t._wanOriginalProto=d.proto;t.selected_protocol=d.proto;

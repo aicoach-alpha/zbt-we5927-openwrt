@@ -26,6 +26,8 @@ const v={...m,value_dhcp:[],value_pppoe:[],value_static:[],$message:{success:()=
  $req:{get:async()=>{gets++;return typeof resp==='function'?resp():resp},post:(url,body)=>{posts.push([url,body]);return new Promise(r=>postReply=r)}}};
 const make=(proto='dhcp',rev='a',patch={})=>({code:'1',revision:rev.repeat(64),data:{proto,dns_primary:'1.1.1.1',dns_secondary:'',ipaddr:'192.0.2.2',netmask:'255.255.255.0',gateway:'192.0.2.1',username:'',password:'',ac:'',service:'',...patch}});
 (async()=>{
+ const before=gets;const cancelled=v.get_wan_config();v.invalidateWanRead();assert.equal(await cancelled,false);assert.equal(gets,before);
+ resp=make();resp.revision=[resp.revision];assert.equal(await v.get_wan_config(),false);assert.equal(v._wanRevision,'');
  resp=make();assert(await v.get_wan_config());assert.equal(v._wanRevision,'a'.repeat(64));
  resp={code:'-4'};assert.equal(await v.get_wan_config(),false);assert.equal(v._wanRevision,'');await v.handleSave();assert.equal(posts.length,0);
  resp=()=>new Promise(r=>pending=r);const x=v.get_wan_config(),y=v.get_wan_config();assert.equal(x,y);await Promise.resolve();v.invalidateWanRead();pending(make());assert.equal(await x,false);assert.equal(v._wanRevision,'');
