@@ -27,6 +27,7 @@ const row=(mode='pppoe',r='a',patch={})=>({ok:true,revision:r.repeat(64),lan:'19
  fields.wan_mode.value='pppoe';await save();assert.equal(calls.length,5);
  response=row('static','c');await read();fields.lan_mask.value='255.255.255.0';saveReply=row('static','d');response=row('static','d',{gateway:'192.0.2.3'});await save();assert(fields.controls.disabled);assert(el('interface-message').textContent.includes('belum terkonfirmasi'));
  response=row('static','d');await read();fields.lan_mask.value='255.255.255.0';saveReply=row('static','e');response=saveReply;await save();assert(!fields.controls.disabled);assert(el('interface-message').textContent.includes('dibaca ulang'));
+ response=row('dhcp','f',{revision:['a'.repeat(64)]});await read();assert(fields.controls.disabled);
  response=row('dhcp','f',{revision:'invalid'});await read();assert(fields.controls.disabled);
  response=()=>new Promise(r=>resolve=r);const old=read();ctx.VeciInterfaces.reset();ctx.sid='b'.repeat(32);response=row('dhcp','f');await read();resolve(row('pppoe','a'));await old;assert.equal(fields.wan_mode.value,'dhcp');assert(!fields.controls.disabled);
 })().catch(e=>{console.error(e);process.exit(1)});

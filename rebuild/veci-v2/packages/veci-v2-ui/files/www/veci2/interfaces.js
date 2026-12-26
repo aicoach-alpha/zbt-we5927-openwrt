@@ -32,7 +32,7 @@
     return -1;
   }
   function valid(d) {
-    return d && d.ok === true && /^[a-f0-9]{64}$/.test(d.revision || '') &&
+    return d && d.ok === true && typeof d.revision === 'string' && /^[a-f0-9]{64}$/.test(d.revision || '') &&
       names.every(n => typeof d[n] === 'string') && ['dhcp','static','pppoe'].includes(d.wan_mode) &&
       ipv4(d.lan) >= 0 && prefix(d.lan_mask) > 0 &&
       (d.wan_mode !== 'static' || (ipv4(d.wan) >= 0 && prefix(d.wan_mask) > 0 && ipv4(d.gateway) >= 0));
