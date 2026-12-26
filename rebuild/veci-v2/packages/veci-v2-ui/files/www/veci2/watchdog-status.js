@@ -14,7 +14,9 @@
       const result = await rpc('veci.v2.watchdog', 'status', {}, session);
       if (pending !== request || session !== sid) return;
       if (result?.ok !== true) throw Error(result?.error || 'Status tidak tersedia');
-      if (!['registered', 'unconfirmed', 'ambiguous'].includes(result.registration) ||
+      if (result.proof !== 'kernel_sysfs_read_only' ||
+          (result.registration !== 'registered' && result.kernel_state !== 'unknown') ||
+          !['registered', 'unconfirmed', 'ambiguous'].includes(result.registration) ||
           !['active', 'inactive', 'unknown'].includes(result.kernel_state)) {
         throw Error('Respons status watchdog tidak valid');
       }
