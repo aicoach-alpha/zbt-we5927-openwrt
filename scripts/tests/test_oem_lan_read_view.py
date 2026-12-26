@@ -13,6 +13,8 @@ const v={...m,isValidIP:(ip,mask)=>ip==='192.0.2.1'&&mask==='255.255.255.0',$mes
  await v.get_lan_config();assert.equal(v._lanRevision,response.revision);
  response={code:'-4'};await v.get_lan_config();assert.equal(v._lanRevision,'');assert.equal(errors,1);
  response={code:'1',revision:'x',data:{ipaddr:'192.0.2.1',netmask:'255.255.255.0'}};await v.get_lan_config();assert.equal(v._lanRevision,'');
+ response.revision=['a'.repeat(64)];await v.get_lan_config();assert.equal(v._lanRevision,'');
+ let sent=0;v.$req.get=()=>{sent++;return response};const cancelled=v.get_lan_config();v.invalidateLanRead();await cancelled;assert.equal(sent,0);
  v.$req.get=()=>new Promise(r=>resolve=r);const p=v.get_lan_config();assert.equal(v.get_lan_config(),p);assert.equal(v._lanRevision,'');await Promise.resolve();
  v.invalidateLanRead();resolve({code:'1',revision:'b'.repeat(64),data:{ipaddr:'192.0.2.1',netmask:'255.255.255.0'}});await p;assert.equal(v._lanRevision,'');
 })().catch(e=>{console.error(e);process.exit(1)});
