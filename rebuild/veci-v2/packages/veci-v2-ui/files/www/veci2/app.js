@@ -350,6 +350,7 @@ function showLogin() {
   el('password').value = '';
 }
 function setSubgroup(scope, group) {
+  if (scope === 'settings' && group !== 'system') globalThis.VeciWatchdog?.reset?.();
   const page = el(scope);
   if (!page) return;
   for (const button of (page.querySelectorAll?.('.subnav .subtab') || [])) {
@@ -362,6 +363,7 @@ function setSubgroup(scope, group) {
   if (!page.hidden) updateShortcutSelection(scope);
 }
 function showPage(id) {
+  if (id !== 'settings') globalThis.VeciWatchdog?.reset?.();
   for (const page of document.querySelectorAll('.page'))
     page.hidden = page.id !== id;
   for (const tab of document.querySelectorAll('.tab')) {
