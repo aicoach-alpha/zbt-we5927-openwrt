@@ -10,11 +10,13 @@
   };
   let api, loggedIn, saving = false, ready = false, version = 0;
   function modeUI() {
+    const locked = !ready || saving || !loggedIn();
+    el('dns-mode').disabled = locked;
     const manual = el('dns-mode').value === 'CUSTOM';
     for (const id of ['dns-primary','dns-secondary','dns-preset'])
-      el(id).disabled = !manual || saving;
+      el(id).disabled = !manual || locked;
     el('dns-primary').required = manual;
-    el('dns-save').disabled = !loggedIn() || saving || !ready;
+    el('dns-save').disabled = locked;
   }
   function parseIPv4(addr) {
     if (!/^(0|[1-9][0-9]{0,2})(\.(0|[1-9][0-9]{0,2})){3}$/.test(addr)) return false;
@@ -62,7 +64,7 @@
     el('dns-status').textContent = 'Login diperlukan.';
   }
   function init(rpc, auth) {
-    api = rpc; loggedIn = auth;
+    api = rpc; loggedIn = auth; modeUI();
     el('dns-mode').addEventListener('change', modeUI);
     el('dns-preset').addEventListener('change', event => {
       const pair = presets[event.target.value];
