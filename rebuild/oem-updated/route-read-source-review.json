@@ -1,12 +1,12 @@
 {
   "schema": "oem-route-read-source-review.v1",
-  "source_base_commit": "9481f1cac29ca778ffd37c3639d09c971ca57740",
+  "source_base_commit": "34afa110fde35d5b8242ec5f8f2993c296c6ad29",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "get_static_route": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -26,9 +26,9 @@
     "scripts/uat/test-routes-host.py": "a8d62ce792515ea47a649fdefcdfb29a81715a3cefdcc6ed467cea23b3c11fbb"
   },
   "logs": {
-    "docs/oem-source-acceptance/route-read-20261221/staged.txt": "6ca4004172a81a7a2b0bec1ea3d53a0209fed7dfa622200516724c48b9a8ac41",
-    "docs/oem-source-acceptance/route-read-20261221/adapter.txt": "e22f50928b51949209329dd3dfaa36cec52ee657fc0ca4fffa532f0875733dc7",
-    "docs/oem-source-acceptance/routes-native-20261221/static_routes_policy.txt": "1c4a7c86b6da0b1cd7a8bc51782cc7d561b1001819a3620a8a8a85582f3c364d"
+    "docs/oem-source-acceptance/route-read-20261227/staged.txt": "f719468ced2b170f475ae45efe461ffdc524bbe03afa9937edb1668942b10f5f",
+    "docs/oem-source-acceptance/route-read-20261227/adapter.txt": "baa8ed553d732167b6bca4becdfd7d468b9e299ad52d1bba81e3e124b630823e",
+    "docs/oem-source-acceptance/routes-native-20261227/static_routes_policy.txt": "f54cdf40c8b95c10e076377f0b854c941280841d7bfc339e2037516a078160b5"
   },
   "scope": "configured_ipv4_route_inventory_source_only",
   "browser_uat": "not_run",
