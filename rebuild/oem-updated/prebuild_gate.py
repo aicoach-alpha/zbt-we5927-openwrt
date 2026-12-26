@@ -164,11 +164,11 @@ def staged_logs_match(root, counts, stage_log, receipt):
 FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
 FIRMWARE_TRAFFIC_SCHEMA = "oem-firmware-traffic-source-review.v1"
 FIRMWARE_TRAFFIC_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/traffic-view.js', 'scripts/tests/test_oem_firmware_traffic_source_review.py', 'scripts/tests/test_owner_24x7_observability_native.py', 'scripts/tests/test_oem_traffic_view.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_verify_boundary.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json'])
-FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261220/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261220/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261220/denial.txt': 1}
+FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261227/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/denial.txt': 1}
 FIRMWARE_TRAFFIC_FILES.add(CURRENT_STAGE)
 FIRMWARE_TRAFFIC_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 FIRMWARE_TRAFFIC_FILES.add("scripts/tests/test_oem_catalog_traffic_staged.py")
-FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261220/staged.txt"] = 1
+FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261227/staged.txt"] = 1
 
 def firmware_traffic_review_valid(op, row, reference, root=None):
     if (op not in FIRMWARE_TRAFFIC_OPS or row.get("state") != FIRMWARE_TRAFFIC_OPS[op]
@@ -189,9 +189,9 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import FIRMWARE_TRAFFIC, dependencies_valid
         if not dependencies_valid(root,r,reference,FIRMWARE_TRAFFIC):
             return False
-        if not staged_logs_match(root, FIRMWARE_TRAFFIC_LOGS, "docs/oem-source-acceptance/firmware-traffic-20261220/staged.txt", r):
+        if not staged_logs_match(root, FIRMWARE_TRAFFIC_LOGS, "docs/oem-source-acceptance/firmware-traffic-20261227/staged.txt", r):
             return False
-        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261220/components.txt").read_text()
+        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261227/components.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
