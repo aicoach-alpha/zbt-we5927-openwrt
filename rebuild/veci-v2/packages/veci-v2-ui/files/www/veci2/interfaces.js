@@ -65,6 +65,7 @@
     }
     pending = true;
     clear();
+    el('interface-message').textContent = save ? 'Menyimpan konfigurasi…' : 'Membaca konfigurasi…';
     try {
       let data = await rpc('veci.v2.interfaces', save ? 'save' : 'status', args, session);
       if (!active()) return;

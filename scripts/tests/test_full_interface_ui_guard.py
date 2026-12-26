@@ -29,7 +29,7 @@ const row=(mode='pppoe',r='a',patch={})=>({ok:true,revision:r.repeat(64),lan:'19
  response=row('static','d');await read();fields.lan_mask.value='255.255.255.0';saveReply=row('static','e');response=saveReply;await save();assert(!fields.controls.disabled);assert(el('interface-message').textContent.includes('dibaca ulang'));
  response=row('dhcp','f',{revision:['a'.repeat(64)]});await read();assert(fields.controls.disabled);
  response=row('dhcp','f',{revision:'invalid'});await read();assert(fields.controls.disabled);
- response=()=>new Promise(r=>resolve=r);const old=read();ctx.VeciInterfaces.reset();ctx.sid='b'.repeat(32);response=row('dhcp','f');await read();resolve(row('pppoe','a'));await old;assert.equal(fields.wan_mode.value,'dhcp');assert(!fields.controls.disabled);
+ response=()=>new Promise(r=>resolve=r);const old=read();assert.equal(el('interface-message').textContent,'Membaca konfigurasi…');ctx.VeciInterfaces.reset();ctx.sid='b'.repeat(32);response=row('dhcp','f');await read();resolve(row('pppoe','a'));await old;assert.equal(fields.wan_mode.value,'dhcp');assert(!fields.controls.disabled);
 })().catch(e=>{console.error(e);process.exit(1)});
 """
   subprocess.run(["node","-e",js,str(P)],check=True,timeout=8)
