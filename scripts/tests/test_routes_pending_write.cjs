@@ -31,5 +31,11 @@ test('route changes require a valid snapshot and only one request can use it', a
   calls[2].resolve({ok:false,error:'stale_configuration'});
   await new Promise(resolve=>setImmediate(resolve));
   submit(); assert.equal(calls.length,3);
+  for (const section of ['wan', 'veci2_route_', 'veci2_route_bad-name', 'veci2_route_'+'a'.repeat(25)]) {
+    read = el('route-read').onclick();
+    calls.at(-1).resolve({ok:true,revision,entries:[{editable:true,section}]}); await read;
+    assert.equal(el('route-message').textContent,'Identitas rute yang dapat diedit tidak valid.');
+    assert.equal(el('route-fields').disabled,true);
+  }
   assert.equal(el('route-fields').disabled,true); assert.equal(el('route-read').disabled,false);
 });

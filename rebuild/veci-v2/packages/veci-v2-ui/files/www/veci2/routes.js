@@ -17,6 +17,10 @@
       if (data?.ok !== true) throw Error(data?.error || 'Status rute tidak tersedia.');
       if (typeof data.revision !== 'string' || !/^[0-9a-f]{64}$/.test(data.revision) ||
           !Array.isArray(data.entries)) throw Error('Respons rute tidak valid.');
+      if (data.entries.some(row => row?.editable === true &&
+          (typeof row.section !== 'string' || !/^veci2_route_[a-zA-Z0-9_]{1,24}$/.test(row.section)))) {
+        throw Error('Identitas rute yang dapat diedit tidak valid.');
+      }
       for (const row of data.entries) {
         const item = document.createElement('li');
         item.textContent = [row.section, row.kind, row.target || row.src, row.dest, row.gateway, row.interface,
