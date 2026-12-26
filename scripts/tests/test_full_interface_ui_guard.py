@@ -28,6 +28,12 @@ const row=(mode='pppoe',r='a',patch={})=>({ok:true,revision:r.repeat(64),lan:'19
  response=row('static','c');await read();fields.lan_mask.value='255.255.255.0';saveReply=row('static','d');response=row('static','d',{gateway:'192.0.2.3'});await save();assert(fields.controls.disabled);assert(el('interface-message').textContent.includes('belum terkonfirmasi'));
  response=row('static','d');await read();fields.lan_mask.value='255.255.255.0';saveReply=row('static','e');response=saveReply;await save();assert(!fields.controls.disabled);assert(el('interface-message').textContent.includes('dibaca ulang'));
  response=row('dhcp','f',{revision:['a'.repeat(64)]});await read();assert(fields.controls.disabled);
+ response=row('static','d');await read();
+ for(const patch of [{lan:'192.168.1.0'},{wan:'192.168.1.3',gateway:'192.168.1.1'},{gateway:'198.51.100.1'},{gateway:'192.0.2.2'},{gateway:'192.0.2.255'}]){
+  for(const n of names)fields[n].value=response[n];
+  for(const [n,v] of Object.entries(patch))fields[n].value=v;
+  const before=calls.length;await save();assert.equal(calls.length,before);assert(el('interface-message').textContent.includes('subnet'));
+ }
  response=row('dhcp','f',{revision:'invalid'});await read();assert(fields.controls.disabled);
  response=()=>new Promise(r=>resolve=r);const old=read();assert.equal(el('interface-message').textContent,'Membaca konfigurasi…');ctx.VeciInterfaces.reset();ctx.sid='b'.repeat(32);response=row('dhcp','f');await read();resolve(row('pppoe','a'));await old;assert.equal(fields.wan_mode.value,'dhcp');assert(!fields.controls.disabled);
 })().catch(e=>{console.error(e);process.exit(1)});

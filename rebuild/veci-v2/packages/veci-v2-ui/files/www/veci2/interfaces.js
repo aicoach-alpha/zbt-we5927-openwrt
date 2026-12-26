@@ -37,6 +37,21 @@
       ipv4(d.lan) >= 0 && prefix(d.lan_mask) > 0 &&
       (d.wan_mode !== 'static' || (ipv4(d.wan) >= 0 && prefix(d.wan_mask) > 0 && ipv4(d.gateway) >= 0));
   }
+  function usableHost(ip, size) {
+    const first = Math.floor(ip / 16777216);
+    const offset = ip % size;
+    return first > 0 && first < 224 && first !== 127 && offset > 0 && offset < size - 1;
+  }
+  function validSubnets(d) {
+    const lan = ipv4(d.lan), lanSize = 2 ** (32 - prefix(d.lan_mask));
+    if (!usableHost(lan, lanSize)) return false;
+    if (d.wan_mode !== 'static') return true;
+    const wan = ipv4(d.wan), gateway = ipv4(d.gateway), wanSize = 2 ** (32 - prefix(d.wan_mask));
+    const larger = Math.max(lanSize, wanSize);
+    return usableHost(wan, wanSize) && usableHost(gateway, wanSize) && wan !== gateway &&
+      Math.floor(wan / wanSize) === Math.floor(gateway / wanSize) &&
+      Math.floor(lan / larger) !== Math.floor(wan / larger);
+  }
   function matches(d, a) {
     return valid(d) && d.lan === a.lan && prefix(d.lan_mask) === prefix(a.lan_mask) &&
       d.wan_mode === a.wan_mode && (a.wan_mode !== 'static' ||
@@ -55,6 +70,10 @@
       for (const name of names) args[name] = fields[name].value.trim();
       if (!valid({...args, ok:true, revision}) || (args.wan_mode === 'pppoe' && originalMode !== 'pppoe')) {
         el('interface-message').textContent = 'Konfigurasi tidak valid. Gunakan editor PPPoE khusus untuk membuat profil.';
+        return;
+      }
+      if (!validSubnets(args)) {
+        el('interface-message').textContent = 'Periksa alamat host LAN dan WAN, pemisahan subnet, serta gateway WAN.';
         return;
       }
       const replacing = originalMode === 'pppoe' && args.wan_mode !== 'pppoe';
