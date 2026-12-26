@@ -273,6 +273,7 @@ MANDATORY_READ_LOGS.update({"docs/oem-source-acceptance/lan-pool-20261202/pool-u
 MANDATORY_READ_FILES.update({"scripts/tests/test_oem_lan_write_stage_proof.py","scripts/tests/test_oem_lan_staged_write.py","scripts/tests/test_oem_lan_write_boundary.py","scripts/tests/test_oem_interface_writes.py"})
 MANDATORY_READ_LOGS.update({"docs/oem-source-acceptance/lan-write-20261202/adapter.txt":1,"docs/oem-source-acceptance/lan-write-20261202/ui.txt":1,"docs/oem-source-acceptance/lan-write-20261202/staged.txt":1})
 MANDATORY_READ_FILES.update({"docs/oem-source-acceptance/combined-20261209/exact-stage.json","rebuild/oem-updated/exact_stage_receipt.py"})
+MANDATORY_CURRENT_LOG = "docs/oem-source-acceptance/lan-dhcp-schedule-20261227/current.txt"
 def mandatory_read_review_valid(op, row, reference, root=None):
     if (op not in MANDATORY_READ_OPS or row.get("state") != MANDATORY_READ_OPS[op]
             or row.get("candidate_review") != MANDATORY_READ_SCHEMA
@@ -287,10 +288,15 @@ def mandatory_read_review_valid(op, row, reference, root=None):
                 or r["browser_uat"] != "not_run" or r["hardware_uat"] != "not_run"
                 or r["flash_allowed"] is not False
                 or set(r["source_sha256"]) != MANDATORY_READ_FILES
-                or set(r["logs"]) != set(MANDATORY_READ_LOGS)):
+                or set(r["logs"]) != set(MANDATORY_READ_LOGS) | {MANDATORY_CURRENT_LOG}):
             return False
         from scoped_stage_receipt import MANDATORY, dependencies_valid
         if not dependencies_valid(root,r,reference,MANDATORY):
+            return False
+        from passive_stage_replay import parse_log
+        expected_ids = {test for name in MANDATORY_READ_LOGS for test in parse_log((root/name).read_text())}
+        current_ids = parse_log((root/MANDATORY_CURRENT_LOG).read_text())
+        if len(current_ids) != len(expected_ids) or set(current_ids) != expected_ids:
             return False
         for name,count in MANDATORY_READ_LOGS.items():
             log=(root/name).read_text()

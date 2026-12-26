@@ -20,9 +20,9 @@
     "rebuild/oem-updated/frontend/dhcp-lease-method.js": "7a65fd48e13ecdb1ecab60e5eba767e5ae8605ccf55fb7224f568bfdbdea51c8",
     "rebuild/oem-updated/frontend/dhcp-pool-methods.js": "1ed60cbc61b5bf640a8340cb13dc2e08202b216ae86bd4f717645455cab2c03a",
     "rebuild/oem-updated/frontend/dhcp-pool-save.js": "b1f7bb56f74f7706284fa4e870f6d41492deafedf868c6f15c5aa66f8268eafd",
-    "rebuild/oem-updated/frontend/lan-read-method.js": "7eba0ac2be0ed46fb09ec87fd446f09b2496311aaee4e66c4c4189e9235b4673",
+    "rebuild/oem-updated/frontend/lan-read-method.js": "4732e344bab3a568e5c533d50ad0cae115d8a6f4df88bf38adb138e9ac47268f",
     "rebuild/oem-updated/frontend/schedule-view.js": "763a4b296a3030d81fb44f1d6be8f33efb94c0ab2fb8035e95245218066928a0",
-    "rebuild/oem-updated/stage_variant.py": "e3b89b011a33510891964520c7049a025cf9aeca5174c1f4bda32ce3e98e9fef",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron": "8d200bbe92ad598fe6415e1f1b9ea0c74c391630b15612c845b090c1ff975bac",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-cron-acl.json": "fd9f323e575b69b483387d2311d1c0eb1e08b0be6093b98fdf50e325d0982a31",
@@ -43,7 +43,7 @@
     "scripts/tests/test_oem_dhcp_read_boundary.py": "095a1c3174da3335833b6117055afed151c682b095dc639a59d8b1371322dc04",
     "scripts/tests/test_oem_dhcp_writes.py": "feb74d855796cabfa1c637bc69e75811c27eea30e6cb9e3d3146e215c3a9c61a",
     "scripts/tests/test_oem_interface_writes.py": "f91357fcc4692613c73d6d961fb1a652f5fd3e4b17c591affd9ff7f507b5ddad",
-    "scripts/tests/test_oem_lan_read_view.py": "c1902fe3571b165664131964c85fb33f01cc192b59105ff5a11f536ca8bfe558",
+    "scripts/tests/test_oem_lan_read_view.py": "a8b00d23073a9714aa1b32b52b1030dfbaf6cf6bb84fcbd2f221f71c021de0ad",
     "scripts/tests/test_oem_lan_staged_write.py": "2efcf54564049d1e4ceea8e0cde7e074c60b4cd7cdc9d33ee9a0e69db0de0aa5",
     "scripts/tests/test_oem_lan_write_boundary.py": "eb58400ba91b9219fa9e93709291b620eb9a0a80a5e2af0576a06a72f4904e62",
     "scripts/tests/test_oem_lan_write_stage_proof.py": "d149d18dddbc490ecc3af1114288b5092362f73c48c4f4b8cc51daef9f047210",
@@ -59,7 +59,7 @@
     "scripts/uat/test-cron-host.py": "6477f6d21c16a86a302025e910e10784ab3308d30a2e787a7b92572f885295a3",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
     "scripts/uat/test-owner-dhcp-dns.py": "f211576495cd552037e39231da64271302733c5d4a5017afbb6435fda1581bd5",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "e65367fb866d1173d900183f61beda7cb372bb00998c33880c95847f9c4a2f42",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
@@ -76,11 +76,12 @@
     "docs/oem-source-acceptance/dhcp-reservations-20261201/dhcp.txt": "915c29340c71070fa8c426f3a83ec62d2573990daccd6cd764c61203f3e65041",
     "docs/oem-source-acceptance/lan-write-20261202/adapter.txt": "375681980f4f501ff1183c140228c8cba276ddad129849646ad358b909767d46",
     "docs/oem-source-acceptance/lan-write-20261202/ui.txt": "6f65806c8fc3653607f84c853578c04287153de59857478eec77824be4e5cbd6",
-    "docs/oem-source-acceptance/lan-write-20261202/staged.txt": "ebd12dc611372ee2c18e7036e865f1022ba882b0f712c7451017599709fb298d"
+    "docs/oem-source-acceptance/lan-write-20261202/staged.txt": "ebd12dc611372ee2c18e7036e865f1022ba882b0f712c7451017599709fb298d",
+    "docs/oem-source-acceptance/lan-dhcp-schedule-20261227/current.txt": "4407ea55f70c529b309b5a6bfc4c155ea7dcabcc59cd3aa1c449581ae6d1fcde"
   },
   "scope": "lan_dhcp_schedule_reads_and_guarded_pool_lan_write_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "c7d5d3dace138873f10b23872a2ff5f97cee3c53"
+  "current_stage_source_commit": "cdaa81704e1f3164ccf7a4f71b309ea7f3e52430"
 }

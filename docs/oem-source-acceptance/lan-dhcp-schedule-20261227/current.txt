@@ -1,0 +1,30 @@
+test_initial_version_lan_dhcp_reads (test_oem_network_reads.NetworkReads.test_initial_version_lan_dhcp_reads) ... ok
+test_decimal_offsets (test_oem_dhcp_read_boundary.DhcpReadBoundary.test_decimal_offsets) ... ok
+test_schedule_read_and_provider_failure (test_oem_schedule_read_contract.ScheduleRead.test_schedule_read_and_provider_failure) ... ok
+test_read_validation_and_disabled_state (test_oem_schedule_view.ScheduleView.test_read_validation_and_disabled_state) ... ok
+test_confirmation_single_flight_and_refresh_after_save (test_oem_schedule_transaction_view.ScheduleTransaction.test_confirmation_single_flight_and_refresh_after_save) ... ok
+test_exact_staged_reads_and_reused_native_evidence (test_oem_mandatory_read_source_review.MandatoryReadReview.test_exact_staged_reads_and_reused_native_evidence) ... ok
+test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok
+test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok
+test_existing_dns_dhcp_native_uci_lock_and_rollback (test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_dns_dhcp_native_uci_lock_and_rollback) ... ok
+test_existing_native_rpc_gui_acl_and_no_lte_mutations (test_owner_dhcp_dns_acceptance.ExistingDnsDhcpIntegration.test_existing_native_rpc_gui_acl_and_no_lte_mutations) ... ok
+test_cron_rpc_native_transactions_preserve_external_changes (test_owner_cron_acceptance.CronAcceptance.test_cron_rpc_native_transactions_preserve_external_changes) ... ok
+test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges (test_owner_cron_acceptance.CronAcceptance.test_parser_add_remove_preserves_oem_and_rejects_invalid_ranges) ... ok
+test_native_ui_add_edit_remove_confirmation_and_acl (test_owner_cron_acceptance.CronAcceptance.test_native_ui_add_edit_remove_confirmation_and_acl) ... ok
+test_refresh_invalidates_stale_revision_and_late_reply (test_oem_lan_read_view.LanRead.test_refresh_invalidates_stale_revision_and_late_reply) ... ok
+test_stale_and_failed_poll (test_oem_dhcp_lease_view.LeaseView.test_stale_and_failed_poll) ... ok
+test_dhcp_current_and_nonexecuted_host (test_oem_network_reads.NetworkReads.test_dhcp_current_and_nonexecuted_host) ... ok
+test_observation_label_and_read_guard (test_oem_lease_status_staged.LeaseStatusStage.test_observation_label_and_read_guard) ... ok
+test_pool_validation_and_stale_revision (test_oem_dhcp_pool_view.PoolView.test_pool_validation_and_stale_revision) ... ok
+test_pool_reservations_and_acl (test_oem_dhcp_writes.DhcpWrites.test_pool_reservations_and_acl) ... ok
+test_lan_transaction_preserves_wan_and_rejects_unconfirmed (test_oem_lan_write_boundary.LanBoundary.test_lan_transaction_preserves_wan_and_rejects_unconfirmed) ... ok
+test_confirmation_single_flight_and_readback (test_oem_lan_staged_write.LanWriteStage.test_confirmation_single_flight_and_readback) ... ok
+test_exact_staged_lan_write_and_native_evidence (test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 21.611s
+
+OK
+EXACT_MANDATORY_READ_COMPONENTS=3/3; NATIVE_RECEIPTS_REUSED=3/3; BROWSER_UAT=NOT_RUN
+EXACT_LEASE_STATUS_AND_LAN_GUARD=PASS; BROWSER_UAT=NOT_RUN
+EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN
