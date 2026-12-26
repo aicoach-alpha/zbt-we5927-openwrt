@@ -1,0 +1,15 @@
+test_owned_acl_and_schedule (test_oem_policy_read_exact.PolicyReadExact.test_owned_acl_and_schedule) ... ok
+test_mac_dmz_and_forward_inventory (test_oem_policy_read_exact.PolicyReadExact.test_mac_dmz_and_forward_inventory) ... ok
+test_seven_read_boundaries (test_oem_policy_read_exact.PolicyReadExact.test_seven_read_boundaries) ... ok
+test_source_lifecycle (test_oem_policy_read_view.PolicySourceView.test_source_lifecycle) ... ok
+test_exact_native_responses_in_staged_view (test_oem_policy_read_view.PolicyStagedView.test_exact_native_responses_in_staged_view) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.746s
+
+OK
+EXACT_ACL_PARENT_READS=4/4; OWNED_SCOPE=PASS; RUNTIME_NOT_VERIFIED
+EXACT_MAC_DMZ_DNAT_READS=3/3; REVISION_DRIFT_REJECTED=PASS
+EXACT_POLICY_READ_AUTH=7/7; NATIVE_JSON=PASS; NO_LIVE_ROUTER=YES
+POLICY_READ_VIEW=PASS; GET_ONLY=PASS; STALE_SESSION_REJECTED=PASS; NO_PACKET_ENFORCEMENT_CLAIM
+POLICY_READ_VIEW=PASS; GET_ONLY=PASS; STALE_SESSION_REJECTED=PASS; NO_PACKET_ENFORCEMENT_CLAIM

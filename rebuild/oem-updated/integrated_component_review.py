@@ -8,9 +8,9 @@ from pathlib import Path
 from exact_stage_receipt import PROOF,REFERENCE,BACKEND,sha,valid
 from client_inventory_review import safe_file
 from passive_stage_replay import parse_log
-DIR="docs/oem-source-acceptance/integrated-components-20261221-watchdog/"
+DIR="docs/oem-source-acceptance/integrated-components-20261226-wan/"
 BINDING=DIR+"binding.json"
-PIN="c6c17bfdd36b50a3a4d0302100e68cac616493702ff443d7a30b7fbc5374c696"
+PIN="b2bc3e823fe8dd590561de7e45e30d7c2e8f2f02296ff9bfb7927ef63888907a"
 GROUPS={"radio":("client_inventory","wifi_regulatory","wifi_observation","uplink_read"),
         "policy":("policy_read","policy_write","wifi_write"),
         "legacy":("openvpn_observation","legacy_read","legacy_write")}
@@ -26,7 +26,7 @@ def verified(root,stage):
         if stage!=read(PROOF) or len(stage["files"])!=111 or not valid(stage,b["source_sha256"]["rebuild/oem-updated/stage_variant.py"],REFERENCE,BACKEND):return {}
         if any(stage["files"][n]!=sha(safe_file(root,p)) for n,p in BACKEND.items()):return {}
         c=read(DIR+"ci.json")
-        if c["databaseId"]!=50733932347 or c["headSha"]!=b["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return {}
+        if c["databaseId"]!=51869604762 or c["headSha"]!=b["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return {}
         jobs={j["name"]:j for j in c["jobs"]}
         if set(jobs)!={f"component ({lane})" for lane in GROUPS} or len(jobs)!=len(c["jobs"]):return {}
         ops={};count=0

@@ -1,0 +1,12 @@
+test_authenticated_native_process_observation (test_oem_openvpn_observation_exact.OpenVPNObservationExact.test_authenticated_native_process_observation) ... ok
+test_actual_staged_openvpn_view (test_oem_openvpn_observation_exact.OpenVPNObservationExact.test_actual_staged_openvpn_view) ... ok
+test_native_contract_and_no_legacy_write (test_oem_optional_view.OptionalView.test_native_contract_and_no_legacy_write) ... ok
+test_staged_optional_views_and_native_targets (test_oem_optional_view.OptionalView.test_staged_optional_views_and_native_targets) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.602s
+
+OK
+EXACT_OPENVPN_PROCESS=PASS; NATIVE_JSON=PASS; TUNNEL_VERIFIED=NO; NO_LIVE_ROUTER=YES
+EXACT_OPENVPN_VIEW=PASS; NO_TUNNEL_CLAIM=PASS
+STAGED_OPTIONAL_VIEWS=3/3; NATIVE_TARGETS=2/2; BROWSER_UAT=NOT_RUN
