@@ -212,10 +212,18 @@ class ScopedRenewal(unittest.TestCase):
         root=Path(__file__).resolve().parents[2]
         receipt=json.loads((root/"rebuild/oem-updated/maintenance-source-review.json").read_text())
         if "current_stage_renewal" not in receipt:return
-        from maintenance_current_evidence import CURRENT,REAL_LOG
+        from maintenance_current_evidence import CURRENT, REAL_LOG, INTEGRATED, INTEGRATED_SHA
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)
-            stale=copy_receipt_inputs(root,target,receipt,{OLD_RECEIPT,CURRENT,REAL_LOG})
+            inputs = receipt
+            paths = {OLD_RECEIPT, CURRENT, REAL_LOG}
+            if receipt["current_stage_renewal"]["path"] == INTEGRATED:
+                self.assertEqual(r.sha(root / INTEGRATED), INTEGRATED_SHA)
+                proof = json.loads((root / INTEGRATED).read_bytes())
+                inputs = dict(receipt, source_sha256=proof["source_sha256"])
+                paths.add(INTEGRATED)
+                paths.update(str(Path(INTEGRATED).parent / name) for name in proof["crypto"]["logs"])
+            stale = copy_receipt_inputs(root, target, inputs, paths)
             self.assertEqual(valid(root,receipt,json.loads((root/PROOF).read_text())),not stale)
             stage=json.loads((target/PROOF).read_text())
             old=json.loads((target/OLD_RECEIPT).read_text())
