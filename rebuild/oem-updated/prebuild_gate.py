@@ -198,9 +198,9 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
 MONITOR_OPS = {'get_port': 'SOURCE_COMPLETE', 'get_network_topology': 'SOURCE_COMPLETE', 'get_wan_traffic': 'SOURCE_COMPLETE', 'get_lan_status': 'SOURCE_COMPLETE', 'get_wan_status': 'SOURCE_COMPLETE'}
 MONITOR_SCHEMA = "oem-monitor-source-review.v1"
 MONITOR_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/home-adapter.sh', 'scripts/tests/test_oem_topology_reads.py', 'scripts/tests/test_oem_monitor_reads.py', 'scripts/tests/test_oem_monitor_source_review.py', 'scripts/tests/test_oem_home_parallel.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json'])
-MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261220/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261220/home.txt': 1}
+MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261227/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261227/home.txt': 1}
 MONITOR_FILES.update({'scripts/tests/test_oem_interface_status_view.py', 'rebuild/oem-updated/frontend/interface-status-methods.js', 'scripts/tests/test_oem_monitor_staged.py'})
-MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261220/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261220/staged-status.txt': 1})
+MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261227/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/staged-status.txt': 1})
 MONITOR_FILES.add(CURRENT_STAGE)
 MONITOR_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 
@@ -221,17 +221,17 @@ def monitor_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import MONITOR, dependencies_valid
         if not dependencies_valid(root,r,reference,MONITOR):
             return False
-        if not staged_logs_match(root, MONITOR_LOGS, "docs/oem-source-acceptance/monitor-20261220/staged-status.txt", r):
+        if not staged_logs_match(root, MONITOR_LOGS, "docs/oem-source-acceptance/monitor-20261227/staged-status.txt", r):
             return False
-        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261220/source.txt").read_text()
-                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261220/staged-status.txt").read_text())
+        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261227/source.txt").read_text()
+                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261227/staged-status.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
 BOARD_GUEST_OPS = {'get_web_msg': 'SOURCE_COMPLETE', 'get_wifi_guest': 'SOURCE_COMPLETE'}
 BOARD_GUEST_SCHEMA = 'oem-board-guest-source-review.v1'
 BOARD_GUEST_FILES = set(['rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/guest-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check', 'scripts/tests/test_guest_live_observation.py', 'scripts/tests/test_oem_board_guest_source_review.py', 'scripts/tests/test_oem_board_radio_reads.py', 'scripts/tests/test_oem_guest_observation_reads.py', 'scripts/tests/test_oem_guest_view.py'])
-BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261220/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261220/staged.txt': 1}
+BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261227/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/staged.txt': 1}
 
 BOARD_GUEST_FILES.add(CURRENT_STAGE)
 BOARD_GUEST_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
@@ -255,9 +255,9 @@ def board_guest_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import BOARD_GUEST, dependencies_valid
         if not dependencies_valid(root,r,reference,BOARD_GUEST):
             return False
-        if not staged_logs_match(root, BOARD_GUEST_LOGS, "docs/oem-source-acceptance/board-guest-20261220/staged.txt", r):
+        if not staged_logs_match(root, BOARD_GUEST_LOGS, "docs/oem-source-acceptance/board-guest-20261227/staged.txt", r):
             return False
-        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261220/staged.txt").read_text()
+        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261227/staged.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -730,7 +730,7 @@ def restore_review_valid(op, row, reference, root=None):
 WATCHDOG_OPS = {'get_netwatchdog': 'SOURCE_COMPLETE', 'set_netwatchdog': 'SOURCE_COMPLETE'}
 WATCHDOG_SCHEMA = 'oem-watchdog-source-review.v1'
 WATCHDOG_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'docs/oem-source-acceptance/network35-20261202/stage-delta.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/dhcp-lease-method.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/frontend/watchdog-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_dhcp_lease_view.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network35_staged.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_watchdog_view.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
-WATCHDOG_LOGS = {'docs/oem-source-acceptance/watchdog-20261221/staged.txt': 1, 'docs/oem-source-acceptance/watchdog-20261221/read.txt': 2, 'docs/oem-source-acceptance/watchdog-20261221/writes.txt': 1, 'docs/oem-source-acceptance/watchdog-20261221/native-policy.txt': 1}
+WATCHDOG_LOGS = {'docs/oem-source-acceptance/watchdog-20261227/staged.txt': 1, 'docs/oem-source-acceptance/watchdog-20261227/read.txt': 2, 'docs/oem-source-acceptance/watchdog-20261227/writes.txt': 1, 'docs/oem-source-acceptance/watchdog-20261227/native-policy.txt': 1}
 WATCHDOG_FILES.update(CURRENT_STAGE_FILES)
 WATCHDOG_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def watchdog_review_valid(op, row, reference, root=None):
@@ -752,7 +752,7 @@ def watchdog_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import WATCHDOG, dependencies_valid
         if not dependencies_valid(root,r,reference,WATCHDOG):
             return False
-        if not staged_logs_match(root, WATCHDOG_LOGS, "docs/oem-source-acceptance/watchdog-20261221/staged.txt", r):
+        if not staged_logs_match(root, WATCHDOG_LOGS, "docs/oem-source-acceptance/watchdog-20261227/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-cf453918.561907ef.js",
@@ -760,7 +760,7 @@ def watchdog_review_valid(op, row, reference, root=None):
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter",
                     "files/usr/libexec/oem-updated/write-adapter"))
-                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/watchdog-20261221/staged.txt").read_text())
+                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/watchdog-20261227/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
