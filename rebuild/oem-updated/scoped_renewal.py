@@ -58,6 +58,10 @@ BORROWED_TESTS={
 # Reviewed exact transition 27cef9e adds malformed OpenVPN observations;
 # original methods are preserved. No wildcard test-source drift is accepted.
 TEST_TRANSITIONS={
+    # ad21d47 adds cancellation and malformed-revision assertions to the WAN guard.
+    ("wan-write","scripts/tests/test_oem_wan_guard.py"):(
+        "2d7313de6659b2487c066a4737b38ec0277aa7546d6a95566c3be92ac9e6cf89",
+        "e51d4a288ccb8b3268e451611d39d99b9136925c2d7c8b147599cd7b8b2b8d46"),
     ("optional","scripts/tests/test_oem_optional_view.py"):(
         "08f09f059b47994642c62775553b77163c7ee9e24f0dd44d20aded695c7ce986",
         "357f444efab784179f1439865be46aa68084feca71341364eab02765a91dc959"),
