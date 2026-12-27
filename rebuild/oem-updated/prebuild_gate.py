@@ -1740,7 +1740,10 @@ def check_candidate(manifest, acceptance, root=None):
         if (row["state"] not in {"SOURCE_COMPLETE", "SOURCE_DISABLED_REVIEWED",
                                  "FUNCTIONAL_PASS", "REVIEWED_DISABLED_PASS"}
                 or not row.get("evidence") or row.get("limitations")
-                or ((row["state"] == "SOURCE_COMPLETE" or row.get("candidate_review")
+                or ((row["state"] == "SOURCE_COMPLETE"
+                     or (row["state"] == "SOURCE_DISABLED_REVIEWED"
+                         and (op in REVIEWED_RETIRED_OPS or op == "set_samba_info"))
+                     or row.get("candidate_review")
                      or row.get("release_limitations"))
                     and not (retired_review_valid(op, row, manifest["reference_sha256"], root)
                              or local_ui_review_valid(op, row, manifest["reference_sha256"], root)
