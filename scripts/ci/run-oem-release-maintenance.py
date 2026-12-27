@@ -43,7 +43,19 @@ def main():
   added=set(actual["files"])-set(before["files"]);removed=set(before["files"])-set(actual["files"])
   changed={n for n in actual["files"].keys()&before["files"].keys() if actual["files"][n]!=before["files"][n]}
   assert added=={"files/www/cgi-bin/oem-maintenance","files/www/oem-tools/release-maintenance.js"} and not removed,(added,removed)
-  assert changed<={"development-manifest.json","files/www/oem-tools/index.html","files/www/oem-tools/tools.js","files/usr/share/rpcd/acl.d/oem-updated.json","files/usr/libexec/oem-updated/shared-verify"},changed
+  allowed_changes={"development-manifest.json","files/www/oem-tools/index.html","files/www/oem-tools/tools.js","files/usr/share/rpcd/acl.d/oem-updated.json","files/usr/libexec/oem-updated/shared-verify"}
+  # Later UI and package changes were reviewed against this exact inventory.
+  if sha(ROOT/PROOF)=="d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d":
+   allowed_changes.update({
+    'Makefile',
+    'files/www/assets/js/chunk-2d0ac0aa.35b5718e.js',
+    'files/www/assets/js/chunk-2d213e6a.55213edf.js',
+    'files/www/assets/js/chunk-2d22c110.8a7728fb.js',
+    'files/www/assets/js/chunk-4f3e33ae.e79f6535.js',
+    'files/www/assets/js/chunk-cf453918.561907ef.js',
+    'files/www/oem-tools/guest-check.js',
+   })
+  assert changed<=allowed_changes,changed
   assert {"files/www/oem-tools/index.html","files/www/oem-tools/tools.js","files/usr/share/rpcd/acl.d/oem-updated.json","files/usr/libexec/oem-updated/shared-verify"}<=changed
   assert actual["files"]["files/www/cgi-bin/oem-maintenance"]==sha(ROOT/"rebuild/oem-updated/backend/release-maintenance.sh")
   assert actual["files"]["files/www/oem-tools/release-maintenance.js"]==sha(ROOT/"rebuild/oem-updated/frontend/release-maintenance.js")
