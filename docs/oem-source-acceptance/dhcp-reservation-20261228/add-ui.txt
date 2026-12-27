@@ -1,0 +1,9 @@
+test_add_confirmation_single_flight_and_failed_refresh (test_oem_dhcp_staged_add.StagedDhcpAdd.test_add_confirmation_single_flight_and_failed_refresh) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.151s
+
+OK
+STAGED_MANIFEST_SHA256=2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d
+STAGED_INVENTORY_SHA256=270188058aaaaeb6d241585d905c124d728310b3baae661854f29f1a6d4159ef
+EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN

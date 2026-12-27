@@ -200,11 +200,18 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
 MONITOR_OPS = {'get_port': 'SOURCE_COMPLETE', 'get_network_topology': 'SOURCE_COMPLETE', 'get_wan_traffic': 'SOURCE_COMPLETE', 'get_lan_status': 'SOURCE_COMPLETE', 'get_wan_status': 'SOURCE_COMPLETE'}
 MONITOR_SCHEMA = "oem-monitor-source-review.v1"
 MONITOR_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/home-adapter.sh', 'scripts/tests/test_oem_topology_reads.py', 'scripts/tests/test_oem_monitor_reads.py', 'scripts/tests/test_oem_monitor_source_review.py', 'scripts/tests/test_oem_home_parallel.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json'])
-MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261227/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261227/home.txt': 1}
+MONITOR_LOGS = {'docs/oem-source-acceptance/monitor-20261228/topology.txt': 1, 'docs/oem-source-acceptance/monitor-20261228/monitor.txt': 1, 'docs/oem-source-acceptance/monitor-20261228/source.txt': 2, 'docs/oem-source-acceptance/monitor-20261228/home.txt': 1}
 MONITOR_FILES.update({'scripts/tests/test_oem_interface_status_view.py', 'rebuild/oem-updated/frontend/interface-status-methods.js', 'scripts/tests/test_oem_monitor_staged.py'})
-MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261227/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261227/staged-status.txt': 1})
+MONITOR_LOGS.update({'docs/oem-source-acceptance/monitor-20261228/interface-status.txt': 1, 'docs/oem-source-acceptance/monitor-20261228/staged-status.txt': 1})
 MONITOR_FILES.add(CURRENT_STAGE)
 MONITOR_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
+
+def monitor_components_match(text, files):
+    names = ("chunk-2d22c110.8a7728fb.js", "chunk-4f3e33ae.e79f6535.js", "home.5db31f8c.js")
+    expected = sorted(f"COMPONENT_SHA256 {name} {files['files/www/assets/js/' + name]}" for name in names)
+    observed = sorted(line for line in text.splitlines() if line.startswith("COMPONENT_SHA256 "))
+    return observed == expected
+
 
 def monitor_review_valid(op, row, reference, root=None):
     if (op not in MONITOR_OPS or row.get("state") != MONITOR_OPS[op]
@@ -223,17 +230,21 @@ def monitor_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import MONITOR, dependencies_valid
         if not dependencies_valid(root,r,reference,MONITOR):
             return False
-        if not staged_logs_match(root, MONITOR_LOGS, "docs/oem-source-acceptance/monitor-20261227/staged-status.txt", r):
+        if not staged_logs_match(root, MONITOR_LOGS, "docs/oem-source-acceptance/monitor-20261228/staged-status.txt", r):
             return False
-        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261227/source.txt").read_text()
-                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261227/staged-status.txt").read_text())
+        stage_log = (root / "docs/oem-source-acceptance/monitor-20261228/staged-status.txt").read_text()
+        files = json.loads((root / CURRENT_STAGE).read_bytes())["files"]
+        if not monitor_components_match(stage_log, files):
+            return False
+        return ("EXACT_DASHBOARD_PATCH=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261228/source.txt").read_text()
+                and "STAGED_INTERFACE_MONITOR=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/monitor-20261228/staged-status.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
 BOARD_GUEST_OPS = {'get_web_msg': 'SOURCE_COMPLETE', 'get_wifi_guest': 'SOURCE_COMPLETE'}
 BOARD_GUEST_SCHEMA = 'oem-board-guest-source-review.v1'
 BOARD_GUEST_FILES = set(['rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/guest-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-guest-check', 'scripts/tests/test_guest_live_observation.py', 'scripts/tests/test_oem_board_guest_source_review.py', 'scripts/tests/test_oem_board_radio_reads.py', 'scripts/tests/test_oem_guest_observation_reads.py', 'scripts/tests/test_oem_guest_view.py'])
-BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261227/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261227/staged.txt': 1}
+BOARD_GUEST_LOGS = {'docs/oem-source-acceptance/board-guest-20261228/board.txt': 1, 'docs/oem-source-acceptance/board-guest-20261228/guest-observe.txt': 1, 'docs/oem-source-acceptance/board-guest-20261228/guest-view.txt': 1, 'docs/oem-source-acceptance/board-guest-20261228/guest-native.txt': 1, 'docs/oem-source-acceptance/board-guest-20261228/staged.txt': 1}
 
 BOARD_GUEST_FILES.add(CURRENT_STAGE)
 BOARD_GUEST_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
@@ -257,9 +268,9 @@ def board_guest_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import BOARD_GUEST, dependencies_valid
         if not dependencies_valid(root,r,reference,BOARD_GUEST):
             return False
-        if not staged_logs_match(root, BOARD_GUEST_LOGS, "docs/oem-source-acceptance/board-guest-20261227/staged.txt", r):
+        if not staged_logs_match(root, BOARD_GUEST_LOGS, "docs/oem-source-acceptance/board-guest-20261228/staged.txt", r):
             return False
-        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261227/staged.txt").read_text()
+        return "BOARD_AND_GUEST_STAGED_CONTRACT=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/board-guest-20261228/staged.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -460,11 +471,11 @@ def lte_view_review_valid(op, row, reference, root=None):
 DHCP_RESERVATION_OPS = {'get_static_dhcp': 'SOURCE_COMPLETE', 'delete_static_dhcp': 'SOURCE_COMPLETE', 'set_static_dhcp': 'SOURCE_COMPLETE'}
 DHCP_RESERVATION_SCHEMA = 'oem-dhcp-reservation-source-review.v1'
 DHCP_RESERVATION_FILES = set(['docs/oem-source-acceptance/dhcp-reservations-20261201/staged-proof.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-dns', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lan-bounds', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-static-leases', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/dns-settings.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_dhcp_staged_transactions.py', 'scripts/tests/test_oem_dhcp_writes.py', 'scripts/tests/test_oem_native_reuse.py', 'scripts/tests/test_owner_dhcp_dns_acceptance.py', 'scripts/uat/test-owner-dhcp-dns.py'])
-DHCP_RESERVATION_LOGS = {'docs/oem-source-acceptance/dhcp-reservations-20261227/dhcp-read.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261227/dhcp.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261227/dhcp-ui.txt': 1, 'docs/oem-source-acceptance/dhcp-reservations-20261227/dhcp_dns_static_leases.txt': 2}
+DHCP_RESERVATION_LOGS = {'docs/oem-source-acceptance/dhcp-reservation-20261228/dhcp-read.txt': 1, 'docs/oem-source-acceptance/dhcp-reservation-20261228/dhcp.txt': 1, 'docs/oem-source-acceptance/dhcp-reservation-20261228/dhcp-ui.txt': 1, 'docs/oem-source-acceptance/dhcp-reservation-20261228/dhcp_dns_static_leases.txt': 2}
 DHCP_RESERVATION_FILES.update({FULL_DHCP_ROUTE_STAGE, "rebuild/oem-updated/frontend/dhcp-reservation-methods.js", "scripts/tests/test_oem_dhcp_reservation_refresh.py"})
-DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservations-20261227/frontend.txt"]=2
+DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservation-20261228/frontend.txt"]=2
 DHCP_RESERVATION_FILES.add("scripts/tests/test_oem_dhcp_staged_add.py")
-DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservations-20261227/add-ui.txt"]=1
+DHCP_RESERVATION_LOGS["docs/oem-source-acceptance/dhcp-reservation-20261228/add-ui.txt"]=1
 DHCP_RESERVATION_FILES.update(CURRENT_STAGE_FILES)
 DHCP_RESERVATION_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def dhcp_reservation_review_valid(op, row, reference, root=None):
@@ -486,10 +497,10 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import DHCP_RESERVATION, dependencies_valid
         if not dependencies_valid(root,r,reference,DHCP_RESERVATION):
             return False
-        if not staged_logs_match(root, DHCP_RESERVATION_LOGS, "docs/oem-source-acceptance/dhcp-reservations-20261227/add-ui.txt", r):
+        if not staged_logs_match(root, DHCP_RESERVATION_LOGS, "docs/oem-source-acceptance/dhcp-reservation-20261228/add-ui.txt", r):
             return False
         return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-003dfc75.536cfc93.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter', 'files/usr/libexec/oem-updated/write-adapter'))
-                and 'EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/dhcp-reservations-20261227/add-ui.txt').read_text())
+                and 'EXACT_DHCP_ADD_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/dhcp-reservation-20261228/add-ui.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
