@@ -166,11 +166,11 @@ def staged_logs_match(root, counts, stage_log, receipt):
 FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
 FIRMWARE_TRAFFIC_SCHEMA = "oem-firmware-traffic-source-review.v1"
 FIRMWARE_TRAFFIC_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/verify-only.sh', 'rebuild/oem-updated/frontend/firmware-view.js', 'rebuild/oem-updated/frontend/traffic-view.js', 'scripts/tests/test_oem_firmware_traffic_source_review.py', 'scripts/tests/test_owner_24x7_observability_native.py', 'scripts/tests/test_oem_traffic_view.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_verify_boundary.py', 'scripts/tests/test_oem_module_status.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-rpc', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-observe-acl.json'])
-FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261227/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261227/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261227/denial.txt': 1}
+FIRMWARE_TRAFFIC_LOGS = {'docs/oem-source-acceptance/firmware-traffic-20261228/components.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261228/native.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261228/traffic.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261228/version.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261228/adapter.txt': 1, 'docs/oem-source-acceptance/firmware-traffic-20261228/verify.txt': 2, 'docs/oem-source-acceptance/firmware-traffic-20261228/denial.txt': 1}
 FIRMWARE_TRAFFIC_FILES.add(CURRENT_STAGE)
 FIRMWARE_TRAFFIC_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 FIRMWARE_TRAFFIC_FILES.add("scripts/tests/test_oem_catalog_traffic_staged.py")
-FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261227/staged.txt"] = 1
+FIRMWARE_TRAFFIC_LOGS["docs/oem-source-acceptance/firmware-traffic-20261228/staged.txt"] = 1
 
 def firmware_traffic_review_valid(op, row, reference, root=None):
     if (op not in FIRMWARE_TRAFFIC_OPS or row.get("state") != FIRMWARE_TRAFFIC_OPS[op]
@@ -191,9 +191,9 @@ def firmware_traffic_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import FIRMWARE_TRAFFIC, dependencies_valid
         if not dependencies_valid(root,r,reference,FIRMWARE_TRAFFIC):
             return False
-        if not staged_logs_match(root, FIRMWARE_TRAFFIC_LOGS, "docs/oem-source-acceptance/firmware-traffic-20261227/staged.txt", r):
+        if not staged_logs_match(root, FIRMWARE_TRAFFIC_LOGS, "docs/oem-source-acceptance/firmware-traffic-20261228/staged.txt", r):
             return False
-        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261227/components.txt").read_text()
+        return "EXACT_FIRMWARE_TRAFFIC_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/firmware-traffic-20261228/components.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -381,7 +381,7 @@ def optional_write_review_valid(op, row, reference, root=None):
 LTE_VIEW_OPS = {'get_4g': 'SOURCE_COMPLETE', 'get_module_status': 'SOURCE_COMPLETE', 'get_module_signal': 'SOURCE_COMPLETE', 'get_4g_log': 'SOURCE_COMPLETE', 'set_4g': 'SOURCE_COMPLETE', 'set_4g_sim': 'SOURCE_COMPLETE'}
 LTE_VIEW_SCHEMA = 'oem-lte-view-source-review.v1'
 LTE_VIEW_FILES = set(['docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
-LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261227/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261227/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261227/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/native-policy.txt': 1, 'docs/oem-source-acceptance/lte-view-20261227/lte_apn_pin_puk.txt': 4, 'docs/oem-source-acceptance/lte-view-20261227/lte_dual_sim_manual.txt': 7, 'docs/oem-source-acceptance/lte-view-20261227/lte_rndis_data.txt': 8}
+LTE_VIEW_LOGS = {'docs/oem-source-acceptance/lte-view-20261228/lte-ui.txt': 3, 'docs/oem-source-acceptance/lte-view-20261228/poll.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/modem.txt': 16, 'docs/oem-source-acceptance/lte-view-20261228/signal.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/lte-read.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/counter.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/logs.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/writes.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/native-policy.txt': 1, 'docs/oem-source-acceptance/lte-view-20261228/lte_apn_pin_puk.txt': 4, 'docs/oem-source-acceptance/lte-view-20261228/lte_dual_sim_manual.txt': 7, 'docs/oem-source-acceptance/lte-view-20261228/lte_rndis_data.txt': 8}
 FULL_DHCP_ROUTE_STAGE = 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'
 LTE_VIEW_FILES.add(FULL_DHCP_ROUTE_STAGE)
 # Historical incremental proofs remain pinned in their receipts. A combined
@@ -441,11 +441,11 @@ def lte_view_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import LTE, dependencies_valid
         if not dependencies_valid(root,r,reference,LTE):
             return False
-        for name,count in LTE_VIEW_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:
+        from passive_stage_replay import parse_log
+        for name, count in LTE_VIEW_LOGS.items():
+            if len(parse_log((root / name).read_text())) != count:
                 return False
-        log=(root/"docs/oem-source-acceptance/lte-view-20261227/lte-ui.txt").read_text()
+        log=(root/"docs/oem-source-acceptance/lte-view-20261228/lte-ui.txt").read_text()
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-bcfb963a.0b89faf7.js",
                     "files/www/assets/js/chunk-1ef12905.aa3de63a.js",
