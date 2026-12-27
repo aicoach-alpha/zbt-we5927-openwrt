@@ -171,6 +171,10 @@ def stage(image, out):
         home = files / "www/assets/js/home.5db31f8c.js"
         dashboard = home.read_text()
         edits = (
+            ('get_wifi5:function(){var t=this;this.$req.get("/webapi/webapi?op=getWiFi5").then((function(e){t.wifi5=e,console.log("wifi5g信息",e)}))}',
+             'get_wifi5:function(){this.wifi5={supported:false,wifi5_enabled:"0"}}'),
+            ('get_wifi5_guest:function(){var t=this;this.$req.get("/webapi?op=get_wifi_guest5").then((function(e){console.log("wifi5Guest",e),t.guest_info5=e}))}',
+             'get_wifi5_guest:function(){this.guest_info5={supported:false,wifi5_enabled:"0"}}'),
             ('if(console.log("拓扑",r),console.log("wan",s),console.log("lan",o),e.topology=r,t&&t(r),e.wan_conf=s,e.lan_conf=o,a.cpu_usage>80){var u=Math.random(100);u<80&&(a.cpu_usage=Math.floor(a.cpu_usage/(1.5+Math.random())))}',
              'e.topology=r,t&&t(r),e.wan_conf=s,e.lan_conf=o;'),
             ('get_home_info:function(t){var e=this;this.$req.get',
