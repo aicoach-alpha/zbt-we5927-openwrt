@@ -857,7 +857,7 @@ def wan_read_review_valid(op, row, reference, root=None):
 
 IMEI_SCHEMA = 'oem-masked-identity-source-review.v1'
 IMEI_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/imei-20261203/stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/imei-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_oem_imei_guard.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte'])
-IMEI_LOGS = {'docs/source-acceptance/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261203/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261203/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261203/privileged.txt': 1}
+IMEI_LOGS = {'docs/oem-source-acceptance/imei-20261227/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261227/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261227/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261227/privileged.txt': 1}
 IMEI_FILES.update(CURRENT_STAGE_FILES)
 def imei_review_valid(op, row, reference, root=None):
     if op!="get_imei" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=IMEI_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -879,13 +879,13 @@ def imei_review_valid(op, row, reference, root=None):
                     "files/www/assets/js/chunk-2d0b2983.5d159001.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter"))
-                and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261203/ui.txt").read_text())
+                and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261227/ui.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
 SMB_INVENTORY_SCHEMA = 'oem-smb-inventory-source-review.v1'
 SMB_INVENTORY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_smb_staged.py', 'scripts/tests/test_oem_smb_startup.py', 'scripts/tests/test_oem_smb_view.py'])
-SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261203/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261203/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261203/staged.txt': 1}
+SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261227/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261227/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261227/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261227/staged.txt': 1}
 SMB_INVENTORY_FILES.update(CURRENT_STAGE_FILES)
 def smb_inventory_review_valid(op, row, reference, root=None):
     if op!="get_samba_info" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=SMB_INVENTORY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -909,7 +909,7 @@ def smb_inventory_review_valid(op, row, reference, root=None):
                     "files/www/oem-tools/tools.js",
                     "files/www/oem-tools/index.html",
                     "files/www/cgi-bin/webapi"))
-                and "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/smb-inventory-20261203/staged.txt").read_text())
+                and "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/smb-inventory-20261227/staged.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
