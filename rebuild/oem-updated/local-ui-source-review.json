@@ -1,6 +1,6 @@
 {
   "schema": "oem-local-ui-source-review.v1",
-  "source_commit": "1267b6eadfa7fcc25be19a99eac477c2f31e19af",
+  "source_commit": "5c9f75a43c4749860d8d7649ace12037ed82b8b6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": {
     "language_get": "SOURCE_COMPLETE",
@@ -8,7 +8,7 @@
     "set_samba_info": "SOURCE_DISABLED_REVIEWED"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/smb-view.js": "2740f88c81d00aaa9b158335a556820f4c2b33b95102f691881add4604ede885",
@@ -21,11 +21,11 @@
     "scripts/tests/test_oem_staged_local_language.py": "1102637ab9077f29375543fd220605fb3a812f4cb4f832f8b2d124c4bc2b0c11"
   },
   "logs": {
-    "docs/oem-source-acceptance/local-ui-20261220/local_ui_source_review.txt": "24d83b3f4cda93f44e1bffdf412a73746a18f0a920391835b6b54912b1cabfdb",
-    "docs/oem-source-acceptance/local-ui-20261220/language_view.txt": "a3dccc463bc699b07d68a1df6a7bd875a1a113dee91bde880811e0fec2457cfc",
-    "docs/oem-source-acceptance/local-ui-20261220/smb_view.txt": "2c37e27417cbb87b87f2ba18f6d709f1b8671e638fba7df74624987b1f44150b",
-    "docs/oem-source-acceptance/retired-actions-20261220/module-status.txt": "dbedb6bd1480d538cad6709b7870146bb069441a5dfa6291a90ba0c390f3de7c",
-    "docs/oem-source-acceptance/local-ui-20261220/staged_local_language.txt": "38968f251c49e967c6b66dd875c69cddca114869301532644082a1bc92aaa3f1"
+    "docs/oem-source-acceptance/local-ui-20261227/local_ui_source_review.txt": "f31591b296c61670f22df9dcce63cbac67de8bbc549e69f03dcada571aa93dd1",
+    "docs/oem-source-acceptance/local-ui-20261227/language_view.txt": "d8ec9038499716df26b278f4198d6c8881a506c1f0c7e50479b331f63fd856a1",
+    "docs/oem-source-acceptance/local-ui-20261227/smb_view.txt": "c4befa26ae0c2241f3a20d13bb3e92e11ffa86b6fa01c172bc4caa1358989b3b",
+    "docs/oem-source-acceptance/local-ui-20261227/module-status.txt": "8c9c4a090ecab12f938896985ba46a0c890d483f309f6c630aaaaad69bbeaf12",
+    "docs/oem-source-acceptance/local-ui-20261227/staged_local_language.txt": "772720fd0384acdfea8634af4c011894aedfcf450a8a5ff587b900f89f660b62"
   },
   "scope": "local_preference_and_disabled_editor_source_only",
   "browser_uat": "not_run",

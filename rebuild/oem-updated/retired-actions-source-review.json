@@ -1,6 +1,6 @@
 {
   "schema": "oem-retired-actions-source-review.v1",
-  "source_commit": "1267b6eadfa7fcc25be19a99eac477c2f31e19af",
+  "source_commit": "5c9f75a43c4749860d8d7649ace12037ed82b8b6",
   "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
   "operations": [
     "config_ss_redir",
@@ -13,7 +13,7 @@
     "url_upgrade"
   ],
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "8c8a5a21a64e14bb0d9c5d5ae4e5511b50ffa56c0e0856188e009991a33adad4",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/legacy_request_audit.py": "89a09ad88f3251ec3d1081ca36650d97a0a66fa4a4e8400cc44f70adc82a3542",
@@ -27,10 +27,10 @@
     "scripts/tests/test_oem_retired_staged_review.py": "705382136b81c0fdf198b78a5c54ee5127e60e3d5ee504a298d5de09eb14fb72"
   },
   "logs": {
-    "docs/oem-source-acceptance/retired-actions-20261220/retired-actions.txt": "6fcccf458772e658073f6ee44fae3b41b3dc6fc345b947517538c13c4ad927a8",
-    "docs/oem-source-acceptance/retired-actions-20261220/module-status.txt": "dbedb6bd1480d538cad6709b7870146bb069441a5dfa6291a90ba0c390f3de7c",
-    "docs/oem-source-acceptance/retired-actions-20261220/menu-policy.txt": "7a055904db5ec7f80ea3717fd0f7a6bcbcaa154be5ecd67a168cce931cf87ed4",
-    "docs/oem-source-acceptance/retired-actions-20261220/staged-review.txt": "86f9039731673e991e0e3dba5a36464cbffcd7b0a854007b725a1c68bf7e2888"
+    "docs/oem-source-acceptance/retired-actions-20261227/retired-actions.txt": "8d311a62eb55b6a06095ff8a7430707c6193e6988023d792d14928ee0b038035",
+    "docs/oem-source-acceptance/local-ui-20261227/module-status.txt": "8c9c4a090ecab12f938896985ba46a0c890d483f309f6c630aaaaad69bbeaf12",
+    "docs/oem-source-acceptance/retired-actions-20261227/menu-policy.txt": "7a055904db5ec7f80ea3717fd0f7a6bcbcaa154be5ecd67a168cce931cf87ed4",
+    "docs/oem-source-acceptance/retired-actions-20261227/staged-review.txt": "fd0ac6dc058c6fd22073e3c786b0c789481daaefacc0636e8104a0aa4885a305"
   },
   "scope": "source_disabled_only",
   "hardware_uat": "not_run",
