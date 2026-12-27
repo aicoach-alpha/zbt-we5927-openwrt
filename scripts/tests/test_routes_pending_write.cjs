@@ -24,9 +24,11 @@ test('route changes require a valid snapshot and only one request can use it', a
   submit(); assert.equal(calls.length,1);
   const revision = 'a'.repeat(64);
   read = el('route-read').onclick();
+  assert.equal(el('route-message').textContent,'Membaca konfigurasi rute…');
   calls[1].resolve({ok:true,revision,entries:[]}); await read;
   submit(); submit(); await el('route-read').onclick();
   assert.equal(calls.length,3);
+  assert.equal(el('route-message').textContent,'Menyimpan rute…');
   assert.equal(calls[2].method,'save'); assert.equal(calls[2].args.revision, revision);
   calls[2].resolve({ok:false,error:'stale_configuration'});
   await new Promise(resolve=>setImmediate(resolve));

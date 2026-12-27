@@ -11,6 +11,8 @@
     fields.disabled = true;
     el('route-read').disabled = true;
     list.replaceChildren();
+    message.textContent = method === 'status' ? 'Membaca konfigurasi rute…' :
+      method === 'remove' ? 'Menghapus rute…' : 'Menyimpan rute…';
     try {
       const data = await rpc('veci.v2.routes', method, {...args, revision:expectedRevision}, session);
       if (session !== sid || current !== sequence) return;
