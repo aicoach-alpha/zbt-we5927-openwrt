@@ -1,0 +1,23 @@
+{
+  "schema": "oem-password-integrated-stage.v1",
+  "source_sha256": {
+    "scripts/tests/test_oem_password_integrated_stage.py": "32eb35bdd5be279cdb8932bf0969660a6b333198cdf2e6560bc19ae5716b57dc",
+    "scripts/tests/test_oem_password_lock.py": "d7daff8caa8789670e5109f56c5a1103c2e6d238d890786327f32b80451ed45c",
+    "rebuild/oem-updated/frontend/password-dialog-methods.js": "032a9ca2f699d35585ec90e53dd8f8ae5a9d1b5cb259d4254a3c793f94077f1c",
+    "rebuild/oem-updated/backend/rpcd-revoke-root-sessions.patch": "5a5cdf1dfe5b8993e1948ed3354f3e8f7d4b8518e008d479fc9c34859477c770",
+    "rebuild/veci-v2/packages/veci-v2-runtime/rpcsys-password-only.patch": "83cd029b2d3f34287aca615833d4874b83f8b5b084b5aeb875cf1ff21e7b8c5b",
+    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    ".github/workflows/oem-integrated-components.yml": "e5afa11b1c0e4b57ade7d0a4e9c13f5e792f4ead6a8f04c6134c6e419a48bc28",
+    "scripts/ci/run-oem-integrated-components.py": "a1e8749fa92864d3b5d78729db703178a70cc3650d8fa32403fd803dba728f01"
+  },
+  "logs": {
+    "report.json": "3b0b16c2a0d7e11ab37a1b10d92b14b09b44ce89179bb12e7a2e31273b9959cf",
+    "password.txt": "3fb101c4493e27ce5ac53fc0222dfd0aa40b01da74c404ff7e145fed862b91d2",
+    "ci.json": "7c08449c174e3a55813e0c1fa081ed9924f3378f542dd57e3a5a6a87e6947dc0",
+    "stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b"
+  },
+  "historical_https_reused": true,
+  "fresh_https_run": false,
+  "flash_allowed": false
+}
