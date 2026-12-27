@@ -1863,7 +1863,9 @@ def main():
             except (OSError,ValueError,KeyError,TypeError):
                 package_ok=False
             if not package_ok:
-                blocked=sorted(set(blocked)|current_ops)
+                blocked=sorted(set(blocked)|set(json.loads(manifest_bytes)["operations"]))
+        if blocked and "required_features_implemented" not in missing:
+            missing = sorted([*missing, "required_features_implemented"])
     print(json.dumps({"operation_states":counts,"blocked_operations":blocked,
                       "blocked_gates":missing},indent=2))
     if blocked or missing:
