@@ -13,6 +13,7 @@ test('route changes require a valid snapshot and only one request can use it', a
   for (const key of ['name','kind','prefix','table','interface','gateway','priority']) {
     el('route-form').elements[key] = {value:''};
   }
+  el('route-form').reset = () => {};
   const ctx = {el, sid:'session', window:{confirm:()=>true},
     rpc: (_, method, args) => new Promise(resolve => calls.push({method,args,resolve}))};
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,
@@ -39,6 +40,11 @@ test('route changes require a valid snapshot and only one request can use it', a
   calls[2].resolve({ok:false,error:'stale_configuration'});
   await new Promise(resolve=>setImmediate(resolve));
   submit(); assert.equal(calls.length,3);
+  read = el('route-read').onclick();
+  calls.at(-1).resolve({ok:true,revision,entries:[]}); await read;
+  ctx.sid = 'second-session'; submit();
+  assert.equal(calls.length,4); assert.equal(el('route-fields').disabled,true);
+  assert.match(el('route-message').textContent,/Sesi berubah/);
   for (const section of ['wan', 'veci2_route_', 'veci2_route_bad-name', 'veci2_route_'+'a'.repeat(25)]) {
     read = el('route-read').onclick();
     calls.at(-1).resolve({ok:true,revision,entries:[{editable:true,section}]}); await read;

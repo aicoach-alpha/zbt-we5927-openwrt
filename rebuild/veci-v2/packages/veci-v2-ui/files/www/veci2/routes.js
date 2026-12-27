@@ -1,11 +1,16 @@
 'use strict';
 (() => {
   const form = el('route-form'), fields = el('route-fields'), list = el('route-list'), message = el('route-message');
-  let revision = '', sequence = 0;
+  let revision = '', revisionSession = '', sequence = 0;
   const keys = ['name','kind','prefix','table','interface','gateway','priority'];
   async function request(method, args = {}) {
     const session = sid;
     if (!session || el('route-read').disabled || (method !== 'status' && !revision)) return;
+    if (method !== 'status' && revisionSession !== session) {
+      globalThis.VeciRoutes.reset();
+      message.textContent = 'Sesi berubah. Baca ulang konfigurasi rute.';
+      return;
+    }
     const current = ++sequence, expectedRevision = revision;
     revision = '';
     fields.disabled = true;
@@ -42,6 +47,7 @@
         }
         list.append(item);
       }
+      revisionSession = session;
       revision = data.revision;
       fields.disabled = false;
       message.textContent = method === 'status' ? '' : 'Tersimpan untuk startup berikutnya.';
