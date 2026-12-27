@@ -625,9 +625,9 @@ def route_write_review_valid(op, row, reference, root=None):
 BACKUP_EXPORT_OPS = {'sysupgrade_backup': 'SOURCE_COMPLETE'}
 BACKUP_EXPORT_SCHEMA = 'oem-backup-export-source-review.v1'
 BACKUP_EXPORT_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/frontend/backup-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_backup_staged_export.py', 'scripts/tests/test_owner_backup_restore_native.py', 'scripts/tests/test_veci_backup_export.py'])
-BACKUP_EXPORT_LOGS = {'docs/oem-source-acceptance/backup-export-20261227/system_backup_restore.txt': 5, 'docs/oem-source-acceptance/backup-export-20261227/export.txt': 1, 'docs/oem-source-acceptance/backup-export-20261227/staged.txt': 1}
+BACKUP_EXPORT_LOGS = {'docs/oem-source-acceptance/backup-export-20261228/system_backup_restore.txt': 5, 'docs/oem-source-acceptance/backup-export-20261228/export.txt': 1, 'docs/oem-source-acceptance/backup-export-20261228/staged.txt': 1}
 BACKUP_EXPORT_FILES.add('docs/oem-source-acceptance/restore-20261202/stage-delta.json')
-BACKUP_EXPORT_LOGS['docs/oem-source-acceptance/backup-export-20261227/system_backup_restore.txt'] = 6
+BACKUP_EXPORT_LOGS['docs/oem-source-acceptance/backup-export-20261228/system_backup_restore.txt'] = 6
 BACKUP_EXPORT_FILES.update(CURRENT_STAGE_FILES)
 BACKUP_EXPORT_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def backup_export_review_valid(op, row, reference, root=None):
@@ -649,10 +649,10 @@ def backup_export_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import BACKUP_EXPORT, dependencies_valid
         if not dependencies_valid(root,r,reference,BACKUP_EXPORT):
             return False
-        if not staged_logs_match(root, BACKUP_EXPORT_LOGS, "docs/oem-source-acceptance/backup-export-20261227/staged.txt", r):
+        if not staged_logs_match(root, BACKUP_EXPORT_LOGS, "docs/oem-source-acceptance/backup-export-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,('files/www/oem-tools/backup.js', 'files/www/oem-tools/index.html', 'files/www/cgi-bin/veci2-backup', 'files/usr/libexec/oem-updated/shared-backup', 'files/www/assets/js/chunk-153df413.d4aab695.js'))
-                and 'EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/backup-export-20261227/staged.txt').read_text())
+                and 'EXACT_BACKUP_EXPORT_STAGE=PASS; PRIVATE_DOWNLOAD_FIXTURE=PASS; RESTORE_NOT_ACCEPTED; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/backup-export-20261228/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -696,7 +696,7 @@ def power_review_valid(op, row, reference, root=None):
 RESTORE_OPS = {'sysupgrade_backup_upload': 'SOURCE_COMPLETE', 'sysupgrade_backup_execute': 'SOURCE_COMPLETE'}
 RESTORE_SCHEMA = 'oem-restore-source-review.v1'
 RESTORE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/restore-20261202/stage-delta.json', 'rebuild/oem-updated/frontend/backup-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-backup', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-restore', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/backup.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'scripts/tests/test_oem_backup_staged_export.py', 'scripts/tests/test_oem_restore_staged.py', 'scripts/tests/test_owner_backup_restore_native.py', 'scripts/tests/test_veci_backup_export.py'])
-RESTORE_LOGS = {'docs/oem-source-acceptance/backup-export-20261227/system_backup_restore.txt': 6, 'docs/oem-source-acceptance/restore-20261227/staged.txt': 1}
+RESTORE_LOGS = {'docs/oem-source-acceptance/backup-export-20261228/system_backup_restore.txt': 6, 'docs/oem-source-acceptance/restore-20261228/staged.txt': 1}
 RESTORE_FILES.update(CURRENT_STAGE_FILES)
 RESTORE_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def restore_review_valid(op, row, reference, root=None):
@@ -718,10 +718,10 @@ def restore_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import RESTORE, dependencies_valid
         if not dependencies_valid(root,r,reference,RESTORE):
             return False
-        if not staged_logs_match(root, RESTORE_LOGS, "docs/oem-source-acceptance/restore-20261227/staged.txt", r):
+        if not staged_logs_match(root, RESTORE_LOGS, "docs/oem-source-acceptance/restore-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,('files/www/oem-tools/backup.js', 'files/www/oem-tools/index.html', 'files/www/cgi-bin/veci2-restore'))
-                and 'EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/restore-20261227/staged.txt').read_text())
+                and 'EXACT_RESTORE_STAGE=PASS; APPLY=MOCK_ONLY; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/restore-20261228/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -768,7 +768,7 @@ SESSION_OPS = {'login': 'SOURCE_COMPLETE', 'logout': 'SOURCE_COMPLETE', 'long_li
 SESSION_SCHEMA = 'oem-memory-session-source-review.v1'
 SESSION_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'scripts/tests/test_oem_session_memory.py', 'scripts/tests/test_oem_session_diagnostic.py', 'scripts/tests/test_oem_password_lock.py', 'scripts/tests/test_oem_cgi_routes.py', 'docs/oem-session-candidate-20261202/full-stage-proof.json', 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'])
 SESSION_FILES.update(('rebuild/oem-updated/frontend/password-dialog-methods.js', 'docs/oem-source-acceptance/password-integration-20261203/stage-delta.json'))
-SESSION_LOGS = {'docs/oem-source-acceptance/session-20261227/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261227/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261227/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261227/cgi_routes.txt': 2}
+SESSION_LOGS = {'docs/oem-source-acceptance/session-20261228/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261228/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261228/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261228/cgi_routes.txt': 2}
 SESSION_FILES.update(CURRENT_STAGE_FILES)
 def session_review_valid(op, row, reference, root=None):
     if (op not in SESSION_OPS or row.get("state") != SESSION_OPS[op]
@@ -792,7 +792,7 @@ def session_review_valid(op, row, reference, root=None):
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/app.d4300432.js",
                     "files/www/cgi-bin/webapi"))
-                and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261227/session-final.txt").read_text())
+                and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261228/session-final.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1012,11 +1012,11 @@ DIAGNOSTIC_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py",
 }
 DIAGNOSTIC_LOGS = {
-    "docs/oem-source-acceptance/diagnostics-20261227/adapter.txt":1,
-    "docs/oem-source-acceptance/diagnostics-20261227/gateway.txt":3,
-    "docs/oem-source-acceptance/diagnostics-20261227/staged.txt":1,
-    "docs/oem-source-acceptance/diagnostics-20261227/native-internet.txt":7,
-    "docs/oem-source-acceptance/diagnostics-20261227/ui.txt":6,
+    "docs/oem-source-acceptance/diagnostics-20261228/adapter.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261228/gateway.txt":3,
+    "docs/oem-source-acceptance/diagnostics-20261228/staged.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261228/native-internet.txt":7,
+    "docs/oem-source-acceptance/diagnostics-20261228/ui.txt":6,
 }
 def diagnostic_review_valid(op, row, reference, root=None):
     if (op not in DIAGNOSTIC_OPS or row.get("state") != DIAGNOSTIC_OPS[op]
@@ -1039,7 +1039,12 @@ def diagnostic_review_valid(op, row, reference, root=None):
             log=(root/name).read_text()
             if name.endswith("/ui.txt"):
                 lines=log.splitlines()
-                if not {f"# tests {count}",f"# pass {count}","# fail 0","# skipped 0","# cancelled 0"}.issubset(lines):
+                results = [line for line in lines if line.startswith(("ok ", "not ok "))]
+                summaries = (f"1..{count}", f"# tests {count}", f"# pass {count}",
+                             "# fail 0", "# skipped 0", "# cancelled 0", "# todo 0")
+                if (len(results) != count
+                        or any(not line.startswith(f"ok {i} - ") for i, line in enumerate(results, 1))
+                        or any(lines.count(summary) != 1 for summary in summaries)):
                     return False
             elif f"Ran {count} test" not in log or "\nOK\n" not in log or "skipped" in log:
                 return False
@@ -1228,8 +1233,8 @@ SMB_DISABLE_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_smb_writes.py",
     "scripts/tests/test_oem_smb_concurrency.py",
 }
-SMB_DISABLE_LOG = "docs/oem-source-acceptance/smb-disable-20261227/smb.txt"
-SMB_DISABLE_WRITE_LOG = "docs/oem-source-acceptance/smb-disable-20261227/smb-write.txt"
+SMB_DISABLE_LOG = "docs/oem-source-acceptance/smb-disable-20261228/smb.txt"
+SMB_DISABLE_WRITE_LOG = "docs/oem-source-acceptance/smb-disable-20261228/smb-write.txt"
 def smb_disable_review_valid(op,row,reference,root=None):
     if (op not in SMB_DISABLE_OPS or row.get("state")!=SMB_DISABLE_OPS[op]
             or row.get("candidate_review")!=SMB_DISABLE_SCHEMA
