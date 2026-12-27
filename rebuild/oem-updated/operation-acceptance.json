@@ -1209,7 +1209,7 @@
   },
   "candidate_gates": {
     "required_features_implemented": true,
-    "unsupported_ui_handled": false,
+    "unsupported_ui_handled": true,
     "dependencies_and_target_reviewed": true,
     "security_and_rollback_reviewed": false
   }

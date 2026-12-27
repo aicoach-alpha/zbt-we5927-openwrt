@@ -77,10 +77,10 @@ REVIEW_SOURCE_FILES = {
     "scripts/tests/test_oem_retired_staged_review.py",
 }
 REVIEW_LOGS = {
-    "docs/oem-source-acceptance/retired-actions-20261227/retired-actions.txt": 2,
-    "docs/oem-source-acceptance/local-ui-20261227/module-status.txt": 16,
-    "docs/oem-source-acceptance/retired-actions-20261227/menu-policy.txt": 1,
-    "docs/oem-source-acceptance/retired-actions-20261227/staged-review.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261228/retired-actions.txt": 2,
+    "docs/oem-source-acceptance/local-ui-20261228/module-status.txt": 16,
+    "docs/oem-source-acceptance/retired-actions-20261228/menu-policy.txt": 1,
+    "docs/oem-source-acceptance/retired-actions-20261228/staged-review.txt": 1,
 }
 REVIEW_SOURCE_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 
@@ -105,12 +105,12 @@ def retired_review_valid(op, row, reference, root=None):
             path = root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 return False
-        if not staged_logs_match(root, REVIEW_LOGS, "docs/oem-source-acceptance/retired-actions-20261227/staged-review.txt", r):
+        if not staged_logs_match(root, REVIEW_LOGS, "docs/oem-source-acceptance/retired-actions-20261228/staged-review.txt", r):
             return False
         return (
             "EXACT_VENDOR_RETIRED_ACTION_ANCHORS=3/3; PATCHED_JS_SYNTAX=3/3; BROWSER_UAT=NOT_RUN" in (root/next(iter(REVIEW_LOGS))).read_text()
             and "RETIRED_LITERAL_AUDIT=9/9; SIX_RAW_TOKENS_ABSENT=6/6; SMB_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in
-            (root/"docs/oem-source-acceptance/retired-actions-20261227/staged-review.txt").read_text()
+            (root/"docs/oem-source-acceptance/retired-actions-20261228/staged-review.txt").read_text()
         )
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -119,7 +119,7 @@ LOCAL_UI_OPS = {"language_get":"SOURCE_COMPLETE", "language_set":"SOURCE_COMPLET
                 "set_samba_info":"SOURCE_DISABLED_REVIEWED"}
 LOCAL_UI_SCHEMA = "oem-local-ui-source-review.v1"
 LOCAL_UI_FILES = {CURRENT_STAGE, 'scripts/tests/test_oem_staged_local_language.py', 'rebuild/oem-updated/exact_stage_receipt.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'scripts/tests/test_oem_smb_view.py', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_language_view.py', 'scripts/tests/test_oem_local_ui_source_review.py'}
-LOCAL_UI_LOGS = {'docs/oem-source-acceptance/local-ui-20261227/local_ui_source_review.txt': 1, 'docs/oem-source-acceptance/local-ui-20261227/language_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261227/smb_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261227/module-status.txt': 16, 'docs/oem-source-acceptance/local-ui-20261227/staged_local_language.txt': 2}
+LOCAL_UI_LOGS = {'docs/oem-source-acceptance/local-ui-20261228/local_ui_source_review.txt': 1, 'docs/oem-source-acceptance/local-ui-20261228/language_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261228/smb_view.txt': 1, 'docs/oem-source-acceptance/local-ui-20261228/module-status.txt': 16, 'docs/oem-source-acceptance/local-ui-20261228/staged_local_language.txt': 2}
 LOCAL_UI_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py"})
 
 def local_ui_review_valid(op, row, reference, root=None):
@@ -142,9 +142,9 @@ def local_ui_review_valid(op, row, reference, root=None):
             path = root/name
             if not path.is_file() or path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
                 return False
-        if not staged_logs_match(root, LOCAL_UI_LOGS, "docs/oem-source-acceptance/local-ui-20261227/staged_local_language.txt", r):
+        if not staged_logs_match(root, LOCAL_UI_LOGS, "docs/oem-source-acceptance/local-ui-20261228/staged_local_language.txt", r):
             return False
-        return "EXACT_LOCAL_UI_SOURCE=PASS; LANGUAGE=2; SMB_EDITORS=2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/local-ui-20261227/local_ui_source_review.txt").read_text()
+        return "EXACT_LOCAL_UI_SOURCE=PASS; LANGUAGE=2; SMB_EDITORS=2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/local-ui-20261228/local_ui_source_review.txt").read_text()
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1914,7 +1914,8 @@ def main():
                 package_ok=False
             if not package_ok:
                 blocked=sorted(set(blocked)|set(json.loads(manifest_bytes)["operations"]))
-        if (not unsupported_ui_reviewed(a.manifest.parent)
+        unsupported_blocked = DISABLED_SOURCE_OPS.intersection(blocked)
+        if ((unsupported_blocked or not unsupported_ui_reviewed(a.manifest.parent))
                 and "unsupported_ui_handled" not in missing):
             missing = sorted([*missing, "unsupported_ui_handled"])
         controls_ok = staged_service_controls_present(a.manifest.parent, Path(__file__).resolve().parents[2])
