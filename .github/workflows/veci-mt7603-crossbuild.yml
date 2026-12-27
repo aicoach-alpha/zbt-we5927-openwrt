@@ -29,7 +29,7 @@ concurrency:
 jobs:
   kernel-compile:
     # The owner branch uses an explicit candidate build after source acceptance.
-    if: github.event_name != 'pull_request' || github.head_ref != 'feat/veci-v2-native-gui-refresh-20261126'
+    if: github.event_name != 'pull_request' || (github.head_ref != 'feat/veci-v2-native-gui-refresh-20261126' && github.base_ref != 'feat/veci-v2-native-gui-refresh-20261126')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
