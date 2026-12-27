@@ -7,7 +7,7 @@
     "set_wifi_power": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
@@ -15,7 +15,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/power-view.js": "1ae6b03b242cfb5adb37803a7b92ced171b47b15a5b314afaff110a6eab30809",
     "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
@@ -33,13 +33,13 @@
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145"
   },
   "logs": {
-    "docs/oem-source-acceptance/power-20261227/staged.txt": "6368720225578c2138a1ab32fc847b87452372a25422ede35cf6a0e070b47597",
-    "docs/oem-source-acceptance/power-20261227/read.txt": "18935ed0b0b442de4d90dfa138950b3608bec7eb2e14308649694433d78aae0a",
-    "docs/oem-source-acceptance/wifi-native-20261227/wifi_ap_2g.txt": "ab286e31a58ceee30f5a1f8bfaf46aab5a3f498ce44558413ffcf13497e4ff66"
+    "docs/oem-source-acceptance/power-20261228/staged.txt": "1f1dc254a735dac9a3da3e47436d438504c9206069dc700eb2fa4e3ca660a812",
+    "docs/oem-source-acceptance/power-20261228/read.txt": "13b7a59831d3d887dc6f4dab16f83706380c6302d947995ed183347eb1f50ca2",
+    "docs/oem-source-acceptance/power-20261228/wifi_ap_2g.txt": "f9f383bb940be59226349f80377a809751ef543370dc5bf0bd76673912c76ba2"
   },
   "scope": "configured_wifi_power_next_boot_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "65124457ed89f8561bdcee7c4b9459f93adfe76c"
+  "current_stage_source_commit": "08f444069f9f6534d54fe42a7f0616e8147b2f14"
 }

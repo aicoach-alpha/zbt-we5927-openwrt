@@ -158,7 +158,9 @@ def staged_logs_match(root, counts, stage_log, receipt):
     from stage_inventory_digest import inventory_digest
     inventory_line = "STAGED_INVENTORY_SHA256=" + inventory_digest(proof["files"])
     lines = (root / stage_log).read_text().splitlines()
-    return (lines.count(manifest_line) == 1 and lines.count(inventory_line) == 1
+    manifests = [line for line in lines if line.startswith("STAGED_MANIFEST_SHA256=")]
+    inventories = [line for line in lines if line.startswith("STAGED_INVENTORY_SHA256=")]
+    return (manifests == [manifest_line] and inventories == [inventory_line]
             and all(len(parse_log((root / name).read_text())) == count for name, count in counts.items()))
 
 FIRMWARE_TRAFFIC_OPS = {'get_sys_version': 'SOURCE_COMPLETE', 'online_upgrade_check': 'SOURCE_COMPLETE', 'get_days_traffic': 'SOURCE_COMPLETE', 'refresh_days_traffic': 'SOURCE_COMPLETE'}
@@ -660,7 +662,7 @@ def backup_export_review_valid(op, row, reference, root=None):
 POWER_OPS = {'get_wifi_power': 'SOURCE_COMPLETE', 'set_wifi_power': 'SOURCE_COMPLETE'}
 POWER_SCHEMA = 'oem-power-source-review.v1'
 POWER_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/power-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_power_staged.py', 'scripts/tests/test_oem_power_view.py', 'scripts/tests/test_oem_wifi_writes.py', 'scripts/tests/test_owner_wifi_acceptance.py', 'scripts/uat/test-wifi-controls-host.py', 'scripts/uat/test-wifi-name-host.py'])
-POWER_LOGS = {'docs/oem-source-acceptance/power-20261227/staged.txt': 2, 'docs/oem-source-acceptance/power-20261227/read.txt': 1, 'docs/oem-source-acceptance/wifi-native-20261227/wifi_ap_2g.txt': 4}
+POWER_LOGS = {'docs/oem-source-acceptance/power-20261228/staged.txt': 2, 'docs/oem-source-acceptance/power-20261228/read.txt': 1, 'docs/oem-source-acceptance/power-20261228/wifi_ap_2g.txt': 4}
 POWER_FILES.update(CURRENT_STAGE_FILES)
 POWER_FILES.update({"rebuild/oem-updated/stage_inventory_digest.py", "scripts/tests/test_oem_power_staged.py"})
 def power_review_valid(op, row, reference, root=None):
@@ -682,14 +684,14 @@ def power_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import POWER, dependencies_valid
         if not dependencies_valid(root,r,reference,POWER):
             return False
-        if not staged_logs_match(root, POWER_LOGS, "docs/oem-source-acceptance/power-20261227/staged.txt", r):
+        if not staged_logs_match(root, POWER_LOGS, "docs/oem-source-acceptance/power-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-2d0de517.2890033a.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter",
                     "files/usr/libexec/oem-updated/write-adapter"))
-                and "EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/power-20261227/staged.txt").read_text())
+                and "EXACT_POWER_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/power-20261228/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -730,7 +732,7 @@ def restore_review_valid(op, row, reference, root=None):
 WATCHDOG_OPS = {'get_netwatchdog': 'SOURCE_COMPLETE', 'set_netwatchdog': 'SOURCE_COMPLETE'}
 WATCHDOG_SCHEMA = 'oem-watchdog-source-review.v1'
 WATCHDOG_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/lte-view-20261201/incremental-stage.json', 'docs/oem-source-acceptance/network35-20261202/stage-delta.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/dhcp-lease-method.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'rebuild/oem-updated/frontend/lte-poll-methods.js', 'rebuild/oem-updated/frontend/lte-view.js', 'rebuild/oem-updated/frontend/watchdog-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-lte-policy', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-lock', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-sim-manual', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/owner-controls.js', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/sim-lock.js', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_lte_sim_switch_failure.py', 'scripts/tests/test_oem_client_logs.py', 'scripts/tests/test_oem_dhcp_lease_view.py', 'scripts/tests/test_oem_lte_counter_boundary.py', 'scripts/tests/test_oem_lte_poll_view.py', 'scripts/tests/test_oem_lte_view.py', 'scripts/tests/test_oem_lte_writes.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network35_staged.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_watchdog_view.py', 'scripts/tests/test_owner_apn_acceptance.py', 'scripts/tests/test_owner_manual_sim_native_acceptance.py', 'scripts/tests/test_owner_manual_sim_source.py', 'scripts/tests/test_sim_unlock.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte', 'source/we5927-lte/src/we5927-at.c'])
-WATCHDOG_LOGS = {'docs/oem-source-acceptance/watchdog-20261227/staged.txt': 1, 'docs/oem-source-acceptance/watchdog-20261227/read.txt': 2, 'docs/oem-source-acceptance/watchdog-20261227/writes.txt': 1, 'docs/oem-source-acceptance/watchdog-20261227/native-policy.txt': 1}
+WATCHDOG_LOGS = {'docs/oem-source-acceptance/watchdog-20261228/staged.txt': 1, 'docs/oem-source-acceptance/watchdog-20261228/read.txt': 2, 'docs/oem-source-acceptance/watchdog-20261228/writes.txt': 1, 'docs/oem-source-acceptance/watchdog-20261228/native-policy.txt': 1}
 WATCHDOG_FILES.update(CURRENT_STAGE_FILES)
 WATCHDOG_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def watchdog_review_valid(op, row, reference, root=None):
@@ -752,7 +754,7 @@ def watchdog_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import WATCHDOG, dependencies_valid
         if not dependencies_valid(root,r,reference,WATCHDOG):
             return False
-        if not staged_logs_match(root, WATCHDOG_LOGS, "docs/oem-source-acceptance/watchdog-20261227/staged.txt", r):
+        if not staged_logs_match(root, WATCHDOG_LOGS, "docs/oem-source-acceptance/watchdog-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-cf453918.561907ef.js",
@@ -760,7 +762,7 @@ def watchdog_review_valid(op, row, reference, root=None):
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter",
                     "files/usr/libexec/oem-updated/write-adapter"))
-                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/watchdog-20261227/staged.txt").read_text())
+                and "EXACT_WATCHDOG_LEASE_COMPONENTS=2/2; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/watchdog-20261228/staged.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1074,10 +1076,10 @@ NTP_FILES = CURRENT_STAGE_FILES | {
 }
 NTP_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 NTP_LOGS = {
-    "docs/oem-source-acceptance/ntp-20261227/ui.txt":2,
-    "docs/oem-source-acceptance/ntp-20261227/read.txt":4,
-    "docs/oem-source-acceptance/ntp-20261227/write.txt":1,
-    "docs/oem-source-acceptance/ntp-20261227/native.txt":2,
+    "docs/oem-source-acceptance/ntp-20261228/ui.txt":2,
+    "docs/oem-source-acceptance/ntp-20261228/read.txt":4,
+    "docs/oem-source-acceptance/ntp-20261228/write.txt":1,
+    "docs/oem-source-acceptance/ntp-20261228/native.txt":2,
 }
 def ntp_review_valid(op,row,reference,root=None):
     if (op not in NTP_OPS or row.get("state")!=NTP_OPS[op]
@@ -1096,7 +1098,7 @@ def ntp_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import NTP, dependencies_valid
         if not dependencies_valid(root,r,reference,NTP):
             return False
-        if not staged_logs_match(root, NTP_LOGS, "docs/oem-source-acceptance/ntp-20261227/ui.txt", r):
+        if not staged_logs_match(root, NTP_LOGS, "docs/oem-source-acceptance/ntp-20261228/ui.txt", r):
             return False
         return current_stage_valid(root,r,reference,NTP_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
@@ -1126,10 +1128,10 @@ FIREWALL_DEFAULTS_FILES = CURRENT_STAGE_FILES | {
 }
 FIREWALL_DEFAULTS_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 FIREWALL_DEFAULTS_LOGS = {
-    "docs/oem-source-acceptance/firewall-defaults-20261227/ui.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261227/read.txt":2,
-    "docs/oem-source-acceptance/firewall-defaults-20261227/write.txt":1,
-    "docs/oem-source-acceptance/firewall-defaults-20261227/native.txt":14,
+    "docs/oem-source-acceptance/firewall-defaults-20261228/ui.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261228/read.txt":2,
+    "docs/oem-source-acceptance/firewall-defaults-20261228/write.txt":1,
+    "docs/oem-source-acceptance/firewall-defaults-20261228/native.txt":14,
 }
 def firewall_defaults_review_valid(op,row,reference,root=None):
     if (op not in FIREWALL_DEFAULTS_OPS or row.get("state")!=FIREWALL_DEFAULTS_OPS[op]
@@ -1148,7 +1150,7 @@ def firewall_defaults_review_valid(op,row,reference,root=None):
         from scoped_stage_receipt import FIREWALL_DEFAULTS, dependencies_valid
         if not dependencies_valid(root,r,reference,FIREWALL_DEFAULTS):
             return False
-        if not staged_logs_match(root, FIREWALL_DEFAULTS_LOGS, "docs/oem-source-acceptance/firewall-defaults-20261227/ui.txt", r):
+        if not staged_logs_match(root, FIREWALL_DEFAULTS_LOGS, "docs/oem-source-acceptance/firewall-defaults-20261228/ui.txt", r):
             return False
         return current_stage_valid(root,r,reference,FIREWALL_DEFAULTS_COMPONENTS)
     except (OSError,ValueError,KeyError,TypeError):
