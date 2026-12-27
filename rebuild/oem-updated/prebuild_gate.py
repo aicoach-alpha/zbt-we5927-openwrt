@@ -1823,6 +1823,33 @@ def cloud_ui_disabled(package):
         return False
     return True
 
+def staged_service_controls_present(package, root):
+    """Verify the native controls reached from the OEM landing page."""
+    from client_inventory_review import safe_file
+    from frontend.service_navigation import GROUPS, IDs
+
+    shared = root / "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2"
+    tools = "files/www/oem-tools/"
+    try:
+        landing = safe_file(package, "files/www/index.html").read_text()
+        page = safe_file(package, tools + "index.html").read_text()
+        if '<a href="/oem-tools/"' not in landing:
+            return False
+        ids = IDs()
+        ids.feed(page)
+        for _, links in GROUPS:
+            for _, target in links:
+                if ids.ids[target] != 1 or f'href="#{target}"' not in page:
+                    return False
+        for name in ("sms-codec.js", "sms-center.js", "backup.js", "dns-settings.js",
+                     "guest-check.js", "uplink.js"):
+            if (f'<script src="{name}"></script>' not in page
+                    or safe_file(package, tools + name).read_bytes() != (shared / name).read_bytes()):
+                return False
+    except (OSError, ValueError):
+        return False
+    return True
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("manifest", type=Path)
@@ -1864,7 +1891,8 @@ def main():
                 package_ok=False
             if not package_ok:
                 blocked=sorted(set(blocked)|set(json.loads(manifest_bytes)["operations"]))
-        if blocked and "required_features_implemented" not in missing:
+        controls_ok = staged_service_controls_present(a.manifest.parent, Path(__file__).resolve().parents[2])
+        if (blocked or not controls_ok) and "required_features_implemented" not in missing:
             missing = sorted([*missing, "required_features_implemented"])
     print(json.dumps({"operation_states":counts,"blocked_operations":blocked,
                       "blocked_gates":missing},indent=2))
