@@ -180,7 +180,18 @@ uplink_save() {
   . /usr/share/libubox/jshn.sh
   json_load "$request" || fail invalid_request
   json_get_var expected revision; json_get_var confirm confirmation
-  json_get_var action action; json_get_var name ssid; json_get_var secret password
+  json_get_var action action || fail invalid_request
+  name=; secret=
+  if [ "$action" = save ]; then
+    json_get_var name ssid || fail invalid_credentials
+    json_get_var secret password || fail invalid_credentials
+  else
+    # jshn returns nonzero for a missing field. Under set -e the old
+    # unconditional reads aborted valid credential-free startup toggles.
+    json_get_var name ssid || name=
+    json_get_var secret password || secret=
+    [ -z "$name$secret" ] || fail unexpected_credentials
+  fi
   [ -n "$expected" ] && [ "$expected" = "$(uplink_revision)" ] || fail stale_configuration
   case "$action:$confirm" in save:SAVE_UPLINK_DISABLED|enable:ENABLE_UPLINK_NEXT_BOOT|disable:DISABLE_UPLINK_NEXT_BOOT) ;; *) fail confirmation_required;; esac
   tmp=$(mktemp -d /tmp/veci2-uplink.XXXXXX) || fail stage_failed

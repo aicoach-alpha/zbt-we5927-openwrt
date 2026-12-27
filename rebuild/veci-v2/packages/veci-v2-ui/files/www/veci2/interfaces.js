@@ -32,10 +32,25 @@
     return -1;
   }
   function valid(d) {
-    return d && d.ok === true && /^[a-f0-9]{64}$/.test(d.revision || '') &&
+    return d && d.ok === true && typeof d.revision === 'string' && /^[a-f0-9]{64}$/.test(d.revision || '') &&
       names.every(n => typeof d[n] === 'string') && ['dhcp','static','pppoe'].includes(d.wan_mode) &&
       ipv4(d.lan) >= 0 && prefix(d.lan_mask) > 0 &&
       (d.wan_mode !== 'static' || (ipv4(d.wan) >= 0 && prefix(d.wan_mask) > 0 && ipv4(d.gateway) >= 0));
+  }
+  function usableHost(ip, size) {
+    const first = Math.floor(ip / 16777216);
+    const offset = ip % size;
+    return first > 0 && first < 224 && first !== 127 && offset > 0 && offset < size - 1;
+  }
+  function validSubnets(d) {
+    const lan = ipv4(d.lan), lanSize = 2 ** (32 - prefix(d.lan_mask));
+    if (!usableHost(lan, lanSize)) return false;
+    if (d.wan_mode !== 'static') return true;
+    const wan = ipv4(d.wan), gateway = ipv4(d.gateway), wanSize = 2 ** (32 - prefix(d.wan_mask));
+    const larger = Math.max(lanSize, wanSize);
+    return usableHost(wan, wanSize) && usableHost(gateway, wanSize) && wan !== gateway &&
+      Math.floor(wan / wanSize) === Math.floor(gateway / wanSize) &&
+      Math.floor(lan / larger) !== Math.floor(wan / larger);
   }
   function matches(d, a) {
     return valid(d) && d.lan === a.lan && prefix(d.lan_mask) === prefix(a.lan_mask) &&
@@ -57,6 +72,10 @@
         el('interface-message').textContent = 'Konfigurasi tidak valid. Gunakan editor PPPoE khusus untuk membuat profil.';
         return;
       }
+      if (!validSubnets(args)) {
+        el('interface-message').textContent = 'Periksa alamat host LAN dan WAN, pemisahan subnet, serta gateway WAN.';
+        return;
+      }
       const replacing = originalMode === 'pppoe' && args.wan_mode !== 'pppoe';
       if (!confirm(replacing ? 'Ganti profil PPPoE dengan DHCP atau IPv4 statis pada startup berikutnya? Kredensial PPPoE lama akan dihapus.' :
         'Simpan untuk aktivasi jaringan berikutnya? Catat alamat LAN baru dan pastikan rentang DHCP serta reservasi tetap sesuai.')) return;
@@ -65,6 +84,7 @@
     }
     pending = true;
     clear();
+    el('interface-message').textContent = save ? 'Menyimpan konfigurasi…' : 'Membaca konfigurasi…';
     try {
       let data = await rpc('veci.v2.interfaces', save ? 'save' : 'status', args, session);
       if (!active()) return;
@@ -81,7 +101,8 @@
       toggleWan();
       fields.controls.disabled = false;
       el('interface-message').textContent = save ? 'Tersimpan dan dibaca ulang. Jaringan aktif tetap berjalan hingga aktivasi berikutnya.' :
-        (originalMode === 'pppoe' ? 'Profil PPPoE yang ada dipertahankan kecuali diganti dengan konfirmasi eksplisit.' : '');
+        (!validSubnets(data) ? 'Konfigurasi terbaca. Periksa alamat host, subnet LAN/WAN dan gateway sebelum menyimpan.' :
+        originalMode === 'pppoe' ? 'Profil PPPoE yang ada dipertahankan kecuali diganti dengan konfirmasi eksplisit.' : '');
     } catch (err) {
       if (active()) {
         clear();

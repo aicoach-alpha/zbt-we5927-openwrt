@@ -5,6 +5,7 @@ This runs AFTER building the one candidate image; it cannot authorize a flash,
 sign images, infer hardware availability or replace a physical 72-hour test.
 """
 from __future__ import annotations
+from html.parser import HTMLParser
 import hashlib
 import json
 from pathlib import Path
@@ -62,7 +63,8 @@ FEATURES={
                           (UI+"cgi-bin/veci2-restore","www/cgi-bin/veci2-restore"),
                           (UI+"cgi-bin/veci2-backup","www/cgi-bin/veci2-backup")],
  "system_manual_sysupgrade":[(RTL+"veci2-verify-image","usr/libexec/veci2-verify-image"),
-                             (UI+"cgi-bin/veci2-verify","www/cgi-bin/veci2-verify")],
+                             (UI+"cgi-bin/veci2-verify","www/cgi-bin/veci2-verify"),
+                             ("rebuild/veci-v2/trust/1d8759d36251c36c","etc/opkg/keys/1d8759d36251c36c")],
  "system_signed_github_ota":[(UI+"veci2/app.js","www/veci2/app.js"),
                               (RTL+"veci2-verify-image","usr/libexec/veci2-verify-image")],
  "system_update_policy":[(RTL+"veci2-update-policy","usr/libexec/rpcd/veci.v2.updatepolicy")],
@@ -70,7 +72,9 @@ FEATURES={
  "addon_enable_disable":[(RTL+"veci2-addon","usr/libexec/rpcd/veci.v2.addon"),
                          (RTL+"veci2-services","usr/libexec/rpcd/veci.v2.services")],
  "firmware_network_watchdog":[(WE+"usr/sbin/we5927-lte","usr/sbin/we5927-lte"),
-                               (GUARD+"veci-wifi-guardian","usr/sbin/veci-wifi-guardian")],
+                               (GUARD+"veci-wifi-guardian","usr/sbin/veci-wifi-guardian"),
+                               (GUARD+"files/etc/init.d/veci-wifi-guardian","etc/init.d/veci-wifi-guardian"),
+                               (GUARD+"files/etc/config/veci_performance","etc/config/veci_performance")],
  "firmware_gpio_hardware_watchdog":[(RTL+"veci2-gpio-watchdog","usr/libexec/veci2-gpio-watchdog"),
                                     (RTL+"veci2-watchdog-status","usr/libexec/rpcd/veci.v2.watchdog")],
  "firmware_24x7_observability":[(RTL+"veci2-observe","usr/libexec/veci2-observe"),
@@ -88,10 +92,36 @@ FEATURES={
 # entrypoint. Missing CSS or one JS file caused silent broken menus previously.
 # This adds no dependencies and never claims an external browser UAT passed.
 INDEX=(ROOT/UI/"veci2/index.html")
-REFERENCED_ASSETS=re.findall(
-    r'(?:src|href)="/veci2/([a-zA-Z0-9_.-]+[.](?:js|css))"',
-    INDEX.read_text(),
-)
+class NativeAssetParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.assets = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            attribute, extension = "src", ".js"
+        elif tag == "link" and "stylesheet" in (dict(attrs).get("rel") or "").lower().split():
+            attribute, extension = "href", ".css"
+        else:
+            return
+        urls = [value for key, value in attrs if key == attribute]
+        if len(urls) != 1 or not urls[0]:
+            raise RuntimeError("VECI_GUI_ASSET_URL_INVALID")
+        path = re.split(r"[?#]", urls[0], maxsplit=1)[0]
+        match = re.fullmatch(r"(?:/veci2/|\./)?([a-zA-Z0-9_.-]+)", path)
+        if not match or not path.endswith(extension):
+            raise RuntimeError("VECI_GUI_ASSET_URL_INVALID")
+        self.assets.append(match.group(1))
+
+
+def native_assets(html):
+    parser = NativeAssetParser()
+    parser.feed(html)
+    parser.close()
+    return parser.assets
+
+
+REFERENCED_ASSETS = native_assets(INDEX.read_text())
 if len(REFERENCED_ASSETS) != len(set(REFERENCED_ASSETS)) or len(REFERENCED_ASSETS)<20:
     raise RuntimeError("VECI_GUI_ASSET_MANIFEST_INVALID")
 FEATURES["ui_four_group_navigation"].extend(
@@ -169,6 +199,16 @@ def check(rom:Path, verified=None)->list[str]:
             elif verified is not None:
                 verified.append({"module":name, "source":relative_source,
                                  "rom":relative_rom, "sha256":image_digest})
+    startup=rom/"etc/rc.d/S78veci-wifi-guardian"
+    try:
+        valid_startup=(startup.parent.resolve().is_relative_to(root)
+                       and startup.is_symlink()
+                       and str(startup.readlink())=="../init.d/veci-wifi-guardian"
+                       and startup.resolve(strict=True)==(rom/"etc/init.d/veci-wifi-guardian").resolve(strict=True))
+    except (OSError,RuntimeError,ValueError):
+        valid_startup=False
+    if not valid_startup:
+        errors.append("GUARDIAN_STARTUP_LINK_INVALID")
     for forbidden in ("www/cgi-bin/luci","www/luci-static","usr/share/luci"):
         if (rom/forbidden).exists():
             errors.append("LUCI_PRESENT:"+forbidden)

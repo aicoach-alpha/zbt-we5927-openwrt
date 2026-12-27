@@ -1,0 +1,49 @@
+{
+  "implementation_files": [
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js"
+  ],
+  "receipt": {
+    "kind": "executed_source_tests",
+    "exit_code": 0,
+    "hardware_uat": "not_run",
+    "log_file": "docs/source-acceptance/wifi_clients_access_control.txt",
+    "log_sha256": "bf2b133ae8e8fc4a29d2033010c8e14e468407ba9dc9b69ded789a3ec8ecec10"
+  },
+  "scope": "source_verified_no_hardware_uat",
+  "source_sha256": {
+    "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "e4767f750b4174fead8e697938d0fb98313da818a6bcf8980ad55ba01b742a91",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html": "031d722c945ecbd2e726e0d54a9d1ec20744a79c1de5a21ddd79f4fdd83bf62b",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "9ec834c90e45bf053b89f7abaf2a3a2182218e2958efd85238e2c0b0f78f992b",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi-controls": "a5884b8da2434450c31dd9f0213d064d5636080d59fe2edcc6724f2b4696c1a4",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/wifi-controls.js": "ebb4cc3191718402fb7a98b523ee665d713bdc4517bfe42512b322d16db31677",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "31e5d2367ea08ec1a4dddd52a9b2744daefd6e0214afd57b9e6f20dc1a4fe648",
+    "scripts/tests/test_owner_wifi_acceptance.py": "793484be5bdf2951d78cd8345bb35283061e2b46f4983a9f4a05f6de4b3893d7",
+    "scripts/uat/test-wifi-name-host.py": "76d7f0d932668216f15f4d6dc3c4bbb9690624d1e99211d9c1b39dc26629c465",
+    "scripts/uat/test-wifi-controls-host.py": "629ba1cc3efb0dd918a734ee5f93ac958ab2c62b6f08615f38e10139367ffead",
+    "scripts/tests/test_veci_v2_wifi_client_observation_20261126.py": "ac734377f61c5860d35f1f277ba56f21b3633c1c073d07824e34a88fbf338d21"
+  },
+  "status": "pass",
+  "test_ids": [
+    "test_primary_ap_native_uci",
+    "test_channel_survey_acl_and_auth_native_uci",
+    "test_incompatible_band_and_failed_commit_preserve_configuration",
+    "test_privileged_actions_have_write_acl",
+    "test_real_ui_render_handles_five_distinct_cases",
+    "test_dual_source_is_read_only_and_never_equates_zero_to_disconnected"
+  ],
+  "test_source_files": [
+    "scripts/tests/test_owner_wifi_acceptance.py",
+    "scripts/uat/test-wifi-name-host.py",
+    "scripts/uat/test-wifi-controls-host.py",
+    "scripts/tests/test_veci_v2_wifi_client_observation_20261126.py"
+  ]
+}

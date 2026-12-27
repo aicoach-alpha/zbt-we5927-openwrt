@@ -64,12 +64,20 @@ async function addons(file) {
   await flush();
   assert.equal(calls[0][1],'status');
   assert.equal(controls.get('addon-profiles-list').children.length,3);
+  const status = controls.get('addon-profiles-status');
+  assert.doesNotMatch(status.textContent, /tersimpan/);
   const wg=controls.get('addon-profiles-list').children[0];
   wg.children[0].click();
   await flush();
   assert.equal(calls[1][1],'setVpnStartup');
   assert.equal(calls[1][2].action,'ENABLE_WIREGUARD_NEXT_BOOT');
   assert.equal(calls[2][1],'status');
+  assert.match(status.textContent, /tersimpan/);
+  ctx.rpc = async () => ({ok:'false',wireguard:'enabled'});
+  controls.get('addon-profiles-read').click();
+  await flush();
+  assert.equal(controls.get('addon-profiles-list').children.length,0);
+  assert.match(status.textContent,/tidak tersedia/);
 }
 (async()=>{
   await services(process.argv[2]);

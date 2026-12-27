@@ -12,7 +12,7 @@
     try {
       const result = await rpc('veci.v2.guest', 'status', {}, session);
       if (session !== sid) return;
-      if (!result.ok) throw Error(result.error || 'Data belum tersedia');
+      if (!result || result.ok !== true) throw Error(result && result.error || 'Data belum tersedia');
       const labels = {
         not_installed: 'Addon guest belum terpasang',
         not_configured: 'Guest belum dikonfigurasi',
@@ -24,8 +24,11 @@
         not_observed: 'AP belum teramati aktif',
         ap_running_unverified: 'Hostapd dan radio AP aktif (koneksi klien belum diuji)'
       };
+      const startup = typeof result.enabled_configured === 'boolean'
+        ? (result.enabled_configured ? 'aktif' : 'nonaktif')
+        : 'belum diketahui';
       status.textContent = (labels[result.configuration_state] || 'Status tidak diketahui') +
-        ' · Konfigurasi startup guest: ' + (result.enabled_configured ? 'aktif' : 'nonaktif') +
+        ' · Konfigurasi startup guest: ' + startup +
         ' · Status AP: ' + (runtime[result.guest_ap_runtime] || 'Belum dapat diverifikasi') +
         ' · Isolasi klien: belum diuji';
     } catch (error) {

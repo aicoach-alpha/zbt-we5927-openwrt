@@ -1,0 +1,18 @@
+{
+  "tested_base": "fbf6bd4f71d2f783a06da513814d726a894fd04e",
+  "modules": [
+    "firmware_network_watchdog",
+    "lte_apn_pin_puk",
+    "lte_dual_sim_manual",
+    "lte_rndis_data"
+  ],
+  "tests": 33,
+  "scope": "native source only",
+  "source_sha256": {
+    "source/we5927-lte/files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+    "files/usr/sbin/we5927-lte": "d6d8a528032e24ed35a54933252ab39c01ac2038195df2cd2178500cfba73d41",
+    "scripts/ci/renew-source-acceptance.py": "7e4574e5be659ff1de455ba484432e3d5ceaad01425a51477a0e2f159421bf69"
+  },
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

@@ -107,6 +107,66 @@ data_ok
     def test_busy_at_port_yields_unknown_not_radio_reset(self):
         self.assertEqual(probe(at_busy=True), "at_busy_or_unavailable")
 
+    def test_explicit_cme_error_survives_transport_nonzero(self):
+        for reply, expected in [
+            ("+CME ERROR: SIM not inserted", "sim_missing"),
+            ("+CME ERROR: 10", "sim_missing"),
+            ("+CME ERROR: 100", "at_busy_or_unavailable"),
+            ("", "at_busy_or_unavailable"),
+        ]:
+            stubs = """
+cfg() { echo usb0; }
+ip() { :; }
+at_port() { echo /dev/null; }
+at() { printf '%s\\r\\n' "$reply"; return 1; }
+"""
+            result = subprocess.run([SH, "-c", stubs + function("modem_readiness_phase")
+                                     + "\nmodem_readiness_phase\n"],
+                                    env={"reply": reply}, text=True, capture_output=True, check=True)
+            self.assertEqual(result.stdout.strip(), expected)
+
+    def test_cold_start_selector_before_power_and_apn_after_sim(self):
+        source = function("daemon")
+        self.assertLess(source.index('if set_sim "$sim"'), source.index('power_on || { log'))
+        self.assertLess(source.index('elif sim_ready_at_port; then'), source.index('apply_apn_at_ready || true'))
+
+    def test_coldstart_runtime_trace(self):
+        for selector_ok, power_ok, ready, expected in [
+            (True, True, True, ["selector", "power", "usb", "dhcp", "wait_at", "apn"]),
+            (True, True, False, ["selector", "power", "usb", "dhcp", "wait_at"]),
+            (False, True, True, ["selector"]),
+            (False, False, False, ["selector"]),
+            (True, False, True, ["selector", "power"]),
+            (True, False, False, ["selector", "power"]),
+        ]:
+            stubs = f"""
+count=0
+exec 3>&1
+enabled() {{ count=$((count+1)); [ "$count" -eq 1 ]; }}
+cfg() {{ [ "$1" = sim ] && echo 1 || echo 0; }}
+ensure_network() {{ :; }}
+data_ok() {{ return 1; }}
+gateway_ok() {{ return 1; }}
+https_ok() {{ return 1; }}
+acquire_modem_action_lock() {{ :; }}
+acquire_sim_at_lock() {{ :; }}
+release_modem_action_lock() {{ :; }}
+network_manager_safe() {{ :; }}
+set_sim() {{ echo selector >&3; [ {int(selector_ok)} -eq 1 ]; }}
+power_on() {{ echo power; [ {int(power_ok)} -eq 1 ]; }}
+usb_repair() {{ echo usb; }}
+lte_netifd_call() {{ echo dhcp; }}
+wait_at() {{ echo wait_at; }}
+sim_ready_at_port() {{ [ {int(ready)} -eq 1 ]; }}
+apply_apn_at_ready() {{ echo apn; }}
+modem_readiness_phase() {{ echo sim_missing; }}
+log() {{ :; }}
+clamped_number() {{ echo 2; }}
+"""
+            result = subprocess.run([SH, "-c", stubs + function("daemon") + "\n daemon\n"],
+                                    text=True, capture_output=True, timeout=4, check=True)
+            self.assertEqual(result.stdout.splitlines(), expected)
+
     def test_missing_at_port(self):
         self.assertEqual(probe(port=False), "at_unavailable")
 

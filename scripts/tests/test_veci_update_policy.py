@@ -26,7 +26,8 @@ class PolicyTest(unittest.TestCase):
             def isolated(source):
                 return source.read_text().replace("/etc/veci2-update-policy", str(policy)).replace(
                     "/var/run/veci2-upgrade.receipt", str(receipt)).replace(
-                    "/usr/libexec/veci2-verify-image", str(lock)).replace("/tmp/sysinfo/board_name", str(board))
+                    "/usr/libexec/veci2-verify-image", str(lock)).replace("/tmp/sysinfo/board_name", str(board)).replace(
+                    "/var/run/veci2-restore.action.lock", str(root / "restore.lock"))
             rpc = isolated(runtime / "veci2-update-policy")
             cgi = isolated(PACKAGES / "veci-v2-ui/files/www/cgi-bin/veci2-verify")
             for name, script in {"jsonfilter": '''#!/usr/bin/env python3

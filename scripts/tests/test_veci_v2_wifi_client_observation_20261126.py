@@ -25,18 +25,25 @@ const env={access,security,fixed,
   Option:function(t,v){this.text=t;this.value=v;}
 };
 const render=vm.runInNewContext(text.slice(first,last)+'\nrender;',env);
-function check(state,clients,expected){
+function check(state,clients,expected,iw_count=clients?.length,hostapd_count=iw_count){
   render({access:'disable',encryption:'psk2',channels:[],addresses:[],clients,
-    client_observation:{state}});
+    client_observation:{state,iw_count,hostapd_count}});
   assert(station.textContent.includes(expected),state+' -> '+station.textContent);
 }
 check('zero_observed',[],'0 klien terdeteksi saat pemeriksaan');
 check('observed',['02:aa:bb:cc:dd:ee'],'02:aa:bb:cc:dd:ee');
+const unknown='belum dapat diverifikasi', mac='02:aa:bb:cc:dd:ee';
+check('zero_observed',[mac],unknown);
+check('zero_observed',[],unknown,0,1);
+check('observed',[mac],unknown,'1','1');
+check('observed',[mac,mac.toUpperCase()],unknown);
+check('observed',['01:aa:bb:cc:dd:ee'],unknown);
+check('observed',[],unknown);
 check('mismatch',[],'jumlah klien berbeda');
 check('unavailable',undefined,'belum dapat diverifikasi');
 check(undefined,undefined,'belum dapat diverifikasi');
 render({access:'disable',encryption:'psk2',channels:[],addresses:[],clients:[],
-  client_observation:{state:'zero_observed'},
+  client_observation:{state:'zero_observed',iw_count:0,hostapd_count:0},
   ap_snapshot:{interface:'phy0-ap0',bssid:'02:fe:dc:ba:98:76',
     rx_bytes:'123456789',tx_bytes:'987654321'}});
 assert(station.textContent.includes('BSSID: 02:fe:dc:ba:98:76'));

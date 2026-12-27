@@ -1,0 +1,68 @@
+name: VeCI LTE scoped recovery receipts (no firmware build)
+on:
+  push:
+    branches: [review/full-veci-lte-guard-20261208]
+    paths:
+      - '.github/workflows/veci-lte-scoped-receipts.yml'
+      - 'scripts/ci/renew-source-acceptance.py'
+      - 'scripts/tests/test_lte_attached*.py'
+      - 'source/we5927-lte/files/usr/sbin/we5927-lte'
+      - 'rebuild/veci-v2/contracts/owner-final-source-evidence.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veci-lte-scoped-receipts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exporter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s scripts/tests -p 'test_scoped_receipt_export.py' -v
+  native-receipts:
+    needs: exporter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - shard: watchdog-rndis
+            modules: firmware_network_watchdog lte_rndis_data
+          - shard: sim-apn
+            modules: lte_apn_pin_puk lte_dual_sim_manual
+    steps:
+      - uses: actions/checkout@v4
+      - name: Provision native host test tools (existing pinned script)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake pkg-config libjson-c-dev
+          bash scripts/ci/provision-native-uci-tests.sh "$RUNNER_TEMP/veci-host-test-tools"
+      - name: Run only declared module scopes
+        shell: bash
+        env:
+          SELECTED_MODULES: ${{ matrix.modules }}
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/veci-host-test-tools/native-test-env.sh"
+          read -r -a modules <<< "$SELECTED_MODULES"
+          PYTHONDONTWRITEBYTECODE=1 python3 scripts/ci/renew-source-acceptance.py --output "$RUNNER_TEMP/scoped-proof" --only "${modules[@]}"
+          test -f "$RUNNER_TEMP/scoped-proof/scoped-source-evidence.json"
+          test ! -e "$RUNNER_TEMP/scoped-proof/owner-final-source-evidence.json"
+          git rev-parse HEAD > "$RUNNER_TEMP/scoped-proof/source-commit.txt"
+      - name: Retain evidence per shard, never publish firmware
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receipt-${{ matrix.shard }}-${{ github.sha }}
+          path: ${{ runner.temp }}/scoped-proof/
+          if-no-files-found: warn
+          retention-days: 30

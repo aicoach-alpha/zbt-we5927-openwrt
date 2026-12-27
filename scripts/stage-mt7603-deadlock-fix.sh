@@ -14,6 +14,7 @@ directory="$root/package/kernel/mt76/patches"
 patches="
 950-mt7603-defer-watchdog-on-channel-failure.patch
 951-mt7603-free-beacon-skb-on-error.patch
+952-mt7603-preserve-active-beacon-interval.patch
 "
 
 [ -f "$makefile" ] || { echo "missing mt76 Makefile" >&2; exit 1; }
@@ -21,7 +22,7 @@ grep -Fqx 'PKG_SOURCE_VERSION:=39c960c3ada558b4c2e7915772483d3731573d09' "$makef
   echo "mt76 revision mismatch: refusing to stage patches" >&2
   exit 1
 }
-# Validate both patches before copying either: prevent partial staging.
+# Validate all patches before copying either: prevent partial staging.
 for patch in $patches; do
   src="$here/source/mt76-patches/$patch"
   dst="$directory/$patch"
@@ -45,5 +46,5 @@ for patch in $patches; do
   fi
   cmp -s "$src" "$dst"
 done
-echo "TWO_EXACT_REVISION_MT7603_PATCHES_STAGED=PASS"
+echo "THREE_EXACT_REVISION_MT7603_PATCHES_STAGED=PASS"
 echo "NOT BUILT; NOT HARDWARE-TESTED; NOT DEPLOYED"

@@ -35,6 +35,8 @@ radio_running() {
   return 1
 }
 rx_pse_resets() { echo unknown; }
+driver_reset_counters() { return 1; }
+driver_reset_delta() { :; }
 logger() { echo "ALERT:$*"; }
 write_state() { echo "STATE:$phase"; }
 sleep() {

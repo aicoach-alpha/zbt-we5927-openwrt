@@ -14,11 +14,11 @@
     try {
       if (action) {
         const ack = await rpc('veci.v2.addon',objectMethod,{action,expected},session);
-        if (!ack.ok) throw Error(ack.error || 'Gagal menyimpan startup');
+        if (ack?.ok !== true) throw Error(ack?.error || 'Gagal menyimpan startup');
       }
       const result = await rpc('veci.v2.addon','status',{},session);
       if (session !== sid) return;
-      if (!result.ok) throw Error(result.error || 'Status addon tidak tersedia');
+      if (result?.ok !== true) throw Error(result?.error || 'Status addon tidak tersedia');
       for (const [key,name] of [['wireguard','WireGuard'],['guest','Guest Portal'],['voucher','Voucher']]) {
         const row = document.createElement('li');
         row.textContent = name + ': ' + (result[key] || 'unknown') +
@@ -49,7 +49,7 @@
         }
         list.append(row);
       }
-      output.textContent = 'Perubahan startup tersimpan tanpa restart radio/network. ' +
+      output.textContent = (action ? 'Perubahan startup tersimpan tanpa restart radio/network. ' : 'Status konfigurasi startup telah dibaca. ') +
         'Guest AP dan isolasi memerlukan verifikasi runtime setelah aktivasi terpisah.';
     } catch (error) {
       if (session === sid) output.textContent = error.message;

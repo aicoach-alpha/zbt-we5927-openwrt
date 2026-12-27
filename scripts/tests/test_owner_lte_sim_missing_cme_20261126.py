@@ -13,7 +13,7 @@ class SimAbsent(unittest.TestCase):
   end=s.index("radio_or_link_lost() {",start)
   fragment=s[start:end]
   self.assertIn("*'+CME ERROR: SIM not inserted'*) echo sim_missing",fragment)
-  self.assertIn("*) echo at_busy_or_unavailable",fragment)
+  self.assertIn("echo at_busy_or_unavailable",fragment)
   self.assertNotIn("gpio_set",fragment)
   self.assertNotIn("AT+CFUN",fragment)
   subprocess.run(["sh","-n",str(L)],check=True)

@@ -1,0 +1,47 @@
+{
+  "implementation_files": [
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile"
+  ],
+  "receipt": {
+    "kind": "executed_source_tests",
+    "exit_code": 0,
+    "hardware_uat": "not_run",
+    "log_file": "docs/source-acceptance/system_manual_sysupgrade.txt",
+    "log_sha256": "13b341fe3d1a762fbc80f8995ed56d9da422d876e65372374f639e7fc273d899"
+  },
+  "scope": "source_verified_no_hardware_uat",
+  "source_sha256": {
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image": "4c674c92aba523f35af0501315fb7e817a0039c0b0bc30305525736732bff19d",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy": "90eb2f545a7c2377e48365bb5bfe046b1eb104476d4d49e08f53598136f1218e",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "eb26a6b8fbcd46e4bf3bb9693c63abecc133cb0a4a705c085636bed100af6cef",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/app.js": "31e5d2367ea08ec1a4dddd52a9b2744daefd6e0214afd57b9e6f20dc1a4fe648",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
+    "rebuild/veci-v2/packages/veci-v2-ui/Makefile": "e4767f750b4174fead8e697938d0fb98313da818a6bcf8980ad55ba01b742a91",
+    "scripts/tests/test_verify_veci_image.py": "2c3e1ba1e16bb1567a3de2e042e44fd58d21e512ad2787969bc5078c20ead5de",
+    "scripts/tests/test_veci_update_policy.py": "d989fb51592d63731d0b7c3eecd9a51e099385339da91894d2b05c0c5f401db6",
+    "scripts/tests/test_veci_single_firmware_update_ui.py": "3cfd99b13f701935003dd473f779b7c0c77e801d5515234dff25b8801d6ce396",
+    "scripts/tests/test_veci_upgrade_receipt.py": "8fd1dcb6ef585c569156ff65dfcfcbf76a545a06e0f7bb37547b55d8b42d270c"
+  },
+  "status": "pass",
+  "test_ids": [
+    "test_wrong_hash_refused",
+    "test_signature_missing_refused",
+    "test_size_limit_refused",
+    "test_wrong_board_refused",
+    "test_missing_trust_anchor_refused",
+    "test_saved_policy_controls_both_apply_paths",
+    "test_updates_only_in_updates_page",
+    "test_manual_and_release_identity"
+  ],
+  "test_source_files": [
+    "scripts/tests/test_verify_veci_image.py",
+    "scripts/tests/test_veci_update_policy.py",
+    "scripts/tests/test_veci_single_firmware_update_ui.py",
+    "scripts/tests/test_veci_upgrade_receipt.py"
+  ]
+}

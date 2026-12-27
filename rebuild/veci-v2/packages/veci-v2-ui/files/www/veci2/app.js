@@ -61,6 +61,8 @@ async function firmwareError(response) {
     default: return fallback;
   }
 }
+// Reserve the board's required 1 MiB overlay inside the firmware partition.
+const maxFirmwareBytes = 7995392 - 1048576;
 const firmwareForm = el('firmware-check');
 let installCandidate = null;
 const installButton = el('firmware-install');
@@ -70,8 +72,10 @@ function clearInstallCandidate() {
 }
 function offerInstall(receipt, payload, ota) {
   clearInstallCandidate();
+  if (typeof receipt.install_allowed !== 'boolean' || Object.hasOwn(receipt, 'error'))
+    throw Error('Respons verifikasi firmware tidak konsisten.');
   if (receipt.install_allowed !== true) return;
-  if (!/^[0-9a-f]{64}$/.test(receipt.ticket || ''))
+  if (typeof receipt.ticket !== 'string' || !/^[0-9a-f]{64}$/.test(receipt.ticket))
     throw Error('Router tidak memberikan tiket instalasi yang valid.');
   installCandidate = {digest: receipt.sha256, ticket: receipt.ticket, payload, ota};
   installButton.hidden = false;
@@ -118,8 +122,8 @@ firmwareForm.addEventListener('submit', async event => {
   const expected = firmwareForm.elements.digest.value.trim().toLowerCase();
   const output = firmwareForm.querySelector('output');
   try {
-    if (!file || !file.size || file.size > 7995392)
-      throw Error('Ukuran file harus antara 1 dan 7.995.392 byte.');
+    if (!file || !file.size || file.size > maxFirmwareBytes)
+      throw Error('Ukuran file harus antara 1 dan 6.946.816 byte.');
     if (!/^[0-9a-f]{64}$/.test(expected)) throw Error('Periksa SHA-256 dari manifest.');
     if (!globalThis.crypto?.subtle) throw Error('Gunakan halaman HTTPS untuk menghitung SHA-256.');
     output.textContent = 'Menghitung SHA-256 pada perangkat ini…';
@@ -155,7 +159,7 @@ function describeFirmwareChannel(manifest) {
     throw Error('Manifest tidak cocok dengan profil WE5927.');
   if (manifest.available === false) return 'Belum ada firmware yang diterbitkan di kanal stabil.';
   if (manifest.available !== true || !Number.isInteger(manifest.size) ||
-      manifest.size < 1 || manifest.size > 7995392 ||
+      manifest.size < 1 || manifest.size > maxFirmwareBytes ||
       typeof manifest.sha256 !== 'string' || !/^[a-fA-F0-9]{64}$/.test(manifest.sha256) ||
       typeof manifest.firmware_url !== 'string' ||
       !releaseAsset.exec(manifest.firmware_url))
@@ -308,11 +312,16 @@ function showLogin() {
   el('firmware-channel-result').textContent = '';
   resetFirmwareResult();
   firmwareForm.reset();
+  const archiveInput = el('backup-restore-file');
+  archiveInput.value = '';
+  archiveInput.onchange?.();
+  el('backup-message').textContent = '';
   globalThis.VeciInterfaces?.reset();
   globalThis.VeciRoutes?.reset();
   globalThis.VeciAccess?.reset();
   globalThis.VeciRa?.reset?.();
   globalThis.VeciWifiControls?.reset?.();
+  ++wifiActivationGeneration;
   wifiActivationBusy = false;
   el('wifi-activate-ap').disabled = true;
   el('wifi-activate-status').textContent = 'Login diperlukan.';
@@ -341,6 +350,7 @@ function showLogin() {
   el('password').value = '';
 }
 function setSubgroup(scope, group) {
+  if (scope === 'settings' && group !== 'system') globalThis.VeciWatchdog?.reset?.();
   const page = el(scope);
   if (!page) return;
   for (const button of (page.querySelectorAll?.('.subnav .subtab') || [])) {
@@ -353,6 +363,7 @@ function setSubgroup(scope, group) {
   if (!page.hidden) updateShortcutSelection(scope);
 }
 function showPage(id) {
+  if (id !== 'settings') globalThis.VeciWatchdog?.reset?.();
   for (const page of document.querySelectorAll('.page'))
     page.hidden = page.id !== id;
   for (const tab of document.querySelectorAll('.tab')) {
@@ -706,17 +717,20 @@ async function refreshHealth() {
 // A single opt-in activation path. Credential saves never reload radio.
 // Source-only until on-router and browser UAT; never promise external beacon.
 let wifiActivationBusy = false;
+let wifiActivationGeneration = 0;
 async function refreshWifiActivation() {
   if (!sid || wifiActivationBusy) return;
+  const generation = ++wifiActivationGeneration;
   const current = sid;
   const button = el('wifi-activate-ap');
   const status = el('wifi-activate-status');
   button.disabled = true;
   try {
     const data = await rpc('veci.v2.wifi','activationStatus',{},current,8500);
-    if (sid !== current) return;
+    if (sid !== current || generation !== wifiActivationGeneration) return;
     if (data.ok !== true) throw Error(data.error || 'Status aktivasi tidak tersedia');
-    const phase = String(data.phase || 'idle');
+    const phase = typeof data.phase === 'string' ? data.phase : '';
+    const eligible = phase === 'idle' && data.eligible === true;
     if (phase === 'prepared_next_reboot') {
       status.textContent = 'WPA2 AP tersimpan untuk boot berikutnya. Reboot MANUAL lewat LAN diperlukan; belum ada bukti AP berfungsi.';
     } else if (phase === 'enabled_unverified') {
@@ -727,14 +741,16 @@ async function refreshWifiActivation() {
     } else if (['preflight','saving'].includes(phase)) {
       status.textContent = 'Aktivasi masih diperiksa: ' + phase +
         '. Jangan reload radio atau jaringan.';
-    } else if (data.eligible === true) {
+    } else if (phase !== 'idle') {
+      status.textContent = 'Status aktivasi tidak dikenali. Periksa kembali kesiapan AP.';
+    } else if (eligible) {
       status.textContent = 'SSID dan WPA2 siap. Menyimpan konfigurasi untuk reboot manual memerlukan konfirmasi.';
     } else {
       status.textContent = 'AP sudah disiapkan atau WPA2 belum siap. Simpan keamanan lalu periksa status; jangan memaksa reload.';
     }
-    button.disabled = data.eligible !== true;
+    button.disabled = !eligible;
   } catch (error) {
-    if (sid === current) status.textContent = 'Status aktivasi gagal dibaca: ' +
+    if (sid === current && generation === wifiActivationGeneration) status.textContent = 'Status aktivasi gagal dibaca: ' +
       String(error.message || 'unknown') + '. Jangan jalankan ulang otomatis.';
   }
 }
@@ -748,6 +764,7 @@ async function requestWifiActivation() {
     'radio restart atau reboot otomatis. ' +
     'Reboot manual terpisah lewat kabel LAN diperlukan sesudahnya.'
   )) return;
+  const generation = ++wifiActivationGeneration;
   wifiActivationBusy = true;
   button.disabled = true;
   const current = sid;
@@ -756,20 +773,21 @@ async function requestWifiActivation() {
   try {
     const response = await rpc('veci.v2.wifi','activateAp',
       {confirmation:'PREPARE_WPA2_AP_NEXT_BOOT'},current,10000);
-    if (sid !== current) return;
+    if (sid !== current || generation !== wifiActivationGeneration) return;
     if (response.ok !== true || response.queued !== true)
       throw Error(response.error || 'Permintaan ditolak');
     status.textContent = 'Permintaan diterima. Tidak ada aktivasi radio otomatis; memeriksa hasil simpan...';
     for (let attempt = 0; attempt < 5; attempt++) {
       await new Promise(resolve => setTimeout(resolve, 1000));
-      if (sid !== current) return;
+      if (sid !== current || generation !== wifiActivationGeneration) return;
       let outcome;
       try { outcome = await rpc('veci.v2.wifi','activationStatus',{},current,8500); }
       catch (error) {
+        if (sid !== current || generation !== wifiActivationGeneration) return;
         status.textContent = 'Koneksi GUI terputus saat aktivasi. Jangan mengulangi perintah; periksa router lewat kabel LAN.';
         return;
       }
-      if (sid !== current) return;
+      if (sid !== current || generation !== wifiActivationGeneration) return;
       if (outcome.ok !== true) throw Error(outcome.error || 'Status tidak tersedia');
       const phase = String(outcome.phase || 'idle');
       if (phase === 'prepared_next_reboot') {
@@ -785,11 +803,13 @@ async function requestWifiActivation() {
     }
     status.textContent = 'Hasil penyimpanan belum terkonfirmasi. Jangan kirim permintaan kedua.';
   } catch (error) {
-    if (sid === current) status.textContent = 'Aktivasi tidak terkonfirmasi: ' +
+    if (sid === current && generation === wifiActivationGeneration) status.textContent = 'Aktivasi tidak terkonfirmasi: ' +
       String(error.message || 'unknown') + '. Periksa status sebelum bertindak lagi.';
   } finally {
-    wifiActivationBusy = false;
-    if (sid === current) void refreshWifiActivation();
+    if (generation === wifiActivationGeneration) {
+      wifiActivationBusy = false;
+      if (sid === current) void refreshWifiActivation();
+    }
   }
 }
 
