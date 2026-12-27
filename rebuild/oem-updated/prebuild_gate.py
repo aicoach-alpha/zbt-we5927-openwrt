@@ -1806,13 +1806,13 @@ CLOUD_ROUTES = {
 }
 
 def cloud_ui_disabled(package):
-    www = package / "files/www"
+    from client_inventory_review import safe_file
     try:
         for file, expected in CLOUD_ROUTES.items():
-            if hashlib.sha256((www / "assets/js" / file).read_bytes()).hexdigest() != expected:
+            if hashlib.sha256(safe_file(package, f"files/www/assets/js/{file}").read_bytes()).hexdigest() != expected:
                 return False
         for file in ("menu_conf.json", "menu_conf1.json"):
-            services = json.loads((www / file).read_bytes())["srv"]
+            services = json.loads(safe_file(package, f"files/www/{file}").read_bytes())["srv"]
             for key in ("srv_cloud_login", "srv_cloud_control", "cloudReport"):
                 if type(services[key]) is not int or services[key] != 0:
                     return False
