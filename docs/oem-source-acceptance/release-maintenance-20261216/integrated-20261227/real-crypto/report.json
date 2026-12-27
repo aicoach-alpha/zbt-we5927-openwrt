@@ -1,0 +1,14 @@
+{
+  "source_commit": "e0506d4e273b18d1b16133e45f1302784b7ed867",
+  "source_tree": "cc215a13f4031f22704c230f33101f80e94fba3d",
+  "fixture_sha256": "c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b",
+  "logs": {
+    "tests.txt": "67c94e1c9822f7b281573fcdf05a3b7d13d946651ba0fb4fba89916b76c843e0",
+    "host-tools-sha256.txt": "d9ceec95e3ceabf0300682cb213f0e878872ec2ff6a43ee4f2d92f56494a047f",
+    "source-commits.txt": "9d0286bcc211677b59404c89f5def6ba380797e23c5e17ec07ba7eb79803006c"
+  },
+  "real_crypto": true,
+  "installer": "mock_only",
+  "hardware_uat": "not_run",
+  "flash_allowed": false
+}

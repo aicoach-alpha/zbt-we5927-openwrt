@@ -5,9 +5,9 @@ from exact_stage_receipt import PROOF,REFERENCE,sha,valid as exact_valid
 from client_inventory_review import safe_file
 from passive_stage_replay import parse_log
 
-DIR="docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/"
+DIR="docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/"
 BINDING=DIR+"source-binding.json"
-PIN="61ac412c4bb9a8e81e6031ea217cf4e7fd6e152bfc06d67c3bfab3d06b9afbad"
+PIN="3ed89df4b674786f441b3ebf5cc45a6167dbd62a01f45d8883e59e0d3c126383"
 SCHEMA="oem-release-maintenance-source-review.v1"
 OPS=frozenset(("online_upgrade_apply","reset","sysupgrade_execute"))
 MARKERS=("REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN",
@@ -28,10 +28,10 @@ def evidence_valid(root,stage):
         if any(n.endswith(("oem-maintenance-upgrade-approved","oem-maintenance-reset-approved")) for n in stage["files"]):return False
         report=read(DIR+"report.json");ci=read(DIR+"ci.json")
         if report["stage"]!=stage or report["exit_code"]!=0 or report["passed"] is not True or report["flash_allowed"] is not False or report["release_approval_files_present"] is not False:return False
-        if ci["databaseId"]!=50246401118 or ci["headSha"]!=report["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success":return False
+        if ci["databaseId"]!=52079965679 or ci["headSha"]!=report["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success":return False
         if len(report["ids"])!=10 or parse_log(safe_file(root,DIR+"tests.txt").read_text())!=report["ids"]:return False
         c=read(DIR+"real-crypto/ci.json");p=read(DIR+"real-crypto/report.json")
-        if c["databaseId"]!=49718371716 or c["headSha"]!=p["source_commit"] or c["conclusion"]!="success" or c["status"]!="completed":return False
+        if c["databaseId"]!=52079968876 or c["headSha"]!=report["source"]["commit"] or c["headSha"]!=p["source_commit"] or c["conclusion"]!="success" or c["status"]!="completed":return False
         if p["fixture_sha256"]!="c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b" or p["real_crypto"] is not True or p["installer"]!="mock_only" or p["hardware_uat"]!="not_run" or p["flash_allowed"] is not False:return False
         if any(sha(safe_file(root,DIR+"real-crypto/"+n))!=h for n,h in p["logs"].items()):return False
         raw=safe_file(root,DIR+"real-crypto/tests.txt").read_text()

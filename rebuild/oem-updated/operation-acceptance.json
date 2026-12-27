@@ -689,8 +689,8 @@
       "state": "SOURCE_COMPLETE",
       "provider": "OEM release-gated maintenance CGI",
       "replacement_route": "POST /cgi-bin/oem-maintenance?ota-apply",
-      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
-      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/source-binding.json",
       "candidate_review": "oem-release-maintenance-source-review.v1",
       "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
@@ -746,8 +746,8 @@
       "state": "SOURCE_COMPLETE",
       "provider": "OEM release-gated maintenance CGI",
       "replacement_route": "POST /cgi-bin/oem-maintenance?reset",
-      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
-      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/source-binding.json",
       "candidate_review": "oem-release-maintenance-source-review.v1",
       "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
@@ -1145,8 +1145,8 @@
       "state": "SOURCE_COMPLETE",
       "provider": "OEM release-gated maintenance CGI",
       "replacement_route": "POST /cgi-bin/oem-maintenance?manual-apply",
-      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/tests.txt",
-      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/source-binding.json",
+      "evidence": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/tests.txt",
+      "source_review": "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261227/source-binding.json",
       "candidate_review": "oem-release-maintenance-source-review.v1",
       "release_limitations": "Source only: exact stage and native isolated execution; real historical signed fixture crypto verified for upgrade, installer and erase mocked. Signed ROM approval absent, hardware recovery/defaults, browser UAT and actual install not verified; no release/flash authorization."
     },
