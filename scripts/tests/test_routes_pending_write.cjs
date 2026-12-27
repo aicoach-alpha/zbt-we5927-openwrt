@@ -53,6 +53,7 @@ test('route changes require a valid snapshot and only one request can use it', a
   }
   assert.equal(el('route-fields').disabled,true); assert.equal(el('route-read').disabled,false);
   read = el('route-read').onclick();
+  assert.equal(Object.hasOwn(calls.at(-1).args,'revision'),false);
   ctx.sid = 'third-session';
   calls.at(-1).resolve({ok:true,revision,entries:[]}); await read;
   assert.equal(el('route-message').textContent,'');

@@ -19,7 +19,7 @@
     message.textContent = method === 'status' ? 'Membaca konfigurasi rute…' :
       method === 'remove' ? 'Menghapus rute…' : 'Menyimpan rute…';
     try {
-      const data = await rpc('veci.v2.routes', method, {...args, revision:expectedRevision}, session);
+      const data = await rpc('veci.v2.routes', method, method === 'status' ? {} : {...args, revision:expectedRevision}, session);
       if (session !== sid || current !== sequence) return;
       if (data?.ok !== true) throw Error(data?.error || 'Status rute tidak tersedia.');
       if (typeof data.revision !== 'string' || !/^[0-9a-f]{64}$/.test(data.revision) ||
