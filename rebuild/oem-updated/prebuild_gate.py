@@ -768,7 +768,7 @@ SESSION_OPS = {'login': 'SOURCE_COMPLETE', 'logout': 'SOURCE_COMPLETE', 'long_li
 SESSION_SCHEMA = 'oem-memory-session-source-review.v1'
 SESSION_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'scripts/tests/test_oem_session_memory.py', 'scripts/tests/test_oem_session_diagnostic.py', 'scripts/tests/test_oem_password_lock.py', 'scripts/tests/test_oem_cgi_routes.py', 'docs/oem-session-candidate-20261202/full-stage-proof.json', 'docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json'])
 SESSION_FILES.update(('rebuild/oem-updated/frontend/password-dialog-methods.js', 'docs/oem-source-acceptance/password-integration-20261203/stage-delta.json'))
-SESSION_LOGS = {'docs/oem-source-acceptance/session-20261202/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261202/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261202/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261202/cgi_routes.txt': 2}
+SESSION_LOGS = {'docs/oem-source-acceptance/session-20261227/session-final.txt': 4, 'docs/oem-source-acceptance/session-20261227/session_diagnostic.txt': 3, 'docs/oem-source-acceptance/session-20261227/password_lock.txt': 2, 'docs/oem-source-acceptance/session-20261227/cgi_routes.txt': 2}
 SESSION_FILES.update(CURRENT_STAGE_FILES)
 def session_review_valid(op, row, reference, root=None):
     if (op not in SESSION_OPS or row.get("state") != SESSION_OPS[op]
@@ -792,7 +792,7 @@ def session_review_valid(op, row, reference, root=None):
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/app.d4300432.js",
                     "files/www/cgi-bin/webapi"))
-                and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261202/session-final.txt").read_text())
+                and "EXACT_STAGED_SESSION=PASS; GATEWAY_EXACT=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/session-20261227/session-final.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -1011,11 +1011,11 @@ DIAGNOSTIC_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_owner_lte_quota_egress_diagnostics_20261125.py",
 }
 DIAGNOSTIC_LOGS = {
-    "docs/oem-source-acceptance/diagnostics-20261209/adapter.txt":1,
-    "docs/oem-source-acceptance/diagnostics-20261209/gateway.txt":3,
-    "docs/oem-source-acceptance/diagnostics-20261209/staged.txt":1,
-    "docs/oem-source-acceptance/diagnostics-20261209/native-internet.txt":7,
-    "docs/oem-source-acceptance/diagnostics-20261209/ui.txt":6,
+    "docs/oem-source-acceptance/diagnostics-20261227/adapter.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261227/gateway.txt":3,
+    "docs/oem-source-acceptance/diagnostics-20261227/staged.txt":1,
+    "docs/oem-source-acceptance/diagnostics-20261227/native-internet.txt":7,
+    "docs/oem-source-acceptance/diagnostics-20261227/ui.txt":6,
 }
 def diagnostic_review_valid(op, row, reference, root=None):
     if (op not in DIAGNOSTIC_OPS or row.get("state") != DIAGNOSTIC_OPS[op]
