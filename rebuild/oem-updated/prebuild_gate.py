@@ -1343,8 +1343,8 @@ DISK_READ_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 DISK_READ_LOGS = {
-    "docs/oem-source-acceptance/disk-view-20261210/ui.txt":2,
-    "docs/oem-source-acceptance/disk-view-20261210/native.txt":1,
+    "docs/oem-source-acceptance/disk-read-20261227/ui.txt":2,
+    "docs/oem-source-acceptance/disk-read-20261227/native.txt":1,
 }
 def disk_read_review_valid(op,row,reference,root=None):
     if (op not in DISK_READ_OPS or row.get("state")!=DISK_READ_OPS[op]
@@ -1387,8 +1387,8 @@ MESH_READ_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 MESH_READ_LOGS = {
-    "docs/oem-source-acceptance/mesh-view-20261210/ui.txt":2,
-    "docs/oem-source-acceptance/mesh-view-20261210/native.txt":1,
+    "docs/oem-source-acceptance/mesh-read-20261227/ui.txt":2,
+    "docs/oem-source-acceptance/mesh-read-20261227/native.txt":1,
 }
 def mesh_read_review_valid(op,row,reference,root=None):
     if (op not in MESH_READ_OPS or row.get("state")!=MESH_READ_OPS[op]
@@ -1621,11 +1621,11 @@ TUNNEL_INVENTORY_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 TUNNEL_INVENTORY_TESTS = {
-    "docs/oem-source-acceptance/tunnel-inventory-20261211/ui-gateway.txt": (
+    "docs/oem-source-acceptance/tunnel-inventory-20261227/ui-gateway.txt": (
         "test_inventory_ui_executes_get_only_and_clears_on_session_change (test_oem_tunnel_inventory_scope.TunnelStage.test_inventory_ui_executes_get_only_and_clears_on_session_change) ... ok",
         "test_read_only_routes_and_visible_inventory (test_oem_tunnel_inventory_scope.TunnelStage.test_read_only_routes_and_visible_inventory) ... ok",
     ),
-    "docs/oem-source-acceptance/tunnel-inventory-20261211/native.txt": (
+    "docs/oem-source-acceptance/tunnel-inventory-20261227/native.txt": (
         "test_public_profile_inventory_serialization (test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization) ... ok",
     ),
 }
@@ -1679,7 +1679,7 @@ TTL_FILES = {
     'scripts/tests/test_owner_firewall_native_acceptance.py',
 }
 TTL_TESTS = {
-    'docs/oem-source-acceptance/ttl-view-20261210/adapter-native-stage.txt': (
+    'docs/oem-source-acceptance/ttl-20261227/adapter-native-stage.txt': (
         'test_acl_and_ttl (test_oem_firewall_reads.FirewallReads.test_acl_and_ttl) ... ok',
         'test_conflicting_policy_and_foreign_routes_never_mutate (test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate) ... ok',
         'test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok',
@@ -1687,7 +1687,7 @@ TTL_TESTS = {
         'test_authenticated_read_and_confirmed_write_route (test_oem_ttl_gateway.TtlGateway.test_authenticated_read_and_confirmed_write_route) ... ok',
         'test_revision_and_receipt_guards (test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards) ... ok',
     ),
-    'docs/oem-source-acceptance/ttl-view-20261210/native-acl.txt': (
+    'docs/oem-source-acceptance/ttl-20261227/native-acl.txt': (
         'test_acl_scope_and_no_wan_policy_relaxation (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation) ... ok',
     ),
 }
