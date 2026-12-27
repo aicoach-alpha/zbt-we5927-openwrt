@@ -57,7 +57,10 @@
         message.textContent = error.message;
       }
     } finally {
-      if (current === sequence) el('route-read').disabled = false;
+      if (current === sequence) {
+        if (session !== sid) globalThis.VeciRoutes.reset();
+        else el('route-read').disabled = false;
+      }
     }
   }
   el('route-read').onclick = () => request('status');
