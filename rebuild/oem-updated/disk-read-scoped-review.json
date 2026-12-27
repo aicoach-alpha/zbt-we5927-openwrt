@@ -4,7 +4,7 @@
   "operations": [
     "get_disk"
   ],
-  "legacy_sha256": "820c0e5283df27a26686590a357ed618955f1ca367b61ac6e34ee8b5a627ef4e",
+  "legacy_sha256": "dbec94c72b6cdb7f20dbc4901c84361851b7d534b0b06ca46b8a58db2b32aa40",
   "adapters": {
     "read": {
       "layout": [
@@ -630,7 +630,7 @@
   },
   "other_stage_files": {
     "Makefile": "8635211e81d5b3f11bd6a5d40c9e8097e5b81bf155c41d01e368624a1e25e5e1",
-    "development-manifest.json": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
+    "development-manifest.json": "2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d",
     "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
     "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
     "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -715,7 +715,7 @@
     "files/www/assets/js/chunk-f4abe284.0366174d.js": "c226f38a61e18341a7ba802c632ecfd7e19959db023ec54ce425962537fb4fed",
     "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
     "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
-    "files/www/assets/js/home.5db31f8c.js": "0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2",
+    "files/www/assets/js/home.5db31f8c.js": "64e234bc2e8817935fb3c167631b702adf8b8eddd65589247c004b9677bc6ee0",
     "files/www/cgi-bin/oem-maintenance": "c09da6208cd7bb9f8855cb3fcd928a2c9684afdc73c9fc0b209af9478bd94373",
     "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
     "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",

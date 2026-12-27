@@ -12,20 +12,20 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/service_navigation.py": "47679fc3b1fbde3261a0c497f7fd866b13a82924ee1c09cca9868b20719b3270",
     "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
     "scripts/tests/test_oem_network_reads.py": "7348c14d6fbad85bbe0b004f356f153f8dd66de4785f7513d1007e94459b2cb5",
     "scripts/tests/test_oem_tunnel_inventory_scope.py": "4c20ab84231e432fb79fca7b6495b50f40ab9859534a1d7e2f59665034af145c"
   },
   "logs": {
-    "docs/oem-source-acceptance/tunnel-inventory-20261227/native.txt": "d0968ef99e5b3b535eb34ccc07f1ebe1835b701bfc24852a58d1390277369c04",
-    "docs/oem-source-acceptance/tunnel-inventory-20261227/ui-gateway.txt": "57170ef6733f66854f582c9443caf44e1aeafbf5c955c7318346fb07a66dda3f"
+    "docs/oem-source-acceptance/tunnel-inventory-20261228/native.txt": "96a3ff57e5eb441097aec96011340d9bcaad92fc6650f568864febf956b2bb5a",
+    "docs/oem-source-acceptance/tunnel-inventory-20261228/ui-gateway.txt": "51f2ba8ef1202fe76b896df2b5087a215ed24dff3a6cdf7bd732cc36ef821fcb"
   },
-  "source_base_commit": "04357a413cdecd6f8b8caeea8b7f62f7ec7f6365"
+  "source_base_commit": "700263139535a08e001ab5894836f4ba9850424d"
 }

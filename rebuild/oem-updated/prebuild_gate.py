@@ -857,7 +857,7 @@ def wan_read_review_valid(op, row, reference, root=None):
 
 IMEI_SCHEMA = 'oem-masked-identity-source-review.v1'
 IMEI_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-source-acceptance/imei-20261203/stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/imei-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'scripts/tests/test_lte_coldboot_phase.py', 'scripts/tests/test_lte_recovery_guard.py', 'scripts/tests/test_lte_rndis_identity.py', 'scripts/tests/test_oem_imei_guard.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_network_reads.py', 'source/we5927-lte/Makefile', 'source/we5927-lte/files/etc/config/we5927_lte', 'source/we5927-lte/files/usr/sbin/we5927-lte'])
-IMEI_LOGS = {'docs/oem-source-acceptance/imei-20261227/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261227/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261227/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261227/privileged.txt': 1}
+IMEI_LOGS = {'docs/oem-source-acceptance/imei-20261228/lte_rndis_data.txt': 8, 'docs/oem-source-acceptance/imei-20261228/ui.txt': 1, 'docs/oem-source-acceptance/imei-20261228/masked.txt': 1, 'docs/oem-source-acceptance/imei-20261228/privileged.txt': 1}
 IMEI_FILES.update(CURRENT_STAGE_FILES)
 def imei_review_valid(op, row, reference, root=None):
     if op!="get_imei" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=IMEI_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -872,20 +872,21 @@ def imei_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import IMEI, dependencies_valid
         if not dependencies_valid(root,r,reference,IMEI):
             return False
-        for name,count in IMEI_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        from passive_stage_replay import parse_log
+        for name, count in IMEI_LOGS.items():
+            if len(parse_log((root / name).read_text())) != count:
+                return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-2d0b2983.5d159001.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter"))
-                and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261227/ui.txt").read_text())
+                and "MASKED_IDENTITY_UI=PASS; LATE_RESPONSE_REJECTED; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/imei-20261228/ui.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
 SMB_INVENTORY_SCHEMA = 'oem-smb-inventory-source-review.v1'
 SMB_INVENTORY_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/smb-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_smb_staged.py', 'scripts/tests/test_oem_smb_startup.py', 'scripts/tests/test_oem_smb_view.py'])
-SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261227/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261227/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261227/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261227/staged.txt': 1}
+SMB_INVENTORY_LOGS = {'docs/oem-source-acceptance/smb-inventory-20261228/inventory.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261228/startup.txt': 3, 'docs/oem-source-acceptance/smb-inventory-20261228/view.txt': 1, 'docs/oem-source-acceptance/smb-inventory-20261228/staged.txt': 1}
 SMB_INVENTORY_FILES.update(CURRENT_STAGE_FILES)
 def smb_inventory_review_valid(op, row, reference, root=None):
     if op!="get_samba_info" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=SMB_INVENTORY_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -909,7 +910,7 @@ def smb_inventory_review_valid(op, row, reference, root=None):
                     "files/www/oem-tools/tools.js",
                     "files/www/oem-tools/index.html",
                     "files/www/cgi-bin/webapi"))
-                and "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/smb-inventory-20261227/staged.txt").read_text())
+                and "SMB_EXACT_STAGE=PASS; INVENTORY_AND_DISABLE_ONLY=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/smb-inventory-20261228/staged.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
@@ -1343,8 +1344,8 @@ DISK_READ_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 DISK_READ_LOGS = {
-    "docs/oem-source-acceptance/disk-read-20261227/ui.txt":2,
-    "docs/oem-source-acceptance/disk-read-20261227/native.txt":1,
+    "docs/oem-source-acceptance/disk-read-20261228/ui.txt":2,
+    "docs/oem-source-acceptance/disk-read-20261228/native.txt":1,
 }
 def disk_read_review_valid(op,row,reference,root=None):
     if (op not in DISK_READ_OPS or row.get("state")!=DISK_READ_OPS[op]
@@ -1387,8 +1388,8 @@ MESH_READ_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 MESH_READ_LOGS = {
-    "docs/oem-source-acceptance/mesh-read-20261227/ui.txt":2,
-    "docs/oem-source-acceptance/mesh-read-20261227/native.txt":1,
+    "docs/oem-source-acceptance/mesh-read-20261228/ui.txt":2,
+    "docs/oem-source-acceptance/mesh-read-20261228/native.txt":1,
 }
 def mesh_read_review_valid(op,row,reference,root=None):
     if (op not in MESH_READ_OPS or row.get("state")!=MESH_READ_OPS[op]
@@ -1621,11 +1622,11 @@ TUNNEL_INVENTORY_FILES = CURRENT_STAGE_FILES | {
     "scripts/tests/test_oem_module_status.py",
 }
 TUNNEL_INVENTORY_TESTS = {
-    "docs/oem-source-acceptance/tunnel-inventory-20261227/ui-gateway.txt": (
+    "docs/oem-source-acceptance/tunnel-inventory-20261228/ui-gateway.txt": (
         "test_inventory_ui_executes_get_only_and_clears_on_session_change (test_oem_tunnel_inventory_scope.TunnelStage.test_inventory_ui_executes_get_only_and_clears_on_session_change) ... ok",
         "test_read_only_routes_and_visible_inventory (test_oem_tunnel_inventory_scope.TunnelStage.test_read_only_routes_and_visible_inventory) ... ok",
     ),
-    "docs/oem-source-acceptance/tunnel-inventory-20261227/native.txt": (
+    "docs/oem-source-acceptance/tunnel-inventory-20261228/native.txt": (
         "test_public_profile_inventory_serialization (test_oem_tunnel_inventory_scope.NativeInventory.test_public_profile_inventory_serialization) ... ok",
     ),
 }
@@ -1679,7 +1680,7 @@ TTL_FILES = {
     'scripts/tests/test_owner_firewall_native_acceptance.py',
 }
 TTL_TESTS = {
-    'docs/oem-source-acceptance/ttl-20261227/adapter-native-stage.txt': (
+    'docs/oem-source-acceptance/ttl-20261228/adapter-native-stage.txt': (
         'test_acl_and_ttl (test_oem_firewall_reads.FirewallReads.test_acl_and_ttl) ... ok',
         'test_conflicting_policy_and_foreign_routes_never_mutate (test_oem_route_ttl_writes.RoutingWrites.test_conflicting_policy_and_foreign_routes_never_mutate) ... ok',
         'test_route_and_ttl_receipts (test_oem_route_ttl_writes.RoutingWrites.test_route_and_ttl_receipts) ... ok',
@@ -1687,7 +1688,7 @@ TTL_TESTS = {
         'test_authenticated_read_and_confirmed_write_route (test_oem_ttl_gateway.TtlGateway.test_authenticated_read_and_confirmed_write_route) ... ok',
         'test_revision_and_receipt_guards (test_oem_ttl_staged.TtlView.test_revision_and_receipt_guards) ... ok',
     ),
-    'docs/oem-source-acceptance/ttl-20261227/native-acl.txt': (
+    'docs/oem-source-acceptance/ttl-20261228/native-acl.txt': (
         'test_acl_scope_and_no_wan_policy_relaxation (test_owner_firewall_native_acceptance.NativeFirewallAcceptance.test_acl_scope_and_no_wan_policy_relaxation) ... ok',
     ),
 }
