@@ -829,7 +829,7 @@ def survey_review_valid(op, row, reference, root=None):
 
 WAN_READ_SCHEMA = 'oem-wan-read-source-review.v1'
 WAN_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-wan-candidate-20261202/integrated-stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/wan-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_wan_guard.py', 'scripts/tests/test_owner_interfaces_acceptance.py', 'scripts/uat/test-interfaces-host.py'])
-WAN_READ_LOGS = {'docs/source-acceptance/interface_wan_lan.txt': 2, 'docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt': 1, 'docs/oem-source-acceptance/wan-read-20261203/wan-read.txt': 3, 'docs/oem-source-acceptance/wan-read-20261203/pppoe.txt': 1}
+WAN_READ_LOGS = {'docs/oem-source-acceptance/wan-read-20261227/interface_wan_lan.txt': 2, 'docs/oem-source-acceptance/wan-read-20261227/wan_guard.txt': 1, 'docs/oem-source-acceptance/wan-read-20261227/wan-read.txt': 3, 'docs/oem-source-acceptance/wan-read-20261227/pppoe.txt': 1}
 WAN_READ_FILES.update(CURRENT_STAGE_FILES)
 def wan_read_review_valid(op, row, reference, root=None):
     if op!="get_wan_config" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=WAN_READ_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -851,7 +851,7 @@ def wan_read_review_valid(op, row, reference, root=None):
                     "files/www/assets/js/chunk-4f3e33ae.e79f6535.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter"))
-                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt").read_text())
+                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/wan-read-20261227/wan_guard.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
@@ -1567,7 +1567,7 @@ PPPOE_STATUS_FILES=CURRENT_STAGE_FILES|{
     "scripts/tests/test_native_pppoe_provider.py",
     "scripts/tests/test_oem_network_reads.py",
 }
-PPPOE_STATUS_DIR="docs/oem-source-acceptance/pppoe-status-20261210/"
+PPPOE_STATUS_DIR="docs/oem-source-acceptance/pppoe-status-20261227/"
 PPPOE_STATUS_TESTS={
     PPPOE_STATUS_DIR+"status-ui-gateway.txt":(
         "test_status_truth_and_lifecycle (test_oem_pppoe_status_staged.PppoeStatusView.test_status_truth_and_lifecycle) ... ok",

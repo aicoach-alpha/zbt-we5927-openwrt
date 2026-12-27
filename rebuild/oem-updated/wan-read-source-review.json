@@ -22,18 +22,18 @@
     "scripts/tests/test_oem_wan_guard.py": "e51d4a288ccb8b3268e451611d39d99b9136925c2d7c8b147599cd7b8b2b8d46",
     "scripts/tests/test_owner_interfaces_acceptance.py": "cbef49267bae3a09d724d042a4d0b17086ead06e6fd7fb96a039ac696f8ba132",
     "scripts/uat/test-interfaces-host.py": "b96413570af0f8df808554991cb3a11ffbfea001fd111d3cd4b76e4c2005ae42",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "ce55597ec5ea9b90922effe4d9dc4dcfd434e8cb0b36eae6a423fa7d89cb06f3",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a"
   },
   "logs": {
-    "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
-    "docs/oem-source-acceptance/wan-read-20261203/wan_guard.txt": "520b9573a1361224234badc98d7fba347fa2587139f1e011fac92ba25de4841d",
-    "docs/oem-source-acceptance/wan-read-20261203/wan-read.txt": "00d1b9c58d4b4f8a0100c44deae061ddc2bfc1c24044953c96386745aec3cd81",
-    "docs/oem-source-acceptance/wan-read-20261203/pppoe.txt": "5128cea8247d070133789e3414f2084e03ce37f98825c0144b9f26553a3a3286"
+    "docs/oem-source-acceptance/wan-read-20261227/interface_wan_lan.txt": "6f878a6d5787842819442b8e03956d6dab1bc0291299f176c6c99d5036dc1d8b",
+    "docs/oem-source-acceptance/wan-read-20261227/wan_guard.txt": "71cbe0afaceb1d46b1b4b3ba3f6a22879230a476b931d1b5c00de96e0086e939",
+    "docs/oem-source-acceptance/wan-read-20261227/wan-read.txt": "6e2c0f0b2f110a38d842ba496264c776f7023daf2aa4b2bd5aa2edd34c4a5acf",
+    "docs/oem-source-acceptance/wan-read-20261227/pppoe.txt": "8478b7c0b208a4e3abb7ecf6a54ed84a1219b7caca95c720229fc147cf2869f8"
   },
   "scope": "guarded_wan_read_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "1dc44882b72609f03882e0da0794e44a2b9ce794"
+  "current_stage_source_commit": "8395e096b7a443951628509267fa679d3f5721c8"
 }
