@@ -26,6 +26,12 @@ test('route changes require a valid snapshot and only one request can use it', a
   read = el('route-read').onclick();
   assert.equal(el('route-message').textContent,'Membaca konfigurasi rute…');
   calls[1].resolve({ok:true,revision,entries:[]}); await read;
+  for (const name of ['', 'bad-name', 'a'.repeat(25)]) {
+    el('route-form').elements.name.value = name;
+    submit(); assert.equal(calls.length,2);
+    assert.match(el('route-message').textContent,/nama rute/);
+  }
+  el('route-form').elements.name.value = 'wan_2';
   submit(); submit(); await el('route-read').onclick();
   assert.equal(calls.length,3);
   assert.equal(el('route-message').textContent,'Menyimpan rute…');

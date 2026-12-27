@@ -58,6 +58,11 @@
   form.onsubmit = event => {
     event.preventDefault();
     if (fields.disabled || !revision) return;
+    const name = form.elements.name.value.trim();
+    if (!/^[a-zA-Z0-9_]{1,24}$/.test(name)) {
+      message.textContent = 'Gunakan 1–24 huruf Latin, angka, atau garis bawah untuk nama rute.';
+      return;
+    }
     if (window.confirm('Simpan preferensi routing untuk startup berikutnya?')) {
       request('save', Object.fromEntries(keys.map(key => [key, form.elements[key].value.trim()])));
     }
