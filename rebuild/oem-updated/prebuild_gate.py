@@ -1823,6 +1823,29 @@ def cloud_ui_disabled(package):
         return False
     return True
 
+def unsupported_ui_reviewed(package):
+    from client_inventory_review import safe_file
+    from frontend.menu_policy import DISABLED
+    from frontend.legacy_request_audit import PARAM
+
+    try:
+        for name in ("menu_conf.json", "menu_conf1.json"):
+            menu = json.loads(safe_file(package, "files/www/" + name).read_bytes())
+            for group, keys in DISABLED.items():
+                for key in keys:
+                    value = menu[group][key]
+                    if type(value) is not int or value != 0:
+                        return False
+        for asset in (package / "files/www").rglob("*"):
+            if asset.suffix in (".js", ".html"):
+                content = safe_file(package, asset.relative_to(package)).read_text()
+                if DISABLED_SOURCE_OPS.intersection(PARAM.findall(content)):
+                    return False
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    return cloud_ui_disabled(package)
+
+
 def staged_service_controls_present(package, root):
     """Verify the native controls reached from the OEM landing page."""
     from client_inventory_review import safe_file
@@ -1891,6 +1914,9 @@ def main():
                 package_ok=False
             if not package_ok:
                 blocked=sorted(set(blocked)|set(json.loads(manifest_bytes)["operations"]))
+        if (not unsupported_ui_reviewed(a.manifest.parent)
+                and "unsupported_ui_handled" not in missing):
+            missing = sorted([*missing, "unsupported_ui_handled"])
         controls_ok = staged_service_controls_present(a.manifest.parent, Path(__file__).resolve().parents[2])
         if (blocked or not controls_ok) and "required_features_implemented" not in missing:
             missing = sorted([*missing, "required_features_implemented"])
