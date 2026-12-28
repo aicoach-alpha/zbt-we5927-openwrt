@@ -74,6 +74,8 @@ def trust_anchor_digest(rom):
     anchor = root / TRUST_ANCHOR
     if anchor.resolve() != anchor or not anchor.is_file():
         raise ValueError("missing or redirected ROM trust anchor")
+    if anchor.stat().st_mode & 0o022:
+        raise ValueError("group- or world-writable ROM trust anchor")
     digest = fingerprint(anchor)
     if digest != TRUST_ANCHOR_SHA256:
         raise ValueError("unexpected ROM trust anchor")
@@ -89,6 +91,8 @@ def shared_checker_hashes(rom):
         checker = root / rel
         if checker.resolve() != checker or not checker.is_file() or not checker.stat().st_mode & 0o111:
             raise ValueError(f"missing, redirected or non-executable ROM checker: {rel}")
+        if checker.stat().st_mode & 0o022:
+            raise ValueError(f"group- or world-writable ROM checker: {rel}")
         digest = fingerprint(checker)
         if digest != pins["rebuild/veci-v2/packages/veci-v2-runtime/" + name]:
             raise ValueError(f"ROM checker differs from pinned shared backend: {rel}")
