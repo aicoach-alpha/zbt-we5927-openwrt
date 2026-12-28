@@ -1,0 +1,49 @@
+{
+  "schema": "oem-integrated-maintenance-source.v1",
+  "source_sha256": {
+    "rebuild/oem-updated/backend/release-maintenance.sh": "c09da6208cd7bb9f8855cb3fcd928a2c9684afdc73c9fc0b209af9478bd94373",
+    "rebuild/oem-updated/backend/verify-only.sh": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
+    "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
+    "rebuild/oem-updated/frontend/release-maintenance.js": "c9aaa6f874d85923dae83f2d06df50f1b04b4790d35d1fcdfc777c6222221a38",
+    "rebuild/oem-updated/frontend/tools.js": "354863aa17e64c952f379af72ab544d7b3210ef37614a6e507b207bc470e43c9",
+    "rebuild/oem-updated/stage-modules/shared-package.part": "2101748bf2056bdad734c7d189302f119ee02737fef6cf9f9227fe2581369d4c",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b9285bcc99e083d34c7adf88f82d22396f03a81c8175017b0c4a10997efabe04",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-verify-image": "4c674c92aba523f35af0501315fb7e817a0039c0b0bc30305525736732bff19d",
+    "rebuild/veci-v2/packages/veci-v2-runtime/veci2-update-policy": "90eb2f545a7c2377e48365bb5bfe046b1eb104476d4d49e08f53598136f1218e",
+    "rebuild/veci-v2/packages/veci-v2-ui/files/www/cgi-bin/veci2-verify": "3a92132f45f909a219b24678db6b704a25bf699a83c6558396dc0645c8883dfb",
+    "rebuild/veci-v2/trust/1d8759d36251c36c": "ac67651a0f3a55449aea44b76040329d95374e570c0690490d8ce94f2c61d220",
+    "scripts/tests/test_oem_release_maintenance.py": "a237440b0e195ace7a1b049cf7c74ed24ed79e9d4ec92156cf0c82e167986176",
+    "scripts/tests/test_oem_release_maintenance_ui.py": "ca27d2f0ff4c8a3a2a2d12a7b26985bb044758afda719b376a17d2ead00dd8df",
+    "scripts/tests/test_oem_release_maintenance_crypto.py": "36e0c9292649868321b3fed6c051339d2661ceef47e1763602f6aad457586efb",
+    "scripts/tests/test_oem_signed_upload.py": "7abf9d0d2bf9ed564a6fbc1c9789ab9beee44fae345c1c1b1673001d938d875a",
+    "scripts/tests/test_veci_upgrade_receipt.py": "8209c5e84d45313f08c0058e2722a8eae6504cffff265b53d0e2795588ccb9e1",
+    "scripts/tests/test_oem_module_status.py": "9651f41e099703d03abac35135da709a0a3c0af0792ba6801d5b2b5320c67dfd",
+    "scripts/ci/run-oem-release-maintenance.py": "45fd22bec720dda816e8808bca99dc60c583da76bd2a3fce6d5352311a1ea9ce",
+    "scripts/ci/provision-host-firmware-crypto.sh": "590808204b000c7046db060f0df8f0370bd9ddd80f033281ca81dd45377ef743",
+    ".github/workflows/oem-release-maintenance-crypto.yml": "fa8407a3e824b39418727640973886fee7dfa5bb4d9559ed92386d216e5e3559",
+    ".github/workflows/oem-release-maintenance-execution.yml": "4bdd1cd593fa6f78a7e8cdd95eebbbafc3ef8ab1cb9788ff9e7d31cd2166252e",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261216/prior-exact-stage.json": "9f91e9c92bdcce100d230a04335812246c98b9c945524fa4908c310089e5cc24"
+  },
+  "evidence_sha256": {
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/report.json": "a052131b2c04253bab2c708e49abd65d1d4a70a4c1d4a23dc95dc314a1d6e1ee",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/ci.json": "174887aa2b83f6a22fdf8254954b25c30484cc4f5c66b7beadfa83816643e39e",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/tests.txt": "40e6db20857867c39ffc672514af7843c69a6c738e879d787901558949948711",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/exact-stage-proposal.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/real-crypto/source-commits.txt": "9d0286bcc211677b59404c89f5def6ba380797e23c5e17ec07ba7eb79803006c",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/real-crypto/report.json": "5ab3e5f04bdee2ba35ea3feacafffcca6754152b9df170642285d02c748b8d72",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/real-crypto/ci.json": "ddc7c6db2edee8b77ff408fc16ebeaa5f97e566e3014d9e2bdd05b4106364226",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/real-crypto/tests.txt": "d81c7fa7c137d3f0991790b5a8b1fa3f6b029dcd000adb11fd8de587ae96438b",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/real-crypto/host-tools-sha256.txt": "d9ceec95e3ceabf0300682cb213f0e878872ec2ff6a43ee4f2d92f56494a047f",
+    "docs/oem-source-acceptance/release-maintenance-20261216/integrated-20261228/stage.txt": "0120213f91fdcdf69f425deba9e0de0416150b1e273f7f6475061ee76fc26e8b"
+  },
+  "operations": [
+    "online_upgrade_apply",
+    "reset",
+    "sysupgrade_execute"
+  ],
+  "flash_allowed": false,
+  "hardware_uat": "not_run",
+  "browser_uat": "not_run"
+}
