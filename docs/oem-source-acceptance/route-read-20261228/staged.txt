@@ -1,0 +1,9 @@
+test_staged_read_matches_native_inventory_contract (test_oem_route_staged_read.RouteStagedRead.test_staged_read_matches_native_inventory_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.228s
+
+OK
+STAGED_MANIFEST_SHA256=2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d
+STAGED_INVENTORY_SHA256=270188058aaaaeb6d241585d905c124d728310b3baae661854f29f1a6d4159ef
+EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN

@@ -325,9 +325,9 @@ def mandatory_read_review_valid(op, row, reference, root=None):
 OPTIONAL_OPS = {'get_ddns': 'SOURCE_COMPLETE', 'get_ddns_stat': 'SOURCE_COMPLETE', 'get_ddns_log': 'SOURCE_COMPLETE', 'get_qos': 'SOURCE_COMPLETE', 'get_qos_status': 'SOURCE_COMPLETE', 'get_openvpn_msg': 'SOURCE_COMPLETE'}
 OPTIONAL_SCHEMA = "oem-optional-source-review.v1"
 OPTIONAL_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/service_navigation.py', 'scripts/tests/test_oem_optional_view.py', 'scripts/tests/test_oem_optional_reads.py', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_module_status.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_owner_addon_profiles_source.py', 'scripts/tests/test_oem_service_navigation.py', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin'])
-OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261227/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261227/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261227/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261227/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261227/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261227/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261227/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261227/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261227/navigation.txt': 1}
+OPTIONAL_LOGS = {'docs/oem-source-acceptance/optional-20261228/optional.txt': 3, 'docs/oem-source-acceptance/optional-20261228/ddns.txt': 1, 'docs/oem-source-acceptance/optional-20261228/sqm.txt': 1, 'docs/oem-source-acceptance/optional-20261228/openvpn.txt': 1, 'docs/oem-source-acceptance/optional-20261228/ddns-log.txt': 2, 'docs/oem-source-acceptance/optional-20261228/native-addon.txt': 2, 'docs/oem-source-acceptance/optional-20261228/writes.txt': 1, 'docs/oem-source-acceptance/optional-20261228/addon.txt': 2, 'docs/oem-source-acceptance/optional-20261228/navigation.txt': 1}
 OPTIONAL_FILES.update({CURRENT_STAGE, "rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py", "scripts/tests/test_oem_optional_controls_staged.py"})
-OPTIONAL_LOGS["docs/oem-source-acceptance/optional-controls-20261227/staged.txt"] = 1
+OPTIONAL_LOGS["docs/oem-source-acceptance/optional-20261228/staged.txt"] = 1
 
 def optional_review_valid(op, row, reference, root=None):
     if (op not in OPTIONAL_OPS or row.get("state") != OPTIONAL_OPS[op]
@@ -346,9 +346,9 @@ def optional_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import OPTIONAL_READ, dependencies_valid
         if not dependencies_valid(root,r,reference,OPTIONAL_READ):
             return False
-        if not staged_logs_match(root, OPTIONAL_LOGS, "docs/oem-source-acceptance/optional-controls-20261227/staged.txt", r):
+        if not staged_logs_match(root, OPTIONAL_LOGS, "docs/oem-source-acceptance/optional-20261228/staged.txt", r):
             return False
-        log=(root/"docs/oem-source-acceptance/optional-20261227/optional.txt").read_text()
+        log=(root/"docs/oem-source-acceptance/optional-20261228/optional.txt").read_text()
         return "EXACT_OPTIONAL_COMPONENTS=3/3; BROWSER_UAT=NOT_RUN" in log and "STAGED_OPTIONAL_VIEWS=3/3; NATIVE_TARGETS=2/2; BROWSER_UAT=NOT_RUN" in log
     except (OSError, ValueError, KeyError, TypeError):
         return False
@@ -508,7 +508,7 @@ def dhcp_reservation_review_valid(op, row, reference, root=None):
 ROUTE_READ_OPS = {'get_static_route': 'SOURCE_COMPLETE'}
 ROUTE_READ_SCHEMA = 'oem-route-read-source-review.v1'
 ROUTE_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/route-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js', 'scripts/tests/test_oem_policy_reads.py', 'scripts/tests/test_oem_route_staged_read.py', 'scripts/tests/test_owner_routes_acceptance.py', 'scripts/uat/test-routes-host.py'])
-ROUTE_READ_LOGS = {'docs/oem-source-acceptance/route-read-20261227/staged.txt': 1, 'docs/oem-source-acceptance/route-read-20261227/adapter.txt': 1, 'docs/oem-source-acceptance/routes-native-20261227/static_routes_policy.txt': 2}
+ROUTE_READ_LOGS = {'docs/oem-source-acceptance/route-read-20261228/staged.txt': 1, 'docs/oem-source-acceptance/route-read-20261228/adapter.txt': 1, 'docs/oem-source-acceptance/route-read-20261228/static_routes_policy.txt': 2}
 ROUTE_READ_FILES.update(CURRENT_STAGE_FILES)
 ROUTE_READ_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def route_read_review_valid(op, row, reference, root=None):
@@ -530,10 +530,10 @@ def route_read_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import ROUTE_READ, dependencies_valid
         if not dependencies_valid(root,r,reference,ROUTE_READ):
             return False
-        if not staged_logs_match(root, ROUTE_READ_LOGS, "docs/oem-source-acceptance/route-read-20261227/staged.txt", r):
+        if not staged_logs_match(root, ROUTE_READ_LOGS, "docs/oem-source-acceptance/route-read-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-f4abe284.0366174d.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter'))
-                and 'EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-read-20261227/staged.txt').read_text())
+                and 'EXACT_ROUTE_READ_COMPONENT=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-read-20261228/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -606,7 +606,7 @@ def maintenance_review_valid(op, row, reference, root=None):
 ROUTE_WRITE_OPS = {'set_static_route': 'SOURCE_COMPLETE'}
 ROUTE_WRITE_SCHEMA = 'oem-route-write-source-review.v1'
 ROUTE_WRITE_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/route-view.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-routes-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/routes.js', 'scripts/tests/test_oem_policy_reads.py', 'scripts/tests/test_oem_route_staged_read.py', 'scripts/tests/test_oem_route_staged_write.py', 'scripts/tests/test_oem_route_ttl_writes.py', 'scripts/tests/test_oem_route_view.py', 'scripts/tests/test_owner_routes_acceptance.py', 'scripts/uat/test-routes-host.py'])
-ROUTE_WRITE_LOGS = {'docs/oem-source-acceptance/routes-native-20261227/static_routes_policy.txt': 2, 'docs/oem-source-acceptance/route-write-20261227/staged.txt': 1, 'docs/oem-source-acceptance/route-write-20261227/route-adapter.txt': 2, 'docs/oem-source-acceptance/route-write-20261227/route-ui.txt': 1}
+ROUTE_WRITE_LOGS = {'docs/oem-source-acceptance/route-write-20261228/static_routes_policy.txt': 2, 'docs/oem-source-acceptance/route-write-20261228/staged.txt': 1, 'docs/oem-source-acceptance/route-write-20261228/route-adapter.txt': 2, 'docs/oem-source-acceptance/route-write-20261228/route-ui.txt': 1}
 ROUTE_WRITE_FILES.update(CURRENT_STAGE_FILES)
 ROUTE_WRITE_FILES.add("rebuild/oem-updated/stage_inventory_digest.py")
 def route_write_review_valid(op, row, reference, root=None):
@@ -628,10 +628,10 @@ def route_write_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import ROUTE_WRITE, dependencies_valid
         if not dependencies_valid(root,r,reference,ROUTE_WRITE):
             return False
-        if not staged_logs_match(root, ROUTE_WRITE_LOGS, "docs/oem-source-acceptance/route-write-20261227/staged.txt", r):
+        if not staged_logs_match(root, ROUTE_WRITE_LOGS, "docs/oem-source-acceptance/route-write-20261228/staged.txt", r):
             return False
         return (current_stage_valid(root,r,reference,('files/www/assets/js/chunk-f4abe284.0366174d.js', 'files/www/cgi-bin/webapi', 'files/usr/libexec/oem-updated/read-only-adapter', 'files/usr/libexec/oem-updated/write-adapter'))
-                and 'EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-write-20261227/staged.txt').read_text())
+                and 'EXACT_ROUTE_WRITE_COMPONENT=PASS; BROWSER_UAT=NOT_RUN' in (root/'docs/oem-source-acceptance/route-write-20261228/staged.txt').read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
