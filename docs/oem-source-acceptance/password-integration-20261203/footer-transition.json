@@ -4,14 +4,14 @@
   "staged_app_sha256": "4309d47b47dd522ad39a0855b11784aaad889f440d8f84354c7c737363f34e4a",
   "reversed_app_sha256": "a5e970b904e62105551029911d8e8ca0a944bdf3c4739977eb60751e3f4e041b",
   "acl_sha256": "267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278",
-  "stage_sha256": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+  "stage_sha256": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
   "replacements": [
     "footer-timezone-payload",
     "footer-clock"
   ],
   "source_sha256": {
     "rebuild/oem-updated/frontend/footer-clock.js": "f292f12bdbb13e1ad4cb73a2c68cecc65470cd6ded8687750ae92c4b3aebf009",
-    "rebuild/oem-updated/password_stage_transition.py": "926601933da4d454062835a7180ad6de88c748ff1a154eb3366feffde37cc0ca",
+    "rebuild/oem-updated/password_stage_transition.py": "324ea5dc967c27c6e775737f0bf327affaae02fbd99a579d29d1606a77428da3",
     "scripts/tests/test_oem_password_stage_transition.py": "6ba194893d19f71dae3dbde0f6c8a97de06178f6e71d39f2cbefa12dd54c817a"
   },
   "historical_https_reused": true,

@@ -17,20 +17,20 @@ def integrated_acl_valid(root,stage,delta):
     """Check the actual successful current-stage test; historical ACL remains pinned."""
     from passive_stage_replay import parse_log
     from client_inventory_review import safe_file
-    base=DIR+"integrated-20261227/"
+    base=DIR+"integrated-20261228/"
     p=safe_file(root,base+"binding.json")
-    if sha(p)!="32f320e743d385f23a4eb753d45b747c3e73d4434709aa6eaab5cf3f6893d523":return False
+    if sha(p)!="2d5fc7925274364a1880df4fa3bae09f485369aa8389347f0364c325c71e6fdf":return False
     b=json.loads(p.read_text())
     if b["schema"]!="oem-password-integrated-stage.v1" or b["historical_https_reused"] is not True or b["fresh_https_run"] is not False or b["flash_allowed"] is not False:return False
     if any(sha(safe_file(root,n))!=h for n,h in b["source_sha256"].items()):return False
     if any(sha(safe_file(root,base+n))!=h for n,h in b["logs"].items()):return False
     r=json.loads(safe_file(root,base+"report.json").read_text());c=json.loads(safe_file(root,base+"ci.json").read_text())
     v=r["components"]["password"];log=safe_file(root,base+"password.txt").read_text()
-    if c["databaseId"]!=52073768426 or c["headSha"]!=r["source"]["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return False
+    if c["databaseId"]!=52254607884 or c["headSha"]!=r["source"]["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return False
     if not any(j["name"]=="component (password)" and j["conclusion"]=="success" and any(s["name"]=="Verify current exact component contracts" and s["conclusion"]=="success" for s in j["steps"]) for j in c["jobs"]):return False
     return (r["stage"]==stage and r["flash_allowed"] is False and r["hardware_uat"]=="not_run"
             and v["passed"] is True and v["exit_code"]==0 and v["log_sha256"]==b["logs"]["password.txt"]
-            and parse_log(log)==v["ids"] and len(v["ids"])==3
+            and parse_log(log)==v["ids"] and v["ids"]==['test_oem_password_lock.PasswordLock.test_native_dialog', 'test_oem_password_lock.PasswordLock.test_original_vendor_password_form_replaced', 'test_oem_password_integrated_stage.PasswordIntegratedStage.test_exact_app_and_additive_reset_acl']
             and "EXACT_PASSWORD_APP_AND_REVERSED_ACL=PASS; HISTORICAL_HTTPS=REUSED; FRESH_HTTPS=NOT_RUN" in log.splitlines()
             and delta["changed"][ACL]["after"]=="267e274654a3e6935bf626a5d5149997e1df2307e45bf3f4285ba77d75d23278")
 
