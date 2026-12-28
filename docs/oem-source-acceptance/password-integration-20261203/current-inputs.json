@@ -1,7 +1,7 @@
 {
   "schema": "oem-password-current-stage.v1",
   "source_sha256": {
-    ".github/workflows/oem-updated-lab-image.yml": "ce57fa4ae132125e2adad4c9ea749b981ebbbfeca0edc4d86cd64be413775522",
+    ".github/workflows/oem-updated-lab-image.yml": "d6a03278a5004e2b344ddd97f499d2907888161ccaecf6ce37f8754a3f3e46fa",
     "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "docs/oem-source-acceptance/password-integration-20261203/current-dialog.txt": "8f67b03bb113b5376e5eb66a0efd03f07f3deea9d9b4622de72ab8e8bd9622bf",
     "docs/oem-source-acceptance/password-integration-20261203/dialog.txt": "1f8fd3e98d41d9ea2621b6bbbfd34e8a4ce504b6edda6b25afdc0c85dfb3fcd7",

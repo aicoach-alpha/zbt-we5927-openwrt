@@ -160,8 +160,8 @@ jobs:
           assert 96<=used<=len(b)-off, "invalid SquashFS bytes_used"
           subprocess.run(["unsquashfs","-no-progress","-offset",str(off),
                           "-d",sys.argv[2],str(p),"www","bin","lib","usr/lib","usr/bin","usr/libexec","usr/sbin/we5927-lte",
-                          "etc/uci-defaults","etc/oem-updated-release.json",
-                          "usr/share/rpcd/acl.d","etc/opkg/keys/1d8759d36251c36c"],check=True)
+                          "etc",
+                          "usr/share/rpcd/acl.d"],check=True)
           print("IMAGE_BYTES",len(b),"SHA256",hashlib.sha256(b).hexdigest(),"NOMINAL_OVERLAY_RESERVE",reserve)
           PY
           "$root/staging_dir/host/bin/fwtool" -q -i "$RUNNER_TEMP/OEM_FW_METADATA.json" "$img"

@@ -973,6 +973,13 @@ def password_review_valid(op, row, reference, root=None):
         # Keep the historical native HTTPS proof bound to the exact provider,
         # frontend and original workflow, rather than fabricating a new TLS run.
         code = (root/workflow).read_bytes()
+        # Only the audited extraction arguments changed. Reconstruct the exact
+        # historical workflow before checking its existing HTTPS evidence.
+        current_extract = b'                          "etc",\n                          "usr/share/rpcd/acl.d"],check=True)\n'
+        prior_extract = b'                          "etc/uci-defaults","etc/oem-updated-release.json",\n                          "usr/share/rpcd/acl.d","etc/opkg/keys/1d8759d36251c36c"],check=True)\n'
+        if code.count(current_extract) != 1:
+            return False
+        code = code.replace(current_extract, prior_extract)
         radio_additions = (
             b'          python3 rebuild/veci-v2/ci/check-mt7603-rom.py "$GITHUB_WORKSPACE" "$root" "$root/build_dir/target-mipsel_24kc_musl/root-ramips" "$rom" "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json"\n',
             b'          install -m 0644 "$RUNNER_TEMP/MT7603_ROM_PROVENANCE.json" "$out/MT7603_ROM_PROVENANCE.json"\n',

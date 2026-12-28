@@ -97,6 +97,11 @@ def shared_checker_hashes(rom):
 
 
 def inspect(staged, rom):
+    # The LAB workflow extracts the entire etc directory from the built image.
+    for operation in ("upgrade", "reset"):
+        marker = rom / "etc" / f"oem-maintenance-{operation}-approved"
+        if marker.exists() or marker.is_symlink():
+            raise ValueError(f"maintenance approval present in LAB ROM: {marker.name}")
     required = {
         "www/cgi-bin/webapi", "usr/libexec/oem-updated/read-only-adapter",
         "etc/uci-defaults/97-oem-updated-https", "www/index.html",
