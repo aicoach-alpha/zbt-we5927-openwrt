@@ -80,17 +80,20 @@ def trust_anchor_digest(rom):
     return digest
 
 
-def restore_guard_digest(rom):
+def shared_checker_hashes(rom):
     root = rom.resolve()
-    guard = root / "usr/libexec/veci2-restore-check"
-    if guard.resolve() != guard or not guard.is_file() or not guard.stat().st_mode & 0o111:
-        raise ValueError("missing, redirected or non-executable ROM restore checker")
-    source = "rebuild/veci-v2/packages/veci-v2-runtime/veci2-restore-check"
-    pins = json.loads(Path(__file__).with_name("shared-backend.json").read_text())
-    digest = fingerprint(guard)
-    if digest != pins["files"][source]:
-        raise ValueError("ROM restore checker differs from pinned shared backend")
-    return digest
+    pins = json.loads(Path(__file__).with_name("shared-backend.json").read_text())["files"]
+    hashes = {}
+    for name in ("veci2-restore-check", "veci2-verify-image"):
+        rel = "usr/libexec/" + name
+        checker = root / rel
+        if checker.resolve() != checker or not checker.is_file() or not checker.stat().st_mode & 0o111:
+            raise ValueError(f"missing, redirected or non-executable ROM checker: {rel}")
+        digest = fingerprint(checker)
+        if digest != pins["rebuild/veci-v2/packages/veci-v2-runtime/" + name]:
+            raise ValueError(f"ROM checker differs from pinned shared backend: {rel}")
+        hashes[rel] = digest
+    return hashes
 
 
 def inspect(staged, rom):
@@ -122,7 +125,7 @@ def inspect(staged, rom):
         if source.stat().st_mode & 0o111 and not target.stat().st_mode & 0o111:
             raise ValueError(f"ROM executable permission missing: {rel}")
         hashes[rel.as_posix()] = digest
-    hashes["usr/libexec/veci2-restore-check"] = restore_guard_digest(rom)
+    hashes.update(shared_checker_hashes(rom))
     hashes[TRUST_ANCHOR] = trust_anchor_digest(rom)
     return hashes
 
