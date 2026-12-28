@@ -13,6 +13,14 @@ OPS=frozenset(("online_upgrade_apply","reset","sysupgrade_execute"))
 MARKERS=("REAL_RELEASE_MANUAL_OTA_CRYPTO=PASS; TAMPER_REJECTED=PASS; INSTALLER=MOCK_ONLY; FLASH=NOT_RUN",
          "REAL_SIGNED_UPLOAD_CRYPTO=PASS; COMMIT=f62bed7b8cfa51cfb95ad37f9bfb7db7b02779cd; SYSUPGRADE_T=MOCK_ONLY; INSTALL_TICKET=ABSENT")
 CRYPTO_IDS=["test_oem_release_maintenance_crypto.ReleaseMaintenanceCrypto.test_signed_manual_and_ota_with_mock_installer","test_oem_signed_upload.OemUpload.test_positive_verify_only_and_denials"]
+def completed_step(run, job_name, step_name):
+    jobs = [job for job in run["jobs"] if job["name"] == job_name]
+    if len(jobs) != 1 or jobs[0]["status"] != "completed" or jobs[0]["conclusion"] != "success":
+        return False
+    steps = [step for step in jobs[0]["steps"] if step["name"] == step_name]
+    return len(steps) == 1 and steps[0]["status"] == "completed" and steps[0]["conclusion"] == "success"
+
+
 def evidence_valid(root,stage):
     try:
         root=Path(root)
@@ -29,9 +37,13 @@ def evidence_valid(root,stage):
         report=read(DIR+"report.json");ci=read(DIR+"ci.json")
         if report["stage"]!=stage or report["exit_code"]!=0 or report["passed"] is not True or report["flash_allowed"] is not False or report["release_approval_files_present"] is not False:return False
         if ci["databaseId"]!=52323986269 or ci["headSha"]!=report["source"]["commit"] or ci["status"]!="completed" or ci["conclusion"]!="success":return False
+        if not completed_step(ci, "release-maintenance", "Verify staged release maintenance and mocked execution"):return False
+        if sha(safe_file(root,DIR+"tests.txt"))!=report["log_sha256"] or report["hardware_uat"]!="not_run":return False
         if len(report["ids"])!=10 or parse_log(safe_file(root,DIR+"tests.txt").read_text())!=report["ids"]:return False
         c=read(DIR+"real-crypto/ci.json");p=read(DIR+"real-crypto/report.json")
         if c["databaseId"]!=52323994362 or c["headSha"]!=report["source"]["commit"] or c["headSha"]!=p["source_commit"] or c["conclusion"]!="success" or c["status"]!="completed":return False
+        if not completed_step(c, "real-crypto", "Verify real signature through both release paths and verify-only"):return False
+        if p["source_tree"]!=report["source"]["tree"]:return False
         if p["fixture_sha256"]!="c50f0be70418c9519f4800be6bddd59e70e84c86e60b401b45f48a8d2dda926b" or p["real_crypto"] is not True or p["installer"]!="mock_only" or p["hardware_uat"]!="not_run" or p["flash_allowed"] is not False:return False
         if any(sha(safe_file(root,DIR+"real-crypto/"+n))!=h for n,h in p["logs"].items()):return False
         raw=safe_file(root,DIR+"real-crypto/tests.txt").read_text()
