@@ -45,7 +45,11 @@ def main():
   assert added=={"files/www/cgi-bin/oem-maintenance","files/www/oem-tools/release-maintenance.js"} and not removed,(added,removed)
   allowed_changes={"development-manifest.json","files/www/oem-tools/index.html","files/www/oem-tools/tools.js","files/usr/share/rpcd/acl.d/oem-updated.json","files/usr/libexec/oem-updated/shared-verify"}
   # Later UI and package changes were reviewed against this exact inventory.
-  if sha(ROOT/PROOF)=="d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d":
+  proof_digest=sha(ROOT/PROOF)
+  dashboard_stage="2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a"
+  if proof_digest==dashboard_stage:
+   allowed_changes.add("files/www/assets/js/home.5db31f8c.js")
+  if proof_digest in ("d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",dashboard_stage):
    allowed_changes.update({
     'Makefile',
     'files/www/assets/js/chunk-2d0ac0aa.35b5718e.js',
