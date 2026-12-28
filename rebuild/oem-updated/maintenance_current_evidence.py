@@ -55,8 +55,8 @@ def closure(root,old,new):
         and all(sha(root/p)==h for p,h in new["source_sha256"].items())
         and old["logs"][REAL_LOG]==new["logs"][REAL_LOG]==REAL_HASH
         and sha(root/REAL_LOG)==REAL_HASH)
-INTEGRATED = "docs/oem-source-acceptance/maintenance-integrated-20261227/receipt.json"
-INTEGRATED_SHA = "2c4243cd8c9a33c6c74e285db06d663cfdce7f407f2c8087eab88455add2c2b4"
+INTEGRATED = "docs/oem-source-acceptance/maintenance-integrated-20261228/receipt.json"
+INTEGRATED_SHA = "a0be0eb6516b69cc7d8c06cba7a820e5b567eda02aeebde55d227f19d7623e72"
 
 def integrated_valid(root, receipt, stage):
     from client_inventory_review import safe_file
@@ -74,7 +74,7 @@ def integrated_valid(root, receipt, stage):
         return False
     if any(sha(safe_file(root,n)) != h for n,h in pins.items()):
         return False
-    for name, run_id in (("renew",52086537443),("crypto",52086540988)):
+    for name, run_id in (("renew",52238017589),("crypto",52238021840)):
         run = proof["runs"][name]
         if run["databaseId"] != run_id or run["headSha"] != proof["source"]["commit"] or run["conclusion"] != "success" or run["status"] != "completed":
             return False
