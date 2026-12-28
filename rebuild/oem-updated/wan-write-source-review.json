@@ -11,7 +11,7 @@
   "flash_allowed": false,
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
@@ -21,7 +21,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/interface-status-methods.js": "1c1faed4b143b7e9e94b2e8d3b0dbc9cffc3a23ded34e5cfc49926f7e8599db4",
     "rebuild/oem-updated/frontend/wan-read-method.js": "cfee783f41ef72e04320975fa219eb129cb6dfe5b0e9b67cb47cc13ba136d2bc",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "80ac0fd16c0c55f623f3d56aa939a2b76a0d741cb0f1b908ec5c25dde49a0628",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
@@ -39,11 +39,11 @@
   "logs": {
     "docs/oem-source-acceptance/wan-write-20261210/ci-wan-excerpt.txt": "94753c6f8664614e5ab21d2331b5f48a7c85693f7c0750f1487cc728ec8e60eb",
     "docs/oem-source-acceptance/wan-write-20261210/run.json": "5f3f8e1b22081cdcecebf7f10ffcbfbe1826f03da0ef85659d6b3f4cfd6d1e21",
-    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "9487da5663529092522a1ca3d399698cb83e238b73f048563a914d35555f8962"
+    "docs/oem-source-acceptance/wan-write-20261210/staged.txt": "7e7f42630a9b019d351d6e63ba6debc6aea632f22203ed3707cc6748cea54f1b"
   },
-  "source_base_commit": "fb625a700f02ea4e9d58f0374239fd7ef041b96f",
+  "source_base_commit": "a00fc21c4f6ceca5844a0a8aedf8041f39bb0f3b",
   "native_ci_review": {
     "path": "docs/oem-source-acceptance/strict-network-ci/wan-write.json",
-    "sha256": "092e36146af5e103eae7517c75f7ab079a4852244bf6d12d21c3f7a30b6701f8"
+    "sha256": "1e3caaf6186361f21cbbfba71eac7be92ec0362a34e01396f0caf688e8b72100"
   }
 }

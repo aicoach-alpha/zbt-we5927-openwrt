@@ -2,13 +2,13 @@
   "schema": "oem-strict-network-ci.v1",
   "scope": "wan-write",
   "source": {
-    "commit": "fb625a700f02ea4e9d58f0374239fd7ef041b96f",
-    "tree": "9da210d4efa8ec45a870e584a4892bd551c43595",
+    "commit": "a00fc21c4f6ceca5844a0a8aedf8041f39bb0f3b",
+    "tree": "8d5a4776a30a49af81a2af207bb3757b209b4a63",
     "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
   },
   "source_sha256": {
     ".github/workflows/veci-v2-rebuild-source.yml": "ae6f187788d57f81fb648b31683748b5441bc1acc34b4027bcbaba448b2ce493",
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-wan-candidate-20261202/integrated-stage-proof.json": "81258ea3dd46fe43f5b9b74c37798915e7cd4ec1de886b69e0fc26b4d17150ab",
     "docs/source-acceptance/interface_wan_lan.txt": "f26a1472ef5c8605d26482cfb3ef88813e9f25e2ebad27e9b724828421c89fc8",
@@ -18,7 +18,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/interface-status-methods.js": "1c1faed4b143b7e9e94b2e8d3b0dbc9cffc3a23ded34e5cfc49926f7e8599db4",
     "rebuild/oem-updated/frontend/wan-read-method.js": "cfee783f41ef72e04320975fa219eb129cb6dfe5b0e9b67cb47cc13ba136d2bc",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "rebuild/veci-v2/contracts/owner-final-source-evidence.json": "80ac0fd16c0c55f623f3d56aa939a2b76a0d741cb0f1b908ec5c25dde49a0628",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces": "edb6a4fda2ad561b02cb1b25c91193dca9f7142adaa8e92d62bb8f8f2c36d5ed",
@@ -35,15 +35,15 @@
   },
   "run": {
     "conclusion": "success",
-    "databaseId": 51980908334,
-    "headSha": "fb625a700f02ea4e9d58f0374239fd7ef041b96f",
+    "databaseId": 52312885829,
+    "headSha": "a00fc21c4f6ceca5844a0a8aedf8041f39bb0f3b",
     "jobs": [
       {
-        "completedAt": "2026-12-26T17:14:57Z",
+        "completedAt": "2026-12-28T14:16:37Z",
         "conclusion": "success",
-        "databaseId": 160716913368,
-        "name": "passive-renewal",
-        "startedAt": "2026-12-26T17:14:08Z",
+        "databaseId": 161787663689,
+        "name": "maintenance (4)",
+        "startedAt": "2026-12-28T14:14:50Z",
         "status": "completed",
         "steps": [
           {
@@ -60,79 +60,58 @@
           },
           {
             "conclusion": "success",
-            "name": "Validate only renewal infrastructure",
+            "name": "Prepare pinned native host tools and exact public reference",
             "number": 3,
             "status": "completed"
           },
           {
             "conclusion": "success",
-            "name": "Prepare pinned host-only tools and public stock reference",
+            "name": "Renew only exact registered scopes in this shard",
             "number": 4,
             "status": "completed"
           },
           {
             "conclusion": "success",
-            "name": "Revalidate only pending registered passive scope batches",
+            "name": "Retain exact raw evidence only",
             "number": 5,
-            "status": "completed"
-          },
-          {
-            "conclusion": "skipped",
-            "name": "Verify exact client inventory read integration",
-            "number": 6,
-            "status": "completed"
-          },
-          {
-            "conclusion": "success",
-            "name": "Retain raw test evidence only, never vendor or staged assets",
-            "number": 7,
             "status": "completed"
           },
           {
             "conclusion": "success",
             "name": "Post Run actions/checkout@v4",
-            "number": 14,
+            "number": 10,
             "status": "completed"
           },
           {
             "conclusion": "success",
             "name": "Complete job",
-            "number": 15,
+            "number": 11,
             "status": "completed"
           }
         ],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/51980908334/job/160716913368"
-      },
-      {
-        "completedAt": "2026-12-26T17:14:06Z",
-        "conclusion": "skipped",
-        "databaseId": 160716914920,
-        "name": "source-gate",
-        "startedAt": "2026-12-26T17:14:06Z",
-        "status": "completed",
-        "steps": [],
-        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/51980908334/job/160716914920"
+        "url": "https://github.com/aicoach-alpha/zbt-we5927-openwrt/actions/runs/52312885829/job/161787663689"
       }
     ],
     "status": "completed",
-    "workflowName": "OEM Updated isolated source gate"
+    "workflowName": "OEM maintenance sharded receipt renewal"
   },
+  "shard": 4,
   "checkpoint": {
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "fb625a700f02ea4e9d58f0374239fd7ef041b96f",
-        "tree": "9da210d4efa8ec45a870e584a4892bd551c43595",
+        "commit": "a00fc21c4f6ceca5844a0a8aedf8041f39bb0f3b",
+        "tree": "8d5a4776a30a49af81a2af207bb3757b209b4a63",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
         "schema": "oem-exact-combined-stage.v1",
         "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-        "manifest_sha256": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
-        "source_stage_sha256": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+        "manifest_sha256": "2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d",
+        "source_stage_sha256": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
         "files": {
           "Makefile": "8635211e81d5b3f11bd6a5d40c9e8097e5b81bf155c41d01e368624a1e25e5e1",
-          "development-manifest.json": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
+          "development-manifest.json": "2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d",
           "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
           "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
           "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -219,7 +198,7 @@
           "files/www/assets/js/chunk-f4abe284.0366174d.js": "c226f38a61e18341a7ba802c632ecfd7e19959db023ec54ce425962537fb4fed",
           "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
           "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
-          "files/www/assets/js/home.5db31f8c.js": "0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2",
+          "files/www/assets/js/home.5db31f8c.js": "64e234bc2e8817935fb3c167631b702adf8b8eddd65589247c004b9677bc6ee0",
           "files/www/cgi-bin/oem-maintenance": "c09da6208cd7bb9f8855cb3fcd928a2c9684afdc73c9fc0b209af9478bd94373",
           "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
           "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",
@@ -249,12 +228,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/7fe8bd853d8a96aed110d5d230e248bbb6f0756630f4bb67e3c0a55db6b0f750/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/06d1553da7ec081c61e44083988f194210544413ca66af5fdd8db3ca41a2af0c/package",
       "runner": "626bc8c5c85c9a06ab07579024c50f6998941cfcac6a491cc279b4ad762932f9",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "7b0294b5e38cb037d878974198adb05f45c7c3640e285a354e23d790788d2fcf",
+        "environment_sha256": "6d4bc4561737161f19b4f038d0985a1aa57b3f0f65776a4b1e1b90b32323bd44",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -313,7 +292,7 @@
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6",
       "test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation"
     ],
-    "log_sha256": "2ee2e438a9427881cbdf22fcf1974208230f2031d5c964e53f0b56d085bd6618"
+    "log_sha256": "8abe218fb5d3911b80c65a42042b5dea4e1a23d70a221daaac74ca478367e011"
   },
   "attempt": {
     "exit_code": 0,
@@ -325,18 +304,18 @@
     "identity": {
       "schema": "oem-passive-renewal-checkpoint.v1",
       "source": {
-        "commit": "fb625a700f02ea4e9d58f0374239fd7ef041b96f",
-        "tree": "9da210d4efa8ec45a870e584a4892bd551c43595",
+        "commit": "a00fc21c4f6ceca5844a0a8aedf8041f39bb0f3b",
+        "tree": "8d5a4776a30a49af81a2af207bb3757b209b4a63",
         "root": "/home/runner/work/zbt-we5927-openwrt/zbt-we5927-openwrt"
       },
       "stage": {
         "schema": "oem-exact-combined-stage.v1",
         "reference_sha256": "80529b8e9c31d686eb7f63a1517d6dbcf781f26cb4aceb7b8b1ff27c2d51d1f9",
-        "manifest_sha256": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
-        "source_stage_sha256": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+        "manifest_sha256": "2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d",
+        "source_stage_sha256": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
         "files": {
           "Makefile": "8635211e81d5b3f11bd6a5d40c9e8097e5b81bf155c41d01e368624a1e25e5e1",
-          "development-manifest.json": "deae7c1b1bdd1abc071b77a70b067ed7f61a640eef238252b1d9f26f49fa8f14",
+          "development-manifest.json": "2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d",
           "files/etc/uci-defaults/97-oem-updated-https": "fba12fb5162be995d2f6d30502fb382f41bd231adc800199270676facc821fa7",
           "files/usr/libexec/oem-updated/diagnostics-adapter": "d853779c2cb3681cb2ffff342f53a8f587e791d7763fb67d04d135e20092d556",
           "files/usr/libexec/oem-updated/home-adapter": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
@@ -423,7 +402,7 @@
           "files/www/assets/js/chunk-f4abe284.0366174d.js": "c226f38a61e18341a7ba802c632ecfd7e19959db023ec54ce425962537fb4fed",
           "files/www/assets/js/chunk-f69e95a2.1b05a45e.js": "2ad9608009d8a692882d48777daa5f346901fedb374264c6ce8ab727836112e1",
           "files/www/assets/js/chunk-vendors.11d0dafc.js": "142aef8cbbb3e61fe57ffeb53614cf2ad6b986c958b40ac4340f4046ac1d05ce",
-          "files/www/assets/js/home.5db31f8c.js": "0e0f0f2e17c2dda1852079e619d4ae266da1332019d510e27355a471d195d4f2",
+          "files/www/assets/js/home.5db31f8c.js": "64e234bc2e8817935fb3c167631b702adf8b8eddd65589247c004b9677bc6ee0",
           "files/www/cgi-bin/oem-maintenance": "c09da6208cd7bb9f8855cb3fcd928a2c9684afdc73c9fc0b209af9478bd94373",
           "files/www/cgi-bin/oem-verify": "fe863d5f5302bddfe7eee1b565db6afce278b046abe09ae448403e3a1af4f704",
           "files/www/cgi-bin/veci2-backup": "63f9f8230b868d27c80ec040f8d35932e84578801990f490b2d023c21e1c9619",
@@ -453,12 +432,12 @@
         "browser_uat": "not_run",
         "flash_allowed": false
       },
-      "package": "/home/runner/work/_temp/oem-exact-cache/7fe8bd853d8a96aed110d5d230e248bbb6f0756630f4bb67e3c0a55db6b0f750/package",
+      "package": "/home/runner/work/_temp/oem-exact-cache/06d1553da7ec081c61e44083988f194210544413ca66af5fdd8db3ca41a2af0c/package",
       "runner": "626bc8c5c85c9a06ab07579024c50f6998941cfcac6a491cc279b4ad762932f9",
       "flash_allowed": false,
       "mode": "native",
       "environment": {
-        "environment_sha256": "7b0294b5e38cb037d878974198adb05f45c7c3640e285a354e23d790788d2fcf",
+        "environment_sha256": "6d4bc4561737161f19b4f038d0985a1aa57b3f0f65776a4b1e1b90b32323bd44",
         "tools": {
           "/usr/bin/python3.12": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f",
           "/usr/bin/dash": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
@@ -512,8 +491,8 @@
       ]
     }
   },
-  "key": "11edebee654b45ad143ebbd16d51ae2ac72f6f30087fc6be5f28ea6f138174e5",
-  "raw": "test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 7.062s\n\nOK\n",
+  "key": "4594fb5e517e0f1287fb1ae146c63fa7d1faa9280e937ace6b6566c159b9a2b3",
+  "raw": "test_lan_preserves_pppoe_and_wan_replacement (test_oem_interface_writes.InterfaceWrites.test_lan_preserves_pppoe_and_wan_replacement) ... ok\ntest_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok\ntest_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 5.078s\n\nOK\n",
   "flash_allowed": false,
   "hardware_uat": "not_run"
 }
