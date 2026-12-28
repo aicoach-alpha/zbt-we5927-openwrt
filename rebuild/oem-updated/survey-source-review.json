@@ -6,7 +6,7 @@
     "site_survey": "SOURCE_COMPLETE"
   },
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json": "3c620388b64f4af2a01b071606898f9d0ddd011a129beea99eef8462a497f3bb",
     "docs/oem-source-acceptance/survey-review-20261203/exact-stage.json": "79ef5ddff48d3104b199dc52d3d076e56e1aff0940e241fb9bad6792d834c7af",
     "docs/oem-source-acceptance/survey-view-20261202/stage-delta.json": "44ac96f1a9a8b81b26177e14cdf26547e22fffdc3856a0b8e608ab75864fd47f",
@@ -15,7 +15,7 @@
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/survey-method.js": "3dc72ff8dd7706c15d23dc4c8738d2042cb7bce19041df3a833358aff1354b2b",
     "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "rebuild/veci-v2/packages/veci-v2-runtime/Makefile": "74b3fd6940e05e69402c06be84f276e3ef36ca2e18c9b82fed97172416e8d0bb",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-wifi": "186c04fa71bab88fbfcb42f21ac81c9497884324285f3d8cc041948cf580b791",
@@ -32,13 +32,13 @@
     "scripts/uat/test-wifi-name-host.py": "f9396046fb5042bca66612c2b34e897f76ea7cb1d0e1594d0c12eef2abae4145"
   },
   "logs": {
-    "docs/oem-source-acceptance/survey-20261227/adapter.txt": "d12289f6c85d7e0543d0116e7e2e38d161c0bda7a8e7933117bd5f63d4d78ecb",
-    "docs/oem-source-acceptance/survey-20261227/ui.txt": "a841823765184246c73df32587ac39eee2ced39059e0aef1ad2bdafb31b31bbe",
-    "docs/oem-source-acceptance/wifi-native-20261227/wifi_ap_2g.txt": "ab286e31a58ceee30f5a1f8bfaf46aab5a3f498ce44558413ffcf13497e4ff66"
+    "docs/oem-source-acceptance/survey-20261228/adapter.txt": "be6aaaa361f07e0ead8dcaae95e9f7c639bc5d2e2c44539b4c619f2a6c354ad8",
+    "docs/oem-source-acceptance/survey-20261228/ui.txt": "dcf6ca0d478b6c4f99d4707276bb9a348f653bbc78933dc5ca34beb885e7a905",
+    "docs/oem-source-acceptance/survey-20261228/wifi_ap_2g.txt": "2052d9c6873312f4651aedcae601cdcfd60872fe46a727a787299c0ecba4780d"
   },
   "scope": "bounded_2g_survey_source_only",
   "browser_uat": "not_run",
   "hardware_uat": "not_run",
   "flash_allowed": false,
-  "current_stage_source_commit": "65124457ed89f8561bdcee7c4b9459f93adfe76c"
+  "current_stage_source_commit": "3de371c5640a33783684dbd4fc0bc4bf083c842b"
 }

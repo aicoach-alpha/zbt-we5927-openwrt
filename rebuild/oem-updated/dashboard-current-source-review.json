@@ -12,14 +12,14 @@
   "hardware_uat": "not_run",
   "flash_allowed": false,
   "source_sha256": {
-    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "d75e28ffaa5d4d0c89f65628e637a276621df2c68fc157b66d78cbd2ecfaeb5d",
+    "docs/oem-source-acceptance/combined-20261209/exact-stage.json": "2627e5d655615058987ca3756ed90100d4cdd18cd6a3571a8fcebd251699136a",
     "rebuild/oem-updated/backend/home-adapter.sh": "e1bfe7796fd5a9c329d8a91cf3fbc4bae9c921815b88b8562b6b8ee896e6233d",
     "rebuild/oem-updated/backend/read-only-adapter.sh": "2120df5c6fa21600bb830fd768619251a1da3b88f6e83190a87293a8516545ed",
     "rebuild/oem-updated/backend/webapi": "9aac73a7216e3f4a41cb533e12a95bf3361283d00169b6110228b94fc5ae9a58",
     "rebuild/oem-updated/exact_stage_receipt.py": "970f3682d5069384e102dbe93725c3d568ff12c15ce4fe2c1a7d074a7886376a",
     "rebuild/oem-updated/frontend/system-log-method.js": "b2e2c717e37386cfa4644b87c1b77f01b3e49484bac4b7d9fa356e091976dfa0",
     "rebuild/oem-updated/stage_inventory_digest.py": "1c32b3b5d5dbac243a0c8ad813d8066c4bd5fd13353e14be91fb0c1e17e969ec",
-    "rebuild/oem-updated/stage_variant.py": "c0827d1637ac22eb6c16ddbb3bb00fcf9817e267bd9733438f00cab95b01c419",
+    "rebuild/oem-updated/stage_variant.py": "aab440fbd47993cd91a7121daae95cd5ba390f3060b0009aeef9d3bfc97248be",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status": "546c97c5d89f2cb02c36fc7c8d45a2a95a5bf72080942cd2d0adfe4317ef74d8",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-status-acl.json": "2413747f5205f6111fe85f5f00da97687632236a7989e3c0e7451c837cfafc8f",
     "rebuild/veci-v2/packages/veci-v2-runtime/veci2-system-admin": "b9285bcc99e083d34c7adf88f82d22396f03a81c8175017b0c4a10997efabe04",
@@ -33,8 +33,8 @@
     "scripts/tests/test_oem_system_log_staged.py": "3180b31ab98b3722675caef505f39af39213920594dbced3761e85ee64cee6be"
   },
   "logs": {
-    "docs/oem-source-acceptance/monitor-current-20261227/ui.txt": "fa1fd3fa4a2c42723199e2b1b65b572a0d778d65e00f4727a6d28661fb96d7b9",
-    "docs/oem-source-acceptance/monitor-current-20261227/native.txt": "ab5bcf3a5a8c36129000751ca485857a2aa339fecc8dc80ff58ddf9d9ada0d09"
+    "docs/oem-source-acceptance/dashboard-current-20261228/ui.txt": "5f27c24e6c5e6f15e472360e69520d046e3c34fa22f98827a2d55574de9f44fb",
+    "docs/oem-source-acceptance/dashboard-current-20261228/native.txt": "67491226a95347cd10d0eaebcf4afc582536eaea2967bd770a8f40eccf350395"
   },
-  "source_base_commit": "3bfa50beb8049b2f382db246b3732922310a48a3"
+  "source_base_commit": "3de371c5640a33783684dbd4fc0bc4bf083c842b"
 }

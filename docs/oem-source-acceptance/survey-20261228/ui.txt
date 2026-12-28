@@ -1,0 +1,10 @@
+test_both_stock_survey_callbacks (test_oem_survey_exact_stage.SurveyExactStage.test_both_stock_survey_callbacks) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.207s
+
+OK
+STAGED_MANIFEST_SHA256=2e91cfca270f3609c1cfaa0ddf5cd4deb1a72920db2affc2cb38fc295b45832d
+STAGED_INVENTORY_SHA256=270188058aaaaeb6d241585d905c124d728310b3baae661854f29f1a6d4159ef
+chunk-2d0a421e.a9021053.js PASS
+chunk-74ad2fa9.83e873d7.js PASS

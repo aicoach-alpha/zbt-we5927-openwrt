@@ -74,8 +74,10 @@ def parse_log(log):
         if not m:raise ValueError("nonpassing test in replay log")
         method,name=m.groups()
         actual.append(name if name.endswith("."+method) else name+"."+method)
+    summaries = [line for line in lines if line.startswith("Ran ")]
     if (not actual or len(set(actual))!=len(actual)
-            or len(re.findall(r"^Ran "+str(len(actual))+r" tests? in [0-9.]+s$",log,re.M))!=1
+            or len(summaries) != 1
+            or not re.fullmatch(r"Ran "+str(len(actual))+r" tests? in [0-9.]+s", summaries[0])
             or log.count("\nOK\n")!=1 or "skipped" in log
             or "\nFAILED" in log or "DEVELOPMENT_GROUP_TIMEOUT" in log):
         raise ValueError("incomplete replay log")
