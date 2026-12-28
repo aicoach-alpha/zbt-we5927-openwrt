@@ -356,9 +356,9 @@ def optional_review_valid(op, row, reference, root=None):
 OPTIONAL_WRITE_OPS = {'set_ddns': 'SOURCE_COMPLETE', 'set_qos': 'SOURCE_COMPLETE', 'set_qos_status': 'SOURCE_COMPLETE', 'set_openvpn': 'SOURCE_COMPLETE', 'ddns_detection': 'SOURCE_COMPLETE'}
 OPTIONAL_WRITE_SCHEMA = 'oem-optional-write-source-review.v1'
 OPTIONAL_WRITE_FILES = set(['rebuild/oem-updated/stage_variant.py', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/write-adapter.sh', 'rebuild/oem-updated/frontend/tools.js', 'rebuild/oem-updated/frontend/optional-view.js', 'rebuild/oem-updated/frontend/legacy_request_audit.py', 'scripts/tests/test_oem_optional_transaction_view.py', 'scripts/tests/test_oem_optional_native.py', 'scripts/tests/test_oem_optional_writes.py', 'scripts/tests/test_oem_discovery_writes.py', 'docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-profiles', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-addon-acl.json'])
-OPTIONAL_WRITE_LOGS = {'docs/oem-source-acceptance/optional-writes-20261227/transaction.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261227/native.txt': 2, 'docs/oem-source-acceptance/optional-writes-20261227/discovery.txt': 1, 'docs/oem-source-acceptance/optional-writes-20261227/writes-reused.txt': 1}
+OPTIONAL_WRITE_LOGS = {'docs/oem-source-acceptance/optional-write-20261228/transaction.txt': 2, 'docs/oem-source-acceptance/optional-write-20261228/native.txt': 2, 'docs/oem-source-acceptance/optional-write-20261228/discovery.txt': 1, 'docs/oem-source-acceptance/optional-write-20261228/writes-reused.txt': 1}
 OPTIONAL_WRITE_FILES.update({CURRENT_STAGE, "rebuild/oem-updated/stage_inventory_digest.py", "rebuild/oem-updated/exact_stage_receipt.py", "scripts/tests/test_oem_optional_controls_staged.py"})
-OPTIONAL_WRITE_LOGS["docs/oem-source-acceptance/optional-controls-20261227/staged.txt"] = 1
+OPTIONAL_WRITE_LOGS["docs/oem-source-acceptance/optional-write-20261228/staged.txt"] = 1
 
 def optional_write_review_valid(op, row, reference, root=None):
     if (op not in OPTIONAL_WRITE_OPS or row.get("state") != OPTIONAL_WRITE_OPS[op]
@@ -377,7 +377,7 @@ def optional_write_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import OPTIONAL_WRITE, dependencies_valid
         if not dependencies_valid(root,r,reference,OPTIONAL_WRITE):
             return False
-        if not staged_logs_match(root, OPTIONAL_WRITE_LOGS, "docs/oem-source-acceptance/optional-controls-20261227/staged.txt", r):
+        if not staged_logs_match(root, OPTIONAL_WRITE_LOGS, "docs/oem-source-acceptance/optional-write-20261228/staged.txt", r):
             return False
         stage=json.loads((root/"docs/oem-source-acceptance/optional-writes-20261201/incremental-stage.json").read_text())
         return (stage.get("all_other_files_identical") is True and stage.get("full_restage") is False
@@ -385,7 +385,7 @@ def optional_write_review_valid(op, row, reference, root=None):
                 and stage.get("after")=="3f34cb736f899953bb626ae958476599fb431b927b9b6e109188d7b8c8c8d86a"
                 and current_stage_valid(root,r,reference,("files/www/oem-tools/index.html","files/www/oem-tools/tools.js"))
                 and json.loads((root/CURRENT_STAGE).read_text())["files"]["files/www/oem-tools/tools.js"]==r["source_sha256"]["rebuild/oem-updated/frontend/tools.js"]
-                and "STAGED_OPTIONAL_TRANSACTIONS=5/5; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/optional-writes-20261227/transaction.txt").read_text())
+                and "STAGED_OPTIONAL_TRANSACTIONS=5/5; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/optional-write-20261228/transaction.txt").read_text())
     except (OSError, ValueError, KeyError, TypeError):
         return False
 
@@ -842,7 +842,7 @@ def survey_review_valid(op, row, reference, root=None):
 
 WAN_READ_SCHEMA = 'oem-wan-read-source-review.v1'
 WAN_READ_FILES = set(['docs/oem-source-acceptance/dhcp-route-20261201/full-stage.json', 'docs/oem-wan-candidate-20261202/integrated-stage-proof.json', 'rebuild/oem-updated/backend/read-only-adapter.sh', 'rebuild/oem-updated/backend/webapi', 'rebuild/oem-updated/frontend/wan-read-method.js', 'rebuild/oem-updated/stage_variant.py', 'rebuild/veci-v2/packages/veci-v2-runtime/Makefile', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces', 'rebuild/veci-v2/packages/veci-v2-runtime/veci2-interfaces-acl.json', 'rebuild/veci-v2/packages/veci-v2-ui/Makefile', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/index.html', 'rebuild/veci-v2/packages/veci-v2-ui/files/www/veci2/interfaces.js', 'scripts/tests/test_oem_network_reads.py', 'scripts/tests/test_oem_wan_guard.py', 'scripts/tests/test_owner_interfaces_acceptance.py', 'scripts/uat/test-interfaces-host.py'])
-WAN_READ_LOGS = {'docs/oem-source-acceptance/wan-read-20261227/interface_wan_lan.txt': 2, 'docs/oem-source-acceptance/wan-read-20261227/wan_guard.txt': 1, 'docs/oem-source-acceptance/wan-read-20261227/wan-read.txt': 3, 'docs/oem-source-acceptance/wan-read-20261227/pppoe.txt': 1}
+WAN_READ_LOGS = {'docs/oem-source-acceptance/wan-read-20261228/interface_wan_lan.txt': 2, 'docs/oem-source-acceptance/wan-read-20261228/wan_guard.txt': 1, 'docs/oem-source-acceptance/wan-read-20261228/wan-read.txt': 3, 'docs/oem-source-acceptance/wan-read-20261228/pppoe.txt': 1}
 WAN_READ_FILES.update(CURRENT_STAGE_FILES)
 def wan_read_review_valid(op, row, reference, root=None):
     if op!="get_wan_config" or row.get("state")!="SOURCE_COMPLETE" or row.get("candidate_review")!=WAN_READ_SCHEMA or not row.get("release_limitations") or not row.get("source_review"):
@@ -857,14 +857,15 @@ def wan_read_review_valid(op, row, reference, root=None):
         from scoped_stage_receipt import WAN_READ, dependencies_valid
         if not dependencies_valid(root,r,reference,WAN_READ):
             return False
-        for name,count in WAN_READ_LOGS.items():
-            log=(root/name).read_text()
-            if "Ran "+str(count)+" test" not in log or "\nOK\n" not in log or "skipped" in log:return False
+        from passive_stage_replay import parse_log
+        for name, count in WAN_READ_LOGS.items():
+            if len(parse_log((root / name).read_text())) != count:
+                return False
         return (current_stage_valid(root,r,reference,(
                     "files/www/assets/js/chunk-4f3e33ae.e79f6535.js",
                     "files/www/cgi-bin/webapi",
                     "files/usr/libexec/oem-updated/read-only-adapter"))
-                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/wan-read-20261227/wan_guard.txt").read_text())
+                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in (root/"docs/oem-source-acceptance/wan-read-20261228/wan_guard.txt").read_text())
     except (OSError,ValueError,KeyError,TypeError):
         return False
 
