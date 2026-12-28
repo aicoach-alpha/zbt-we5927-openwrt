@@ -1308,6 +1308,22 @@ WAN_WRITE_TESTS = (
     "test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6 (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_existing_wan_lan_rpc_native_uci_and_preserves_lte_ipv6) ... ok",
     "test_native_ui_rpc_acl_and_installation (test_owner_interfaces_acceptance.ExistingNativeInterfacesAcceptance.test_native_ui_rpc_acl_and_installation) ... ok",
 )
+def wan_write_stage_log_valid(log):
+    from passive_stage_replay import parse_log
+    expected = [
+        "test_oem_wan_guard.WanGuard.test_wan_refresh_and_save_guards",
+        "test_oem_lan_write_stage_proof.LanProof.test_exact_staged_lan_write_and_native_evidence",
+    ]
+    markers = (
+        "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN",
+        "EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN",
+    )
+    try:
+        return parse_log(log) == expected and all(log.splitlines().count(m) == 1 for m in markers)
+    except ValueError:
+        return False
+
+
 def wan_write_review_valid(op,row,reference,root=None):
     if (op not in WAN_WRITE_OPS or row.get("state")!=WAN_WRITE_OPS[op]
             or row.get("candidate_review")!=WAN_WRITE_SCHEMA
@@ -1339,9 +1355,7 @@ def wan_write_review_valid(op,row,reference,root=None):
         if len(rows)!=len(WAN_WRITE_TESTS) or any(sum(x.startswith("v2-contract\\tValidate source and regressions\\t".replace("\\t","\t")) and x.endswith(t) for x in rows)!=1 for t in WAN_WRITE_TESTS):
             return False
         log=(root/(WAN_WRITE_DIR+"staged.txt")).read_text()
-        if not ("Ran 2 tests" in log and "\nOK\n" in log and "skipped" not in log
-                and "WAN_REFRESH_AND_RECEIPT_GUARD=PASS; BROWSER_UAT=NOT_RUN" in log
-                and "EXACT_LAN_WRITE_STAGE=PASS; NATIVE_RECEIPT_REUSED=PASS; BROWSER_UAT=NOT_RUN" in log):
+        if not wan_write_stage_log_valid(log):
             return False
         return current_stage_valid(root,r,reference,(
             "files/www/assets/js/chunk-4f3e33ae.e79f6535.js",
