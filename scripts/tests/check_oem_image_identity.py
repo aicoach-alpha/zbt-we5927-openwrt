@@ -1,7 +1,6 @@
 """Exercise OpenWrt's metadata template and fwtool on a disposable payload."""
 import argparse
 import copy
-import json
 from pathlib import Path
 import subprocess
 import sys
@@ -9,7 +8,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "rebuild/oem-updated"))
-from image_identity import check, stage
+from image_identity import check, parse_metadata, stage
 
 
 def smoke(upstream, fwtool):
@@ -33,7 +32,7 @@ def smoke(upstream, fwtool):
         image = work / "fixture.bin"
         image.write_bytes(b"offline metadata test\n")
         subprocess.run([fwtool, "-I", "-", image], input=metadata, check=True)
-        result = json.loads(subprocess.check_output([fwtool, "-i", "-", image]))
+        result = parse_metadata(subprocess.check_output([fwtool, "-i", "-", image]))
         check(result, revision)
         for path, value in [(("veci_variant",), "full"), (("veci_source",), "0"*40),
                             (("supported_devices",), []), (("version","target"), "other"),

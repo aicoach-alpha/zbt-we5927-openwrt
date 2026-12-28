@@ -21,6 +21,18 @@ def stage(recipe, revision):
     recipe.write_text("".join(lines))
 
 
+def parse_metadata(raw):
+    def unique_fields(pairs):
+        fields = {}
+        for key, value in pairs:
+            if key in fields:
+                raise ValueError(f"duplicate firmware metadata field: {key}")
+            fields[key] = value
+        return fields
+
+    return json.loads(raw, object_pairs_hook=unique_fields)
+
+
 def check(metadata, revision):
     if not isinstance(metadata, dict):
         raise ValueError("OEM firmware metadata must be an object")
@@ -49,4 +61,4 @@ if __name__ == "__main__":
     if args.action == "stage":
         stage(args.path, args.revision)
     else:
-        check(json.loads(args.path.read_text()), args.revision)
+        check(parse_metadata(args.path.read_bytes()), args.revision)
