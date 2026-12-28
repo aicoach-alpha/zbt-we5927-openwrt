@@ -65,6 +65,21 @@ def timeout_provider(rom):
     raise ValueError("timeout executable missing from OEM ROM")
 
 
+TRUST_ANCHOR = "etc/opkg/keys/1d8759d36251c36c"
+TRUST_ANCHOR_SHA256 = "ac67651a0f3a55449aea44b76040329d95374e570c0690490d8ce94f2c61d220"
+
+
+def trust_anchor_digest(rom):
+    root = rom.resolve()
+    anchor = root / TRUST_ANCHOR
+    if anchor.resolve() != anchor or not anchor.is_file():
+        raise ValueError("missing or redirected ROM trust anchor")
+    digest = fingerprint(anchor)
+    if digest != TRUST_ANCHOR_SHA256:
+        raise ValueError("unexpected ROM trust anchor")
+    return digest
+
+
 def inspect(staged, rom):
     required = {
         "www/cgi-bin/webapi", "usr/libexec/oem-updated/read-only-adapter",
@@ -94,6 +109,7 @@ def inspect(staged, rom):
         if source.stat().st_mode & 0o111 and not target.stat().st_mode & 0o111:
             raise ValueError(f"ROM executable permission missing: {rel}")
         hashes[rel.as_posix()] = digest
+    hashes[TRUST_ANCHOR] = trust_anchor_digest(rom)
     return hashes
 
 
