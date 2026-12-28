@@ -9,6 +9,8 @@ class IntegratedComponents(unittest.TestCase):
         self.assertEqual(len(ops),36)
         reg=json.loads((ROOT/"rebuild/oem-updated/operation-acceptance.json").read_text())
         self.assertTrue(all(reg["operations"][op]==row for op,row in ops.items()))
+        with patch("stage_modules.assemble", return_value=b"stale module assembly"):
+            self.assertEqual(verified(ROOT, stage), {})
         self.assertNotIn("reset",ops)
         self.assertNotIn("reboot",ops)
         bad=copy.deepcopy(stage);bad["files"]["files/www/cgi-bin/webapi"]="0"*64

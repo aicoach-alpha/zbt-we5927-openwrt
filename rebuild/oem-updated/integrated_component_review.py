@@ -8,9 +8,9 @@ from pathlib import Path
 from exact_stage_receipt import PROOF,REFERENCE,BACKEND,sha,valid
 from client_inventory_review import safe_file
 from passive_stage_replay import parse_log
-DIR="docs/oem-source-acceptance/integrated-components-20261228-dashboard/"
+DIR="docs/oem-source-acceptance/integrated-components-20261228-assembly/"
 BINDING=DIR+"binding.json"
-PIN="5de30bcdad3cd0c2252f10f3b5e20aeb75cfd8e822b9225461d3913842e96210"
+PIN="f11ec591dbe360b5c23f9ac64f9618cf082e908a55b633f133c84888f5e2df98"
 GROUPS={"radio":("client_inventory","wifi_regulatory","wifi_observation","uplink_read"),
         "policy":("policy_read","policy_write","wifi_write"),
         "legacy":("openvpn_observation","legacy_read","legacy_write")}
@@ -23,10 +23,13 @@ def verified(root,stage):
         if b["schema"]!="oem-integrated-components-source.v1" or b["reference_sha256"]!=REFERENCE or b["flash_allowed"] is not False or b["hardware_uat"]!="not_run" or b["browser_uat"]!="not_run":return {}
         if any(sha(safe_file(root,n))!=h for n,h in b["source_sha256"].items()):return {}
         if any(sha(safe_file(root,DIR+n))!=h for n,h in b["evidence_sha256"].items()):return {}
+        from stage_modules import MODULES, STAGER, assemble
+        if assemble(root / MODULES) != safe_file(root, STAGER).read_bytes():
+            return {}
         if stage!=read(PROOF) or len(stage["files"])!=111 or not valid(stage,b["source_sha256"]["rebuild/oem-updated/stage_variant.py"],REFERENCE,BACKEND):return {}
         if any(stage["files"][n]!=sha(safe_file(root,p)) for n,p in BACKEND.items()):return {}
         c=read(DIR+"ci.json")
-        if c["databaseId"]!=52143381265 or c["headSha"]!=b["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return {}
+        if c["databaseId"]!=52246049528 or c["headSha"]!=b["commit"] or c["status"]!="completed" or c["conclusion"]!="success":return {}
         jobs={j["name"]:j for j in c["jobs"]}
         if set(jobs)!={f"component ({lane})" for lane in GROUPS} or len(jobs)!=len(c["jobs"]):return {}
         ops={};count=0
@@ -45,7 +48,7 @@ def verified(root,stage):
                 ops.update(spec["prior_registry"]);count+=len(v["ids"])
         if len(ops)!=36 or count!=40:return {}
         return ops
-    except (OSError,ValueError,KeyError,TypeError,AttributeError):return {}
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,SyntaxError):return {}
 
 # Each gate invocation evaluates only its actual known operation rows.
 # No persistent cache: evidence changes must take effect immediately.
