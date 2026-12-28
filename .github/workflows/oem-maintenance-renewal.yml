@@ -10,7 +10,7 @@ on:
       profile:
         type: choice
         description: Source checks to run
-        options: [all, maintenance-only]
+        options: [all, maintenance-only, network-only]
         default: all
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ${{ fromJSON(inputs.profile == 'maintenance-only' && '[1]' || '[0,1,2,3,4,5]') }}
+        shard: ${{ fromJSON(inputs.profile == 'maintenance-only' && '[1]' || inputs.profile == 'network-only' && '[4]' || '[0,1,2,3,4,5]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     concurrency:
@@ -56,6 +56,8 @@ jobs:
           read -r -a scopes <<< "$(python3 scripts/ci/oem-maintenance-renewal-shards.py ${{ matrix.shard }})"
           if [[ "${{ inputs.profile }}" == maintenance-only ]]; then
             scopes=(maintenance)
+          elif [[ "${{ inputs.profile }}" == network-only ]]; then
+            scopes=(pppoe-status pppoe-action pppoe-discovery wan-write)
           fi
           python3 rebuild/oem-updated/scoped_renewal.py --package "$pkg" --vendor "$vendor" --cache "$RUNNER_TEMP/oem-renewal-checkpoints" --scopes "${scopes[@]}" --output "$RUNNER_TEMP/oem-renewal.json"
       - name: Retain exact raw evidence only
