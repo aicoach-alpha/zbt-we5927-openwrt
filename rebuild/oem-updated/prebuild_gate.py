@@ -17,6 +17,7 @@ from legacy_write_review import OPS as LEGACY_WRITE_OPS, review_valid as legacy_
 from policy_write_review import OPS as POLICY_WRITE_OPS, review_valid as policy_write_review_valid
 from wifi_write_review import OPS as WIFI_WRITE_OPS, review_valid as wifi_write_review_valid
 from release_maintenance_review import OPS as RELEASE_MAINTENANCE_OPS, review_valid as release_maintenance_review_valid
+from image_identity import parse_metadata
 from integrated_component_review import verified as integrated_component_reviews
 
 REQUIRED_GATES = {"lte_policy_parity", "full_ui_integration", "security_regression",
@@ -1923,7 +1924,8 @@ def main():
     a = p.parse_args()
     verifier = check_candidate if a.candidate else check
     manifest_bytes = a.manifest.read_bytes()
-    counts, blocked, missing = verifier(json.loads(manifest_bytes), json.loads(a.acceptance.read_text()))
+    manifest = parse_metadata(manifest_bytes)
+    counts, blocked, missing = verifier(manifest, parse_metadata(a.acceptance.read_bytes()))
     if a.candidate:
         if not cloud_ui_disabled(a.manifest.parent):
             blocked = sorted(set(blocked) | CLOUD_OPERATIONS)
@@ -1955,7 +1957,7 @@ def main():
             except (OSError,ValueError,KeyError,TypeError):
                 package_ok=False
             if not package_ok:
-                blocked=sorted(set(blocked)|set(json.loads(manifest_bytes)["operations"]))
+                blocked=sorted(set(blocked)|set(manifest["operations"]))
         unsupported_blocked = DISABLED_SOURCE_OPS.intersection(blocked)
         if ((unsupported_blocked or not unsupported_ui_reviewed(a.manifest.parent))
                 and "unsupported_ui_handled" not in missing):
