@@ -1,4 +1,5 @@
 """Verify the OEM snapshot against both its digest and its canonical Git blob."""
+import argparse
 import hashlib
 import json
 import re
@@ -30,9 +31,17 @@ def verify(root, manifest):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--compare-commit", help="also check every pinned file against this Full candidate SHA")
+    args = parser.parse_args()
     manifest = json.loads((ROOT / "rebuild/oem-updated/shared-backend.json").read_text())
     try:
         verify(ROOT, manifest)
+        if args.compare_commit:
+            if not re.fullmatch("[0-9a-f]{40}", args.compare_commit):
+                raise ValueError("expected a full candidate commit SHA")
+            candidate = dict(manifest, upstream_commit=args.compare_commit, file_upstream_commits={})
+            verify(ROOT, candidate)
     except ValueError as error:
         raise SystemExit("SHARED_BACKEND_DIVERGENCE: " + str(error))
     print("SHARED_BACKEND_SOURCE_PARITY=PASS files=%d" % len(manifest["files"]))
